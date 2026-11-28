@@ -30,14 +30,14 @@ const jsonld = [
 ---
 <Base
   titulo={`Contacto - ${MARCA}`}
-  descripcion={`Escribile al Equipo Editorial de ${MARCA} a lamieldehorus@gmail.com para sugerir nuevas categorías, reportar correcciones o hacer consultas sobre privacidad y uso del sitio.`}
+  descripcion={`Escribinos a lamieldehorus@gmail.com para sugerir nuevas categorías, reportar correcciones o hacer consultas sobre ${MARCA} y privacidad.`}
   jsonld={jsonld}
 >
   <nav class="migas" aria-label="Migas de pan">
     <a href="/">Inicio</a> › <span>Contacto</span>
   </nav>
   <h1>Contacto</h1>
-  <p class="lead">¿Querés sugerir una nueva categoría, corregir algún detalle en un texto o hacernos una consulta editorial o de privacidad? Escribinos directamente y te respondemos a la brevedad.</p>
+  <p class="lead">¿Querés sugerir una nueva categoría, avisarnos de algún detalle en un texto o hacernos una consulta sobre el sitio o privacidad? Escribinos directamente y te respondemos a la brevedad.</p>
 
   <div class="contacto-tarjetas">
     <div class="card">
@@ -46,7 +46,7 @@ const jsonld = [
       <p class="contacto-email">
         <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a>
       </p>
-      <p class="texto-ayuda">También podés copiar el correo o escribir para consultas editoriales, sugerencias de categorías nuevas y solicitudes vinculadas a nuestra <a href="/privacidad/">Política de privacidad</a>. Respondemos dentro de las 48 horas hábiles.</p>
+      <p class="texto-ayuda">También podés copiar el correo o escribir para sugerir categorías nuevas, proponer mejoras y hacer consultas vinculadas a nuestra <a href="/privacidad/">Política de privacidad</a>. Respondemos dentro de las 48 horas hábiles.</p>
     </div>
 
     <div class="card">
@@ -72,7 +72,7 @@ const jsonld = [
         <label for="c-asunto">Motivo de consulta</label>
         <select id="c-asunto" name="asunto">
           <option value="Sugerencia de categoría o frase">Sugerencia de categoría o frase</option>
-          <option value="Corrección editorial">Corrección editorial</option>
+          <option value="Sugerencia o corrección">Sugerencia o corrección</option>
           <option value="Privacidad y datos">Privacidad y cookies</option>
           <option value="Consulta general">Consulta general</option>
         </select>
@@ -110,7 +110,7 @@ const jsonld = [
         return;
       }
 
-      var cuerpo = 'Hola Equipo Editorial de ParaCumpleanos,\n\n' + mensaje + '\n\nSaludos,\n' + nombre;
+      var cuerpo = 'Hola ParaCumpleanos,\n\n' + mensaje + '\n\nSaludos,\n' + nombre;
       var hrefMail =
         'mailto:lamieldehorus@gmail.com?subject=' +
         encodeURIComponent('[ParaCumpleanos] ' + asunto) +

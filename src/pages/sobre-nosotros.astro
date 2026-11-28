@@ -13,32 +13,28 @@ const jsonld = [
 ---
 <Base
   titulo={`Sobre nosotros - ${MARCA}`}
-  descripcion={`Conocé cómo trabaja el Equipo Editorial de ${MARCA}: ${hubs.length} categorías, ${PAISES_HITOS.length} hitos históricos mundiales, ${GUIAS_EDITORIALES.length} guías prácticas y ${todosMensajes.length.toLocaleString('es-AR')} textos originales.`}
+  descripcion={`Conocé ${MARCA}: ${hubs.length} colecciones de mensajes, ${PAISES_HITOS.length} hitos históricos mundiales, ${GUIAS_EDITORIALES.length} guías prácticas y herramientas gratuitas para personalizar tarjetas y banderines.`}
   jsonld={jsonld}
 >
   <nav class="migas" aria-label="Migas de pan">
     <a href="/">Inicio</a> › <span>Sobre nosotros</span>
   </nav>
   <h1>Sobre nosotros</h1>
-  <p class="lead"><strong>{MARCA}</strong> nació de una idea simple: nadie debería quedarse sin palabras o mandar una frase fría de apuro en el cumpleaños, aniversario, fecha patria o momento sensible de alguien que quiere.</p>
+  <p class="lead"><strong>{MARCA}</strong> nació con una idea simple: ayudarte a encontrar las palabras justas para saludar, agradecer o acompañar a las personas que querés en su cumpleaños, aniversario o momento especial.</p>
 
-  <h2>Qué hacemos y cómo redactamos</h2>
-  <p>Reunimos <strong>{hubs.length} categorías especializadas</strong> organizadas en {GRUPOS.length} secciones temáticas —desde familia cercana y amistad hasta cartas largas, cumpleaños cristianos, edades hito, aniversarios de 1 mes a +10 años personalizables, condolencias y recuerdos serenos— junto con <a href="/hitos-historicos/">{PAISES_HITOS.length} publicaciones de hitos históricos mundiales</a>, el <a href="/calendario/">calendario perpetuo sin año</a> y <a href="/guias/">{GUIAS_EDITORIALES.length} guías prácticas de redacción y celebración</a>.</p>
-  <p>Todo el material es editado y revisado por nuestro Equipo Editorial en español rioplatense y neutro cercano, buscando un tono humano, cálido y fácil de adaptar con nuestro personalizador en vivo.</p>
+  <h2 id="criterio-editorial">Qué vas a encontrar en {MARCA}</h2>
+  <p>Reunimos <strong>{hubs.length} colecciones temáticas</strong> organizadas en {GRUPOS.length} grandes secciones —familia, amistad, pareja, cartas largas, bendiciones, edades especiales, aniversarios de 1 mes a +10 años, condolencias y fechas señaladas— junto con <a href="/hitos-historicos/">{PAISES_HITOS.length} celebraciones nacionales del mundo</a>, un <a href="/calendario/">calendario perpetuo sin año</a>, <a href="/tarot-egipcio/">Tarot Egipcio</a> y <a href="/guias/">{GUIAS_EDITORIALES.length} guías prácticas</a>.</p>
 
-  <h2 id="criterio-editorial">Nuestro estándar editorial y verificación</h2>
-  <p>Cada categoría y cada guía publicada en {MARCA} pasa por doble control: revisión de estilo en español rioplatense/neutro cercano y chequeo estructural automatizado sobre todo el catálogo.</p>
   <ul class="lista-editorial">
-    <li><strong>Cuidado real del contexto:</strong> separamos estrictamente cada vínculo y situación. Nunca mezclamos tonos festivos en fechas de recuerdo, nostalgia o duelo, ni confundimos aniversarios de pareja con cumpleaños.</li>
-    <li><strong>Registro y concordancia verificados:</strong> mantenemos trato de usted en mensajes formales o laborales, estructura en estrofas para poemas y concordancia gramatical cuidada en cartas dirigidas a madres, hijas o hermanas.</li>
-    <li><strong>Cero contenido duplicado e indexación responsable:</strong> las {hubs.length} categorías, {PAISES_HITOS.length} reseñas de hitos históricos, {GUIAS_EDITORIALES.length} guías y {todosMensajes.length.toLocaleString('es-AR')} dedicatorias tienen textos únicos, y aplicamos criterio editorial estricto para destacar solo las URLs más completas en buscadores.</li>
-    <li><strong>Personalización antes de copiar:</strong> creemos que una buena base solo brilla cuando le sumás el nombre de quien cumple y tu firma real, por eso sumamos herramientas interactivas gratuitas dentro de cada dedicatoria y herramienta del portal.</li>
-    <li><strong>Revisión continua:</strong> corregimos ortografía, claridad y ejemplos periódicamente gracias a las sugerencias que llegan por nuestra sección de <a href="/contacto/">Contacto</a>.</li>
+    <li><strong>Búsqueda rápida por ocasión:</strong> navegá directo por destinatario, edad o estilo para llegar al mensaje que necesitás sin dar vueltas.</li>
+    <li><strong>Personalizador gratis en vivo:</strong> agregá nombre, firma, posdata o foto a cualquier dedicatoria y descargala como tarjeta cuadrada o Story para compartir por WhatsApp e Instagram.</li>
+    <li><strong>Banderines y recordatorios:</strong> armá guirnaldas imprimibles en hoja A4 desde <a href="/herramientas/#banderines-imprimir">nuestro estudio de banderines</a> o agendá cumpleaños en tu calendario con un clic.</li>
+    <li><strong>Siempre abierto a nuevas ideas:</strong> sumamos colecciones y mejoras a partir de lo que nos piden quienes visitan la web todos los días.</li>
   </ul>
 
-  <h2>Transparencia y sostenimiento</h2>
-  <p>{MARCA} es un proyecto independiente y gratuito. Para sostener el alojamiento, la edición de nuevas guías y las mejoras técnicas del sitio, podemos mostrar publicidad mediante plataformas como Google AdSense, siempre bajo nuestras pautas detalladas en la <a href="/privacidad/">Política de privacidad</a>.</p>
+  <h2>Proyecto gratuito e independiente</h2>
+  <p>{MARCA} es un sitio de acceso libre y sin registros. Para sostener el alojamiento y seguir sumando herramientas gratuitas, mostramos anuncios a través de plataformas como Google AdSense, siguiendo las pautas detalladas en nuestra <a href="/privacidad/">Política de privacidad</a>.</p>
 
-  <h2>Cómo ponerte en contacto</h2>
-  <p>Si querés sugerir una nueva categoría, avisarnos de un error o enviarnos una consulta editorial, escribinos directamente a <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a> o pasá por nuestra <a href="/contacto/">página de contacto</a>.</p>
+  <h2>Contacto</h2>
+  <p>Si querés sugerir una categoría nueva, enviarnos una dedicatoria o hacernos una consulta, escribinos directamente a <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a> o pasá por nuestra <a href="/contacto/">página de contacto</a>.</p>
 </Base>

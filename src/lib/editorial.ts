@@ -1172,7 +1172,7 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
         'Decile qué admirás hoy de su forma de ser y de acompañar tu vida este último año.',
         'Elegí una dedicatoria corta para el primer mensaje al despertar y guardá una carta o tarjeta impresa para el momento a solas.'
       ];
-      citaClave = 'Lo que más emociona a una pareja en su cumpleaños es sentirse vista en lo cotidiano, no escuchar frases repetidas de molde.';
+      citaClave = 'Lo que más emociona a una pareja en su cumpleaños es sentirse vista en lo cotidiano y celebrada por lo que comparten.';
       faqs = [
         {
           pregunta: `¿Cómo evito que mi saludo de "${nombre}" suene parecido al del año pasado?`,
@@ -1387,7 +1387,7 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
         'Sumá una escena concreta compartida este año (una sobremesa, una risa, una charla en auto) para multiplicar el impacto emocional.',
         'Elegí la extensión según el canal: menos de 65 palabras para WhatsApp rápido; formato carta o tarjeta PNG para acompañar un regalo.'
       ];
-      citaClave = 'Una frase corta con un recuerdo real de ustedes vale diez veces más que un discurso largo lleno de lugares comunes.';
+      citaClave = 'Una frase corta con un recuerdo real de ustedes emociona mucho más que un texto largo y distante.';
       faqs = [
         {
           pregunta: `¿Cuál es la mejor hora para enviar "${nombre}"?`,
@@ -2025,12 +2025,12 @@ const ESPECTRO_HUMANO: EspectroHumano[] = [
     id: 'evitar_cliches_poses',
     regex: /\b(sin\s+poses|promesas\s+de\s+pel[ií]cula|mensaje\s+apurado\s+de\s+compromiso|gr[aá]ndes\s+discursos|lugares\s+comunes|c[oó]mo\s+sos\s+en\s+lo\s+concreto)\b/i,
     lecturaNormal: [
-      'toma distancia de los elogios artificiales o de compromiso para decir algo creíble y pegado a la vida real',
-      'prefiere la cercanía honesta por encima de frases hechas, mostrando que el afecto se prueba en lo diario'
+      'expresa el cariño desde la autenticidad y los gestos concretos de todos los días, sin necesidad de grandes discursos',
+      'habla con naturalidad y cercanía sobre lo que esa persona significa en la vida diaria'
     ],
     impactoNormal: [
-      'Cuando un saludo renuncia a exagerar y habla desde lo cotidiano, suena mucho más verdadero y difícil de olvidar.',
-      'Quien lo lee percibe enseguida que detrás no hay formalidad automática sino aprecio real.'
+      'Cuando las palabras nacen de lo cotidiano y genuino, llegan directo al corazón y se recuerdan con cariño.',
+      'Quien la recibe siente enseguida un aprecio sincero, cercano y pensado especialmente para su momento.'
     ]
   },
   {
@@ -2807,7 +2807,7 @@ export function editorialPaginaHub(
 
   const lead2 =
     breves >= Math.ceil(lote.length / 2)
-      ? `Predominan formatos ágiles (${breves} de ${lote.length} piezas entran completas en WhatsApp sin cortes), como ${muestraTxt}. Abrí cualquiera para sumar apodo y descargar su tarjeta.`
+      ? `Predominan mensajes ágiles (${breves} de ${lote.length} se envían de un vistazo por WhatsApp), como ${muestraTxt}. Abrí cualquiera para sumar apodo y descargar su tarjeta.`
       : extensos >= 4
       ? `Este lote incluye ${extensos} textos de mayor desarrollo y lectura pausada (promedio ${promedio} palabras), empezando por ${muestraTxt}. Entrá en tu favorito para personalizar firma y postal.`
       : `Cada tarjeta abajo (desde ${muestraTxt}) promedia ${promedio} palabras e incluye su contexto previo, personalizador completo en vivo y exportación limpia a WhatsApp o PNG.`;

@@ -1918,7 +1918,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
           if (estado) {
             if (marcado) {
               estado.hidden = false;
-              estado.textContent = '¡Gracias! Guardamos tu valoración en este navegador. Si querés sumar un comentario, lo revisamos por correo antes de incorporarlo.';
+              estado.textContent = '¡Gracias! Guardamos tu voto en este navegador.';
             } else {
               estado.hidden = true;
               estado.textContent = '';
@@ -1971,26 +1971,26 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
           res.hidden = false;
           if (!nom || txt.length < 8) {
             res.className = 'contacto-resultado error op-form-resultado';
-            res.textContent = 'Por favor escribí tu nombre y un comentario de al menos 8 caracteres para poder enviarlo a revisión editorial.';
+            res.textContent = 'Por favor escribí tu nombre y un comentario de al menos 8 caracteres.';
             return;
           }
           var titPag = root.getAttribute('data-op-titulo') || document.title;
           var rutaPag = root.getAttribute('data-op-ruta') || window.location.pathname;
           var cuerpo =
-            'Hola Equipo Editorial de ParaCumpleanos,\n\n' +
-            'Tipo de aporte: ' + tipo + '\n' +
+            'Hola ParaCumpleanos,\n\n' +
+            'Motivo: ' + tipo + '\n' +
             'Página: ' + titPag + ' (https://paracumpleanos.com' + rutaPag + ')\n' +
-            'Lector: ' + nom + '\n\n' +
-            'Comentario / sugerencia:\n' + txt + '\n';
+            'Nombre: ' + nom + '\n\n' +
+            'Mensaje:\n' + txt + '\n';
           var hrefMail =
             'mailto:lamieldehorus@gmail.com?subject=' +
-            encodeURIComponent('[Opinión lector] ' + tipo + ' — ' + titPag.slice(0, 60)) +
+            encodeURIComponent('[ParaCumpleanos] ' + tipo + ' — ' + titPag.slice(0, 60)) +
             '&body=' +
             encodeURIComponent(cuerpo);
 
           res.className = 'contacto-resultado ok op-form-resultado';
           var p = document.createElement('p');
-          p.textContent = 'Tu comentario quedó validado y listo para pasar por moderación editorial en lamieldehorus@gmail.com:';
+          p.textContent = '¡Listo! Tocá el botón para enviarnos tu comentario a lamieldehorus@gmail.com:';
           res.appendChild(p);
           var a = document.createElement('a');
           a.className = 'btn btn-wa';

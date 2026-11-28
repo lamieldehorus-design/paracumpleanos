@@ -128,7 +128,7 @@ const indiceItems = [
 
     <blockquote class="cita-editorial">{guia.citaDestacada}</blockquote>
 
-    <aside class="datos-propios-box" aria-label="Dato propio editorial">
+    <aside class="datos-propios-box" aria-label="Dato destacado">
       <p class="datos-propios-titulo">{guia.datosPropios.titulo}</p>
       <p class="datos-propios-dato">{guia.datosPropios.dato}</p>
       <p class="datos-propios-fuente">Fuente: {guia.datosPropios.fuente}</p>
@@ -156,11 +156,11 @@ const indiceItems = [
       <h2 id="guia-comparacion-titulo">{guia.comparacionPractica.titulo}</h2>
       <div class="comparacion-concreta">
         <div class="comp-item comp-evitar">
-          <span class="comp-etiqueta">Evitá enviar genérico</span>
+          <span class="comp-etiqueta">Saludo clásico</span>
           <p>«{guia.comparacionPractica.evitar}»</p>
         </div>
         <div class="comp-item comp-mejor">
-          <span class="comp-etiqueta">Ejemplo real con criterio</span>
+          <span class="comp-etiqueta">Con tu toque personal</span>
           <p>«{guia.comparacionPractica.mejor}»</p>
         </div>
       </div>
@@ -268,13 +268,13 @@ const indiceItems = [
       </section>
     ) : null}
 
-    <aside class="autor-bio-box" id="autor-guia" aria-label="Sobre el autor y criterio editorial">
+    <aside class="autor-bio-box" id="autor-guia" aria-label="Sobre el autor">
       <div class="autor-bio-cabecera">
         <span class="autor-bio-nombre">{guia.autor}</span>
         <span class="autor-bio-rol">· {guia.autorRol}</span>
       </div>
       <p class="autor-bio-texto">{guia.autorBio}</p>
-      <p class="fechas-meta">Publicado: <time datetime={guia.fechaPublicacion}>{guia.fechaPublicacion}</time> · Última revisión: <time datetime={guia.fechaActualizacion}>{guia.fechaActualizacion}</time> · <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a></p>
+      <p class="fechas-meta">Publicado: <time datetime={guia.fechaPublicacion}>{guia.fechaPublicacion}</time> · Actualizado: <time datetime={guia.fechaActualizacion}>{guia.fechaActualizacion}</time> · <a href="/sobre-nosotros/#criterio-editorial">Sobre nosotros</a> · <a href="/contacto/">Sugerir corrección</a></p>
     </aside>
 
     <OpinionesModeradas
