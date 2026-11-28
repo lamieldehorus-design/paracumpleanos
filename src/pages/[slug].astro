@@ -9,6 +9,7 @@ import SelectorFechaDuelo from '../components/SelectorFechaDuelo.astro';
 import FiltrosSegmentacion from '../components/FiltrosSegmentacion.astro';
 import PersonalizadorAniosAniversario from '../components/PersonalizadorAniosAniversario.astro';
 import EstudioBanderines from '../components/EstudioBanderines.astro';
+import OpinionesModeradas from '../components/OpinionesModeradas.astro';
 import {
   contenido,
   POR_PAGINA,
@@ -962,6 +963,12 @@ const textoEnviar = esHub ? '' : registro.texto;
 
       <p class="fechas-meta">Publicado: <time datetime={creado}>{creado}</time> · Última actualización: <time datetime={actualizado}>{actualizado}</time></p>
       <p class="firma">Escrito y revisado por el <a href="/sobre-nosotros/">Equipo Editorial de {MARCA}</a>. Textos inéditos listos para personalizar.</p>
+      <OpinionesModeradas
+        idPagina={`hub:${registro.slug}`}
+        tituloPagina={registro.h1}
+        rutaPagina={`/${registro.slug}/`}
+        tipoLabel="recopilado"
+      />
       <Hermanas hub={hub} />
     </div>
   ) : guiaMsg ? (
@@ -1105,6 +1112,12 @@ const textoEnviar = esHub ? '' : registro.texto;
           {relacionadas.map(function (m) { return <li><a href={'/' + m.slug + '/'}>{m.titulo}</a></li>; })}
         </ul>
       </section>
+      <OpinionesModeradas
+        idPagina={`msg:${registro.slug}`}
+        tituloPagina={registro.titulo}
+        rutaPagina={`/${registro.slug}/`}
+        tipoLabel={esBanderines ? 'tutorial' : 'texto'}
+      />
       <p class="ver-tambien">Ver las {totalMensajesHub} opciones completas en <a href={'/' + hub.slug + '/'}>{hub.titulo} →</a></p>
       <Hermanas hub={hub} />
     </div>

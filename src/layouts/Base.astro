@@ -34,7 +34,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
   <meta name="yandex-verification" content="3c0fa054dfa66068" />
-  <meta name="google-adsense-account" content="ca-pub-7933111729537978" />
+  <meta name="google-adsense-account" content="ca-pub-7756135514831267" />
   <title>{titulo}</title>
   <meta name="description" content={descripcion} />
   <link rel="canonical" href={url} />
@@ -109,7 +109,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
   <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-NKFBN6X5"></script>
   <script is:inline async src="https://www.googletagmanager.com/gtm.js?id=GTM-WKC77GT5"></script>
   {!noindex ? (
-    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7933111729537978" crossorigin="anonymous"></script>
+    <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7756135514831267" crossorigin="anonymous"></script>
   ) : null}
   <meta property="og:title" content={titulo} />
   <meta property="og:description" content={descripcion} />
@@ -185,16 +185,37 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
         />
         <span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span>
       </a>
-      <nav class="nav-principal" aria-label="Navegación principal">
-        <a href="/calendario/">Calendario</a>
-        <a href="/hitos-historicos/">Hitos históricos</a>
-        <a href="/condolencias/">Condolencias</a>
-        <a href="/herramientas/">Herramientas</a>
-        <a href="/horoscopo/">Horóscopo</a>
-        <a href="/tarot-egipcio/">Tarot Egipcio</a>
-        <a href="/guias/">Guías</a>
+      <div class="cabecera-acciones-movil">
+        <button type="button" id="nav-mobile-btn" class="nav-mobile-btn" aria-expanded="false" aria-controls="nav-principal-menu">
+          Menú <span aria-hidden="true">▾</span>
+        </button>
+        <a class="nav-cta" href="/categorias/">{hubs.length} categorías</a>
+      </div>
+      <nav id="nav-principal-menu" class="nav-principal" aria-label="Navegación principal">
+        <a href="/calendario/" aria-current={Astro.url.pathname.startsWith('/calendario') ? 'page' : undefined}>Calendario</a>
+        <a href="/hitos-historicos/" aria-current={Astro.url.pathname.startsWith('/hitos-historicos') ? 'page' : undefined}>Hitos históricos</a>
+        <a href="/condolencias/" aria-current={Astro.url.pathname.startsWith('/condolencias') ? 'page' : undefined}>Condolencias</a>
+        <a href="/herramientas/" aria-current={Astro.url.pathname.startsWith('/herramientas') ? 'page' : undefined}>Herramientas</a>
+        <a href="/horoscopo/" aria-current={Astro.url.pathname.startsWith('/horoscopo') ? 'page' : undefined}>Horóscopo</a>
+        <a href="/tarot-egipcio/" aria-current={Astro.url.pathname.startsWith('/tarot-egipcio') ? 'page' : undefined}>Tarot Egipcio</a>
+        <a href="/guias/" aria-current={Astro.url.pathname.startsWith('/guias') ? 'page' : undefined}>Guías</a>
+        <div class="nav-dropdown" id="nav-dropdown-secciones">
+          <button type="button" id="nav-explorar-btn" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-explorar-menu">
+            Secciones <span aria-hidden="true">▾</span>
+          </button>
+          <div id="nav-explorar-menu" class="nav-dropdown-menu" hidden>
+            <a href="/categorias/#destinatarios">🎂 Destinatarios principales</a>
+            <a href="/categorias/#cartas">✉️ Cartas de cumpleaños</a>
+            <a href="/categorias/#edades">🎈 Edades e hitos</a>
+            <a href="/mas-de-10-anos-de-novios/">💑 Aniversarios personalizables</a>
+            <a href="/categorias/#meses">📅 Cumpleaños por mes</a>
+            <a href="/categorias/#fechas_especiales">🎉 Fechas especiales</a>
+            <a href="/motivaciones/">✨ Motivaciones diarias</a>
+            <a href="/sobre-nosotros/">ℹ️ Sobre nosotros</a>
+            <a href="/contacto/">✉️ Contacto y sugerencias</a>
+          </div>
+        </div>
       </nav>
-      <a class="nav-cta" href="/categorias/">{hubs.length} categorías</a>
     </div>
   </header>
 
@@ -1812,6 +1833,171 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
         if (banner && !leerConsentimiento() && detectarZonaEuropea()) {
           banner.hidden = false;
         }
+      })();
+
+      // Navegación principal: menú desplegable de secciones y menú móvil accesible
+      (function () {
+        var navMenu = document.getElementById('nav-principal-menu');
+        var btnMobile = document.getElementById('nav-mobile-btn');
+        var dropWrap = document.getElementById('nav-dropdown-secciones');
+        var btnDrop = document.getElementById('nav-explorar-btn');
+        var menuDrop = document.getElementById('nav-explorar-menu');
+
+        function setDropOpen(abierto) {
+          if (!btnDrop || !menuDrop) return;
+          btnDrop.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+          menuDrop.hidden = !abierto;
+        }
+        function setMobileOpen(abierto) {
+          if (!btnMobile || !navMenu) return;
+          btnMobile.setAttribute('aria-expanded', abierto ? 'true' : 'false');
+          navMenu.classList.toggle('nav-abierta', abierto);
+        }
+
+        if (btnDrop && menuDrop) {
+          btnDrop.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var abierto = btnDrop.getAttribute('aria-expanded') === 'true';
+            setDropOpen(!abierto);
+          });
+        }
+        if (btnMobile && navMenu) {
+          btnMobile.addEventListener('click', function (ev) {
+            ev.stopPropagation();
+            var abierto = btnMobile.getAttribute('aria-expanded') === 'true';
+            setMobileOpen(!abierto);
+          });
+        }
+        document.addEventListener('click', function (ev) {
+          if (dropWrap && menuDrop && !menuDrop.hidden && !dropWrap.contains(ev.target)) {
+            setDropOpen(false);
+          }
+          if (navMenu && navMenu.classList.contains('nav-abierta') && btnMobile && !navMenu.contains(ev.target) && !btnMobile.contains(ev.target)) {
+            setMobileOpen(false);
+          }
+        });
+        document.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Escape') {
+            if (menuDrop && !menuDrop.hidden) {
+              setDropOpen(false);
+              if (btnDrop) btnDrop.focus();
+            }
+            if (navMenu && navMenu.classList.contains('nav-abierta')) {
+              setMobileOpen(false);
+              if (btnMobile) btnMobile.focus();
+            }
+          }
+        });
+      })();
+
+      // Opiniones y sugerencias de lectores (moderación editorial)
+      (function () {
+        var UTIL_KEY = 'pc_utilidad_paginas_v1';
+        function leerVotos() {
+          try {
+            return JSON.parse(localStorage.getItem(UTIL_KEY) || '{}') || {};
+          } catch (_) {
+            return {};
+          }
+        }
+        function guardarVotos(map) {
+          try {
+            localStorage.setItem(UTIL_KEY, JSON.stringify(map));
+          } catch (_) {}
+        }
+        function sincronizarRaiz(root) {
+          var id = root.getAttribute('data-opiniones-root') || '';
+          var map = leerVotos();
+          var utilBtn = root.querySelector('.op-btn-util');
+          var estado = root.querySelector('.opiniones-estado');
+          var marcado = Boolean(id && map[id]);
+          if (utilBtn) {
+            utilBtn.setAttribute('aria-pressed', marcado ? 'true' : 'false');
+            utilBtn.textContent = marcado ? '👍 Marcado como útil ✓' : '👍 Me resultó útil';
+          }
+          if (estado) {
+            if (marcado) {
+              estado.hidden = false;
+              estado.textContent = '¡Gracias! Guardamos tu valoración en este navegador. Si querés sumar un comentario, lo revisamos por correo antes de incorporarlo.';
+            } else {
+              estado.hidden = true;
+              estado.textContent = '';
+            }
+          }
+        }
+        document.querySelectorAll('[data-opiniones-root]').forEach(sincronizarRaiz);
+
+        document.addEventListener('click', function (ev) {
+          var btnUtil = ev.target && ev.target.closest ? ev.target.closest('.op-btn-util') : null;
+          if (btnUtil) {
+            var rootUtil = btnUtil.closest('[data-opiniones-root]');
+            if (!rootUtil) return;
+            var idUtil = rootUtil.getAttribute('data-opiniones-root') || '';
+            var map = leerVotos();
+            if (map[idUtil]) delete map[idUtil];
+            else map[idUtil] = new Date().toISOString().slice(0, 10);
+            guardarVotos(map);
+            sincronizarRaiz(rootUtil);
+            return;
+          }
+          var btnForm = ev.target && ev.target.closest ? ev.target.closest('.op-btn-abrir-form') : null;
+          if (btnForm) {
+            var rootForm = btnForm.closest('[data-opiniones-root]');
+            if (!rootForm) return;
+            var wrap = rootForm.querySelector('.opiniones-form-wrap');
+            if (!wrap) return;
+            var abierto = btnForm.getAttribute('aria-expanded') === 'true';
+            btnForm.setAttribute('aria-expanded', abierto ? 'false' : 'true');
+            wrap.hidden = abierto;
+            if (!abierto) {
+              var inp = wrap.querySelector('.op-input-nombre');
+              if (inp) inp.focus();
+            }
+          }
+        });
+
+        document.addEventListener('submit', function (ev) {
+          var form = ev.target && ev.target.closest ? ev.target.closest('.opiniones-form') : null;
+          if (!form) return;
+          ev.preventDefault();
+          var root = form.closest('[data-opiniones-root]');
+          var res = form.querySelector('.op-form-resultado');
+          if (!root || !res) return;
+          var nom = ((form.querySelector('.op-input-nombre') || {}).value || '').trim();
+          var tipo = ((form.querySelector('.op-select-tipo') || {}).value || 'Opinión').trim();
+          var txt = ((form.querySelector('.op-input-texto') || {}).value || '').trim();
+
+          res.innerHTML = '';
+          res.hidden = false;
+          if (!nom || txt.length < 8) {
+            res.className = 'contacto-resultado error op-form-resultado';
+            res.textContent = 'Por favor escribí tu nombre y un comentario de al menos 8 caracteres para poder enviarlo a revisión editorial.';
+            return;
+          }
+          var titPag = root.getAttribute('data-op-titulo') || document.title;
+          var rutaPag = root.getAttribute('data-op-ruta') || window.location.pathname;
+          var cuerpo =
+            'Hola Equipo Editorial de ParaCumpleanos,\n\n' +
+            'Tipo de aporte: ' + tipo + '\n' +
+            'Página: ' + titPag + ' (https://paracumpleanos.com' + rutaPag + ')\n' +
+            'Lector: ' + nom + '\n\n' +
+            'Comentario / sugerencia:\n' + txt + '\n';
+          var hrefMail =
+            'mailto:lamieldehorus@gmail.com?subject=' +
+            encodeURIComponent('[Opinión lector] ' + tipo + ' — ' + titPag.slice(0, 60)) +
+            '&body=' +
+            encodeURIComponent(cuerpo);
+
+          res.className = 'contacto-resultado ok op-form-resultado';
+          var p = document.createElement('p');
+          p.textContent = 'Tu comentario quedó validado y listo para pasar por moderación editorial en lamieldehorus@gmail.com:';
+          res.appendChild(p);
+          var a = document.createElement('a');
+          a.className = 'btn btn-wa';
+          a.href = hrefMail;
+          a.textContent = 'Enviar comentario por correo →';
+          res.appendChild(a);
+        });
       })();
     })();
   </script>

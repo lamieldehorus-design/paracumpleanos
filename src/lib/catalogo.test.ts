@@ -1007,18 +1007,34 @@ test('impresion aisla solo la postal o banderines, descargas omiten titulo SEO y
   assert.ok(cssSrc.includes('.banderines-print-area'), '@media print debe formatear las hojas A4 de banderines');
 });
 
-test('AdSense pub-7933111729537978 etiqueta todas las paginas, ads.txt coincide, portada conserva interlinkeado y existe script SVD', () => {
+test('AdSense pub-7756135514831267 etiqueta todas las paginas, ads.txt y robots.txt permiten bots, header es accesible y existe OpinionesModeradas', () => {
   const baseSrc = fs.readFileSync(path.resolve('src/layouts/Base.astro'), 'utf8');
-  assert.ok(baseSrc.includes('content="ca-pub-7933111729537978"'), 'Base.astro debe incluir meta google-adsense-account');
+  assert.ok(baseSrc.includes('content="ca-pub-7756135514831267"'), 'Base.astro debe incluir meta google-adsense-account');
   assert.ok(
-    baseSrc.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7933111729537978'),
-    'Base.astro debe cargar adsbygoogle.js con ca-pub-7933111729537978 en todas las paginas'
+    baseSrc.includes('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7756135514831267'),
+    'Base.astro debe cargar adsbygoogle.js con ca-pub-7756135514831267 en todas las paginas'
   );
+  assert.ok(baseSrc.includes('id="nav-explorar-btn"') && baseSrc.includes('id="nav-explorar-menu"'), 'Base.astro debe incluir menu desplegable de secciones');
+  assert.ok(baseSrc.includes('id="nav-mobile-btn"'), 'Base.astro debe incluir boton de menu movil');
+
+  const privSrc = fs.readFileSync(path.resolve('src/pages/privacidad.astro'), 'utf8');
+  assert.ok(privSrc.includes('ca-pub-7756135514831267'), 'privacidad.astro debe indicar ca-pub-7756135514831267');
 
   const adsRoot = fs.readFileSync(path.resolve('ads.txt'), 'utf8').trim();
   const adsPublic = fs.readFileSync(path.resolve('public/ads.txt'), 'utf8').trim();
-  assert.ok(adsRoot.includes('pub-7933111729537978'), 'ads.txt raiz debe incluir pub-7933111729537978');
+  assert.equal(adsRoot, 'google.com, pub-7756135514831267, DIRECT, f08c47fec0942fa0', 'ads.txt raiz debe coincidir con el formato exacto de AdSense');
   assert.equal(adsPublic, adsRoot, 'public/ads.txt debe coincidir exactamente con ads.txt');
+
+  const robots = fs.readFileSync(path.resolve('public/robots.txt'), 'utf8');
+  for (const bot of ['Mediapartners-Google', 'Google-Display-Ads-Bot', 'AdsBot-Google', 'Allow: /ads.txt']) {
+    assert.ok(robots.includes(bot), `public/robots.txt debe permitir ${bot}`);
+  }
+
+  assert.ok(fs.existsSync(path.resolve('src/components/OpinionesModeradas.astro')), 'Debe existir src/components/OpinionesModeradas.astro');
+  const slugSrc = fs.readFileSync(path.resolve('src/pages/[slug].astro'), 'utf8');
+  const guiaSrc = fs.readFileSync(path.resolve('src/pages/guias/[slug].astro'), 'utf8');
+  assert.ok(slugSrc.includes('<OpinionesModeradas'), '[slug].astro debe incluir <OpinionesModeradas>');
+  assert.ok(guiaSrc.includes('<OpinionesModeradas'), 'guias/[slug].astro debe incluir <OpinionesModeradas>');
 
   const indexSrc = fs.readFileSync(path.resolve('src/pages/index.astro'), 'utf8');
   for (const enlace of [

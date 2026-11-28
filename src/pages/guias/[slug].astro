@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import OpinionesModeradas from '../../components/OpinionesModeradas.astro';
 import { GUIAS_EDITORIALES } from '../../data/guias.ts';
 import { MARCA, SITIO, migasLd } from '../../lib/contenido.ts';
 
@@ -275,6 +276,13 @@ const indiceItems = [
       <p class="autor-bio-texto">{guia.autorBio}</p>
       <p class="fechas-meta">Publicado: <time datetime={guia.fechaPublicacion}>{guia.fechaPublicacion}</time> · Última revisión: <time datetime={guia.fechaActualizacion}>{guia.fechaActualizacion}</time> · <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a></p>
     </aside>
+
+    <OpinionesModeradas
+      idPagina={`guia:${guia.slug}`}
+      tituloPagina={guia.h1}
+      rutaPagina={`/guias/${guia.slug}/`}
+      tipoLabel="artículo"
+    />
   </article>
 
   <section class="hermanas" aria-labelledby="otras-guias-titulo">
