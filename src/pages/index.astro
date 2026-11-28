@@ -171,102 +171,199 @@ const jsonld = [
   jsonld={jsonld}
   esPortal={true}
 >
-  <section class="portal-hero" aria-labelledby="portal-h1">
-    <div class="portal-hero-texto">
-      <p class="portal-kicker">
-        En español · {hubs.length} colecciones · {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias y saludos · {PAISES_HITOS.length} países
-      </p>
-      <h1 id="portal-h1">Dedicatorias para cada vínculo, edad y fecha</h1>
-      <p class="portal-sub">
-        Encontrá cartas largas, saludos breves, aniversarios de pareja o palabras serenas de acompañamiento listas para adaptar con nombre propio y firma antes de copiarlas o imprimir.
-      </p>
+  <section class="portal-hero-banner" aria-labelledby="portal-h1">
+    <div class="portal-hero">
+      <div class="portal-hero-texto">
+        <p class="portal-kicker">
+          En español · {hubs.length} colecciones · {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias y saludos · {PAISES_HITOS.length} países
+        </p>
+        <h1 id="portal-h1">🎂 Frases y dedicatorias de cumpleaños que alegran el corazón</h1>
+        <p class="portal-sub">
+          Ideas pensadas para tocar el alma, hacer reír o acompañar con cariño: cartas largas, saludos breves, aniversarios de pareja o palabras serenas listas para adaptar con nombre y firma.
+        </p>
 
-      <div class="portal-buscador-caja">
-        <label for="portal-buscador" class="portal-buscador-label">Buscá por destinatario, país, aniversario, duelo o imprimible</label>
-        <div class="portal-buscador-fila">
-          <input
-            id="portal-buscador"
-            type="search"
-            placeholder="Ej.: amiga, 5 años de novios, nostalgia, banderines, condolencias, Argentina…"
-            autocomplete="off"
-          />
-          <a class="btn btn-copiar" href="#secciones-portal">Ver secciones</a>
+        <div class="portal-badge-row" aria-label="Destacados del portal">
+          <span class="portal-hero-badge">✨ {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias</span>
+          <span class="portal-hero-badge">📋 Copiá con un clic</span>
+          <span class="portal-hero-badge">💌 {hubs.length} colecciones por persona</span>
         </div>
-        <ul id="portal-resultados" class="portal-resultados" hidden></ul>
+
+        <div class="portal-hero-acciones">
+          <a class="btn btn-copiar" href="#frases-destacadas">Explorar frases ↓</a>
+          <a class="portal-hero-link-sec" href="#secciones-portal">Ver todas las categorías →</a>
+        </div>
       </div>
 
-      <div class="portal-necesidades" aria-label="Rutas rápidas según lo que necesitás hoy">
-        <a class="portal-nec-card" href="/categorias/#destinatarios">
-          <span class="portal-nec-titulo">Saludar a alguien querido</span>
-          <span class="portal-nec-meta">Familia, pareja, amistades y trabajo</span>
-        </a>
-        <a class="portal-nec-card" href="/mas-de-10-anos-de-novios/">
-          <span class="portal-nec-titulo">Celebrar meses o años juntos</span>
-          <span class="portal-nec-meta">Aniversarios de 1 mes a +10 años</span>
-        </a>
-        <a class="portal-nec-card" href="/condolencias/">
-          <span class="portal-nec-titulo">Acompañar duelos o nostalgia</span>
-          <span class="portal-nec-meta">Pésame respetuoso y fecha de duelo</span>
-        </a>
-        <a class="portal-nec-card" href="/herramientas/#banderines-imprimir">
-          <span class="portal-nec-titulo">Imprimir banderines o postales</span>
-          <span class="portal-nec-meta">Plantillas A4 gratis y formato Story</span>
-        </a>
-      </div>
-
-      <div class="portal-accesos-rapidos" aria-label="Accesos directos frecuentes">
-        <span class="accesos-titulo">Accesos directos:</span>
-        <a href="/feliz-cumpleanos-amiga/">Amiga</a>
-        <span aria-hidden="true">·</span>
-        <a href="/feliz-cumpleanos-mama/">Mamá</a>
-        <span aria-hidden="true">·</span>
-        <a href="/mas-de-10-anos-de-novios/">+10 años novios</a>
-        <span aria-hidden="true">·</span>
-        <a href="/banderines-de-cumpleanos-para-imprimir/">Banderines A4</a>
-        <span aria-hidden="true">·</span>
-        <a href="/frases-tristes-para-recordar-momentos/">Recuerdos</a>
-        <span aria-hidden="true">·</span>
-        <a href="/condolencias/">Condolencias</a>
-        <span aria-hidden="true">·</span>
-        <a href="/calendario/">Calendario</a>
-        <span aria-hidden="true">·</span>
-        <a href="/hitos-historicos/">Hitos históricos</a>
-        <span aria-hidden="true">·</span>
-        <a href="/tarot-egipcio/">Tarot Egipcio</a>
+      <div class="portal-hero-studio" aria-label="Vista previa del personalizador de tarjetas">
+        <p class="studio-etiqueta">Prueba en vivo · Escribí un nombre y mirá el cambio</p>
+        <div class="tarjeta-visual studio-card" id="portal-preview-card">
+          <div class="tarjeta-visual-emoji" aria-hidden="true">🎂</div>
+          <p class="tarjeta-visual-titulo" id="studio-titulo">Para alguien que hace la diferencia</p>
+          <p class="tarjeta-visual-extracto" id="studio-cuerpo">
+            Que este nuevo año te traiga sobremesas tranquilas, salud firme y motivos reales para festejar cerca de los tuyos.
+          </p>
+          <p class="tarjeta-visual-marca" id="studio-firma">paracumpleanos.com</p>
+        </div>
+        <div class="studio-controles">
+          <div class="studio-inputs">
+            <input id="studio-nombre" type="text" maxlength="32" placeholder="Nombre (ej.: Laura)" aria-label="Nombre de quien cumple años" />
+            <input id="studio-mi-firma" type="text" maxlength="32" placeholder="Tu firma (ej.: Sofi)" aria-label="Tu firma" />
+          </div>
+          <div class="studio-temas" role="group" aria-label="Estilo de tarjeta">
+            {temas.map(function (t, i) {
+              return (
+                <button
+                  type="button"
+                  class={'pers-tema-btn' + (i === 0 ? ' activo' : '')}
+                  data-studio-tema={t.id}
+                  data-fondo={t.fondoCss}
+                  data-borde={t.borde}
+                  data-acento={t.acento}
+                >
+                  <span class="pers-swatch" style={`background:${t.fondoCss};border-color:${t.borde}`}></span>
+                  <span>{t.nombre}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="portal-hero-studio" aria-label="Vista previa del personalizador de tarjetas">
-      <p class="studio-etiqueta">Prueba en vivo · Escribí un nombre y mirá el cambio</p>
-      <div class="tarjeta-visual studio-card" id="portal-preview-card">
-        <div class="tarjeta-visual-emoji" aria-hidden="true">🎂</div>
-        <p class="tarjeta-visual-titulo" id="studio-titulo">Para alguien que hace la diferencia</p>
-        <p class="tarjeta-visual-extracto" id="studio-cuerpo">
-          Que este nuevo año te traiga sobremesas tranquilas, salud firme y motivos reales para festejar cerca de los tuyos.
-        </p>
-        <p class="tarjeta-visual-marca" id="studio-firma">paracumpleanos.com</p>
+  <section class="portal-toolbar" aria-label="Buscador y accesos directos">
+    <div class="portal-buscador-caja">
+      <label for="portal-buscador" class="portal-buscador-label">Buscá por destinatario, país, aniversario, duelo o imprimible</label>
+      <div class="portal-buscador-fila">
+        <input
+          id="portal-buscador"
+          type="search"
+          placeholder="Ej.: amiga, 5 años de novios, nostalgia, banderines, condolencias, Argentina…"
+          autocomplete="off"
+        />
+        <a class="btn btn-copiar" href="#secciones-portal">Ver secciones</a>
       </div>
-      <div class="studio-controles">
-        <div class="studio-inputs">
-          <input id="studio-nombre" type="text" maxlength="32" placeholder="Nombre (ej.: Laura)" aria-label="Nombre de quien cumple años" />
-          <input id="studio-mi-firma" type="text" maxlength="32" placeholder="Tu firma (ej.: Sofi)" aria-label="Tu firma" />
+      <ul id="portal-resultados" class="portal-resultados" hidden></ul>
+    </div>
+
+    <div class="portal-accesos-rapidos" aria-label="Accesos directos frecuentes">
+      <span class="accesos-titulo">Accesos rápidos:</span>
+      <a class="portal-acceso-chip" href="/feliz-cumpleanos-amiga/">Amiga</a>
+      <a class="portal-acceso-chip" href="/feliz-cumpleanos-mama/">Mamá</a>
+      <a class="portal-acceso-chip" href="/feliz-cumpleanos-pareja/">Pareja</a>
+      <a class="portal-acceso-chip" href="/mas-de-10-anos-de-novios/">+10 años novios</a>
+      <a class="portal-acceso-chip" href="/banderines-de-cumpleanos-para-imprimir/">Banderines A4</a>
+      <a class="portal-acceso-chip" href="/frases-tristes-para-recordar-momentos/">Recuerdos</a>
+      <a class="portal-acceso-chip" href="/condolencias/">Condolencias</a>
+      <a class="portal-acceso-chip" href="/calendario/">Calendario</a>
+      <a class="portal-acceso-chip" href="/hitos-historicos/">Hitos históricos</a>
+      <a class="portal-acceso-chip" href="/tarot-egipcio/">Tarot Egipcio</a>
+    </div>
+  </section>
+
+  <section class="portal-ideas-sec" aria-labelledby="titulo-ideas-portal">
+    <div class="banda-cabecera">
+      <div>
+        <p class="banda-kicker">Detalles que suman magia</p>
+        <h2 id="titulo-ideas-portal">🎁 Ideas originales para acompañar tu felicitación</h2>
+      </div>
+      <a class="enlace-directorio" href="/herramientas/">Abrir todas las herramientas →</a>
+    </div>
+
+    <div class="portal-ideas-grid">
+      <a class="portal-idea-card" href="/herramientas/#tarjeta">
+        <span class="portal-idea-titulo">🃏 Postal con foto y diseño</span>
+        <span class="portal-idea-desc">Elegí un mensaje, sumá una foto propia y descargalo en formato postal o Story en segundos.</span>
+        <span class="portal-idea-link">Crear postal →</span>
+      </a>
+      <a class="portal-idea-card" href="/herramientas/#banderines-imprimir">
+        <span class="portal-idea-titulo">🎏 Banderines con su nombre</span>
+        <span class="portal-idea-desc">Armá guirnaldas decoradas en hojas A4 listas para imprimir, recortar y colgar en la fiesta.</span>
+        <span class="portal-idea-link">Armar banderines →</span>
+      </a>
+      <a class="portal-idea-card" href="/categorias/#cartas">
+        <span class="portal-idea-titulo">💌 Carta escrita desde el alma</span>
+        <span class="portal-idea-desc">Dedicatorias extensas para mamá, hijos, pareja o amistades que viven lejos y merecen un abrazo largo.</span>
+        <span class="portal-idea-link">Ver cartas largas →</span>
+      </a>
+      <a class="portal-idea-card" href="/herramientas/#acrostico">
+        <span class="portal-idea-titulo">✍️ Acróstico con cada letra</span>
+        <span class="portal-idea-desc">Transformá su nombre en versos personalizados para leer en el brindis o sumar en el regalo.</span>
+        <span class="portal-idea-link">Generar acróstico →</span>
+      </a>
+      <a class="portal-idea-card" href="/calendario/">
+        <span class="portal-idea-titulo">📅 Lo que pasó en su fecha</span>
+        <span class="portal-idea-desc">Descubrí hitos mundiales, celebraciones y su signo zodiacal sin necesidad de poner el año.</span>
+        <span class="portal-idea-link">Consultar calendario →</span>
+      </a>
+      <a class="portal-idea-card" href="/tarot-egipcio/">
+        <span class="portal-idea-titulo">☀️ Arcano natal y deseo simbólico</span>
+        <span class="portal-idea-desc">Calculá su Arcano de cumpleaños según su fecha para regalarle un mensaje lleno de significado.</span>
+        <span class="portal-idea-link">Descubrir Arcano →</span>
+      </a>
+    </div>
+  </section>
+
+  <section id="frases-destacadas" class="portal-banda" aria-labelledby="titulo-muestra-portal">
+    <div class="banda-cabecera">
+      <div>
+        <p class="banda-kicker">Para elegir según la ocasión</p>
+        <h2 id="titulo-muestra-portal">💬 Dedicatorias destacadas, filtradas para vos</h2>
+      </div>
+      <a class="enlace-directorio" href="/categorias/">Explorar las {todosMensajes.length.toLocaleString('es-AR')} publicaciones →</a>
+    </div>
+
+    <div class="filtros-tono" role="toolbar" aria-label="Filtrar textos populares de todas las categorías por estilo">
+      {filtrosHome.map(function (f, idx) {
+        return (
+          <button
+            type="button"
+            class={'filtro-btn' + (idx === 0 ? ' activo' : '')}
+            data-home-filtro={f.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {f.label} ({f.count})
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="grilla grilla--portal" id="home-muestra-grilla">
+      {poolPopular.map(function (it, idx) {
+        return (
+          <div class="home-pub-slot" data-home-idx={idx} data-home-slug={it.mensaje.slug} data-home-score={it.scoreBase} data-home-segmentos={it.segmentos.join(',')} style={idx >= 6 ? 'display:none' : undefined}>
+            <TarjetaMensaje m={it.mensaje} hub={it.hub} mostrarCategoria={true} scoreBase={it.scoreBase} />
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="home-mas-wrap">
+      <button type="button" class="btn btn-copiar home-mas-btn" id="home-ver-mas-populares">
+        Mostrar más publicaciones populares ({poolPopular.length - 6} más)
+      </button>
+    </div>
+  </section>
+
+  <section class="portal-metodo-linea" aria-labelledby="titulo-metodo-portal">
+    <div class="metodo-tips-card">
+      <div class="banda-cabecera">
+        <div>
+          <p class="banda-kicker">Ideas rápidas · 30 segundos</p>
+          <h2 id="titulo-metodo-portal">🌟 El toque que la hace inolvidable</h2>
         </div>
-        <div class="studio-temas" role="group" aria-label="Estilo de tarjeta">
-          {temas.map(function (t, i) {
-            return (
-              <button
-                type="button"
-                class={'pers-tema-btn' + (i === 0 ? ' activo' : '')}
-                data-studio-tema={t.id}
-                data-fondo={t.fondoCss}
-                data-borde={t.borde}
-                data-acento={t.acento}
-              >
-                <span class="pers-swatch" style={`background:${t.fondoCss};border-color:${t.borde}`}></span>
-                <span>{t.nombre}</span>
-              </button>
-            );
-          })}
+        <a class="enlace-directorio" href="/guias/como-escribir-una-carta-de-cumpleanos-que-emocione/">Ver guía completa →</a>
+      </div>
+      <div class="metodo-linea-grid">
+        <ol class="metodo-linea-pasos">
+          <li><strong>Nombrá a la persona:</strong> “Querida Laura” suena mil veces mejor que un “Feliz cumple” genérico.</li>
+          <li><strong>Agregá un recuerdo compartido:</strong> una risa, una charla con mates o una aventura reciente los conecta al instante.</li>
+          <li><strong>Mencioná una cualidad única:</strong> su generosidad, su humor o esa calma con la que siempre acompaña.</li>
+          <li><strong>Sumá un deseo concreto:</strong> salud, descanso, un viaje pendiente o un proyecto para su año (y respeto sereno en <a href="/condolencias/">condolencias y recuerdos</a>).</li>
+        </ol>
+        <div class="metodo-linea-contraste">
+          <p class="metodo-linea-evitar"><strong>Saludo clásico:</strong> “Feliz cumpleaños, que pases un hermoso día junto a los tuyos.”</p>
+          <p class="metodo-linea-funciona"><strong>Con tu toque personal:</strong> “Laura, gracias por bancarme con mates aquel martes de cierre. Que este año te regale mañanas tranquilas y ese viaje al sur. — Sofi”</p>
         </div>
       </div>
     </div>
@@ -308,27 +405,6 @@ const jsonld = [
       <span class="portal-util-titulo">Edad exacta, acróstico e .ics</span>
       <span class="portal-util-desc">Días vividos, hito de 10.000 días, acrósticos y agenda local.</span>
     </a>
-  </section>
-
-  <section class="portal-metodo-linea" aria-labelledby="titulo-metodo-portal">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Ideas rápidas · 30 segundos</p>
-        <h2 id="titulo-metodo-portal">Cómo darle tu toque personal a cualquier saludo</h2>
-      </div>
-      <a class="enlace-directorio" href="/guias/como-escribir-una-carta-de-cumpleanos-que-emocione/">Ver guía completa →</a>
-    </div>
-    <div class="metodo-linea-grid">
-      <div class="metodo-linea-contraste">
-        <p class="metodo-linea-evitar"><strong>Saludo clásico:</strong> “Feliz cumpleaños, que pases un hermoso día junto a los tuyos.”</p>
-        <p class="metodo-linea-funciona"><strong>Con tu toque personal:</strong> “Laura, gracias por bancarme con mates aquel martes de cierre. Que este año te regale mañanas tranquilas y ese viaje al sur. — Sofi”</p>
-      </div>
-      <ol class="metodo-linea-pasos">
-        <li><strong>1. Sumá un recuerdo:</strong> nombrá una charla reciente o algo lindo que compartieron.</li>
-        <li><strong>2. Elegí un deseo real:</strong> salud, descanso, un viaje o un proyecto para su año.</li>
-        <li><strong>3. Adaptá el tono:</strong> cercanía con amigos o respeto sereno en <a href="/condolencias/">condolencias y recuerdos</a>.</li>
-      </ol>
-    </div>
   </section>
 
   <section id="secciones-portal" class="portal-banda" aria-labelledby="titulo-secciones-portal">
@@ -442,47 +518,6 @@ const jsonld = [
   </section>
 
   <AlertaMotivacionDiaria />
-
-  <section class="portal-banda" aria-labelledby="titulo-muestra-portal">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Para elegir según la ocasión</p>
-        <h2 id="titulo-muestra-portal">Dedicatorias populares según el momento que atravesás</h2>
-      </div>
-      <a class="enlace-directorio" href="/categorias/">Explorar las {todosMensajes.length.toLocaleString('es-AR')} publicaciones →</a>
-    </div>
-
-    <div class="filtros-tono" role="toolbar" aria-label="Filtrar textos populares de todas las categorías por estilo">
-      {filtrosHome.map(function (f, idx) {
-        return (
-          <button
-            type="button"
-            class={'filtro-btn' + (idx === 0 ? ' activo' : '')}
-            data-home-filtro={f.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            {f.label} ({f.count})
-          </button>
-        );
-      })}
-    </div>
-
-    <div class="grilla" id="home-muestra-grilla">
-      {poolPopular.map(function (it, idx) {
-        return (
-          <div class="home-pub-slot" data-home-idx={idx} data-home-slug={it.mensaje.slug} data-home-score={it.scoreBase} data-home-segmentos={it.segmentos.join(',')} style={idx >= 6 ? 'display:none' : undefined}>
-            <TarjetaMensaje m={it.mensaje} hub={it.hub} mostrarCategoria={true} scoreBase={it.scoreBase} />
-          </div>
-        );
-      })}
-    </div>
-
-    <div class="home-mas-wrap">
-      <button type="button" class="btn btn-copiar home-mas-btn" id="home-ver-mas-populares">
-        Mostrar más publicaciones populares ({poolPopular.length - 6} más)
-      </button>
-    </div>
-  </section>
 
   <section class="portal-banda portal-compartidos portal-compartidos--minimal" id="lo-mas-compartido" aria-labelledby="titulo-mas-compartido">
     <details class="comp-detalles comp-detalles--raiz">
