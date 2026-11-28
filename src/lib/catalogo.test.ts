@@ -76,6 +76,7 @@ import {
 import {
   REDIRECCIONES_POSTS,
   REDIRECCIONES_RAIZ_LEGADAS,
+  REDIRECCIONES_PUBLICACIONES,
   sugerirHubParaRutaLegada
 } from './redirecciones-legadas';
 
@@ -669,10 +670,18 @@ test('redirecciones legadas GSC resuelven a hubs reales sin colisiones y titulos
     }
   }
 
+  for (const r of REDIRECCIONES_PUBLICACIONES) {
+    assert.ok(cat.hubsPorSlug.has(r.destinoSlug), `Destino faltante para /publicaciones/${r.slugOrigen}: ${r.destinoSlug}`);
+    if (r.alternativoSlug) {
+      assert.ok(cat.hubsPorSlug.has(r.alternativoSlug), `Alternativo faltante: ${r.alternativoSlug}`);
+    }
+  }
+
   assert.equal(sugerirHubParaRutaLegada('/posts/frases-de-cumpleanos-para-mi-papa', cat.hubs), 'feliz-cumpleanos-papa');
   assert.equal(sugerirHubParaRutaLegada('/posts/frases-de-cumpleanos-para-abuelos/', cat.hubs), 'feliz-cumpleanos-abuelo');
   assert.equal(sugerirHubParaRutaLegada('/posts/frases-de-cumpleanos-para-mi-hijo/', cat.hubs), 'feliz-cumpleanos-hijo');
   assert.equal(sugerirHubParaRutaLegada('/posts/frases-de-cumpleanos-para-mi-mama', cat.hubs), 'feliz-cumpleanos-mama');
+  assert.equal(sugerirHubParaRutaLegada('/publicaciones/frases-de-cumpleanos-para-mi-mama/', cat.hubs), 'feliz-cumpleanos-mama');
   assert.equal(sugerirHubParaRutaLegada('/mensajes-de-cumpleanos-para-un-primo/', cat.hubs), 'feliz-cumpleanos-primo');
   assert.equal(sugerirHubParaRutaLegada('/mensajes-de-cumpleanos-para-papa/', cat.hubs), 'feliz-cumpleanos-papa');
 
