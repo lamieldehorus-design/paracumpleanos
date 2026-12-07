@@ -2,6 +2,7 @@
 import Compartir from './Compartir.astro';
 import { SITIO, hubDe, nombreHub } from '../lib/contenido.ts';
 import { clasificarMensaje } from '../lib/editorial.ts';
+import { formatearParrafosHtml } from '../lib/layout-cache.ts';
 interface Props {
   m: any;
   hub?: any;
@@ -47,18 +48,7 @@ const esBanderinGuia = hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir'
   <p class="card-resumen">{resumen}</p>
   {!esBanderinGuia ? (
     <>
-      <div class="card-texto-completo" hidden>
-        {bloques.map(function (b: string) {
-          const lineas = b.split('\n');
-          return (
-            <p>
-              {lineas.map(function (linea: string, idx: number) {
-                return idx === 0 ? linea : <><br />{linea}</>;
-              })}
-            </p>
-          );
-        })}
-      </div>
+      <div class="card-texto-completo" hidden set:html={formatearParrafosHtml(m.texto)} />
       <div class="card-expand-row">
         <div class="card-expand-izq">
           <button

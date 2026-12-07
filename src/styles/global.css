@@ -326,8 +326,8 @@ img { max-width: 100%; }
   animation: portalGloboFlota 5.5s ease-in-out infinite;
   z-index: 0;
 }
-.portal-hero-banner::before { right: 45%; top: 14px; }
-.portal-hero-banner::after { right: 12px; bottom: 10px; animation-delay: 2.6s; }
+.portal-hero-banner::before { left: 5%; top: 18px; }
+.portal-hero-banner::after { right: 5%; bottom: 14px; animation-delay: 2.6s; }
 
 .portal-hero {
   position: relative;
@@ -335,9 +335,15 @@ img { max-width: 100%; }
   display: grid;
   gap: 28px;
   grid-template-columns: 1fr;
-  align-items: stretch;
+  align-items: center;
   padding: 0;
   border-bottom: none;
+}
+.portal-hero--centrado .portal-hero-texto {
+  align-items: center;
+  text-align: center;
+  max-width: 780px;
+  margin: 0 auto;
 }
 .portal-hero-texto {
   display: flex;
@@ -352,24 +358,25 @@ img { max-width: 100%; }
   font-variant-numeric: tabular-nums;
 }
 .portal-hero h1 {
-  font-size: clamp(2rem, 4.2vw, 3.05rem);
+  font-size: clamp(2rem, 4.4vw, 3.15rem);
   margin: 0 0 14px;
   color: #8f2419;
-  max-width: 21ch;
+  max-width: 24ch;
   line-height: 1.14;
 }
 .portal-sub {
   margin: 0 0 22px;
-  font-size: 1.06rem;
+  font-size: 1.07rem;
   color: #6b402d;
-  max-width: 56ch;
-  line-height: 1.64;
+  max-width: 60ch;
+  line-height: 1.66;
 }
 .portal-badge-row {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 16px;
+  justify-content: center;
+  margin-bottom: 18px;
 }
 .portal-hero-badge {
   display: inline-flex;
@@ -386,8 +393,9 @@ img { max-width: 100%; }
 .portal-hero-acciones {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px 14px;
+  gap: 10px 16px;
   align-items: center;
+  justify-content: center;
 }
 .portal-hero-link-sec {
   font-weight: 700;
@@ -1548,7 +1556,7 @@ input, textarea, select { font-size: 16px; }
   .contenedor { display: grid; grid-template-columns: 270px 1fr; gap: 32px; }
   .sidebar { margin-bottom: 0; align-self: start; position: sticky; top: 86px; max-height: calc(100vh - 104px); overflow-y: auto; }
   .grilla, .guias-grid, .contacto-tarjetas, .portal-secciones-grid, .comparacion-concreta, .ejemplos-guia { grid-template-columns: repeat(2, 1fr); }
-  .portal-hero { grid-template-columns: 1.15fr 0.85fr; gap: 32px; }
+  .portal-hero { grid-template-columns: 1fr; gap: 28px; }
   .motiv-layout { grid-template-columns: 1.05fr 0.95fr; gap: 28px; }
   .motiv-form-fila { grid-template-columns: 150px 1fr; align-items: end; }
   .portal-guias-salience { grid-template-columns: 1.05fr 0.95fr; gap: 28px; }
@@ -4014,4 +4022,386 @@ input, textarea, select { font-size: 16px; }
     font-size: 0.84rem;
   }
 }
+
+/* Bienvenida humanizada, FAQs de portada y bloques enriquecidos en hubs/mensajes */
+.portal-bienvenida {
+  margin: 0 0 38px;
+  background: #fff;
+  border: 1px solid var(--borde-suave);
+  border-radius: 20px;
+  padding: 26px 24px;
+  box-shadow: var(--sombra);
+}
+.portal-bienvenida-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px 30px;
+  align-items: start;
+}
+@media (min-width: 860px) {
+  .portal-bienvenida-grid {
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+}
+.portal-bienvenida-relato h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.32rem, 2.2vw, 1.65rem);
+  color: var(--rosa-oscuro);
+}
+.portal-bienvenida-relato p {
+  margin: 0 0 12px;
+  font-size: 0.99rem;
+  line-height: 1.68;
+  color: var(--texto-suave);
+}
+.portal-bienvenida-relato p:last-child { margin-bottom: 0; }
+.portal-bienvenida-relato strong { color: var(--texto); }
+.portal-bienvenida-pilares {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.pilar-humano {
+  background: var(--papel);
+  border: 1px solid var(--borde-suave);
+  border-left: 4px solid var(--dorado-suave);
+  border-radius: 14px;
+  padding: 13px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.pilar-humano strong {
+  font-size: 0.95rem;
+  color: var(--texto);
+}
+.pilar-humano span {
+  font-size: 0.89rem;
+  line-height: 1.52;
+  color: var(--texto-suave);
+}
+
+.portal-faq-sec {
+  margin-top: 38px;
+}
+
+.lead-panorama {
+  margin: 12px 0 0;
+  padding: 12px 15px;
+  background: var(--superficie);
+  border: 1px solid var(--borde-suave);
+  border-left: 3px solid var(--dorado-suave);
+  border-radius: 10px;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+.bloque-escenarios-hub {
+  margin: 28px 0 22px;
+}
+.bloque-escenarios-hub h2 {
+  margin: 0 0 14px;
+  font-size: clamp(1.22rem, 2vw, 1.46rem);
+}
+.escenarios-hub-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 780px) {
+  .escenarios-hub-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.escenario-hub-card {
+  background: #fff;
+  border: 1px solid var(--borde-suave);
+  border-top: 4px solid var(--dorado-suave);
+  border-radius: 16px;
+  padding: 16px 18px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.escenario-hub-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  color: var(--rosa-oscuro);
+}
+.escenario-hub-card p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.56;
+  color: var(--texto-suave);
+}
+.escenario-toque {
+  margin-top: auto !important;
+  padding-top: 8px;
+  border-top: 1px solid var(--borde-suave);
+  font-size: 0.87rem !important;
+  color: var(--texto) !important;
+}
+
+.contexto-claves-grid {
+  display: grid;
+  gap: 12px;
+  grid-template-columns: 1fr;
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--borde-suave);
+}
+@media (min-width: 680px) {
+  .contexto-claves-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.contexto-clave-item {
+  background: #fff;
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+.contexto-clave-etiqueta {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--rosa-oscuro);
+}
+.contexto-clave-item p {
+  margin: 0 !important;
+  font-size: 0.9rem !important;
+  line-height: 1.54 !important;
+}
+.faq-item--mensaje {
+  margin: 14px 0;
+}
+@media (max-width: 640px) {
+  .portal-bienvenida {
+    padding: 18px 16px;
+  }
+}
+
+/* Bloques de Pilar Investigado y Rutas Curadas en cada Categoría */
+.bloque-rutas-pilar {
+  margin: 28px 0 24px;
+  padding: 22px 20px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-top: 4px solid var(--rosa-oscuro);
+  border-radius: 18px;
+}
+.pilar-kicker {
+  margin: 0 0 4px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rosa-oscuro);
+}
+.pilar-cabecera h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.22rem, 2vw, 1.48rem);
+}
+.pilar-sub {
+  margin: 0 0 16px;
+  font-size: 0.94rem;
+  color: var(--texto-suave);
+  max-width: 72ch;
+}
+.bloque-rutas-pilar,
+.bloque-pilar-investigacion {
+  scroll-margin-top: 84px;
+}
+.rutas-pilar-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .rutas-pilar-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.ruta-pilar-card {
+  background: #fff;
+  border: 1px solid var(--borde-suave);
+  border-radius: 14px;
+  padding: 15px 16px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.ruta-pilar-card:hover {
+  transform: translateY(-2px);
+  border-color: var(--coral);
+}
+.ruta-pilar-intencion {
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--rosa-oscuro);
+  background: var(--rosa-claro);
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+.ruta-pilar-card h3 {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.35;
+}
+.ruta-pilar-card h3 a {
+  color: var(--texto);
+  text-decoration: none;
+}
+.ruta-pilar-card h3 a:hover {
+  color: var(--rosa-oscuro);
+  text-decoration: underline;
+}
+.ruta-pilar-card > p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+.ruta-pilar-meta {
+  margin-top: auto !important;
+  padding-top: 8px;
+  border-top: 1px solid var(--borde-suave);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.82rem !important;
+  font-weight: 600;
+}
+.ruta-pilar-meta a {
+  color: var(--rosa-oscuro);
+  text-decoration: none;
+  font-weight: 700;
+}
+.ruta-pilar-meta a:hover {
+  text-decoration: underline;
+}
+
+.bloque-pilar-investigacion {
+  margin: 26px 0 24px;
+  padding: 24px 22px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 18px;
+  box-shadow: var(--sombra);
+}
+.bloque-pilar-investigacion h2 {
+  margin: 0 0 6px;
+  font-size: clamp(1.25rem, 2.1vw, 1.54rem);
+}
+.pilar-dossier-sub {
+  margin: 0 0 14px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+.pilar-dossier-cuerpo p {
+  margin: 0 0 12px;
+  max-width: 74ch;
+  line-height: 1.66;
+  color: var(--texto);
+}
+.pilar-subtitulo {
+  margin: 20px 0 12px;
+  font-size: 1.1rem;
+  color: var(--texto);
+}
+.pilar-contraste-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 760px) {
+  .pilar-contraste-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.pilar-contraste-card {
+  background: var(--superficie);
+  border: 1px solid var(--borde-suave);
+  border-radius: 14px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pilar-contraste-card h4 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--texto);
+}
+.pilar-contraste-fila {
+  background: #fff;
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+.pilar-contraste-fila p {
+  margin: 4px 0 0;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--texto-suave);
+}
+.pilar-badge-si,
+.pilar-badge-no {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.pilar-badge-si {
+  color: #15803d;
+}
+.pilar-badge-no {
+  color: #991b1b;
+}
+
+.ritual-pilar-card {
+  margin-top: 18px;
+  padding: 18px 20px;
+  background: var(--rosa-claro);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--dorado);
+  border-radius: 14px;
+}
+.ritual-pilar-card h3 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+  color: var(--texto);
+}
+.ritual-pilar-card > p {
+  margin: 0 0 10px;
+  font-size: 0.94rem;
+  line-height: 1.58;
+  color: var(--texto);
+  max-width: 72ch;
+}
+.ritual-pilar-card .lista-editorial {
+  margin: 0;
+  padding-left: 20px;
+}
+@media (max-width: 640px) {
+  .bloque-rutas-pilar,
+  .bloque-pilar-investigacion {
+    padding: 18px 15px;
+  }
+}
+
 

@@ -29,11 +29,38 @@ const descripcion = edPag.metaDescripcion;
 const guia = guiaRelacionadaParaHub(hub);
 const esAnivPersonalizable = hub.slug === 'mas-de-10-anos-de-novios';
 const esBanderines = hub.slug === 'banderines-de-cumpleanos-para-imprimir';
-const jsonld = [migasLd([
-  { name: 'Inicio', url: SITIO + '/' },
-  { name: nombreHub(hub), url: SITIO + '/' + hub.slug + '/' },
-  { name: 'Página ' + pagina, url: SITIO + '/' + hub.slug + '/' + pagina + '/' }
-])];
+const urlPagina = SITIO + '/' + hub.slug + '/' + pagina + '/';
+const jsonld = [
+  migasLd([
+    { name: 'Inicio', url: SITIO + '/' },
+    { name: nombreHub(hub), url: SITIO + '/' + hub.slug + '/' },
+    { name: 'Página ' + pagina, url: urlPagina }
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: titulo,
+    description: descripcion,
+    url: urlPagina,
+    inLanguage: 'es-AR',
+    isPartOf: { '@type': 'CollectionPage', name: nombreHub(hub), url: SITIO + '/' + hub.slug + '/' },
+    numberOfItems: lote.length
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: titulo,
+    numberOfItems: lote.length,
+    itemListElement: lote.map(function (m, i) {
+      return {
+        '@type': 'ListItem',
+        position: (pagina - 1) * POR_PAGINA + i + 1,
+        name: m.titulo,
+        url: SITIO + '/' + m.slug + '/'
+      };
+    })
+  }
+];
 ---
 <Base
   titulo={titulo}
@@ -82,6 +109,11 @@ const jsonld = [migasLd([
     {edPag.guiaParrafos.map(function (p) {
       return <p>{p}</p>;
     })}
+    <ul class="lista-editorial">
+      {edPag.criteriosLote.map(function (c) {
+        return <li>{c}</li>;
+      })}
+    </ul>
     <p class="ver-tambien">
       <a href={'/' + hub.slug + '/'}>Ver tabla comparativa, preguntas frecuentes y guía completa de {nombreHub(hub)} →</a>
     </p>

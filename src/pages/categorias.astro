@@ -21,22 +21,33 @@ const paisesDestacados = ['argentina', 'mexico', 'espana', 'colombia', 'chile', 
   .map((s) => PAISES_HITOS.find((p) => p.slug === s))
   .filter(Boolean) as typeof PAISES_HITOS;
 
-const jsonld = [migasLd([
-  { name: 'Inicio', url: SITIO + '/' },
-  { name: 'Categorías', url: SITIO + '/categorias/' }
-])];
+const jsonld = [
+  migasLd([
+    { name: 'Inicio', url: SITIO + '/' },
+    { name: 'Categorías', url: SITIO + '/categorias/' }
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Directorio completo de ${hubs.length} categorías temáticas - ParaCumpleanos`,
+    description: `Índice completo de las ${hubs.length} categorías temáticas de ParaCumpleanos con sus guías prácticas y ${todosMensajes.length.toLocaleString('es-AR')} textos originales.`,
+    url: SITIO + '/categorias/',
+    inLanguage: 'es-AR',
+    numberOfItems: hubs.length
+  }
+];
 ---
 <Base
-  titulo={`${hubs.length} Categorías, Hitos Históricos y Calendario - ParaCumpleanos`}
+  titulo={`${hubs.length} Categorías Temáticas, Hitos Históricos y Calendario - ParaCumpleanos`}
   descripcion={`Explorá las ${hubs.length} categorías temáticas (${todosMensajes.length.toLocaleString('es-AR')} textos originales), ${PAISES_HITOS.length} hitos históricos mundiales, ${GUIAS_EDITORIALES.length} guías y el calendario anual sin año.`}
   jsonld={jsonld}
 >
   <nav class="migas" aria-label="Migas de pan">
     <a href="/">Inicio</a> › <span>Categorías</span>
   </nav>
-  <h1>Todas las categorías y secciones ({hubs.length} colecciones)</h1>
+  <h1>Todas las categorías temáticas ({hubs.length} colecciones)</h1>
   <p class="lead">
-    Explorá las <strong>{hubs.length} categorías temáticas</strong> organizadas en <strong>{GRUPOS.length} secciones</strong> con <strong>{todosMensajes.length.toLocaleString('es-AR')} dedicatorias y textos únicos</strong>, además de <strong>{PAISES_HITOS.length} publicaciones de hitos históricos mundiales</strong>, <strong>{GUIAS_EDITORIALES.length} guías prácticas</strong> y el <strong>calendario perpetuo de 366 días sin año</strong> ({totalPublicacionesWeb.toLocaleString('es-AR')} publicaciones originales en total).
+    Cada una de estas <strong>{hubs.length} categorías funciona como guía completa</strong> para nuestras <strong>{todosMensajes.length.toLocaleString('es-AR')} dedicatorias y textos únicos</strong>: incluye criterios de tono según el vínculo o la edad, comparativa práctica de aciertos, tarjetas editables e ideas concretas para acompañar tu saludo, además de <strong>{PAISES_HITOS.length} hitos históricos mundiales</strong>, <strong>{GUIAS_EDITORIALES.length} guías prácticas</strong> y el <strong>calendario perpetuo de 366 días sin año</strong> ({totalPublicacionesWeb.toLocaleString('es-AR')} publicaciones originales en total).
   </p>
 
   <label for="filtro-cats" style="display:block;font-weight:600;margin-top:12px;">Buscar categoría, destinatario, país o herramienta:</label>

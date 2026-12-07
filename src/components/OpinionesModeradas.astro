@@ -1,4 +1,6 @@
 ---
+import { renderOpinionesModeradasHtml } from '../lib/layout-cache.ts';
+
 interface Props {
   idPagina: string;
   tituloPagina: string;
@@ -13,54 +15,6 @@ const {
   tipoLabel = 'contenido'
 } = Astro.props;
 
-const uid = String(idPagina || 'pagina').replace(/[^a-z0-9_-]/gi, '-');
+const html = renderOpinionesModeradasHtml(idPagina, tituloPagina, rutaPagina, tipoLabel);
 ---
-<section class="opiniones-moderadas" aria-labelledby={`op-tit-${uid}`} data-opiniones-root={idPagina} data-op-titulo={tituloPagina} data-op-ruta={rutaPagina}>
-  <div class="opiniones-head">
-    <div>
-      <h2 id={`op-tit-${uid}`}>¿Te sirvió este {tipoLabel}? Contanos o sugerí una frase</h2>
-    </div>
-    <div class="opiniones-votos" role="group" aria-label="Valorar utilidad de esta página">
-      <button type="button" class="btn-leer-mas op-btn-util" data-op-voto="util" aria-pressed="false">
-        👍 Me resultó útil
-      </button>
-      <button type="button" class="btn-leer-mas op-btn-abrir-form" aria-expanded="false" aria-controls={`op-form-wrap-${uid}`}>
-        ✍️ Dejar opinión o sugerencia
-      </button>
-    </div>
-  </div>
-
-  <p class="opiniones-estado" aria-live="polite" hidden></p>
-
-  <p class="opiniones-nota-moderacion">
-    Tus comentarios y sugerencias se revisan antes de publicarse para cuidar el respeto en la comunidad.
-  </p>
-
-  <div id={`op-form-wrap-${uid}`} class="opiniones-form-wrap" hidden>
-    <form class="opiniones-form" novalidate>
-      <div class="opiniones-form-grid">
-        <div class="form-fila">
-          <label for={`op-nombre-${uid}`}>Tu nombre o apodo</label>
-          <input id={`op-nombre-${uid}`} class="op-input-nombre" type="text" maxlength="70" placeholder="Ej.: Lucía" required />
-        </div>
-        <div class="form-fila">
-          <label for={`op-tipo-${uid}`}>Motivo</label>
-          <select id={`op-tipo-${uid}`} class="op-select-tipo">
-            <option value="Opinión sobre el texto">Opinión sobre el texto</option>
-            <option value="Sugerencia de nueva frase">Sugerencia de nueva frase</option>
-            <option value="Corrección o detalle">Corrección o detalle</option>
-          </select>
-        </div>
-      </div>
-      <div class="form-fila">
-        <label for={`op-texto-${uid}`}>Tu comentario o sugerencia</label>
-        <textarea id={`op-texto-${uid}`} class="op-input-texto" rows="3" maxlength="900" placeholder="Contanos si te sirvió o qué frase te gustaría sumar..." required></textarea>
-      </div>
-      <div class="opiniones-form-acciones">
-        <button type="submit" class="btn btn-copiar">Enviar comentario</button>
-        <a class="opiniones-contacto-link" href="/contacto/">Ir a contacto →</a>
-      </div>
-      <div class="contacto-resultado op-form-resultado" aria-live="polite" hidden></div>
-    </form>
-  </div>
-</section>
+<Fragment set:html={html} />

@@ -12,6 +12,8 @@ import {
   migasLd,
   construirSetIndexables,
   generarUrlsSitio,
+  construirUrlsPilaresCategorias,
+  construirMapaPrioridadesSitemap,
   construirMapaLastmodSitemap,
   generarSitemapXml,
   POR_PAGINA,
@@ -249,6 +251,8 @@ test('modulo editorial genera 20 perfiles distintos, citas, FAQs y posdatas cohe
 
   const perfilesEncontrados = new Set<string>();
   const ejConcretos = new Set<string>();
+  const pilaresDossierUnicos = new Set<string>();
+  const pilaresFaqsUnicas = new Set<string>();
 
   for (const hub of cat.hubs) {
     const msgs = cat.mensajesDe(hub.slug);
@@ -256,18 +260,35 @@ test('modulo editorial genera 20 perfiles distintos, citas, FAQs y posdatas cohe
     perfilesEncontrados.add(ed.perfil);
     assert.equal(ed.tabla.length, 3);
     assert.equal(ed.faqs.length, 3);
+    assert.equal(ed.escenariosUso.length, 3);
+    assert.equal(ed.preguntasAmpliadas.length, 2);
+    assert.ok(ed.resumenColeccion.length >= 40);
     assert.ok(ed.claves.length >= 3);
+    assert.ok(ed.pilar, `Falta pilar de investigacion en ${hub.slug}`);
+    assert.equal(ed.pilar.dossierParrafos.length, 3, `Pilar ${hub.slug} requiere 3 parrafos de dossier`);
+    assert.ok(ed.pilar.comparativas.length >= 2, `Pilar ${hub.slug} requiere al menos 2 comparativas`);
+    assert.ok(ed.pilar.ritualChecklist.length >= 3, `Pilar ${hub.slug} requiere checklist >= 3`);
+    assert.ok(ed.pilar.rutasDestacadas.length >= 4, `Pilar ${hub.slug} requiere >= 4 rutas destacadas`);
+    assert.ok(ed.pilar.faqsUnicas.length === 5, `Pilar ${hub.slug} requiere 5 FAQs unicas`);
+    assert.ok(ed.pilar.rutasKicker && ed.pilar.rutasKicker !== ed.pilar.kicker, `Kicker duplicado en ${hub.slug}`);
+    assert.ok(!/pilar temático|guía de fondo para elegir y adaptar|de este pilar|pilar técnico|pilar de /i.test(`${ed.pilar.kicker} ${ed.pilar.rutasKicker} ${ed.pilar.dossierTitulo} ${ed.pilar.dossierSubtitulo} ${ed.pilar.rutasDescripcion}`), `Etiqueta repetitiva expuesta en ${hub.slug}`);
+
+    pilaresDossierUnicos.add(ed.pilar.dossierParrafos.join(' '));
+    pilaresFaqsUnicas.add(ed.pilar.faqsUnicas.map((f) => `${f.pregunta} ${f.respuesta}`).join(' '));
 
     const isDuelo = /fallecid|hasta-el-cielo|condolencias|pesame|consuelo|luctuoso|tristes|nostalgia|extranas/.test(hub.slug) || hub.grupo === 'duelo_recuerdos';
     const isAniv = /^(?!.*luctuoso).*(meses-de-novios|ano-de-novios|anos-de-novios|bodas-de-|aniversario)/.test(hub.slug);
+    const blobPilar = `${ed.pilar.dossierTitulo} ${ed.pilar.dossierSubtitulo} ${ed.pilar.dossierParrafos.join(' ')} ${ed.pilar.comparativas.map((c) => `${c.acierto} ${c.evitar}`).join(' ')} ${ed.pilar.ritualTitulo} ${ed.pilar.ritualDescripcion} ${ed.pilar.ritualChecklist.join(' ')} ${ed.pilar.clavesUnicas.join(' ')} ${ed.pilar.citaUnica} ${ed.pilar.faqsUnicas.map((f) => `${f.pregunta} ${f.respuesta}`).join(' ')}`;
+    const blobExtraHub = `${ed.resumenColeccion} ${ed.escenariosUso.map((e) => `${e.momento} ${e.cuandoConviene} ${e.toqueExtra}`).join(' ')} ${ed.preguntasAmpliadas.map((f) => `${f.pregunta} ${f.respuesta}`).join(' ')}`;
 
     if (isDuelo) {
       assert.equal(ed.perfil, 'duelo', `Hub duelo mal clasificado: ${hub.slug}`);
-      assert.ok(!/(torta|fiesta|pastel|festej\w*|brindis|velas)/i.test(ed.citaClave + ed.claves.join(' ')), `Editorial duelo con fiesta: ${hub.slug}`);
+      assert.ok(!/(torta|fiesta|pastel|festej\w*|brindis|velas)/i.test(ed.citaClave + ed.claves.join(' ') + ' ' + blobExtraHub), `Editorial duelo con fiesta: ${hub.slug}`);
+      assert.ok(!/(torta|fiesta|pastel|festej\w*|celebr\w*|brindis|velas|regalos?|obsequios?)/i.test(blobPilar), `Pilar duelo con palabra festiva: ${hub.slug}`);
     }
     if (isAniv) {
       assert.ok(ed.perfil === 'aniv_meses' || ed.perfil === 'aniv_anos', `Hub aniversario mal clasificado: ${hub.slug}`);
-      assert.ok(!/cumpleaños/i.test(ed.citaClave + ed.claves.join(' ') + ed.faqs.map((f) => f.pregunta + ' ' + f.respuesta).join(' ')), `Editorial aniversario menciona cumpleaños: ${hub.slug}`);
+      assert.ok(!/cumpleaños/i.test(ed.citaClave + ed.claves.join(' ') + ed.faqs.map((f) => f.pregunta + ' ' + f.respuesta).join(' ') + ' ' + blobExtraHub + ' ' + blobPilar), `Editorial aniversario menciona cumpleaños: ${hub.slug}`);
     }
     if (hub.slug === 'motivaciones') {
       assert.equal(ed.perfil, 'motivaciones', 'Hub motivaciones debe tener perfil propio');
@@ -292,6 +313,8 @@ test('modulo editorial genera 20 perfiles distintos, citas, FAQs y posdatas cohe
     }
   }
 
+  assert.equal(pilaresDossierUnicos.size, cat.hubs.length, 'Cada una de las 441 categorias debe tener un dossier singular');
+  assert.equal(pilaresFaqsUnicas.size, cat.hubs.length, 'Cada una de las 441 categorias debe tener FAQs unicas');
   assert.ok(perfilesEncontrados.size >= 22, `Se esperaban al menos 22 perfiles editoriales distintos, hay ${perfilesEncontrados.size}`);
   assert.ok(ejConcretos.size >= 30, `Se esperaban al menos 30 variaciones de ejemplos concretos, hay ${ejConcretos.size}`);
 
@@ -547,7 +570,23 @@ test('generarUrlsSitio y generarSitemapXml cubren las 24791 URLs indexables sin 
 
   const firstPagIdx = urls.findIndex((u) => /\/\d+\/$/.test(u));
   const lastMsgIdx = urls.indexOf(`https://paracumpleanos.com/${cat.todosMensajes[cat.todosMensajes.length - 1].slug}/`);
+  const firstMsgIdx = urls.indexOf(`https://paracumpleanos.com/${cat.todosMensajes[0].slug}/`);
+  const lastHubIdx = Math.max(...cat.hubs.map((h) => urls.indexOf(`https://paracumpleanos.com/${h.slug}/`)));
+  assert.equal(urls[0], 'https://paracumpleanos.com/');
+  assert.equal(urls[1], 'https://paracumpleanos.com/categorias/');
+  assert.ok(lastHubIdx < firstMsgIdx, 'Todas las 441 categorias pilar deben preceder a los mensajes individuales en sitemap.xml');
   assert.ok(firstPagIdx > lastMsgIdx, 'Hubs y mensajes deben ubicarse antes de las URLs paginadas en sitemap.xml');
+
+  const urlsPilares = construirUrlsPilaresCategorias(cat, true);
+  assert.equal(urlsPilares.length, 2 + cat.hubs.length + 6);
+  assert.ok(urlsPilares.includes('https://paracumpleanos.com/feliz-cumpleanos-mama/'));
+
+  const mapaPrioridades = construirMapaPrioridadesSitemap(cat, slugsGuias, slugsSignos, slugsPaises, slugsTarot, '0.9');
+  assert.equal(mapaPrioridades['https://paracumpleanos.com/'].priority, '1.0');
+  assert.equal(mapaPrioridades['https://paracumpleanos.com/categorias/'].priority, '1.0');
+  assert.equal(mapaPrioridades['https://paracumpleanos.com/feliz-cumpleanos-mama/'].priority, '0.9');
+  assert.equal(mapaPrioridades[`https://paracumpleanos.com/${cat.todosMensajes[0].slug}/`].priority, '0.6');
+  assert.equal(mapaPrioridades['https://paracumpleanos.com/feliz-cumpleanos-mama/2/'].priority, '0.4');
 
   for (const s of ZODIACOS) {
     for (const mSlug of s.mesesSlugs) {
@@ -569,12 +608,12 @@ test('generarUrlsSitio y generarSitemapXml cubren las 24791 URLs indexables sin 
   assert.ok(!xmlSinLastmod.includes('<lastmod>'), 'Sin mapa lastmod no debe emitir etiquetas lastmod');
 
   const mapaLastmod = construirMapaLastmodSitemap(cat, GUIAS_EDITORIALES, slugsSignos, slugsPaises, '2026-11-22', undefined, slugsTarot);
-  const xmlConLastmod = generarSitemapXml(urls, mapaLastmod);
+  const xmlConLastmod = generarSitemapXml(urls, mapaLastmod, mapaPrioridades);
   const lastmods = xmlConLastmod.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || [];
   assert.equal(lastmods.length, 24791, 'Cada una de las 24791 URLs debe recibir su lastmod real YYYY-MM-DD');
   assert.ok(
-    xmlConLastmod.includes('<loc>https://paracumpleanos.com/banderines-de-cumpleanos-para-imprimir/</loc><lastmod>2026-11-22</lastmod>'),
-    'El sitemap debe reflejar el lastmod real de banderines'
+    xmlConLastmod.includes('<loc>https://paracumpleanos.com/banderines-de-cumpleanos-para-imprimir/</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>'),
+    'El sitemap debe reflejar lastmod y prioridad 0.9 en banderines'
   );
   assert.throws(() => generarSitemapXml(['https://paracumpleanos.com/'], { 'https://paracumpleanos.com/': '2026-02-31' }));
 });
@@ -648,6 +687,7 @@ test('Google RSS + WebSub y Search Console Sitemaps API generan feed y JWT valid
   assert.ok(fs.existsSync(path.resolve('public/.nojekyll')));
   const robots = fs.readFileSync(path.resolve('public/robots.txt'), 'utf8');
   assert.ok(robots.includes('Sitemap: https://paracumpleanos.com/sitemap.xml'));
+  assert.ok(robots.includes('Sitemap: https://paracumpleanos.com/sitemap-categorias.xml'));
   assert.ok(!robots.includes('sitemap-index.xml'));
 });
 
@@ -974,19 +1014,22 @@ test('orden mas reciente primero, filtros universales en las 441 categorias, ani
 
 test('impresion aisla solo la postal o banderines, descargas omiten titulo SEO y personalizador general queda intacto', () => {
   const baseSrc = fs.readFileSync(path.resolve('src/layouts/Base.astro'), 'utf8');
+  const pcAppSrc = fs.readFileSync(path.resolve('public/pc-app.js'), 'utf8');
   const slugSrc = fs.readFileSync(path.resolve('src/pages/[slug].astro'), 'utf8');
   const cssSrc = fs.readFileSync(path.resolve('src/styles/global.css'), 'utf8');
   const persSrc = fs.readFileSync(path.resolve('src/components/PersonalizadorTarjeta.astro'), 'utf8');
 
+  assert.ok(baseSrc.includes('/pc-app.js'), 'Base.astro debe cargar /pc-app.js');
+
   // 1. Descarga PNG / Instagram omite titulo SEO salvo mostrarTitulo explicito (Acrostico)
   assert.ok(
-    baseSrc.includes('var mostrarTitulo = Boolean(opts.mostrarTitulo);') &&
-      baseSrc.includes("var tituloCard = mostrarTitulo ? String(opts.title || '').trim() : '';"),
+    pcAppSrc.includes('var mostrarTitulo = Boolean(opts.mostrarTitulo);') &&
+      pcAppSrc.includes("var tituloCard = mostrarTitulo ? String(opts.title || '').trim() : '';"),
     'generarCanvasTarjeta debe omitir el titulo SEO por defecto al descargar tarjetas'
   );
   assert.ok(
-    baseSrc.includes("dl.getAttribute('data-mostrar-titulo') === '1'") &&
-      baseSrc.includes("ig.getAttribute('data-mostrar-titulo') === '1'"),
+    pcAppSrc.includes("dl.getAttribute('data-mostrar-titulo') === '1'") &&
+      pcAppSrc.includes("ig.getAttribute('data-mostrar-titulo') === '1'"),
     'Los handlers de descarga PNG e Instagram deben activar titulo solo cuando data-mostrar-titulo="1"'
   );
 
@@ -1046,9 +1089,11 @@ test('AdSense pub-7756135514831267 etiqueta todas las paginas, ads.txt y robots.
   assert.ok(guiaSrc.includes('<OpinionesModeradas'), 'guias/[slug].astro debe incluir <OpinionesModeradas>');
 
   const indexSrc = fs.readFileSync(path.resolve('src/pages/index.astro'), 'utf8');
+  assert.ok(!indexSrc.includes('Prueba en vivo') && !indexSrc.includes('id="portal-preview-card"'), 'index.astro no debe incluir el cartel Prueba en vivo ni portal-preview-card');
   for (const enlace of [
     'id="portal-buscador"',
-    'id="portal-preview-card"',
+    'id="sobre-esta-web"',
+    'id="faq-portal"',
     'id="secciones-portal"',
     'id="portal-guias-populares"',
     'id="home-muestra-grilla"',
@@ -1133,7 +1178,9 @@ test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts
     const hub = cat.hubDe(m)!;
     const ex = explicacionCosmicaMensaje(m, hub);
     assert.ok(ex.titulo.length >= 12 && ex.parrafos.length === 2);
+    assert.ok(ex.cuandoUsar.length >= 25 && ex.detallePersonalizar.length >= 25 && ex.faqMensaje.pregunta.length >= 12);
     const blob = `${ex.titulo} | ${ex.parrafos.join(' ')}`;
+    const blobCompleto = `${blob} ${ex.cuandoUsar} ${ex.detallePersonalizar} ${ex.faqMensaje.pregunta} ${ex.faqMensaje.respuesta}`;
     assert.ok(
       !/(seg de lectura|Leer más|sin cortes de|apertura en|bajo el eje|en el personalizador|extensión de \d+|párrafos epistolares|en español rioplatense|\d+\s+palabras)/i.test(
         `${ex.enfoqueLabel} ${blob}`
@@ -1145,10 +1192,10 @@ test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts
     const isDuelo = /fallecid|hasta-el-cielo|condolencias|pesame|consuelo|luctuoso|tristes|nostalgia|extranas/.test(hub.slug) || hub.grupo === 'duelo_recuerdos';
     const isAniv = /^(?!.*luctuoso).*(meses-de-novios|ano-de-novios|anos-de-novios|bodas-de-|aniversario)/.test(hub.slug);
     if (isDuelo) {
-      assert.ok(!/(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])(torta|pastel|sopl[aá]|velas|fiesta|festej[a-záéíóú]*|brindis|regalos)(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/i.test(`${m.titulo} ${blob}`), `Contaminacion festiva en duelo ${m.slug}`);
+      assert.ok(!/(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])(torta|pastel|sopl[aá]|velas|fiesta|festej[a-záéíóú]*|brindis|regalos)(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])/i.test(`${m.titulo} ${blobCompleto}`), `Contaminacion festiva en duelo ${m.slug}`);
     }
     if (isAniv) {
-      assert.ok(!/cumpleaños/i.test(blob), `Explicacion de aniversario menciona cumpleanos en ${m.slug}`);
+      assert.ok(!/cumpleaños/i.test(blobCompleto), `Explicacion de aniversario menciona cumpleanos en ${m.slug}`);
     }
   }
   assert.equal(explicaciones.size, 22280, `Las 22280 explicaciones deben ser unicas, hay ${explicaciones.size}`);
@@ -1173,7 +1220,7 @@ test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts
   assert.equal(pagLeads.size, totalPags, 'Cada pagina /2/..N debe tener lead unico');
 });
 
-test('sitemap.xml.ts actualiza lastmod con edicion 2026-11-27 sin fechas obsoletas ni validacion PR rota', () => {
+test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 2026-12-02 sin fechas obsoletas ni validacion PR rota', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
   const slugsGuias = GUIAS_EDITORIALES.map((g) => g.slug);
@@ -1187,19 +1234,19 @@ test('sitemap.xml.ts actualiza lastmod con edicion 2026-11-27 sin fechas obsolet
     slugsSignos,
     slugsPaises,
     '2026-11-22',
-    '2026-11-27',
+    '2026-12-02',
     slugsTarot
   );
 
-  assert.equal(mapaActual['https://paracumpleanos.com/'], '2026-11-27');
-  assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/'], '2026-11-27');
-  assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/el-mago/'], '2026-11-27');
-  assert.equal(mapaActual['https://paracumpleanos.com/feliz-cumpleanos-mama/'], '2026-11-27');
-  assert.equal(mapaActual['https://paracumpleanos.com/feliz-cumpleanos-mama/2/'], '2026-11-27');
+  assert.equal(mapaActual['https://paracumpleanos.com/'], '2026-12-02');
+  assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/'], '2026-12-02');
+  assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/el-mago/'], '2026-12-02');
+  assert.equal(mapaActual['https://paracumpleanos.com/feliz-cumpleanos-mama/'], '2026-12-02');
+  assert.equal(mapaActual['https://paracumpleanos.com/feliz-cumpleanos-mama/2/'], '2026-12-02');
   assert.equal(mapaActual['https://paracumpleanos.com/hitos-historicos/argentina/'], '2026-11-22');
   assert.equal(mapaActual['https://paracumpleanos.com/horoscopo/geminis/'], '2026-11-22');
   for (const m of cat.todosMensajes) {
-    assert.equal(mapaActual[`https://paracumpleanos.com/${m.slug}/`], '2026-11-27', `Mensaje ${m.slug} debe reflejar 2026-11-27`);
+    assert.equal(mapaActual[`https://paracumpleanos.com/${m.slug}/`], '2026-12-02', `Mensaje ${m.slug} debe reflejar 2026-12-02`);
   }
   for (const g of GUIAS_EDITORIALES) {
     assert.equal(mapaActual[`https://paracumpleanos.com/guias/${g.slug}/`], g.fechaActualizacion || g.fechaPublicacion);
@@ -1207,10 +1254,13 @@ test('sitemap.xml.ts actualiza lastmod con edicion 2026-11-27 sin fechas obsolet
   assert.equal(Object.keys(mapaActual).length, urls.length);
 
   const sitemapSrc = fs.readFileSync(path.resolve('src/pages/sitemap.xml.ts'), 'utf8');
-  assert.ok(sitemapSrc.includes("'2026-11-27'"), 'sitemap.xml.ts debe incluir fecha de edicion 2026-11-27');
+  assert.ok(sitemapSrc.includes("'2026-12-02'"), 'sitemap.xml.ts debe incluir fecha de edicion 2026-12-02');
+
+  const sitemapCatSrc = fs.readFileSync(path.resolve('src/pages/sitemap-categorias.xml.ts'), 'utf8');
+  assert.ok(sitemapCatSrc.includes("'2026-12-02'"), 'sitemap-categorias.xml.ts debe incluir fecha de edicion 2026-12-02');
 
   const slugSrc = fs.readFileSync(path.resolve('src/pages/[slug].astro'), 'utf8');
-  assert.ok(slugSrc.includes("'2026-11-27'"), '[slug].astro debe alinear actualizado con 2026-11-27');
+  assert.ok(slugSrc.includes("'2026-12-02'"), '[slug].astro debe alinear actualizado con 2026-12-02');
 
   const prWf = fs.readFileSync(path.resolve('.github/workflows/validate-pr.yml'), 'utf8');
   assert.ok(!prWf.includes('18814'), 'validate-pr.yml no debe hardcodear 18814 URLs');

@@ -83,12 +83,14 @@ function crearIndice(base) {
 
   for (let i = 0; i < base.length; i++) {
     const r = base[i];
+    r._idx = i;
     if (r.slug) {
       if (!porSlug.has(r.slug)) porSlug.set(r.slug, []);
       porSlug.get(r.slug).push(r);
     }
     if (r.tipo === 'hub') {
       if (r.slug) hubsPorSlug.set(r.slug, r);
+      r._normKeyword = normalizar(r.keyword);
       const kw = r.keyword;
       if (!porKeyword.has(kw)) porKeyword.set(kw, []);
       porKeyword.get(kw).push(r);
@@ -122,7 +124,31 @@ function crearIndice(base) {
   return { porSlug, hubsPorSlug, porKeyword, porCabecera, porPrimeraPalabra, porNormTitulo, porDestinatario };
 }
 
-function validarRegistro(reg, base, errores, avisos, idx) {
+function construirIndiceR2Bucket(lista) {
+  const bigMap = new Map();
+  const wordMap = new Map();
+  for (let i = 0; i < lista.length; i++) {
+    const r = lista[i];
+    const big = r._big;
+    let prevB = -1;
+    for (let k = 0; k < big.length; k++) {
+      const b = big[k];
+      if (b === prevB) continue;
+      prevB = b;
+      let arr = bigMap.get(b);
+      if (!arr) { arr = []; bigMap.set(b, arr); }
+      arr.push(r);
+    }
+    r._wordSet.forEach(function (w) {
+      let arr = wordMap.get(w);
+      if (!arr) { arr = []; wordMap.set(w, arr); }
+      arr.push(r);
+    });
+  }
+  return { bigMap, wordMap };
+}
+
+function validarRegistro(reg, base, errores, avisos, idx, simetrico) {
   const index = idx || crearIndice(base);
   const donde = (reg.tipo === 'hub' ? 'hub ' : 'mensaje ') + (reg.slug || '(sin slug)');
 
@@ -154,7 +180,8 @@ function validarRegistro(reg, base, errores, avisos, idx) {
     if (!cat) errores.push('R5 ' + donde + ': categoria inexistente');
     else {
       // R5: el mensaje NO debe competir por la keyword del hub
-      if (nt.indexOf(normalizar(cat.keyword)) !== -1) avisos.push('R5 ' + donde + ': el titulo contiene la keyword exacta del hub (canibalizacion)');
+      const kwNorm = cat._normKeyword !== undefined ? cat._normKeyword : normalizar(cat.keyword);
+      if (nt.indexOf(kwNorm) !== -1) avisos.push('R5 ' + donde + ': el titulo contiene la keyword exacta del hub (canibalizacion)');
       // R3: primera palabra no repetida dentro de la categoria
       const primera = reg._primera !== undefined ? reg._primera : (palabrasArr[0] || '');
       const catPrimKey = (reg.categoria || '') + '\x00' + primera;
@@ -163,21 +190,108 @@ function validarRegistro(reg, base, errores, avisos, idx) {
       if (rival) errores.push('R3 ' + donde + ': primera palabra "' + primera + '" ya usada en la categoria (compara con ' + rival.slug + ')');
     }
     // R2: similitud alta con otro mensaje del mismo destinatario
-    const mismosDest = index.porDestinatario.get(reg.destinatario || '') || [];
+    const destKey = reg.destinatario || '';
+    const mismosDest = index.porDestinatario.get(destKey) || [];
     const bigA = reg._big || bigramas(nt);
     const setA = reg._wordSet || new Set(palabrasArr);
-    for (let j = 0; j < mismosDest.length; j++) {
-      const r = mismosDest[j];
-      if (r === reg) continue;
-      const s = nt && r._normTitulo ? Math.max(dicePre(bigA, r._big), jaccardPre(setA, r._wordSet)) : 0;
-      if (s > CONFIG.umbralSimilitud) errores.push('R2 ' + donde + ': similitud ' + s.toFixed(2) + ' con ' + r.slug + ' (umbral ' + CONFIG.umbralSimilitud + ')');
+    const umbral = CONFIG.umbralSimilitud;
+    const lenBigA = bigA.length;
+    const lenSetA = setA.size;
+
+    if (simetrico && mismosDest.length > 80) {
+      if (!index._r2Buckets) index._r2Buckets = new Map();
+      let bucket = index._r2Buckets.get(destKey);
+      if (!bucket) {
+        bucket = construirIndiceR2Bucket(mismosDest);
+        index._r2Buckets.set(destKey, bucket);
+      }
+      const vistos = new Set();
+      if (lenBigA > 0) {
+        const p = Math.floor((1 - umbral) * lenBigA) + 1;
+        const grupos = [];
+        for (let k = 0; k < lenBigA; ) {
+          const b = bigA[k];
+          let cnt = 1;
+          while (k + cnt < lenBigA && bigA[k + cnt] === b) cnt++;
+          const cand = bucket.bigMap.get(b);
+          grupos.push({ cand: cand, len: cand ? cand.length : 0, cnt: cnt });
+          k += cnt;
+        }
+        grupos.sort(function (a, b) { return a.len - b.len; });
+        let cubiertos = 0;
+        for (let g = 0; g < grupos.length && cubiertos < p; g++) {
+          const gr = grupos[g];
+          cubiertos += gr.cnt;
+          const cand = gr.cand;
+          if (!cand) continue;
+          for (let c = 0; c < cand.length; c++) {
+            const r = cand[c];
+            if (r === reg || vistos.has(r)) continue;
+            const lenBigB = r._big.length;
+            if (lenBigA > lenBigB || (lenBigA === lenBigB && reg._idx >= r._idx)) continue;
+            if ((2 * lenBigA) / (lenBigA + lenBigB) <= umbral) continue;
+            vistos.add(r);
+            const d = dicePre(bigA, r._big);
+            if (d > umbral) {
+              errores.push('R2 ' + donde + ': similitud ' + d.toFixed(2) + ' con ' + r.slug + ' (umbral ' + umbral + ')');
+            }
+          }
+        }
+      }
+      if (lenSetA > 0) {
+        const pw = Math.floor((1 - (2 * umbral) / (1 + umbral)) * lenSetA) + 1;
+        const wGrupos = [];
+        setA.forEach(function (w) {
+          const cand = bucket.wordMap.get(w);
+          wGrupos.push({ cand: cand, len: cand ? cand.length : 0 });
+        });
+        wGrupos.sort(function (a, b) { return a.len - b.len; });
+        const vistosW = new Set();
+        for (let g = 0; g < pw && g < wGrupos.length; g++) {
+          const cand = wGrupos[g].cand;
+          if (!cand) continue;
+          for (let c = 0; c < cand.length; c++) {
+            const r = cand[c];
+            if (r === reg || vistos.has(r) || vistosW.has(r)) continue;
+            const lenSetB = r._wordSet.size;
+            if (lenSetA > lenSetB || (lenSetA === lenSetB && reg._idx >= r._idx)) continue;
+            if (lenSetA / lenSetB <= umbral) continue;
+            vistosW.add(r);
+            const jc = jaccardPre(setA, r._wordSet);
+            if (jc > umbral) {
+              errores.push('R2 ' + donde + ': similitud ' + jc.toFixed(2) + ' con ' + r.slug + ' (umbral ' + umbral + ')');
+            }
+          }
+        }
+      }
+    } else {
+      for (let j = 0; j < mismosDest.length; j++) {
+        const r = mismosDest[j];
+        if (r === reg || !nt || !r._normTitulo) continue;
+        if (simetrico && r._idx !== undefined && reg._idx !== undefined && r._idx <= reg._idx) continue;
+        const lenBigB = r._big.length;
+        const lenSetB = r._wordSet.size;
+        const maxDice = (lenBigA && lenBigB) ? (2 * (lenBigA < lenBigB ? lenBigA : lenBigB)) / (lenBigA + lenBigB) : 0;
+        const maxJaccard = (lenSetA && lenSetB) ? (lenSetA < lenSetB ? lenSetA : lenSetB) / (lenSetA > lenSetB ? lenSetA : lenSetB) : 0;
+        if (maxDice <= umbral && maxJaccard <= umbral) continue;
+        const d = maxDice > umbral ? dicePre(bigA, r._big) : 0;
+        if (d > umbral) {
+          errores.push('R2 ' + donde + ': similitud ' + d.toFixed(2) + ' con ' + r.slug + ' (umbral ' + umbral + ')');
+          continue;
+        }
+        const jc = maxJaccard > umbral ? jaccardPre(setA, r._wordSet) : 0;
+        if (jc > umbral) {
+          errores.push('R2 ' + donde + ': similitud ' + jc.toFixed(2) + ' con ' + r.slug + ' (umbral ' + umbral + ')');
+        }
+      }
     }
     // R2b: titulo identico (normalizado) en cualquier otro mensaje del sitio
     const clones = index.porNormTitulo.get(nt) || [];
     const clon = clones.find(function (r) { return r !== reg; });
     if (clon) errores.push('R2 ' + donde + ': titulo identico al de ' + clon.slug + ' (otra pagina)');
     // R7: sustancia del texto
-    if (!reg.texto || normalizar(reg.texto).split(' ').length < CONFIG.textoMin) avisos.push('R7 ' + donde + ': texto demasiado corto (min ' + CONFIG.textoMin + ' palabras)');
+    const tokensTexto = reg.texto ? String(reg.texto).match(/[a-z0-9áàäéèëíìïóòöúùüñ]+/gi) : null;
+    if (!tokensTexto || tokensTexto.length < CONFIG.textoMin) avisos.push('R7 ' + donde + ': texto demasiado corto (min ' + CONFIG.textoMin + ' palabras)');
   }
 }
 
@@ -185,7 +299,7 @@ function validarTodo(todo) {
   const errores = [], avisos = [];
   const idx = crearIndice(todo);
   for (let i = 0; i < todo.length; i++) {
-    validarRegistro(todo[i], todo, errores, avisos, idx);
+    validarRegistro(todo[i], todo, errores, avisos, idx, true);
   }
   return { errores: errores, avisos: avisos };
 }

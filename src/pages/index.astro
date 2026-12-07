@@ -150,6 +150,28 @@ const indiceBuscador = hubs
 const temas = Object.values(TEMAS_TARJETA);
 const totalPublicacionesPortal = todosMensajes.length + PAISES_HITOS.length + GUIAS_EDITORIALES.length;
 
+const faqsHome = [
+  {
+    pregunta: '¿Qué es ParaCumpleanos y cómo funciona todo el sitio?',
+    respuesta: `Es una biblioteca en español con ${totalPublicacionesPortal.toLocaleString('es-AR')} textos originales y herramientas gratuitas para saludar, agradecer o acompañar en momentos importantes: cumpleaños por vínculo o edad, cartas largas, aniversarios de pareja, condolencias, calendario sin año, hitos históricos de ${PAISES_HITOS.length} países, horóscopo, Tarot Egipcio y banderines imprimibles.`
+  },
+  {
+    pregunta: '¿Tengo que registrarme o pagar para personalizar tarjetas e imprimir banderines?',
+    respuesta:
+      'No. Todo funciona directo desde tu navegador, gratis y sin crear cuenta. Podés escribir el nombre de la persona, sumar una posdata y tu firma, cargar una foto local y bajar la tarjeta en PNG o imprimir hojas A4 al instante.'
+  },
+  {
+    pregunta: '¿Cómo adapto una dedicatoria para que suene realmente escrita por mí?',
+    respuesta:
+      'Elegí un texto acorde al vínculo que tenés con esa persona, cambiá el inicio por el apodo con el que se llaman a diario y agregá una frase corta recordando algo concreto que compartieron este año: unos mates, un viaje o una charla tranquila.'
+  },
+  {
+    pregunta: '¿También hay mensajes respetuosos para fechas tristes o condolencias?',
+    respuesta:
+      'Sí. Contamos con secciones separadas de condolencias, aniversario luctuoso y recuerdos serenos escritas con tacto, sin expresiones festivas y con selector para agendar recordatorios anuales en tu calendario.'
+  }
+];
+
 const jsonld = [
   {
     '@context': 'https://schema.org',
@@ -157,75 +179,82 @@ const jsonld = [
     name: MARCA,
     url: SITIO + '/',
     inLanguage: 'es-AR',
+    description: `Biblioteca gratuita en español con ${hubs.length} colecciones de mensajes, cartas, aniversarios, condolencias, calendario sin año e imprimibles.`,
     potentialAction: {
       '@type': 'SearchAction',
       target: SITIO + '/categorias/?q={search_term_string}',
       'query-input': 'required name=search_term_string'
     }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: MARCA,
+    url: SITIO + '/',
+    logo: SITIO + '/logopc.png',
+    email: 'lamieldehorus@gmail.com',
+    contactPoint: {
+      '@type': 'ContactPoint',
+      email: 'lamieldehorus@gmail.com',
+      contactType: 'customer support',
+      availableLanguage: ['es']
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: MARCA,
+    url: SITIO + '/',
+    applicationCategory: 'LifestyleApplication',
+    operatingSystem: 'All',
+    inLanguage: 'es-AR',
+    description: 'Creador gratuito de tarjetas personalizadas en PNG, banderines A4 para imprimir, acrósticos, calculadora de edad y recordatorios de cumpleaños.',
+    offers: {
+      '@type': 'Offer',
+      price: '0',
+      priceCurrency: 'USD'
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqsHome.map(function (f) {
+      return {
+        '@type': 'Question',
+        name: f.pregunta,
+        acceptedAnswer: { '@type': 'Answer', text: f.respuesta }
+      };
+    })
   }
 ];
 ---
 <Base
-  titulo="Mensajes de cumpleaños, cartas y calendario · ParaCumpleanos"
-  descripcion={`Elegí entre ${hubs.length} colecciones y ${todosMensajes.length.toLocaleString('es-AR')} dedicatorias reales por vínculo, edad, aniversario o duelo. Personalizá con nombre y firma gratis antes de copiar.`}
+  titulo="ParaCumpleanos · Frases, cartas, tarjetas y calendario gratis"
+  descripcion={`Encontrá palabras reales en ${hubs.length} colecciones y ${todosMensajes.length.toLocaleString('es-AR')} dedicatorias por vínculo, edad, aniversario o duelo. Personalizá postales, banderines A4 y calendario sin registro.`}
   jsonld={jsonld}
   esPortal={true}
 >
   <section class="portal-hero-banner" aria-labelledby="portal-h1">
-    <div class="portal-hero">
+    <div class="portal-hero portal-hero--centrado">
       <div class="portal-hero-texto">
         <p class="portal-kicker">
           En español · {hubs.length} colecciones · {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias y saludos · {PAISES_HITOS.length} países
         </p>
-        <h1 id="portal-h1">🎂 Frases y dedicatorias de cumpleaños que alegran el corazón</h1>
+        <h1 id="portal-h1">🎂 Frases y mensajes pensados para llegar al corazón</h1>
         <p class="portal-sub">
-          Ideas pensadas para tocar el alma, hacer reír o acompañar con cariño: cartas largas, saludos breves, aniversarios de pareja o palabras serenas listas para adaptar con nombre y firma.
+          Sabemos lo difícil que es mirar la pantalla en blanco cuando querés decirle algo verdadero a alguien que querés. Acá encontrás palabras humanas para cumpleaños, cartas largas, aniversarios, fechas especiales o momentos de duelo, listas para adaptar a tu manera.
         </p>
 
         <div class="portal-badge-row" aria-label="Destacados del portal">
-          <span class="portal-hero-badge">✨ {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias</span>
-          <span class="portal-hero-badge">📋 Copiá con un clic</span>
-          <span class="portal-hero-badge">💌 {hubs.length} colecciones por persona</span>
+          <span class="portal-hero-badge">✨ {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias reales</span>
+          <span class="portal-hero-badge">💌 {hubs.length} colecciones por vínculo</span>
+          <span class="portal-hero-badge">🎨 Tarjetas y banderines gratis</span>
         </div>
 
         <div class="portal-hero-acciones">
           <a class="btn btn-copiar" href="#frases-destacadas">Explorar frases ↓</a>
+          <a class="portal-hero-link-sec" href="#sobre-esta-web">¿Qué encontrás en esta web?</a>
           <a class="portal-hero-link-sec" href="#secciones-portal">Ver todas las categorías →</a>
-        </div>
-      </div>
-
-      <div class="portal-hero-studio" aria-label="Vista previa del personalizador de tarjetas">
-        <p class="studio-etiqueta">Prueba en vivo · Escribí un nombre y mirá el cambio</p>
-        <div class="tarjeta-visual studio-card" id="portal-preview-card">
-          <div class="tarjeta-visual-emoji" aria-hidden="true">🎂</div>
-          <p class="tarjeta-visual-titulo" id="studio-titulo">Para alguien que hace la diferencia</p>
-          <p class="tarjeta-visual-extracto" id="studio-cuerpo">
-            Que este nuevo año te traiga sobremesas tranquilas, salud firme y motivos reales para festejar cerca de los tuyos.
-          </p>
-          <p class="tarjeta-visual-marca" id="studio-firma">paracumpleanos.com</p>
-        </div>
-        <div class="studio-controles">
-          <div class="studio-inputs">
-            <input id="studio-nombre" type="text" maxlength="32" placeholder="Nombre (ej.: Laura)" aria-label="Nombre de quien cumple años" />
-            <input id="studio-mi-firma" type="text" maxlength="32" placeholder="Tu firma (ej.: Sofi)" aria-label="Tu firma" />
-          </div>
-          <div class="studio-temas" role="group" aria-label="Estilo de tarjeta">
-            {temas.map(function (t, i) {
-              return (
-                <button
-                  type="button"
-                  class={'pers-tema-btn' + (i === 0 ? ' activo' : '')}
-                  data-studio-tema={t.id}
-                  data-fondo={t.fondoCss}
-                  data-borde={t.borde}
-                  data-acento={t.acento}
-                >
-                  <span class="pers-swatch" style={`background:${t.fondoCss};border-color:${t.borde}`}></span>
-                  <span>{t.nombre}</span>
-                </button>
-              );
-            })}
-          </div>
         </div>
       </div>
     </div>
@@ -258,6 +287,35 @@ const jsonld = [
       <a class="portal-acceso-chip" href="/calendario/">Calendario</a>
       <a class="portal-acceso-chip" href="/hitos-historicos/">Hitos históricos</a>
       <a class="portal-acceso-chip" href="/tarot-egipcio/">Tarot Egipcio</a>
+    </div>
+  </section>
+
+  <section id="sobre-esta-web" class="portal-bienvenida" aria-labelledby="titulo-sobre-esta-web">
+    <div class="portal-bienvenida-grid">
+      <div class="portal-bienvenida-relato">
+        <p class="banda-kicker">Un espacio pensado con calma y cariño</p>
+        <h2 id="titulo-sobre-esta-web">¿Qué es ParaCumpleanos y cómo te ayuda hoy?</h2>
+        <p>
+          Muchas veces llega el cumpleaños de mamá, el aniversario con tu pareja, un amigo que se mudó lejos o el día difícil en que toca abrazar a alguien que extraña a un ser querido, y sentimos que un «¡Feliz día!» frío no alcanza para decir todo lo que guardamos adentro.
+        </p>
+        <p>
+          Creamos esta web como un lugar tranquilo para encontrar palabras honestas, escritas como habla la gente de verdad en la mesa diaria —sin cadenas repetidas ni frases de plástico— y adaptarlas en segundos con el apodo real, un recuerdo compartido y tu firma. Además, si querés sumar un gesto tangible, tenés <strong>postales con tu foto</strong>, <strong>banderines A4 para imprimir en casa</strong>, <strong>calendario por fecha sin año</strong>, <strong>hitos de {PAISES_HITOS.length} países</strong>, <strong>horóscopo</strong> y <strong>Tarot Egipcio</strong>, todo abierto y gratis.
+        </p>
+      </div>
+      <div class="portal-bienvenida-pilares" aria-label="Lo que podés hacer en el sitio">
+        <div class="pilar-humano">
+          <strong>1. Elegí según el vínculo real</strong>
+          <span>Recorré {hubs.length} colecciones ordenadas por persona, edad exacta, meses de novios, cartas para emocionar, trabajo o condolencias serenas.</span>
+        </div>
+        <div class="pilar-humano">
+          <strong>2. Hacé tuyo cada texto</strong>
+          <span>Entrá en la frase que más se parezca a tu historia, sumá su nombre y una posdata personal o descargala como imagen cuadrada o Story IG en {temas.length} estilos.</span>
+        </div>
+        <div class="pilar-humano">
+          <strong>3. Prepará detalles para celebrar o recordar</strong>
+          <span>Armá guirnaldas con su nombre listas para recortar, descubrí qué pasó en su fecha de nacimiento o agendá fechas importantes sin depender de redes.</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -590,6 +648,26 @@ const jsonld = [
     </details>
   </section>
 
+  <section id="faq-portal" class="portal-faq-sec" aria-labelledby="titulo-faq-portal">
+    <div class="banda-cabecera">
+      <div>
+        <p class="banda-kicker">Dudas frecuentes</p>
+        <h2 id="titulo-faq-portal">Preguntas rápidas antes de elegir tu dedicatoria</h2>
+      </div>
+      <a class="enlace-directorio" href="/contacto/">¿Buscás un tema nuevo? Escribinos →</a>
+    </div>
+    <div class="faq-lista">
+      {faqsHome.map(function (f, i) {
+        return (
+          <details class="faq-item" open={i === 0}>
+            <summary>{f.pregunta}</summary>
+            <p>{f.respuesta}</p>
+          </details>
+        );
+      })}
+    </div>
+  </section>
+
   <section class="portal-estandares" aria-labelledby="titulo-criterio-portal">
     <h2 id="titulo-criterio-portal">Todo listo para elegir, personalizar y compartir</h2>
     <div class="estandares-grid">
@@ -667,37 +745,6 @@ const jsonld = [
           });
         });
       }
-
-      // Estudio rapido en el Hero
-      var studioNom = document.getElementById('studio-nombre');
-      var studioFir = document.getElementById('studio-mi-firma');
-      var studioTit = document.getElementById('studio-titulo');
-      var studioCue = document.getElementById('studio-cuerpo');
-      var studioMar = document.getElementById('studio-firma');
-      var previewCard = document.getElementById('portal-preview-card');
-      var baseCuerpo = 'Que este nuevo año te traiga sobremesas tranquilas, salud firme y motivos reales para festejar cerca de los tuyos.';
-
-      function actualizarStudio() {
-        var nom = (studioNom && studioNom.value || '').trim();
-        var fir = (studioFir && studioFir.value || '').trim();
-        if (studioTit) studioTit.textContent = nom ? '¡Feliz cumpleaños, ' + nom + '!' : 'Para alguien que hace la diferencia';
-        if (studioCue) studioCue.textContent = nom ? nom + ', ' + baseCuerpo.charAt(0).toLowerCase() + baseCuerpo.slice(1) : baseCuerpo;
-        if (studioMar) studioMar.textContent = fir ? '— ' + fir + ' · paracumpleanos.com' : 'paracumpleanos.com';
-      }
-      if (studioNom) studioNom.addEventListener('input', actualizarStudio);
-      if (studioFir) studioFir.addEventListener('input', actualizarStudio);
-
-      document.querySelectorAll('[data-studio-tema]').forEach(function (btn) {
-        btn.addEventListener('click', function () {
-          document.querySelectorAll('[data-studio-tema]').forEach(function (b) { b.classList.remove('activo'); });
-          btn.classList.add('activo');
-          if (previewCard) {
-            previewCard.style.background = btn.getAttribute('data-fondo');
-            previewCard.style.borderColor = btn.getAttribute('data-borde');
-          }
-          if (studioTit) studioTit.style.color = btn.getAttribute('data-acento');
-        });
-      });
 
       // Re-ranking dinamico de "Guias practicas..." segun visitas acumuladas
       try {

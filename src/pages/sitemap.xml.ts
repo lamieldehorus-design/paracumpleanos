@@ -13,7 +13,12 @@ import {
   relacionadasDe,
   hermanasDe
 } from '../lib/contenido.ts';
-import { generarUrlsSitio, construirMapaLastmodSitemap, generarSitemapXml } from '../lib/catalogo.ts';
+import {
+  generarUrlsSitio,
+  construirMapaLastmodSitemap,
+  construirMapaPrioridadesSitemap,
+  generarSitemapXml
+} from '../lib/catalogo.ts';
 import { GUIAS_EDITORIALES } from '../data/guias.ts';
 import { PAISES_HITOS } from '../data/hitos-historicos.ts';
 import { ZODIACOS } from '../lib/horoscopo.ts';
@@ -46,10 +51,17 @@ export const GET: APIRoute = () => {
     slugsSignos,
     slugsPaises,
     '2026-11-22',
-    '2026-11-27',
+    '2026-12-02',
     slugsTarot
   );
-  const xml = generarSitemapXml(urls, lastmodPorUrl);
+  const prioridadesPorUrl = construirMapaPrioridadesSitemap(
+    catalogo,
+    slugsGuias,
+    slugsSignos,
+    slugsPaises,
+    slugsTarot
+  );
+  const xml = generarSitemapXml(urls, lastmodPorUrl, prioridadesPorUrl);
 
   return new Response(xml, {
     headers: {

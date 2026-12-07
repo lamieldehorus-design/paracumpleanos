@@ -38,6 +38,10 @@ function asegurarActivosPublicos() {
 export default defineConfig({
   site: 'https://paracumpleanos.com',
   trailingSlash: 'always',
+  compressHTML: false,
+  build: {
+    concurrency: 16
+  },
   devToolbar: {
     enabled: false
   },

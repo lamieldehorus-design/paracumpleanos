@@ -216,6 +216,45 @@ export function construirSetIndexables(todosMensajes: any[]): Set<string> {
   return indexables;
 }
 
+function ordenarHubsPorPilar(catalogo: ReturnType<typeof crearCatalogo>): any[] {
+  const vistos = new Set<string>();
+  const ordenados: any[] = [];
+  for (const h of catalogo.hubsPrincipales) {
+    if (h && !vistos.has(h.slug)) {
+      vistos.add(h.slug);
+      ordenados.push(h);
+    }
+  }
+  for (const h of catalogo.hubs) {
+    if (h && !vistos.has(h.slug)) {
+      vistos.add(h.slug);
+      ordenados.push(h);
+    }
+  }
+  return ordenados;
+}
+
+export function construirUrlsPilaresCategorias(
+  catalogo: ReturnType<typeof crearCatalogo>,
+  incluirPortalesPrincipales: boolean = true
+): string[] {
+  const hubsOrdenados = ordenarHubsPorPilar(catalogo);
+  const urls: string[] = incluirPortalesPrincipales
+    ? [
+        `${SITIO}/`,
+        `${SITIO}/categorias/`,
+        ...hubsOrdenados.map((h) => `${SITIO}/${h.slug}/`),
+        `${SITIO}/guias/`,
+        `${SITIO}/calendario/`,
+        `${SITIO}/horoscopo/`,
+        `${SITIO}/hitos-historicos/`,
+        `${SITIO}/herramientas/`,
+        `${SITIO}/tarot-egipcio/`
+      ]
+    : hubsOrdenados.map((h) => `${SITIO}/${h.slug}/`);
+  return urls;
+}
+
 export function generarUrlsSitio(
   catalogo: ReturnType<typeof crearCatalogo>,
   slugsGuias: string[] = [],
@@ -223,41 +262,46 @@ export function generarUrlsSitio(
   slugsPaises: string[] = [],
   slugsTarot: string[] = []
 ): string[] {
+  const hubsOrdenados = ordenarHubsPorPilar(catalogo);
+
+  // Jerarquia centrada en pilares: primero portada, directorio maestro y las 441 categorias pilar
   const urls: string[] = [
     `${SITIO}/`,
-    `${SITIO}/calendario/`,
-    `${SITIO}/hitos-historicos/`,
-    `${SITIO}/categorias/`,
-    `${SITIO}/herramientas/`,
-    `${SITIO}/horoscopo/`,
-    `${SITIO}/guias/`,
-    `${SITIO}/sobre-nosotros/`,
-    `${SITIO}/contacto/`,
-    `${SITIO}/privacidad/`,
-    `${SITIO}/terminos-de-uso/`
+    `${SITIO}/categorias/`
   ];
+
+  for (const h of hubsOrdenados) {
+    urls.push(`${SITIO}/${h.slug}/`);
+  }
+
+  urls.push(
+    `${SITIO}/calendario/`,
+    `${SITIO}/guias/`,
+    `${SITIO}/horoscopo/`,
+    `${SITIO}/hitos-historicos/`,
+    `${SITIO}/herramientas/`
+  );
 
   if (slugsTarot.length > 0) {
     urls.push(`${SITIO}/tarot-egipcio/`);
-    for (const slugTarot of slugsTarot) {
-      urls.push(`${SITIO}/tarot-egipcio/${slugTarot}/`);
-    }
-  }
-
-  for (const slugPais of slugsPaises) {
-    urls.push(`${SITIO}/hitos-historicos/${slugPais}/`);
-  }
-
-  for (const slugSigno of slugsSignos) {
-    urls.push(`${SITIO}/horoscopo/${slugSigno}/`);
   }
 
   for (const slugGuia of slugsGuias) {
     urls.push(`${SITIO}/guias/${slugGuia}/`);
   }
 
-  for (const h of catalogo.hubs) {
-    urls.push(`${SITIO}/${h.slug}/`);
+  for (const slugSigno of slugsSignos) {
+    urls.push(`${SITIO}/horoscopo/${slugSigno}/`);
+  }
+
+  for (const slugPais of slugsPaises) {
+    urls.push(`${SITIO}/hitos-historicos/${slugPais}/`);
+  }
+
+  if (slugsTarot.length > 0) {
+    for (const slugTarot of slugsTarot) {
+      urls.push(`${SITIO}/tarot-egipcio/${slugTarot}/`);
+    }
   }
 
   const indexables = construirSetIndexables(catalogo.todosMensajes);
@@ -267,7 +311,14 @@ export function generarUrlsSitio(
     }
   }
 
-  for (const h of catalogo.hubs) {
+  urls.push(
+    `${SITIO}/sobre-nosotros/`,
+    `${SITIO}/contacto/`,
+    `${SITIO}/privacidad/`,
+    `${SITIO}/terminos-de-uso/`
+  );
+
+  for (const h of hubsOrdenados) {
     const total = Math.ceil(catalogo.mensajesDe(h.slug).length / POR_PAGINA);
     for (let p = 2; p <= total; p++) {
       urls.push(`${SITIO}/${h.slug}/${p}/`);
@@ -275,6 +326,68 @@ export function generarUrlsSitio(
   }
 
   return urls;
+}
+
+export interface SitemapMetaUrl {
+  changefreq: 'daily' | 'weekly' | 'monthly';
+  priority: string;
+}
+
+export function construirMapaPrioridadesSitemap(
+  catalogo: ReturnType<typeof crearCatalogo>,
+  slugsGuias: string[] = [],
+  slugsSignos: string[] = [],
+  slugsPaises: string[] = [],
+  slugsTarot: string[] = [],
+  prioridadHub: string = '0.9'
+): Record<string, SitemapMetaUrl> {
+  const mapa: Record<string, SitemapMetaUrl> = {
+    [`${SITIO}/`]: { changefreq: 'weekly', priority: '1.0' },
+    [`${SITIO}/categorias/`]: { changefreq: 'weekly', priority: '1.0' },
+    [`${SITIO}/calendario/`]: { changefreq: 'weekly', priority: '0.8' },
+    [`${SITIO}/guias/`]: { changefreq: 'weekly', priority: '0.8' },
+    [`${SITIO}/horoscopo/`]: { changefreq: 'weekly', priority: '0.8' },
+    [`${SITIO}/hitos-historicos/`]: { changefreq: 'weekly', priority: '0.8' },
+    [`${SITIO}/herramientas/`]: { changefreq: 'weekly', priority: '0.8' }
+  };
+
+  if (slugsTarot.length > 0) {
+    mapa[`${SITIO}/tarot-egipcio/`] = { changefreq: 'weekly', priority: '0.8' };
+    for (const s of slugsTarot) {
+      mapa[`${SITIO}/tarot-egipcio/${s}/`] = { changefreq: 'monthly', priority: '0.7' };
+    }
+  }
+
+  for (const h of catalogo.hubs) {
+    mapa[`${SITIO}/${h.slug}/`] = { changefreq: 'weekly', priority: prioridadHub };
+    const totalPags = Math.ceil(catalogo.mensajesDe(h.slug).length / POR_PAGINA);
+    for (let p = 2; p <= totalPags; p++) {
+      mapa[`${SITIO}/${h.slug}/${p}/`] = { changefreq: 'monthly', priority: '0.4' };
+    }
+  }
+
+  for (const g of slugsGuias) {
+    mapa[`${SITIO}/guias/${g}/`] = { changefreq: 'weekly', priority: '0.8' };
+  }
+  for (const s of slugsSignos) {
+    mapa[`${SITIO}/horoscopo/${s}/`] = { changefreq: 'monthly', priority: '0.7' };
+  }
+  for (const p of slugsPaises) {
+    mapa[`${SITIO}/hitos-historicos/${p}/`] = { changefreq: 'monthly', priority: '0.7' };
+  }
+
+  const indexables = construirSetIndexables(catalogo.todosMensajes);
+  for (const m of catalogo.todosMensajes) {
+    if (indexables.has(m.slug)) {
+      mapa[`${SITIO}/${m.slug}/`] = { changefreq: 'monthly', priority: '0.6' };
+    }
+  }
+
+  for (const u of [`${SITIO}/sobre-nosotros/`, `${SITIO}/contacto/`, `${SITIO}/privacidad/`, `${SITIO}/terminos-de-uso/`]) {
+    mapa[u] = { changefreq: 'monthly', priority: '0.4' };
+  }
+
+  return mapa;
 }
 
 function escaparXml(valor: string): string {
@@ -399,7 +512,11 @@ export function construirMapaLastmodSitemap(
   return mapa;
 }
 
-export function generarSitemapXml(urls: string[], lastmod?: string | Record<string, string>): string {
+export function generarSitemapXml(
+  urls: string[],
+  lastmod?: string | Record<string, string>,
+  prioridades?: Record<string, SitemapMetaUrl>
+): string {
   let fechaGlobal: string | undefined;
   let mapaFechas: Record<string, string> | undefined;
 
@@ -419,7 +536,11 @@ export function generarSitemapXml(urls: string[], lastmod?: string | Record<stri
       throw new Error(`Fecha lastmod inválida para ${u}: ${fechaUrl}. Usá YYYY-MM-DD.`);
     }
     const modificacion = fechaUrl ? `<lastmod>${escaparXml(fechaUrl)}</lastmod>` : '';
-    return `  <url>${loc}${modificacion}</url>`;
+    const metaPrio = prioridades ? prioridades[u] : undefined;
+    const metaTags = metaPrio
+      ? `<changefreq>${escaparXml(metaPrio.changefreq)}</changefreq><priority>${escaparXml(metaPrio.priority)}</priority>`
+      : '';
+    return `  <url>${loc}${modificacion}${metaTags}</url>`;
   });
 
   return (

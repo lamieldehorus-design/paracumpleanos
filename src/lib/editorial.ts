@@ -1,5 +1,10 @@
 import { GUIAS_EDITORIALES, guiaPorSlug, type GuiaEditorial } from '../data/guias.ts';
 import { nombreHub, metaDe } from './catalogo.ts';
+import {
+  construirPilarCategoria,
+  type PilarInvestigacion,
+  type RutaDestacadaPilar
+} from './pilares-categoria.ts';
 
 export type ClaseTono =
   | 'corto'
@@ -110,6 +115,12 @@ export interface FaqItem {
   respuesta: string;
 }
 
+export interface EscenarioHub {
+  momento: string;
+  cuandoConviene: string;
+  toqueExtra: string;
+}
+
 export interface EditorialHub {
   perfil: PerfilEditorial;
   tabla: FilaDecisionHub[];
@@ -118,6 +129,10 @@ export interface EditorialHub {
   citaClave: string;
   faqs: FaqItem[];
   guia: GuiaEditorial;
+  resumenColeccion: string;
+  escenariosUso: EscenarioHub[];
+  preguntasAmpliadas: FaqItem[];
+  pilar: PilarInvestigacion;
 }
 
 export interface GuiaAdaptacionMensaje {
@@ -292,7 +307,17 @@ export function detectarPerfilEditorial(hub?: any, msg?: any): PerfilEditorial {
   return 'familia';
 }
 
+const _clasificarCache = new WeakMap<object, Map<string, ClasificacionMensaje>>();
+
 export function clasificarMensaje(m: any, hub?: any): ClasificacionMensaje {
+  const hubKey = String((hub && hub.slug) || m?.categoria || '');
+  if (m && typeof m === 'object') {
+    let porHub = _clasificarCache.get(m);
+    if (porHub) {
+      const hit = porHub.get(hubKey);
+      if (hit) return hit;
+    }
+  }
   const slugCat = String((hub && hub.slug) || m.categoria || '');
   const grupo = String((hub && hub.grupo) || '');
   const textoPlano = String(m.texto || '');
@@ -407,7 +432,7 @@ export function clasificarMensaje(m: any, hub?: any): ClasificacionMensaje {
       ? 'Carta impresa o lectura larga'
       : 'WhatsApp o tarjeta';
 
-  return {
+  const res: ClasificacionMensaje = {
     claseTono,
     segmentos,
     tonoLabel,
@@ -415,6 +440,15 @@ export function clasificarMensaje(m: any, hub?: any): ClasificacionMensaje {
     palabras,
     tiempoLectura
   };
+  if (m && typeof m === 'object') {
+    let porHub = _clasificarCache.get(m);
+    if (!porHub) {
+      porHub = new Map<string, ClasificacionMensaje>();
+      _clasificarCache.set(m, porHub);
+    }
+    porHub.set(hubKey, res);
+  }
+  return res;
 }
 
 export function calcularFiltrosHub(mensajes: any[], hub?: any, cantPaginaActual?: number): FiltroSegmentoHub[] {
@@ -1408,14 +1442,337 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
       break;
   }
 
+  const promedioPalabrasHub = clasificaciones.length
+    ? Math.round(clasificaciones.reduce((acc, c) => acc + c.palabras, 0) / clasificaciones.length)
+    : 55;
+  const segCountsHub: Record<string, number> = {};
+  for (const c of clasificaciones) {
+    for (const s of c.segmentos) {
+      if (s === 'estado') continue;
+      segCountsHub[s] = (segCountsHub[s] || 0) + 1;
+    }
+  }
+  const topRegsHub = Object.entries(segCountsHub)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([k]) => ETIQUETAS_SEGMENTOS[k as SegmentoTono]?.toLowerCase() || k);
+  const regsTextoHub = topRegsHub.length ? topRegsHub.join(' y ') : 'registros variados y cercanos';
+  const tit0Hub = mensajes[0]?.titulo ? `«${String(mensajes[0].titulo).trim()}»` : nombre;
+  const titUltHub =
+    mensajes.length > 1 && mensajes[mensajes.length - 1]?.titulo
+      ? `«${String(mensajes[mensajes.length - 1].titulo).trim()}»`
+      : '';
+
+  const resumenColeccion = esBand
+    ? `Esta selección de ${nombre.toLowerCase()} reúne ${mensajes.length} guías prácticas e ideas paso a paso (con promedio de ${promedioPalabrasHub} palabras por artículo) pensadas aparte de la herramienta A4 para que el armado, el papel y los colores salgan prolijos al primer intento.`
+    : esDuelo
+    ? `${nombre} reúne ${mensajes.length} dedicatorias serenas (${cortos} breves, ${medios} intermedias y ${largos} extensas; promedio de ${promedioPalabrasHub} palabras), con énfasis en ${regsTextoHub}, desde ${tit0Hub}${titUltHub ? ` hasta ${titUltHub}` : ''}.`
+    : esAniv
+    ? `Dentro de ${nombre.toLowerCase()} encontrás ${mensajes.length} textos propios de aniversario (${cortos} breves, ${medios} intermedios y ${largos} extensos; promedio de ${promedioPalabrasHub} palabras), priorizando matices de ${regsTextoHub} para celebrar su historia juntos.`
+    : esMotiv
+    ? `${nombre} agrupa ${mensajes.length} reflexiones cotidianas (promedio de ${promedioPalabrasHub} palabras) enfocadas en ${regsTextoHub}, organizadas por lectura rápida de mañana, pausas de mitad de jornada y textos de cierre tranquilo.`
+    : `${nombre} incluye ${mensajes.length} textos originales (${cortos} breves para chat, ${medios} intermedios para postal y ${largos} cartas o poemas extensos; promedio de ${promedioPalabrasHub} palabras) orientados a ${dest}, con protagonismo de tonos ${regsTextoHub}.`;
+
+  const textoCortosDuelo =
+    cortos > 1
+      ? `una de las ${cortos} opciones breves`
+      : cortos === 1
+      ? 'la opción breve disponible'
+      : 'un fragmento de tres o cuatro líneas de esta selección';
+  const textoMediosDuelo =
+    medios > 1 ? `(${medios} disponibles)` : medios === 1 ? '(1 disponible)' : 'de extensión equilibrada';
+
+  const textoCortosAniv =
+    cortos > 1
+      ? `Las ${cortos} frases breves`
+      : cortos === 1
+      ? 'La frase breve disponible'
+      : 'Las opciones más ágiles';
+  const textoMediosAniv =
+    medios > 1 ? `(${medios} opciones)` : medios === 1 ? '(1 opción)' : '(ideales para postal)';
+  const textoLargosAniv =
+    largos > 1
+      ? `elegí entre las ${largos} cartas extensas`
+      : largos === 1
+      ? 'abrí la carta extensa incluida'
+      : 'combiná una dedicatoria desarrollada con una posdata tuya';
+
+  const textoCortosGen =
+    cortos > 1
+      ? `una de las ${cortos} dedicatorias breves`
+      : cortos === 1
+      ? 'la dedicatoria breve disponible'
+      : 'un fragmento corto o apertura directa de esta lista';
+  const textoMediosGen =
+    medios > 1 ? `(${medios} opciones)` : medios === 1 ? '(1 opción)' : 'de medida equilibrada';
+  const textoLargosGen =
+    largos > 1
+      ? `recorré las ${largos} cartas y opciones extensas`
+      : largos === 1
+      ? 'recorré la carta extensa disponible'
+      : 'personalizá una dedicatoria completa con nombre y posdata';
+
+  const escenariosUso: EscenarioHub[] = esDuelo
+    ? [
+        {
+          momento: 'Cuando no sabés qué decir sin incomodar',
+          cuandoConviene: `Elegí ${textoCortosDuelo}: acompañan con respeto y dejan claro que no hace falta responder enseguida.`,
+          toqueExtra: 'Nombrá a la persona recordada o a quien recibe el mensaje por su nombre habitual.'
+        },
+        {
+          momento: 'Si querés recordar una escena cotidiana limpia',
+          cuandoConviene: `Las dedicatorias intermedias ${textoMediosDuelo} permiten mencionar un hábito querido, una enseñanza o una charla compartida en familia.`,
+          toqueExtra: 'Evitá frases hechas apuradas y sumá si podés una mano concreta en la semana.'
+        },
+        {
+          momento: 'Para guardar junto al recuerdo anual en casa',
+          cuandoConviene: `Podés descargar cualquier texto como tarjeta sobria en tonos Marfil o Celeste, o agendar la fecha en el recordatorio anual.`,
+          toqueExtra: 'Compartí el enlace o imprimí una nota discreta si acompaña un encuentro íntimo.'
+        }
+      ]
+    : esAniv
+    ? [
+        {
+          momento: 'Al arrancar la mañana antes de las corridas',
+          cuandoConviene: `${textoCortosAniv} entran de un vistazo en WhatsApp y marcan la fecha sin sonar recargadas.`,
+          toqueExtra: 'Sumá el apodo con el que se llaman a solas y un plan chico para la noche.'
+        },
+        {
+          momento: 'Junto a una foto, desayuno o detalle físico',
+          cuandoConviene: `Los textos intermedios ${textoMediosAniv} brillan dentro de una postal descargable o escritos a mano en una nota.`,
+          toqueExtra: 'Recordá una costumbre real que armaron juntos durante este último año.'
+        },
+        {
+          momento: 'Para celebrar el recorrido con una lectura pausada',
+          cuandoConviene: `Si preferís abrir el corazón sin apuro, ${textoLargosAniv} para leer en calma al final del día.`,
+          toqueExtra: 'Editá nombres y firma dentro de la publicación y bajala en formato cuadrado o Story.'
+        }
+      ]
+    : esBand
+    ? [
+        {
+          momento: 'Para preparar el fondo principal de fotos',
+          cuandoConviene: 'Combiná el diseño de la frase con la altura de la pared y revisá la luz del ambiente antes de imprimir.',
+          toqueExtra: 'Elegí letras de alto contraste sobre papel mate para evitar reflejos del flash.'
+        },
+        {
+          momento: 'Si buscás colgar sin dañar pintura ni madera',
+          cuandoConviene: 'Usá cordón liviano de algodón y fijaciones removibles siguiendo la guía de montaje de esta colección.',
+          toqueExtra: 'Dejá 35 cm extra en cada punta para ajustar la caída sin tirar de los banderines.'
+        },
+        {
+          momento: 'Cuando necesitás armarlo el mismo día',
+          cuandoConviene: 'Optá por frases cortas de 3 a 5 hojas A4 en el estudio online y recortá usando las marcas guía.',
+          toqueExtra: 'Podés agregar una foto del homenajeado en las puntas sin salir del navegador.'
+        }
+      ]
+    : esMotiv
+    ? [
+        {
+          momento: 'Antes de abrir correos o mensajes a la mañana',
+          cuandoConviene: `Leé ${cortos > 1 ? `una de las ${cortos} reflexiones breves` : cortos === 1 ? 'la reflexión breve disponible' : 'una apertura breve'} en menos de un minuto para elegir una sola prioridad calma.`,
+          toqueExtra: 'Anotá ese micro-paso concreto en tu agenda o recordatorio del día.'
+        },
+        {
+          momento: 'Cuando un amigo o colega necesita aliento real',
+          cuandoConviene: `Las piezas intermedias ${medios > 1 ? `(${medios} opciones)` : medios === 1 ? '(1 opción)' : 'de lectura ágil'} funcionan genial compartidas en Story o chat sin sonar a frase vacía.`,
+          toqueExtra: 'Personalizá arriba su nombre y cerrá preguntándole cómo viene su semana.'
+        },
+        {
+          momento: 'Para hacer balance al cerrar la semana o el ciclo',
+          cuandoConviene: 'Reservá cinco minutos con los textos más extensos para ordenar pendientes y soltar la culpa innecesaria.',
+          toqueExtra: 'Descargá tu tarjeta preferida en tono Oliva o Lavanda para tenerla a mano.'
+        }
+      ]
+    : [
+        {
+          momento: 'Primer saludo por WhatsApp o redes',
+          cuandoConviene: `Elegí ${textoCortosGen} cuando querés destacar temprano sin escribir un testamento en el chat.`,
+          toqueExtra: `Abrila para insertar el nombre de ${dest} y sumá un recuerdo reciente en una línea.`
+        },
+        {
+          momento: 'Junto a un regalo, flores o tarjeta visual',
+          cuandoConviene: `Los textos intermedios ${textoMediosGen} tienen la medida justa para imprimir como postal o compartir en Story.`,
+          toqueExtra: 'Podés sumar una foto desde tu teléfono y elegir la paleta de color que más le guste.'
+        },
+        {
+          momento: 'Para emocionar con lectura tranquila y firma personal',
+          cuandoConviene: `Cuando el vínculo pide más profundidad, ${textoLargosGen} para leer sin mirar el reloj.`,
+          toqueExtra: 'Transcribila a mano en papel o enviala al caer la tarde para que la disfrute con calma.'
+        }
+      ];
+
+  const preguntasAmpliadas: FaqItem[] = esDuelo
+    ? [
+        {
+          pregunta: `¿Todas las opciones de "${nombre}" cuidan el tono frente al duelo?`,
+          respuesta:
+            'Sí. Cada texto de esta colección evita expresiones festivas y prioriza presencia serena, respeto por los tiempos de la familia y recuerdos limpios.'
+        },
+        {
+          pregunta: '¿Cómo puedo recordar esta fecha sensible sin depender solo de la memoria?',
+          respuesta:
+            'Desde nuestras colecciones de acompañamiento podés generar un recordatorio anual discreto en archivo .ics para tu calendario personal sin subir datos a internet.'
+        }
+      ]
+    : esAniv
+    ? [
+        {
+          pregunta: `¿Puedo ajustar los textos de "${nombre}" para cualquier cantidad de meses o años?`,
+          respuesta:
+            'Sí. En cada dedicatoria podés personalizar los nombres, la posdata y tu firma en segundos, y además contamos con colecciones específicas mes a mes y año a año.'
+        },
+        {
+          pregunta: '¿Conviene acompañar el mensaje escrito con algún otro recurso del sitio?',
+          respuesta:
+            'Muchas parejas combinan su dedicatoria con una postal PNG con foto compartida o consultan el calendario de su fecha exacta para sumar un dato histórico o curioso.'
+        }
+      ]
+    : [
+        {
+          pregunta: `¿Cómo evito que mi saludo de "${nombre}" suene igual al de todos los demás?`,
+          respuesta: `Entrá en la dedicatoria elegida, agregá el apodo real de ${dest} y sumá en la posdata una escena cotidiana que solo ustedes compartan.`
+        },
+        {
+          pregunta: '¿Necesito registrarme o instalar algo para personalizar y bajar la tarjeta?',
+          respuesta:
+            'No. Todas las herramientas funcionan directo en tu navegador, gratis y sin registro: copiás el texto adaptado o descargás la tarjeta PNG lista al instante.'
+        }
+      ];
+
+  const temasCorpusConteo = new Map<string, number>();
+  for (const m of mensajes) {
+    const bloque = `${m.titulo || ''} ${m.texto || ''}`;
+    for (const esp of ESPECTRO_HUMANO) {
+      if (esp.regex.test(bloque)) {
+        const nom = esp.id === 'mesa_mate_sobremesa'
+          ? 'sobremesa y momentos en casa'
+          : esp.id === 'camino_logros_trabajo'
+          ? 'proyectos, camino y esfuerzo diario'
+          : esp.id === 'distancia_puente'
+          ? 'cercanía más allá de la distancia'
+          : esp.id === 'memoria_raices'
+          ? 'memoria de infancia y raíces'
+          : esp.id === 'fe_serena_agradecimiento'
+          ? 'gratitud y bendición serena'
+          : esp.id === 'alegria_humor_sano'
+          ? 'humor amable y complicidad'
+          : esp.id === 'legado_ejemplo_familiar'
+          ? 'ejemplo familiar y cariño que sostiene'
+          : esp.id === 'acompanamiento_respetuoso'
+          ? 'compañía tranquila en horas sensibles'
+          : 'afecto cotidiano sin adornos';
+        temasCorpusConteo.set(nom, (temasCorpusConteo.get(nom) || 0) + 1);
+      }
+    }
+  }
+  const topTemasNombres = [...temasCorpusConteo.entries()]
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([nom]) => nom);
+
+  const rutasDestacadas: RutaDestacadaPilar[] = [];
+  const slugsRutasVistos = new Set<string>();
+  const agregarRuta = (idx: number, intencion: string, motivo: string) => {
+    if (idx < 0 || idx >= mensajes.length) return;
+    const item = mensajes[idx];
+    const cl = clasificaciones[idx];
+    if (!item || !item.slug || slugsRutasVistos.has(item.slug)) return;
+    slugsRutasVistos.add(item.slug);
+    rutasDestacadas.push({
+      slug: item.slug,
+      titulo: String(item.titulo || ''),
+      intencion,
+      motivo,
+      palabras: cl.palabras,
+      tiempoLectura: cl.tiempoLectura
+    });
+  };
+
+  const idxCorto = clasificaciones.findIndex((c) => c.palabras <= 65);
+  const idxMedio = clasificaciones.findIndex((c, i) => i >= 12 && c.palabras > 65 && c.palabras < 120);
+  const idxMedioAlt = clasificaciones.findIndex((c) => c.palabras > 65 && c.palabras < 120);
+  const idxLargo = clasificaciones.findIndex((c) => c.palabras >= 120);
+  const idxGratitud = clasificaciones.findIndex((c) => c.segmentos.includes('gratitud') || c.segmentos.includes('fe'));
+  const idxProfundo = mensajes.length > 24 ? Math.floor(mensajes.length * 0.68) : Math.max(0, mensajes.length - 1);
+
+  agregarRuta(
+    idxCorto !== -1 ? idxCorto : 0,
+    esBand ? 'Guía esencial de inicio' : esDuelo ? 'Acompañamiento breve' : 'Saludo ágil para chat',
+    esBand
+      ? 'Resuelve los pasos base de papel y armado en pocos minutos.'
+      : esDuelo
+      ? 'Acompaña con tacto en pocas líneas sin exigir respuesta inmediata.'
+      : 'Ideal para abrir el día temprano por WhatsApp o estado con naturalidad.'
+  );
+  agregarRuta(
+    idxMedio !== -1 ? idxMedio : idxMedioAlt,
+    esBand ? 'Montaje y proporciones' : esDuelo ? 'Extensión serena' : esAniv ? 'Postal para acompañar foto' : 'Medida justa para tarjeta',
+    esBand
+      ? 'Detalla distancias, luz y trucos de colgado prolijo en casa.'
+      : esDuelo
+      ? 'Tono calmo y medido para acercar respeto por escrito o llamada sin apuro.'
+      : esAniv
+      ? 'Equilibra recuerdo real y cariño para dedicar en postal o Story.'
+      : 'Longitud ideal para sumar nombre, firma y entregar impresa o en PNG.'
+  );
+  agregarRuta(
+    idxLargo,
+    esBand ? 'Proyecto completo' : esMotiv ? 'Reflexión de lectura calma' : 'Carta o desarrollo extenso',
+    esBand
+      ? 'Explica combinaciones creativas completas para decorar todo el ambiente.'
+      : 'Pensado para leer despacio, pasar a papel o emocionar en un momento calmo.'
+  );
+  agregarRuta(
+    idxGratitud,
+    esDuelo ? 'Memoria agradecida' : 'Con foco en gratitud',
+    'Rescata el valor de lo compartido y pone en palabras el reconocimiento cotidiano.'
+  );
+  agregarRuta(
+    idxProfundo,
+    esDuelo ? 'Lectura interior del archivo' : 'Joya menos vista de la colección',
+    esDuelo
+      ? 'Opción sobria dentro de las páginas internas, lista para dedicar con tu firma.'
+      : 'Opción destacada de las páginas internas del archivo, lista para editar con tu firma.'
+  );
+  for (let i = 0; i < mensajes.length && rutasDestacadas.length < 4; i++) {
+    agregarRuta(
+      i,
+      esDuelo ? 'Opción serena' : 'Lectura recomendada',
+      'Selección directa de esta categoría lista para personalizar al instante.'
+    );
+  }
+
+  const rutasFinales = rutasDestacadas.slice(0, 4);
+
+  const pilar = construirPilarCategoria({
+    hub,
+    mensajes,
+    perfil,
+    cortos,
+    medios,
+    largos,
+    promedioPalabras: promedioPalabrasHub,
+    topTemasNombres,
+    rutasDestacadas: rutasFinales
+  });
+
+  const faqsFinales: FaqItem[] = [...faqs.slice(0, 1), ...pilar.faqsUnicas.slice(0, 2)];
+  const preguntasAmpliadasFinales: FaqItem[] = [...pilar.faqsUnicas.slice(2, 4)];
+  const clavesFinales: string[] = Array.from(new Set([...pilar.clavesUnicas.slice(0, 2), ...claves])).slice(0, 4);
+
   return {
     perfil,
     tabla,
     subtituloClaves,
-    claves,
-    citaClave,
-    faqs,
-    guia: guiaRelacionadaParaHub(hub)
+    claves: clavesFinales,
+    citaClave: pilar.citaUnica || citaClave,
+    faqs: faqsFinales,
+    guia: guiaRelacionadaParaHub(hub),
+    resumenColeccion,
+    escenariosUso,
+    preguntasAmpliadas: preguntasAmpliadasFinales,
+    pilar
   };
 }
 
@@ -1857,6 +2214,9 @@ export interface ExplicacionCosmicaMensaje {
   parrafos: string[];
   enfoqueLabel: string;
   canalSugerido: string;
+  cuandoUsar: string;
+  detallePersonalizar: string;
+  faqMensaje: FaqItem;
 }
 
 interface EspectroHumano {
@@ -2726,11 +3086,115 @@ export function explicacionCosmicaMensaje(m: any, hub: any): ExplicacionCosmicaM
     ? `Sentido del aniversario · ${nombreHub(hub)}`
     : `Sentido del mensaje · ${clasif.tonoLabel}`;
 
+  const canalTexto = clasif.canalLabel
+    .toLowerCase()
+    .replace(/\bwhatsapp\b/gi, 'WhatsApp')
+    .replace(/\binstagram\b/gi, 'Instagram')
+    .replace(/\bfacebook\b/gi, 'Facebook');
+
+  let cuandoUsar = '';
+  if (esNostalgia) {
+    cuandoUsar =
+      clasif.palabras <= 65
+        ? 'Ideal para enviar cuando aparece una foto o recuerdo espontáneo y querés expresar cariño sin extenderte demasiado.'
+        : 'Funciona muy bien para compartir en un momento calmo del día con alguien con quien guardás historia compartida.';
+  } else if (esDueloEstricto) {
+    cuandoUsar =
+      clasif.palabras <= 65
+        ? 'Apropiado para enviar por mensaje privado cuando querés acompañar con respeto sin exigir conversación ni respuesta inmediata.'
+        : 'Pensado para acercar un abrazo sereno en una fecha sensible o dejar por escrito una memoria afectuosa a la familia.';
+  } else if (esMotiv) {
+    cuandoUsar =
+      clasif.palabras <= 65
+        ? 'Excelente como lectura breve al empezar la mañana o como imagen limpia para compartir con alguien que hoy necesita foco.'
+        : 'Recomendado para leer despacio en una pausa del día y transformar la reflexión en una acción pequeña y posible.';
+  } else if (esBanderin) {
+    cuandoUsar =
+      'Útil antes de elegir papel, diseñar la frase en hojas A4 o definir dónde colgar la guirnalda para que luzca nítida en persona y en fotos.';
+  } else if (esAniv) {
+    cuandoUsar =
+      clasif.palabras <= 65
+        ? `Ideal como primer saludo del día en ${canalTexto} para celebrar su aniversario con naturalidad.`
+        : `Perfecto para acompañar una postal con foto o leer juntos sin apuro al celebrar este aniversario.`;
+  } else if (clasif.palabras <= 65) {
+    cuandoUsar = `Muy práctico para mandar temprano por ${canalTexto} o sumar en una tarjeta chica junto a un obsequio hacia ${dest}.`;
+  } else if (clasif.claseTono === 'carta' || clasif.palabras >= 120) {
+    cuandoUsar = `Pensado para regalar una lectura pausada —al despertar, al cerrar el día o pasado a papel— cuando un saludo rápido queda corto para ${dest}.`;
+  } else {
+    cuandoUsar = `Equilibrio justo entre cercanía y desarrollo para enviar en ${canalTexto} o descargar en postal cuadrada o Story para ${dest}.`;
+  }
+
+  let detallePersonalizar = '';
+  const espId = espectroPrincipal?.id || '';
+  if (esBanderin) {
+    detallePersonalizar =
+      'Combiná estas recomendaciones con nuestro creador online A4 escribiendo el nombre exacto del agasajado y eligiendo papel mate de 180 a 240 gramos.';
+  } else if (esDueloEstricto) {
+    detallePersonalizar = gestoConcreto
+      ? `Al mencionar ${gestoConcreto}, podés agregar abajo el nombre familiar de quien recuerdan para volver todavía más íntimo el acompañamiento.`
+      : 'Sumá arriba cómo llamaban a la persona querida en casa y cerrá con tu firma o el nombre de tu familia.';
+  } else if (espId === 'mesa_mate_sobremesa' || espId === 'memoria_raices') {
+    detallePersonalizar =
+      'Sumá en la posdata el lugar concreto o la comida que comparten siempre (ese café, los mates de la tarde o el último encuentro) para multiplicarlo.';
+  } else if (espId === 'distancia_puente') {
+    detallePersonalizar =
+      'Agregá en una línea el próximo reencuentro o un detalle de la ciudad donde están hoy para acortar enseguida los kilómetros.';
+  } else if (idioma) {
+    detallePersonalizar = `Conservá intacta la línea principal en ${idioma} e incluí el apodo de ${dest} y tu firma antes de copiar o descargar la postal.`;
+  } else if (esAniv) {
+    detallePersonalizar =
+      'Agregá el apodo con el que se llaman en privado y una referencia chiquita de su última salida o plan pendiente para hacerlo único.';
+  } else if (esMotiv) {
+    detallePersonalizar =
+      'Si lo enviás a alguien cercano, sumá su nombre arriba y contale en una línea por qué pensaste en él o ella hoy.';
+  } else {
+    detallePersonalizar = gestoConcreto
+      ? `Sumá el nombre de ${dest} al comienzo y conectá ${gestoConcreto} con un recuerdo puntual de este último año.`
+      : `Agregá el apodo habitual de ${dest}, una posdata de una línea y tu firma para que suene escrita exclusivamente por vos.`;
+  }
+
+  const faqMensaje: FaqItem = esDueloEstricto
+    ? {
+        pregunta: `¿Es adecuado enviar "${tituloLimpio}" en un momento de duelo?`,
+        respuesta:
+          'Sí. Su tono sobrio y respetuoso acompaña sin presionar respuestas ni usar frases hechas, y podés adaptarlo con el nombre de quien recordás y tu firma familiar.'
+      }
+    : esBanderin
+    ? {
+        pregunta: `¿Cómo aplico "${tituloLimpio}" al preparar mis banderines?`,
+        respuesta:
+          'Seguí este criterio antes de imprimir en hojas A4 con el creador gratuito: vas a ahorrar papel, mejorar el contraste y lograr una caída pareja al colgar la guirnalda.'
+      }
+    : esAniv
+    ? {
+        pregunta: `¿Cómo adapto "${tituloLimpio}" para mi pareja antes de enviarlo?`,
+        respuesta:
+          'Completá su apodo, una posdata breve con un recuerdo reciente y tu firma abajo de la explicación: tanto el texto para copiar como la tarjeta visual se actualizan al instante.'
+      }
+    : esMotiv
+    ? {
+        pregunta: '¿Cómo aprovechar mejor esta reflexión en el día a día?',
+        respuesta:
+          'Elegí una sola idea concreta para poner en práctica hoy en 10 minutos, o descargala en formato Story vertical para guardarla como recordatorio visual.'
+      }
+    : {
+        pregunta: `¿Cuándo y cómo conviene enviar esta dedicatoria para ${dest}?`,
+        respuesta: `Funciona excelente en ${canalTexto} durante la mañana tranquila o al cierre del día; podés sumar su nombre, una posdata personal y bajarla gratis en postal PNG.`
+      };
+
+  if (esAniv) {
+    cuandoUsar = cuandoUsar.replace(/cumpleaños/gi, 'aniversario');
+    detallePersonalizar = detallePersonalizar.replace(/cumpleaños/gi, 'aniversario');
+  }
+
   return {
     titulo: h2Titulo,
     parrafos: [p1, p2],
     enfoqueLabel,
-    canalSugerido: clasif.canalLabel
+    canalSugerido: clasif.canalLabel,
+    cuandoUsar,
+    detallePersonalizar,
+    faqMensaje
   };
 }
 
@@ -2739,6 +3203,7 @@ export interface EditorialPaginaHub {
   leadParrafos: string[];
   guiaSubtitulo: string;
   guiaParrafos: string[];
+  criteriosLote: string[];
 }
 
 export function editorialPaginaHub(
@@ -2819,13 +3284,22 @@ export function editorialPaginaHub(
     ? `Esta selección del bloque #${pagina} alterna ${breves} dedicatorias breves ideales para el primer saludo del día y ${lote.length - breves} textos más amplios pensados para celebrar la historia en pareja sin sonar repetitivos.`
     : `Si ya recorriste las primeras opciones de ${nombre.toLowerCase()}, esta página ${pagina} amplía el abanico con ${lote.length} piezas inéditas que oscilan alrededor de las ${promedio} palabras y priorizan matices de ${enfoqueSeg}.`;
 
-  const guiaP2 = `Todas las publicaciones de esta vista enlazan a su página individual con explicación contextual antes de la frase, personalización de nombre y firma en el acto y descarga en formato cuadrado o Story IG.`;
+  const guiaP2 = `Todas las publicaciones de esta vista enlazan a su página individual con explicación contextual antes del texto, personalización de nombre y firma en el acto y descarga en formato cuadrado o Story IG.`;
+
+  const minPal = lote.length ? Math.min(...lote.map((item) => clasificarMensaje(item, hub).palabras)) : 30;
+  const maxPal = lote.length ? Math.max(...lote.map((item) => clasificarMensaje(item, hub).palabras)) : 90;
+  const criteriosLote: string[] = [
+    `Extensión real de este lote (#${pagina} de ${total}): entre ${minPal} y ${maxPal} palabras (promedio ${promedio}).`,
+    `Registros predominantes en estas ${lote.length} tarjetas: ${enfoqueSeg}, con opciones listas como ${muestraTxt}.`,
+    `Podés volver a la página 1 para consultar la tabla comparativa completa y las preguntas frecuentes de ${nombre}.`
+  ];
 
   return {
     metaDescripcion,
     leadParrafos: [lead1, lead2],
     guiaSubtitulo,
-    guiaParrafos: [guiaP1, guiaP2]
+    guiaParrafos: [guiaP1, guiaP2],
+    criteriosLote
   };
 }
 
