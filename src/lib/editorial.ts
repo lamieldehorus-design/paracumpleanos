@@ -45,6 +45,21 @@ export const ETIQUETAS_SEGMENTOS: Record<SegmentoTono, string> = {
   duelo: 'Serenos / Duelo'
 };
 
+const TONO_RESUMEN: Record<SegmentoTono, string> = {
+  corto: 'breves para WhatsApp',
+  emotivo: 'emotivos',
+  recuerdo: 'nostálgicos',
+  gratitud: 'de agradecimiento',
+  reflexivo: 'reflexivos',
+  estado: 'para estados e historias',
+  divertido: 'con humor',
+  fe: 'de fe y buenos deseos',
+  carta: 'de lectura pausada',
+  poema: 'en verso',
+  formal: 'cordiales y formales',
+  duelo: 'serenos'
+};
+
 export const ORDEN_SEGMENTOS: SegmentoTono[] = [
   'corto',
   'emotivo',
@@ -171,6 +186,15 @@ function elegirVariante<T>(lista: T[], semilla: string, salto = 0): T {
   return lista[idx];
 }
 
+interface DestinatarioNatural {
+  frase: string;
+  vocativo: string;
+  esPersona: boolean;
+  esParaMi: boolean;
+  enOcasion: string;
+  paraResumen: string;
+}
+
 const DEST_GENERICOS = new Set([
   'general',
   'corto',
@@ -180,22 +204,199 @@ const DEST_GENERICOS = new Set([
   'facebook',
   'bilingüe',
   'cristianos',
-  'atrasado',
   'felicitaciones',
   'poemas',
   'cartas',
   'en el cielo',
-  'graduación',
-  'invitación',
-  'para mí',
   'gatos',
   'perros',
-  'banderines',
   'italiano',
   'inglés',
   'portugués',
   'francés'
 ]);
+
+const DEST_OCASION_NATURAL: Record<
+  string,
+  { frase: string; enOcasion: string; paraResumen: string; esParaMi?: boolean }
+> = {
+  'año nuevo familiar': {
+    frase: 'toda la familia en Año Nuevo',
+    enOcasion: 'en Año Nuevo',
+    paraResumen: 'compartir en familia este Año Nuevo'
+  },
+  'arbolito de navidad': {
+    frase: 'quienes arman el arbolito de Navidad',
+    enOcasion: 'al armar el arbolito de Navidad',
+    paraResumen: 'acompañar el armado del arbolito el 8 de diciembre'
+  },
+  'atrasado': {
+    frase: 'quien cumplió hace poquito',
+    enOcasion: 'aunque llegues unos días tarde',
+    paraResumen: 'ponerse al día con humor y cariño cuando pasó la fecha'
+  },
+  'banderines': {
+    frase: 'decorar el cumpleaños en casa',
+    enOcasion: 'al preparar los banderines',
+    paraResumen: 'decorar la mesa y las paredes del festejo'
+  },
+  'brindis en fiesta': {
+    frase: 'el momento del brindis',
+    enOcasion: 'en el momento del brindis',
+    paraResumen: 'levantar la copa con palabras breves y reales'
+  },
+  'canciones y mañanitas': {
+    frase: 'quien recibe música y mañanitas en su cumpleaños',
+    enOcasion: 'a la hora de cantar alrededor de la torta',
+    paraResumen: 'cantar en familia antes de cortar la torta'
+  },
+  'comienzo de año nuevo': {
+    frase: 'quien arranca un año nuevo',
+    enOcasion: 'al comenzar el año nuevo',
+    paraResumen: 'estrenar enero con calma y buenos propósitos'
+  },
+  'día de la familia': {
+    frase: 'toda la familia en su día',
+    enOcasion: 'en el Día de la Familia',
+    paraResumen: 'celebrar a los tuyos en el Día de la Familia'
+  },
+  'día de la primavera': {
+    frase: 'recibir la primavera con alegría',
+    enOcasion: 'en el Día de la Primavera',
+    paraResumen: 'dar la bienvenida a la primavera con flores y buenos deseos'
+  },
+  'día de la virgen': {
+    frase: 'celebrar el Día de la Virgen',
+    enOcasion: 'este 8 de diciembre',
+    paraResumen: 'compartir en el Día de la Virgen y la Inmaculada Concepción'
+  },
+  'día de reyes': {
+    frase: 'celebrar el Día de Reyes',
+    enOcasion: 'en la noche y mañana de Reyes',
+    paraResumen: 'dejar junto a los zapatos o enviar el 6 de enero'
+  },
+  'día del trabajador': {
+    frase: 'quienes trabajan todos los días',
+    enOcasion: 'en el Día del Trabajador',
+    paraResumen: 'reconocer el esfuerzo diario cada 1 de mayo'
+  },
+  'discursos para leer': {
+    frase: 'el momento de decir unas palabras',
+    enOcasion: 'al brindar o leer frente a la mesa',
+    paraResumen: 'leer en voz alta sin trabarse ni alargarse'
+  },
+  'estados de whatsapp': {
+    frase: 'quien saludás en estados y redes',
+    enOcasion: 'en estados de WhatsApp',
+    paraResumen: 'publicar rápido en estados de WhatsApp o historias'
+  },
+  'fin de año': {
+    frase: 'despedir el año con tu gente',
+    enOcasion: 'en fin de año',
+    paraResumen: 'despedir el año y compartir un balance honesto'
+  },
+  'graduación': {
+    frase: 'agradecer en tu graduación',
+    enOcasion: 'al celebrar tu graduación',
+    paraResumen: 'agradecer a quienes acompañaron tu carrera o estudio',
+    esParaMi: true
+  },
+  'halloween': {
+    frase: 'compartir en Halloween',
+    enOcasion: 'en la noche de Halloween',
+    paraResumen: 'sumar a invitaciones, dulces o estados de Halloween'
+  },
+  'invitación': {
+    frase: 'invitar a tus seres queridos',
+    enOcasion: 'en tu invitación de cumpleaños',
+    paraResumen: 'invitar al festejo con datos claros y buen tono'
+  },
+  'invitaciones': {
+    frase: 'organizar las invitaciones',
+    enOcasion: 'en las invitaciones de la fiesta',
+    paraResumen: 'preparar tarjetas para editar e imprimir sin apuros'
+  },
+  'memoria luctuosa': {
+    frase: 'honrar la memoria de un ser querido',
+    enOcasion: 'en esta fecha de recuerdo',
+    paraResumen: 'recordar con serenidad a quien ya no está'
+  },
+  'motivaciones': {
+    frase: 'quien busca impulso hoy',
+    enOcasion: 'para arrancar la mañana',
+    paraResumen: 'ordenar prioridades y ganar claridad cotidiana'
+  },
+  'navidad': {
+    frase: 'quienes celebran la Navidad',
+    enOcasion: 'en esta Navidad',
+    paraResumen: 'enviar buenos deseos reales en Navidad'
+  },
+  'navidad familiar': {
+    frase: 'toda la familia en Navidad',
+    enOcasion: 'en la mesa navideña',
+    paraResumen: 'reunir a la familia alrededor de la mesa en Navidad'
+  },
+  'nochebuena': {
+    frase: 'compartir en Nochebuena',
+    enOcasion: 'en esta Nochebuena',
+    paraResumen: 'saludar antes y después de la cena de Nochebuena'
+  },
+  'nostalgia y recuerdos': {
+    frase: 'evocar un recuerdo compartido',
+    enOcasion: 'al repasar recuerdos queridos',
+    paraResumen: 'compartir memorias queridas con gratitud'
+  },
+  'para mí': {
+    frase: 'celebrar tu propio cumpleaños',
+    enOcasion: 'en tu propio cumpleaños',
+    paraResumen: 'agradecer un año más de vida y compartirlo en redes',
+    esParaMi: true
+  },
+  'para mí 18 años': {
+    frase: 'celebrar tus 18 años',
+    enOcasion: 'al cumplir tus 18 años',
+    paraResumen: 'expresar en primera persona lo que significa cumplir 18 años',
+    esParaMi: true
+  },
+  'para mí 20 años': {
+    frase: 'celebrar tus 20 años',
+    enOcasion: 'al cumplir tus 20 años',
+    paraResumen: 'celebrar en primera persona la llegada a los 20 años',
+    esParaMi: true
+  },
+  'para mí 30 años': {
+    frase: 'celebrar tus 30 años',
+    enOcasion: 'al cumplir tus 30 años',
+    paraResumen: 'poner en palabras tu balance al estrenar los 30 años',
+    esParaMi: true
+  },
+  'pascuas': {
+    frase: 'compartir en Pascuas',
+    enOcasion: 'en estas Pascuas',
+    paraResumen: 'desear paz y encuentro familiar en Pascuas'
+  },
+  'recuerdos tristes': {
+    frase: 'acompañar un recuerdo sensible',
+    enOcasion: 'en un momento de nostalgia',
+    paraResumen: 'expresar nostalgia o tristeza sin exagerar'
+  },
+  'regalos': {
+    frase: 'acompañar un regalo',
+    enOcasion: 'junto a un regalo especial',
+    paraResumen: 'escribir en la tarjeta que acompaña un regalo'
+  },
+  'regalos y decoración': {
+    frase: 'acompañar un regalo o tarjeta de mesa',
+    enOcasion: 'junto a un obsequio o mesa dulce',
+    paraResumen: 'acompañar un regalo y cuidar los detalles de mesa'
+  },
+  'respuesta a saludos': {
+    frase: 'agradecer a quienes te saludaron',
+    enOcasion: 'al responder saludos de cumpleaños',
+    paraResumen: 'dar las gracias con calidez a quienes te escribieron',
+    esParaMi: true
+  }
+};
 
 const DEST_FRASES_NATURALES: Record<string, { frase: string; vocativo: string }> = {
   'mamá': { frase: 'mamá', vocativo: 'mamá' },
@@ -205,14 +406,20 @@ const DEST_FRASES_NATURALES: Record<string, { frase: string; vocativo: string }>
   'hermana en el cielo': { frase: 'tu hermana', vocativo: 'hermana' },
   'quinceañera': { frase: 'la quinceañera', vocativo: 'quinceañera' },
   'bebé': { frase: 'el bebé', vocativo: '' },
+  'bebé en su cumplemes': { frase: 'el bebé en su cumplemes', vocativo: '' },
+  'recién nacido': { frase: 'el bebé recién nacido', vocativo: '' },
   'niña': { frase: 'la niña', vocativo: '' },
   'niño': { frase: 'el niño', vocativo: '' },
+  'niños superhéroes': { frase: 'ese chico fan de los superhéroes', vocativo: '' },
+  'princesas y hadas': { frase: 'la nena que ama los cuentos', vocativo: '' },
   'adolescente': { frase: 'ese adolescente', vocativo: '' },
   'joven': { frase: 'esa persona joven', vocativo: '' },
   'mujer': { frase: 'esa mujer especial', vocativo: '' },
   'hombre': { frase: 'ese hombre especial', vocativo: '' },
   'novios': { frase: 'los novios', vocativo: '' },
   'pareja': { frase: 'tu pareja', vocativo: 'mi amor' },
+  'pareja 25 años': { frase: 'la pareja en sus 25 años', vocativo: '' },
+  'pareja larga': { frase: 'una pareja con muchos años juntos', vocativo: '' },
   'amor': { frase: 'tu pareja', vocativo: 'mi amor' },
   'crush': { frase: 'esa persona que te gusta', vocativo: '' },
   'alguien especial': { frase: 'esa persona especial', vocativo: '' },
@@ -224,43 +431,138 @@ const DEST_FRASES_NATURALES: Record<string, { frase: string; vocativo: string }>
   'profesor': { frase: 'tu profesor', vocativo: 'profesor' },
   'profesora': { frase: 'tu profesora', vocativo: 'profesora' },
   'maestra': { frase: 'la maestra', vocativo: 'seño' },
+  'maestro en su día': { frase: 'tu maestro en su día', vocativo: 'profe' },
   'pastor': { frase: 'tu pastor', vocativo: 'pastor' },
   'sacerdote': { frase: 'el sacerdote', vocativo: 'padre' },
   'compañero de trabajo': { frase: 'tu compañero de trabajo', vocativo: '' },
+  'oficina y equipo': { frase: 'tu equipo de trabajo', vocativo: '' },
   'alumno': { frase: 'tu alumno', vocativo: '' },
   'embarazada': { frase: 'la futura mamá', vocativo: '' },
   'gemelas': { frase: 'las gemelas', vocativo: '' },
   'gemelos': { frase: 'los gemelos', vocativo: '' },
   'sobrinas gemelas': { frase: 'tus sobrinas gemelas', vocativo: '' },
+  'abuelos en su día': { frase: 'tus abuelos en su día', vocativo: 'abuelos' },
+  'madre en su día': { frase: 'mamá en su día', vocativo: 'mamá' },
+  'padre en su día': { frase: 'papá en su día', vocativo: 'papá' },
+  'amigo en su día': { frase: 'tu amigo en su día', vocativo: 'amigo' },
+  'amigo en duelo': { frase: 'un amigo en duelo', vocativo: '' },
+  'compañero en duelo': { frase: 'un compañero en duelo', vocativo: '' },
+  'familia en duelo': { frase: 'esa familia en duelo', vocativo: '' },
+  'condolencias y duelo': { frase: 'quien atraviesa un duelo', vocativo: '' },
+  'fe en duelo': { frase: 'quien busca consuelo en la fe', vocativo: '' },
+  'pésame breve': { frase: 'quien atraviesa una pérdida', vocativo: '' },
+  'hijos por mamá': { frase: 'quien recuerda con amor a su mamá', vocativo: '' },
+  'hijos por papá': { frase: 'quien recuerda con amor a su papá', vocativo: '' },
+  'cuando extrañas a alguien': { frase: 'esa persona que extrañás', vocativo: '' },
+  'día de la mujer': { frase: 'esa mujer valiosa en su día', vocativo: '' },
+  'día del niño': { frase: 'los más chicos en su día', vocativo: '' },
+  'ex-suegra': { frase: 'una ex-suegra', vocativo: '' },
+  'fanáticos del fútbol y deporte': { frase: 'quien ama el fútbol y el deporte', vocativo: '' },
+  'oración cristiana': { frase: 'la persona por quien orás', vocativo: '' },
+  'persona que se jubila': { frase: 'quien comienza su jubilación', vocativo: '' },
+  'san valentín': { frase: 'tu pareja o persona amada', vocativo: 'mi amor' },
+  'cumpleaños retro y elegante': { frase: 'quien disfruta un estilo clásico y elegante', vocativo: '' },
   'cumpleaños a solas': { frase: 'quien celebra su día a solas o lejos', vocativo: '' },
-  'regalos y decoración': { frase: 'acompañar un regalo o tarjeta de mesa', vocativo: '' },
-  'regalos': { frase: 'quien abre este regalo', vocativo: '' },
-  'redes sociales': { frase: 'quien saludás en redes o estados', vocativo: '' },
-  'canciones y mañanitas': { frase: 'quien recibe música y mañanitas en su cumpleaños', vocativo: '' }
+  'redes sociales': { frase: 'quien saludás en redes o estados', vocativo: '' }
 };
 
-function destNatural(hub?: any, msg?: any): { frase: string; vocativo: string } {
+function destNatural(hub?: any, msg?: any): DestinatarioNatural {
   const raw = String((hub && hub.destinatario) || (msg && msg.destinatario) || '').trim();
   const lower = raw.toLowerCase();
   if (!raw || DEST_GENERICOS.has(lower)) {
-    return { frase: 'la persona que cumple', vocativo: '' };
+    return {
+      frase: 'la persona que cumple',
+      vocativo: '',
+      esPersona: true,
+      esParaMi: false,
+      enOcasion: 'en su cumpleaños',
+      paraResumen: 'saludar con cariño a la persona que cumple'
+    };
+  }
+  if (DEST_OCASION_NATURAL[lower]) {
+    const o = DEST_OCASION_NATURAL[lower];
+    return {
+      frase: o.frase,
+      vocativo: '',
+      esPersona: false,
+      esParaMi: Boolean(o.esParaMi),
+      enOcasion: o.enOcasion,
+      paraResumen: o.paraResumen
+    };
   }
   if (DEST_FRASES_NATURALES[lower]) {
-    return DEST_FRASES_NATURALES[lower];
+    const p = DEST_FRASES_NATURALES[lower];
+    return {
+      frase: p.frase,
+      vocativo: p.vocativo,
+      esPersona: true,
+      esParaMi: false,
+      enOcasion: `al saludar a ${p.frase}`,
+      paraResumen: `dedicar a ${p.frase}`
+    };
+  }
+  if (/^cumpleaños de (enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)$/i.test(lower)) {
+    const mes = lower.replace(/^cumpleaños de /, '');
+    const frase = `quien cumple años en ${mes}`;
+    return {
+      frase,
+      vocativo: '',
+      esPersona: true,
+      esParaMi: false,
+      enOcasion: `para quienes cumplen en ${mes}`,
+      paraResumen: `saludar a ${frase}`
+    };
   }
   if (/^\d+\s*(años|año|meses|mes)\b/.test(lower) || /\b(años|meses|aniversario|bodas|cumplemes)\b/.test(lower)) {
-    return { frase: `quien celebra ${lower}`, vocativo: '' };
+    const frase = `quien celebra ${lower}`;
+    return {
+      frase,
+      vocativo: '',
+      esPersona: true,
+      esParaMi: false,
+      enOcasion: `al celebrar ${lower}`,
+      paraResumen: `dedicar a ${frase}`
+    };
   }
   if (/^cumpleaños\b/.test(lower)) {
-    return { frase: `quien celebra su ${lower}`, vocativo: '' };
+    const frase = `quien celebra su ${lower}`;
+    return {
+      frase,
+      vocativo: '',
+      esPersona: true,
+      esParaMi: false,
+      enOcasion: 'en esta fecha especial',
+      paraResumen: `dedicar a ${frase}`
+    };
   }
-  if (/^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|san valentín|navidad|nochebuena|año nuevo|pascuas|halloween|primavera|día del|jubilación|nacimiento)/.test(lower)) {
-    return { frase: `esta ocasión especial (${raw})`, vocativo: '' };
+  if (/^(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre|san valentín|navidad|nochebuena|año nuevo|pascuas|halloween|primavera|día de|día del|fin de año|comienzo de año|arbolito|jubilación|nacimiento)/.test(lower)) {
+    return {
+      frase: `celebrar ${lower}`,
+      vocativo: '',
+      esPersona: false,
+      esParaMi: false,
+      enOcasion: `en ${raw}`,
+      paraResumen: `compartir en ${raw}`
+    };
   }
   if (/^(reflexiones|motivaciones|condolencias|nostalgia|recuerdos|discursos|tarjetas|dedicatorias|mensajes|frases)/.test(lower)) {
-    return { frase: 'quien recibe estas palabras', vocativo: '' };
+    return {
+      frase: 'quien recibe estas palabras',
+      vocativo: '',
+      esPersona: false,
+      esParaMi: false,
+      enOcasion: 'en esta ocasión',
+      paraResumen: 'compartir con palabras pensadas'
+    };
   }
-  return { frase: `tu ${lower}`, vocativo: raw };
+  return {
+    frase: `tu ${lower}`,
+    vocativo: raw,
+    esPersona: true,
+    esParaMi: false,
+    enOcasion: `al saludar a tu ${lower}`,
+    paraResumen: `dedicar a tu ${lower}`
+  };
 }
 
 export function detectarPerfilEditorial(hub?: any, msg?: any): PerfilEditorial {
@@ -275,7 +577,7 @@ export function detectarPerfilEditorial(hub?: any, msg?: any): PerfilEditorial {
   if (/nacimiento|cumplemes/.test(slug)) return 'nacimiento';
   if (
     grupo === 'fechas_especiales' ||
-    /^feliz-dia-|^feliz-navidad|^feliz-ano-nuevo|^feliz-nochebuena|^feliz-san-valentin|^feliz-halloween|^feliz-primavera|^felices-pascuas/.test(slug)
+    /^feliz-dia-|^feliz-navidad|^mensajes-de-feliz-navidad|^feliz-ano-nuevo|^feliz-nochebuena|^frases-para-el-arbolito|^frases-de-fin-de-ano|^frases-comienzo-de-ano-nuevo|^feliz-san-valentin|^feliz-halloween|^feliz-primavera|^felices-pascuas/.test(slug)
   ) {
     return 'fecha_especial';
   }
@@ -563,10 +865,18 @@ export function guiaRelacionadaParaHub(hub: any): GuiaEditorial {
     target = 'que-regalar-a-papa-que-dice-que-no-quiere-nada-ideas-con-dedicatoria';
   } else if (/30-anos-para-mi|bodas-de-plata/.test(slug)) {
     target = 'frasco-de-los-30-motivos-como-armarlo-paso-a-paso-con-frases';
+  } else if (slug === 'feliz-dia-de-la-virgen' || slug === 'frases-para-el-arbolito-de-navidad') {
+    target = 'dia-de-la-virgen-y-arbolito-de-navidad-8-de-diciembre-mensajes-y-significado';
+  } else if (slug === 'feliz-nochebuena' || slug === 'feliz-navidad-en-familia' || slug === 'mensajes-de-feliz-navidad') {
+    target = 'navidad-y-nochebuena-frases-mensajes-y-como-felicitar-sin-cadenas';
+  } else if (slug === 'frases-de-fin-de-ano' || slug === 'frases-comienzo-de-ano-nuevo' || slug === 'feliz-ano-nuevo-familia') {
+    target = 'fin-de-ano-y-comienzo-de-ano-nuevo-frases-balance-y-brindis-reales';
+  } else if (slug === 'feliz-dia-de-reyes') {
+    target = 'dia-de-reyes-6-de-enero-mensajes-notitas-para-chicos-y-tradiciones';
   } else if (
     hub && (
       hub.grupo === 'fechas_especiales' ||
-      /feliz-dia-|jubilacion|cumplemes|nacimiento|navidad|nochebuena|ano-nuevo|san-valentin|pascuas|halloween|primavera/.test(slug)
+      /feliz-dia-|jubilacion|cumplemes|nacimiento|navidad|nochebuena|arbolito|virgen|fin-de-ano|ano-nuevo|reyes|san-valentin|pascuas|halloween|primavera/.test(slug)
     )
   ) {
     target = 'regalos-economicos-con-valor-emocional-y-tarjeta-personalizada';
@@ -646,7 +956,8 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
   const cortos = clasificaciones.filter((c) => c.palabras <= 65).length;
   const medios = clasificaciones.filter((c) => c.palabras > 65 && c.palabras < 120).length;
   const largos = clasificaciones.filter((c) => c.palabras >= 120).length;
-  const { frase: dest } = destNatural(hub);
+  const destInfo = destNatural(hub);
+  const { frase: dest } = destInfo;
   const slug = String(hub.slug || '');
   const nombre = nombreHub(hub);
   const perfil = detectarPerfilEditorial(hub);
@@ -693,6 +1004,10 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
         ? 'Abrí con el nombre de la persona o el vínculo real antes de copiar el mensaje.'
         : perfil === 'bilingue'
         ? 'Conservá la frase breve en inglés arriba y sumá el nombre abajo.'
+        : !destInfo.esPersona
+        ? destInfo.esParaMi
+          ? 'Contá en primera persona lo que agradecés o celebrás hoy antes de compartirlo.'
+          : 'Nombrá arriba a quien recibe el saludo o a toda la familia para que no parezca una cadena.'
         : `Abrí con el trato real que usás con ${dest} antes de pegar el texto.`
     },
     {
@@ -1417,7 +1732,11 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
 
     default:
       claves = [
-        `Arrancá con el apodo real de ${dest} en lugar de un saludo genérico: cambia al instante cómo se lee la primera línea.`,
+        !destInfo.esPersona
+          ? destInfo.esParaMi
+            ? 'Escribí en primera persona un agradecimiento o deseo concreto por esta etapa antes de copiar.'
+            : 'Nombrá a la persona o a la familia al comienzo del mensaje: ese detalle evita que suene a cadena repetida.'
+          : `Arrancá con el apodo real de ${dest} en lugar de un saludo genérico: cambia al instante cómo se lee la primera línea.`,
         'Sumá una escena concreta compartida este año (una sobremesa, una risa, una charla en auto) para multiplicar el impacto emocional.',
         'Elegí la extensión según el canal: menos de 65 palabras para WhatsApp rápido; formato carta o tarjeta PNG para acompañar un regalo.'
       ];
@@ -1455,7 +1774,7 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
   const topRegsHub = Object.entries(segCountsHub)
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)
-    .map(([k]) => ETIQUETAS_SEGMENTOS[k as SegmentoTono]?.toLowerCase() || k);
+    .map(([k]) => TONO_RESUMEN[k as SegmentoTono] || ETIQUETAS_SEGMENTOS[k as SegmentoTono]?.toLowerCase() || k);
   const regsTextoHub = topRegsHub.length ? topRegsHub.join(' y ') : 'registros variados y cercanos';
   const tit0Hub = mensajes[0]?.titulo ? `«${String(mensajes[0].titulo).trim()}»` : nombre;
   const titUltHub =
@@ -1463,15 +1782,28 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
       ? `«${String(mensajes[mensajes.length - 1].titulo).trim()}»`
       : '';
 
+  const partesExtHub: string[] = [];
+  if (cortos > 0) partesExtHub.push(`${cortos} breves para chat`);
+  if (medios > 0) partesExtHub.push(`${medios} de extensión media para postal`);
+  if (largos > 0) partesExtHub.push(`${largos} extensos para carta o lectura pausada`);
+  const detalleExtHub =
+    partesExtHub.length > 1
+      ? ` (${partesExtHub.slice(0, -1).join(', ')} y ${partesExtHub[partesExtHub.length - 1]})`
+      : partesExtHub.length === 1
+      ? ` (${partesExtHub[0]})`
+      : '';
+
   const resumenColeccion = esBand
-    ? `Esta selección de ${nombre.toLowerCase()} reúne ${mensajes.length} guías prácticas e ideas paso a paso (con promedio de ${promedioPalabrasHub} palabras por artículo) pensadas aparte de la herramienta A4 para que el armado, el papel y los colores salgan prolijos al primer intento.`
+    ? `Esta selección de ${nombre.toLowerCase()} reúne ${mensajes.length} guías prácticas e ideas paso a paso pensadas aparte del estudio A4 para que el armado, el papel y los colores salgan prolijos al primer intento.`
     : esDuelo
-    ? `${nombre} reúne ${mensajes.length} dedicatorias serenas (${cortos} breves, ${medios} intermedias y ${largos} extensas; promedio de ${promedioPalabrasHub} palabras), con énfasis en ${regsTextoHub}, desde ${tit0Hub}${titUltHub ? ` hasta ${titUltHub}` : ''}.`
+    ? `${nombre} reúne ${mensajes.length} dedicatorias serenas${detalleExtHub}, con énfasis en tonos ${regsTextoHub}, desde ${tit0Hub}${titUltHub ? ` hasta ${titUltHub}` : ''}.`
     : esAniv
-    ? `Dentro de ${nombre.toLowerCase()} encontrás ${mensajes.length} textos propios de aniversario (${cortos} breves, ${medios} intermedios y ${largos} extensos; promedio de ${promedioPalabrasHub} palabras), priorizando matices de ${regsTextoHub} para celebrar su historia juntos.`
+    ? `Dentro de ${nombre.toLowerCase()} encontrás ${mensajes.length} textos propios de aniversario${detalleExtHub}, priorizando matices ${regsTextoHub} para celebrar su historia juntos.`
     : esMotiv
-    ? `${nombre} agrupa ${mensajes.length} reflexiones cotidianas (promedio de ${promedioPalabrasHub} palabras) enfocadas en ${regsTextoHub}, organizadas por lectura rápida de mañana, pausas de mitad de jornada y textos de cierre tranquilo.`
-    : `${nombre} incluye ${mensajes.length} textos originales (${cortos} breves para chat, ${medios} intermedios para postal y ${largos} cartas o poemas extensos; promedio de ${promedioPalabrasHub} palabras) orientados a ${dest}, con protagonismo de tonos ${regsTextoHub}.`;
+    ? `${nombre} agrupa ${mensajes.length} reflexiones cotidianas enfocadas en tonos ${regsTextoHub}, organizadas por lectura rápida de mañana, pausas de mitad de jornada y cierres tranquilos.`
+    : !destInfo.esPersona
+    ? `${nombre} reúne ${mensajes.length} mensajes originales${detalleExtHub} pensados para ${destInfo.paraResumen}, con predominio de estilos ${regsTextoHub}.`
+    : `${nombre} incluye ${mensajes.length} textos originales${detalleExtHub} pensados para ${dest}, con predominio de tonos ${regsTextoHub}.`;
 
   const textoCortosDuelo =
     cortos > 1
@@ -1588,7 +1920,9 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
         {
           momento: 'Primer saludo por WhatsApp o redes',
           cuandoConviene: `Elegí ${textoCortosGen} cuando querés destacar temprano sin escribir un testamento en el chat.`,
-          toqueExtra: `Abrila para insertar el nombre de ${dest} y sumá un recuerdo reciente en una línea.`
+          toqueExtra: !destInfo.esPersona
+            ? 'Personalizá arriba el nombre de quien lo recibe y sumá una línea con algo vivido este año.'
+            : `Abrila para insertar el nombre de ${dest} y sumá un recuerdo reciente en una línea.`
         },
         {
           momento: 'Junto a un regalo, flores o tarjeta visual',
@@ -1631,7 +1965,9 @@ export function editorialHubCompleto(hub: any, mensajes: any[]): EditorialHub {
     : [
         {
           pregunta: `¿Cómo evito que mi saludo de "${nombre}" suene igual al de todos los demás?`,
-          respuesta: `Entrá en la dedicatoria elegida, agregá el apodo real de ${dest} y sumá en la posdata una escena cotidiana que solo ustedes compartan.`
+          respuesta: !destInfo.esPersona
+            ? 'Entrá en el texto que elegiste, sumá el nombre de quien lo recibe o de tu familia y agregá una posdata breve con un detalle real.'
+            : `Entrá en la dedicatoria elegida, agregá el apodo real de ${dest} y sumá en la posdata una escena cotidiana que solo ustedes compartan.`
         },
         {
           pregunta: '¿Necesito registrarme o instalar algo para personalizar y bajar la tarjeta?',
@@ -1787,7 +2123,8 @@ export function guiaAdaptacionMensaje(m: any, hub: any): GuiaAdaptacionMensaje {
   const guia = guiaRelacionadaParaHub(hub);
   const slugMsg = String(m.slug || '');
   const perfil = detectarPerfilEditorial(hub, m);
-  const { frase: dest, vocativo } = destNatural(hub, m);
+  const destInfo = destNatural(hub, m);
+  const { frase: dest, vocativo } = destInfo;
   const vocComma = vocativo ? `, ${vocativo}` : '';
   const esDuelo = perfil === 'duelo';
 
@@ -2179,7 +2516,9 @@ export function guiaAdaptacionMensaje(m: any, hub: any): GuiaAdaptacionMensaje {
         ]
       : esDuelo
       ? [
-          `Escribí arriba cómo llamaban a ${dest} en casa y tu firma familiar.`,
+          !destInfo.esPersona
+            ? 'Escribí arriba el nombre de la persona querida y tu firma familiar.'
+            : `Escribí arriba cómo llamaban a ${dest} en casa y tu firma familiar.`,
           'Agregá si querés un recuerdo breve y concreto compartido en familia.',
           'Copiá el texto o descargá la tarjeta sobria en estilo Marfil o Celeste.'
         ]
@@ -2190,7 +2529,11 @@ export function guiaAdaptacionMensaje(m: any, hub: any): GuiaAdaptacionMensaje {
           'Copiá para enviar por mail/chat laboral o descargá la tarjeta sobria en Marfil.'
         ]
       : [
-          `Completá arriba el apodo de ${dest}, una posdata y cómo firmás habitualmente.`,
+          destInfo.esParaMi
+            ? 'Completá arriba cómo querés encabezar tu propio saludo y una posdata personal.'
+            : !destInfo.esPersona
+            ? 'Completá arriba el nombre de quien recibe el mensaje, una posdata breve y tu firma.'
+            : `Completá arriba el apodo de ${dest}, una posdata y cómo firmás habitualmente.`,
           'Elegí paleta, tipografía y proporción cuadrada o Story IG 1080×1920.',
           'Mandalo por WhatsApp, compartilo en Instagram o bajalo como tarjeta PNG completa.'
         ];
@@ -2229,6 +2572,54 @@ interface EspectroHumano {
 }
 
 const ESPECTRO_HUMANO: EspectroHumano[] = [
+  {
+    id: 'fe_mariana_8_diciembre',
+    regex: /\b(inmaculada|manto\s+de\s+mar[ií]a|d[ií]a\s+de\s+la\s+virgen|8\s+de\s+diciembre|ermita|estampa\s+mariana)\b/i,
+    lecturaNormal: [
+      'une la devoción sencilla del 8 de diciembre con gestos cotidianos de cuidado familiar, flores blancas y gratitud limpia',
+      'pone el foco en la paz doméstica y el amparo sereno que sostienen a madres, abuelas y familias creyentes'
+    ],
+    impactoNormal: [
+      'A quienes cuidan estas tradiciones durante todo el año les emociona recibir un saludo que reconoce su fe diaria sin solemnidad artificial.',
+      'Ofrece abrigo espiritual tranquilo justo al comenzar diciembre junto a los afectos cercanos.'
+    ]
+  },
+  {
+    id: 'ritual_arbolito_hogar',
+    regex: /\b(arbolito|guirnalda|pesebre|adornos?\s+heredad|estrella\s+en\s+la\s+punta|esfera\s+blanca|pino\s+iluminado)\b/i,
+    lecturaNormal: [
+      'convierte el armado del árbol navideño en símbolo vivo de memoria compartida, luces cálidas y encuentro entre generaciones',
+      'rescata la belleza simple de sacar adornos guardados y encender un rincón acogedor sin apuros comerciales'
+    ],
+    impactoNormal: [
+      'Recordar el sentido detrás de cada adorno y luz transforma una tarea doméstica en un abrazo colectivo para toda la casa.',
+      'Funciona genial para acompañar fotos del 8 de diciembre o colgar tarjetitas escritas entre las ramas.'
+    ]
+  },
+  {
+    id: 'cierre_fin_ano_honesto',
+    regex: /\b(31\s+de\s+diciembre|bajar\s+el\s+tel[oó]n|balance\s+final|soltar\s+culpas|último\s+brindis|ciclo\s+tan\s+intenso|enero\s+sin\s+apuro|p[aá]gina\s+en\s+blanco|arranque\s+de\s+enero|comienzo\s+de\s+ciclo)\b/i,
+    lecturaNormal: [
+      'invita a mirar los meses transcurridos con gratitud realista, reconociendo esfuerzos silenciosos antes de abrir un nuevo ciclo',
+      'equilibra el alivio de cerrar etapas pesadas con deseos concretos de salud, equilibrio y descanso en el calendario que empieza'
+    ],
+    impactoNormal: [
+      'Quien lee palabras honestas de cierre y comienzo agradece muchísimo que no se minimicen los desafíos reales del año vivido.',
+      'Aporta claridad serena tanto para leer en el brindis nocturno como para saludar sin moldes durante enero.'
+    ]
+  },
+  {
+    id: 'ilusion_reyes_enero',
+    regex: /\b(melchor|gaspar|baltasar|zapatitos|camellos|pastito|rosca\s+de\s+reyes|6\s+de\s+enero)\b/i,
+    lecturaNormal: [
+      'recupera la ternura del 6 de enero uniendo la fantasía cuidadosa de los chicos con el cariño generoso de padrinos y abuelos',
+      'celebra los pequeños rituales de hospitalidad en la puerta y la mesa dulce compartida al cerrar las fiestas'
+    ],
+    impactoNormal: [
+      'Para chicos y grandes, encontrar una dedicatoria pensada para los Reyes Magos renueva la alegría simple de arrancar enero juntos.',
+      'Sirve tanto como notita impresa junto a los zapatitos como para saludar a sobrinos y ahijados.'
+    ]
+  },
   {
     id: 'duelo_alivio_respuesta',
     regex: /\b(no\s+hace\s+falta\s+(?:que\s+)?respond|sin\s+compromiso|sin\s+prisa|no\s+respondas|ni\s+que\s+expliques|descans[aá]\s+tranquil|exigir\s+conversaci[oó]n)\b/i,
@@ -2729,7 +3120,7 @@ function extraerGestoConcreto(cuerpo: string, esDuelo: boolean): string | null {
   return null;
 }
 
-const PROPIOS_INICIO = /^(Dios|Señor|Cristo|Navidad|Nochebuena|Pascuas|Reyes|San\s+Valent[ií]n|Halloween|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b/;
+const PROPIOS_INICIO = /^(Dios|Señor|Cristo|María|Virgen|Inmaculada|Navidad|Nochebuena|Arbolito|Fin de Año|Año Nuevo|Pascuas|Reyes|Melchor|Gaspar|Baltasar|San\s+Valent[ií]n|Halloween|Enero|Febrero|Marzo|Abril|Mayo|Junio|Julio|Agosto|Septiembre|Octubre|Noviembre|Diciembre)\b/;
 
 function bajarInicialTitulo(titulo: string): string {
   const limpio = String(titulo || '').replace(/\s+/g, ' ').replace(/[“”"«»]+/g, '').replace(/[.!]+$/, '').trim();
@@ -2746,12 +3137,13 @@ function esTituloExtranjero(titulo: string): boolean {
 
 function integrarNucleoTitulo(
   titulo: string,
-  dest: string,
+  destInfo: DestinatarioNatural,
   perfil: PerfilEditorial,
   idioma: string | undefined,
   semilla: string,
   esNostalgia = false
 ): string {
+  const { frase: dest, esPersona, esParaMi, enOcasion } = destInfo;
   const esDuelo = perfil === 'duelo' && !esNostalgia;
   const esMotiv = perfil === 'motivaciones';
   const esAniv = perfil === 'aniv_meses' || perfil === 'aniv_anos';
@@ -2829,8 +3221,8 @@ function integrarNucleoTitulo(
     return elegirVariante(
       [
         `Estas palabras nacen de un gesto sereno y respetuoso: ${lower}`,
-        `El sentido más hondo de este acompañamiento se resume en una intención limpia: ${lower}`,
-        `Quien envía este mensaje busca sostener desde la calma: ${lower}`
+        `Este acompañamiento busca abrazar desde un gesto simple y honesto: ${lower}`,
+        `Quien envía este mensaje busca acompañar desde la calma: ${lower}`
       ],
       semilla,
       1
@@ -2849,12 +3241,25 @@ function integrarNucleoTitulo(
     );
   }
 
+  if (!esPersona) {
+    const comp = esParaMi ? 'en primera persona' : enOcasion;
+    return elegirVariante(
+      [
+        `Este mensaje va directo al grano ${comp}: ${lower}`,
+        `La dedicatoria resume un sentimiento fácil de reconocer ${comp}: ${lower}`,
+        `Estas palabras dicen algo cercano y real ${comp}: ${lower}`
+      ],
+      semilla,
+      1
+    );
+  }
+
   if (/^(que|ojal[aá])\b/i.test(limpio)) {
     return elegirVariante(
       [
-        `Esta frase nace de un deseo directo hacia ${dest}: ${lower}`,
-        `El núcleo emocional del saludo está en anhelar algo concreto y bueno: ${lower}`,
-        `Lo que busca transmitir este mensaje de corazón es sencillo y sincero: ${lower}`
+        `Este mensaje va directo al grano para ${dest}: ${lower}`,
+        `La frase apuesta por un deseo concreto y cercano: ${lower}`,
+        `Lo que busca transmitir este saludo es sencillo y sincero: ${lower}`
       ],
       semilla,
       1
@@ -2865,7 +3270,7 @@ function integrarNucleoTitulo(
     return elegirVariante(
       [
         `La dedicatoria parte de un agradecimiento honesto y sin rodeos: ${lower}`,
-        `Todo el mensaje gira alrededor de reconocer con gratitud lo compartido: ${lower}`
+        `Todo el mensaje gira alrededor de agradecer con claridad lo compartido: ${lower}`
       ],
       semilla,
       1
@@ -2876,7 +3281,7 @@ function integrarNucleoTitulo(
     return elegirVariante(
       [
         `Pone en primer plano una manera real de querer y estar cerca de ${dest}: ${lower}`,
-        `Resume en una imagen concreta el valor de este vínculo: ${lower}`,
+        `Habla sin vueltas de lo que vale este vínculo: ${lower}`,
         `Invita a mirar la fecha desde algo tangible y cercano: ${lower}`
       ],
       semilla,
@@ -2886,9 +3291,9 @@ function integrarNucleoTitulo(
 
   return elegirVariante(
     [
-      `El sentido de esta frase hacia ${dest} se condensa en una idea cercana: ${lower}`,
-      `Esta dedicatoria pone en palabras un sentimiento muy reconocible: ${lower}`,
-      `La intención detrás del mensaje busca expresar algo verdadero sin exagerar: ${lower}`,
+      `Estas palabras para ${dest} se resumen en una idea simple: ${lower}`,
+      `Esta dedicatoria pone en palabras un sentimiento fácil de reconocer: ${lower}`,
+      `El mensaje dice algo verdadero y cercano sin exagerar: ${lower}`,
       `Transmite un gesto afectuoso claro y humano hacia ${dest}: ${lower}`
     ],
     semilla,
@@ -2944,7 +3349,8 @@ export function explicacionCosmicaMensaje(m: any, hub: any): ExplicacionCosmicaM
   const tituloOrig = String(m.titulo || '');
   const perfil = detectarPerfilEditorial(hub, m);
   const clasif = clasificarMensaje(m, hub);
-  const { frase: dest } = destNatural(hub, m);
+  const destInfo = destNatural(hub, m);
+  const { frase: dest } = destInfo;
   const esNostalgia = /nostalgia|tristes|extranas/.test(catSlug);
   const esDuelo = perfil === 'duelo';
   const esDueloEstricto = esDuelo && !esNostalgia;
@@ -3002,6 +3408,13 @@ export function explicacionCosmicaMensaje(m: any, hub: any): ExplicacionCosmicaM
         'El criterio clave detrás de este consejo',
         'Por qué funciona este detalle de armado'
       ]
+    : !destInfo.esPersona
+    ? [
+        `Qué expresa este mensaje ${destInfo.enOcasion}`,
+        'El sentido humano de estas palabras',
+        'Qué busca transmitir con honestidad esta dedicatoria',
+        `Por qué toca una fibra real ${destInfo.enOcasion}`
+      ]
     : [
         `Qué expresa esta dedicatoria para ${dest}`,
         'El sentido humano de este saludo',
@@ -3010,7 +3423,7 @@ export function explicacionCosmicaMensaje(m: any, hub: any): ExplicacionCosmicaM
       ];
 
   const h2Titulo = elegirVariante(h2Opciones, slug, 0);
-  const aperturaSentido = integrarNucleoTitulo(tituloLimpio, dest, perfil, idioma, slug, esNostalgia);
+  const aperturaSentido = integrarNucleoTitulo(tituloLimpio, destInfo, perfil, idioma, slug, esNostalgia);
 
   const fallback = esNostalgia
     ? {
@@ -3046,8 +3459,8 @@ export function explicacionCosmicaMensaje(m: any, hub: any): ExplicacionCosmicaM
     const conectorLectura = esDueloEstricto
       ? 'Además, el mensaje'
       : esMotiv
-      ? 'En su trasfondo,'
-      : 'En su sentido profundo,';
+      ? 'A su vez, esta idea'
+      : 'Por su parte, la dedicatoria';
     p1 = `${aperturaSentido}. ${conectorLectura} ${lecturaEspectro}.`;
   }
 
@@ -3116,8 +3529,24 @@ export function explicacionCosmicaMensaje(m: any, hub: any): ExplicacionCosmicaM
       clasif.palabras <= 65
         ? `Ideal como primer saludo del día en ${canalTexto} para celebrar su aniversario con naturalidad.`
         : `Perfecto para acompañar una postal con foto o leer juntos sin apuro al celebrar este aniversario.`;
+  } else if (!destInfo.esPersona) {
+    if (destInfo.esParaMi) {
+      if (clasif.palabras <= 65) {
+        cuandoUsar = `Muy práctico para abrir la mañana en ${canalTexto} o compartir en un estado celebrando tu propio día.`;
+      } else if (clasif.claseTono === 'carta' || clasif.palabras >= 120) {
+        cuandoUsar = 'Pensado para hacer una pausa tranquila, agradecer lo vivido este año y guardarlo como recordatorio personal.';
+      } else {
+        cuandoUsar = `Justo a medida para compartir en ${canalTexto} o descargar en postal cuadrada o Story celebrando tu nueva etapa.`;
+      }
+    } else if (clasif.palabras <= 65) {
+      cuandoUsar = `Muy práctico para mandar temprano por ${canalTexto} o sumar en una tarjeta junto a un detalle ${destInfo.enOcasion}.`;
+    } else if (clasif.claseTono === 'carta' || clasif.palabras >= 120) {
+      cuandoUsar = `Pensado para compartir sin apuro —por mensaje o pasado a papel— cuando unas líneas rápidas quedan cortas ${destInfo.enOcasion}.`;
+    } else {
+      cuandoUsar = `Equilibrio justo entre cercanía y desarrollo para enviar en ${canalTexto} o descargar en postal cuadrada o Story ${destInfo.enOcasion}.`;
+    }
   } else if (clasif.palabras <= 65) {
-    cuandoUsar = `Muy práctico para mandar temprano por ${canalTexto} o sumar en una tarjeta chica junto a un obsequio hacia ${dest}.`;
+    cuandoUsar = `Muy práctico para mandar temprano por ${canalTexto} o sumar en una tarjeta chica junto a un obsequio para ${dest}.`;
   } else if (clasif.claseTono === 'carta' || clasif.palabras >= 120) {
     cuandoUsar = `Pensado para regalar una lectura pausada —al despertar, al cerrar el día o pasado a papel— cuando un saludo rápido queda corto para ${dest}.`;
   } else {
@@ -3140,13 +3569,23 @@ export function explicacionCosmicaMensaje(m: any, hub: any): ExplicacionCosmicaM
     detallePersonalizar =
       'Agregá en una línea el próximo reencuentro o un detalle de la ciudad donde están hoy para acortar enseguida los kilómetros.';
   } else if (idioma) {
-    detallePersonalizar = `Conservá intacta la línea principal en ${idioma} e incluí el apodo de ${dest} y tu firma antes de copiar o descargar la postal.`;
+    detallePersonalizar = !destInfo.esPersona
+      ? `Conservá intacta la línea principal en ${idioma} e incluí tu firma antes de copiar o descargar la postal.`
+      : `Conservá intacta la línea principal en ${idioma} e incluí el apodo de ${dest} y tu firma antes de copiar o descargar la postal.`;
   } else if (esAniv) {
     detallePersonalizar =
       'Agregá el apodo con el que se llaman en privado y una referencia chiquita de su última salida o plan pendiente para hacerlo único.';
   } else if (esMotiv) {
     detallePersonalizar =
       'Si lo enviás a alguien cercano, sumá su nombre arriba y contale en una línea por qué pensaste en él o ella hoy.';
+  } else if (destInfo.esParaMi) {
+    detallePersonalizar = gestoConcreto
+      ? `Personalizá el arranque con tu nombre si querés y conectá ${gestoConcreto} con un logro o aprendizaje puntual de este año.`
+      : 'Sumá al pie un deseo personal para los próximos doce meses y tu firma si lo vas a publicar en redes.';
+  } else if (!destInfo.esPersona) {
+    detallePersonalizar = gestoConcreto
+      ? `Nombrá al principio a quien recibe el mensaje y conectá ${gestoConcreto} con algo vivido juntos este último año.`
+      : 'Sumá el nombre de quien lo recibe (o de tu familia), una posdata corta y tu firma para que suene escrita por vos.';
   } else {
     detallePersonalizar = gestoConcreto
       ? `Sumá el nombre de ${dest} al comienzo y conectá ${gestoConcreto} con un recuerdo puntual de este último año.`
@@ -3176,6 +3615,13 @@ export function explicacionCosmicaMensaje(m: any, hub: any): ExplicacionCosmicaM
         pregunta: '¿Cómo aprovechar mejor esta reflexión en el día a día?',
         respuesta:
           'Elegí una sola idea concreta para poner en práctica hoy en 10 minutos, o descargala en formato Story vertical para guardarla como recordatorio visual.'
+      }
+    : !destInfo.esPersona
+    ? {
+        pregunta: destInfo.esParaMi
+          ? '¿Cómo conviene compartir este mensaje personal en tu día?'
+          : `¿Cuándo y cómo conviene compartir esta dedicatoria ${destInfo.enOcasion}?`,
+        respuesta: `Funciona muy bien en ${canalTexto} cuando baja el ritmo del día o junto a una comida en casa; podés sumar nombres, posdata personal y bajarla gratis en postal PNG.`
       }
     : {
         pregunta: `¿Cuándo y cómo conviene enviar esta dedicatoria para ${dest}?`,
@@ -3213,7 +3659,8 @@ export function editorialPaginaHub(
   total: number
 ): EditorialPaginaHub {
   const nombre = nombreHub(hub);
-  const { frase: dest } = destNatural(hub);
+  const destInfo = destNatural(hub);
+  const { frase: dest } = destInfo;
   const perfil = detectarPerfilEditorial(hub);
   const esDuelo = perfil === 'duelo';
   const esAniv = perfil === 'aniv_meses' || perfil === 'aniv_anos';
@@ -3246,29 +3693,30 @@ export function editorialPaginaHub(
     .filter(([k]) => k !== 'estado')
     .sort((a, b) => b[1] - a[1])
     .slice(0, 2)
-    .map(([k]) => ETIQUETAS_SEGMENTOS[k as SegmentoTono]?.toLowerCase() || k);
+    .map(([k]) => TONO_RESUMEN[k as SegmentoTono] || ETIQUETAS_SEGMENTOS[k as SegmentoTono]?.toLowerCase() || k);
 
   const enfoqueSeg = segDominantes.length ? segDominantes.join(' y ') : 'varios registros cuidados';
   const muestraTxt = titulosMuestra.length ? `“${titulosMuestra[0]}”` : nombre;
+  const destinoPagina = destInfo.esPersona ? `para ${dest}` : destInfo.enOcasion;
 
   let metaBase = '';
   if (esDuelo) {
-    metaBase = `${nombre} (pág. ${pagina}/${total}): textos ${inicioIdx} al ${finIdx} con acompañamiento respetuoso para ${dest}. Listos para copiar o bajar en tarjeta sobria.`;
+    metaBase = `${nombre} (pág. ${pagina}/${total}): textos ${inicioIdx} al ${finIdx} con acompañamiento respetuoso ${destinoPagina}. Listos para copiar o bajar en tarjeta sobria.`;
   } else if (esAniv) {
     metaBase = `${nombre} (pág. ${pagina}/${total}): dedicatorias ${inicioIdx} a ${finIdx} de ${enfoqueSeg}. Editables con nombres, fecha y postal PNG gratis.`;
   } else if (esMotiv) {
-    metaBase = `${nombre} (pág. ${pagina}/${total}): reflexiones ${inicioIdx} a ${finIdx} (${promedio} palabras promedio) listas para aplicar hoy y bajar en Story IG.`;
+    metaBase = `${nombre} (pág. ${pagina}/${total}): reflexiones ${inicioIdx} a ${finIdx} listas para aplicar hoy y bajar en Story IG.`;
   } else {
-    metaBase = `${nombre} (pág. ${pagina}/${total}): mensajes ${inicioIdx} al ${finIdx} con estilos ${enfoqueSeg} para ${dest}. Personalizá y copiá gratis.`;
+    metaBase = `${nombre} (pág. ${pagina}/${total}): mensajes ${inicioIdx} al ${finIdx} con estilos ${enfoqueSeg} ${destinoPagina}. Personalizá y copiá gratis.`;
   }
 
   const metaDescripcion = metaDe(metaBase, 160);
 
   const lead1 = esDuelo
-    ? `Este tramo (${inicioIdx} al ${finIdx} de ${total} páginas) reúne ${lote.length} mensajes adicionales de ${nombre.toLowerCase()} centrados en ${enfoqueSeg}, con promedio de ${promedio} palabras por texto.`
+    ? `Este tramo (${inicioIdx} al ${finIdx} de ${total} páginas) reúne ${lote.length} mensajes adicionales de ${nombre.toLowerCase()} centrados en tonos ${enfoqueSeg}.`
     : esMotiv
-    ? `Recorrés la página ${pagina} de ${total} de ${nombre.toLowerCase()} (piezas ${inicioIdx} a ${finIdx}). Este bloque promedia ${promedio} palabras y combina enfoques de ${enfoqueSeg}.`
-    : `En esta página ${pagina} de ${total} encontrás las dedicatorias ${inicioIdx} a ${finIdx} de ${nombre.toLowerCase()}, destacando tonos ${enfoqueSeg} para ${dest}.`;
+    ? `Recorrés la página ${pagina} de ${total} de ${nombre.toLowerCase()} (piezas ${inicioIdx} a ${finIdx}). Este bloque combina enfoques ${enfoqueSeg}.`
+    : `En esta página ${pagina} de ${total} encontrás las dedicatorias ${inicioIdx} a ${finIdx} de ${nombre.toLowerCase()}, destacando estilos ${enfoqueSeg} ${destinoPagina}.`;
 
   const lead2 =
     breves >= Math.ceil(lote.length / 2)

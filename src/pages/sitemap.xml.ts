@@ -51,7 +51,7 @@ export const GET: APIRoute = () => {
     slugsSignos,
     slugsPaises,
     '2026-11-22',
-    '2026-12-02',
+    '2026-12-09',
     slugsTarot
   );
   const prioridadesPorUrl = construirMapaPrioridadesSitemap(

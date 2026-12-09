@@ -93,12 +93,12 @@ function cargarDatosCompletos() {
   return all;
 }
 
-test('catalogo contiene 441 categorias en 14 grupos (70 por mes, 40 en banderines, 50 en el resto) y 22280 mensajes todos unicos', () => {
+test('catalogo contiene 446 categorias en 14 grupos (70 por mes, 40 en banderines, 50 en el resto) y 22530 mensajes todos unicos', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
 
   assert.equal(GRUPOS.length, 14, `Se esperaban 14 grupos tematicos, hay ${GRUPOS.length}`);
-  assert.equal(cat.hubs.length, 441, `Se esperaban 441 hubs, hay ${cat.hubs.length}`);
+  assert.equal(cat.hubs.length, 446, `Se esperaban 446 hubs, hay ${cat.hubs.length}`);
   assert.ok(cat.hubsPorSlug.has('motivaciones'), 'Debe existir el hub /motivaciones/');
   assert.ok(cat.hubsPorSlug.has('condolencias'), 'Debe existir el hub /condolencias/');
   assert.ok(cat.hubsPorSlug.has('frases-tristes-para-recordar-momentos'), 'Debe existir hub recuerdos tristes');
@@ -108,15 +108,20 @@ test('catalogo contiene 441 categorias en 14 grupos (70 por mes, 40 en banderine
   assert.ok(cat.hubsPorSlug.has('mas-de-10-anos-de-novios'), 'Debe existir hub personalizable +10 anos de novios');
   assert.ok(cat.hubsPorSlug.has('cumpleanos-en-junio'), 'Debe existir el hub /cumpleanos-en-junio/');
   assert.ok(cat.hubsPorSlug.has('feliz-san-valentin'), 'Debe existir el hub /feliz-san-valentin/');
+  assert.ok(cat.hubsPorSlug.has('feliz-dia-de-la-virgen'), 'Debe existir el hub /feliz-dia-de-la-virgen/');
+  assert.ok(cat.hubsPorSlug.has('frases-para-el-arbolito-de-navidad'), 'Debe existir el hub /frases-para-el-arbolito-de-navidad/');
+  assert.ok(cat.hubsPorSlug.has('mensajes-de-feliz-navidad'), 'Debe existir el hub /mensajes-de-feliz-navidad/');
+  assert.ok(cat.hubsPorSlug.has('frases-de-fin-de-ano'), 'Debe existir el hub /frases-de-fin-de-ano/');
+  assert.ok(cat.hubsPorSlug.has('frases-comienzo-de-ano-nuevo'), 'Debe existir el hub /frases-comienzo-de-ano-nuevo/');
   assert.ok(cat.hubsPorSlug.has('feliz-cumpleanos-en-italiano'), 'Debe existir el hub /feliz-cumpleanos-en-italiano/');
   assert.ok(cat.hubsPorSlug.has('aniversario-luctuoso-recuerdos-serenos'), 'Debe existir el hub /aniversario-luctuoso-recuerdos-serenos/');
   assert.equal((cat.hubsPorGrupo.get('duelo_recuerdos') || []).length, 17, 'duelo_recuerdos debe tener 17 categorias');
   assert.equal((cat.hubsPorGrupo.get('aniversarios') || []).length, 27, 'aniversarios debe tener 27 categorias');
-  assert.equal(cat.todosMensajes.length, 22280, `Se esperaban 22280 mensajes, hay ${cat.todosMensajes.length}`);
+  assert.equal(cat.todosMensajes.length, 22530, `Se esperaban 22530 mensajes, hay ${cat.todosMensajes.length}`);
   assert.equal(
     new Set(cat.todosMensajes.map((m) => String(m.texto || '').trim())).size,
-    22280,
-    'Todos los 22280 mensajes deben tener cuerpo unico sin duplicados'
+    22530,
+    'Todos los 22530 mensajes deben tener cuerpo unico sin duplicados'
   );
 
   for (const hub of cat.hubs) {
@@ -169,10 +174,10 @@ test('descripciones lead, seoTitulo y seoTexto son unicos y ningun titulo queda 
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
 
-  assert.equal(new Set(cat.hubs.map((h) => h.lead)).size, 441, 'Cada categoria debe tener una descripcion lead unica');
-  assert.equal(new Set(cat.hubs.map((h) => h.seoTitulo)).size, 441, 'Cada categoria debe tener un seoTitulo unico');
-  assert.equal(new Set(cat.hubs.map((h) => h.seoTexto)).size, 441, 'Cada categoria debe tener un seoTexto unico');
-  assert.equal(new Set(cat.hubs.map((h) => h.titulo)).size, 441, 'Cada categoria debe tener un titulo unico');
+  assert.equal(new Set(cat.hubs.map((h) => h.lead)).size, 446, 'Cada categoria debe tener una descripcion lead unica');
+  assert.equal(new Set(cat.hubs.map((h) => h.seoTitulo)).size, 446, 'Cada categoria debe tener un seoTitulo unico');
+  assert.equal(new Set(cat.hubs.map((h) => h.seoTexto)).size, 446, 'Cada categoria debe tener un seoTexto unico');
+  assert.equal(new Set(cat.hubs.map((h) => h.titulo)).size, 446, 'Cada categoria debe tener un titulo unico');
 
   const cortePrep = /(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])(de|del|en|con|a|al|para|por|sin|y|el|la|los|las|un|una|tu|su)$/i;
   for (const h of cat.hubs) {
@@ -313,8 +318,8 @@ test('modulo editorial genera 20 perfiles distintos, citas, FAQs y posdatas cohe
     }
   }
 
-  assert.equal(pilaresDossierUnicos.size, cat.hubs.length, 'Cada una de las 441 categorias debe tener un dossier singular');
-  assert.equal(pilaresFaqsUnicas.size, cat.hubs.length, 'Cada una de las 441 categorias debe tener FAQs unicas');
+  assert.equal(pilaresDossierUnicos.size, cat.hubs.length, 'Cada una de las 446 categorias debe tener un dossier singular');
+  assert.equal(pilaresFaqsUnicas.size, cat.hubs.length, 'Cada una de las 446 categorias debe tener FAQs unicas');
   assert.ok(perfilesEncontrados.size >= 22, `Se esperaban al menos 22 perfiles editoriales distintos, hay ${perfilesEncontrados.size}`);
   assert.ok(ejConcretos.size >= 30, `Se esperaban al menos 30 variaciones de ejemplos concretos, hay ${ejConcretos.size}`);
 
@@ -322,6 +327,10 @@ test('modulo editorial genera 20 perfiles distintos, citas, FAQs y posdatas cohe
   assert.equal(guiaRelacionadaParaHub(hubDuelo).slug, 'que-decir-en-un-cumpleanos-cuando-falta-un-ser-querido');
   const hubCondolencias = cat.hubsPorSlug.get('condolencias');
   assert.equal(guiaRelacionadaParaHub(hubCondolencias).slug, 'como-escribir-condolencias-y-palabras-de-pesame-respetuosas');
+  assert.equal(guiaRelacionadaParaHub(cat.hubsPorSlug.get('feliz-dia-de-la-virgen')).slug, 'dia-de-la-virgen-y-arbolito-de-navidad-8-de-diciembre-mensajes-y-significado');
+  assert.equal(guiaRelacionadaParaHub(cat.hubsPorSlug.get('mensajes-de-feliz-navidad')).slug, 'navidad-y-nochebuena-frases-mensajes-y-como-felicitar-sin-cadenas');
+  assert.equal(guiaRelacionadaParaHub(cat.hubsPorSlug.get('frases-de-fin-de-ano')).slug, 'fin-de-ano-y-comienzo-de-ano-nuevo-frases-balance-y-brindis-reales');
+  assert.equal(guiaRelacionadaParaHub(cat.hubsPorSlug.get('feliz-dia-de-reyes')).slug, 'dia-de-reyes-6-de-enero-mensajes-notitas-para-chicos-y-tradiciones');
 
   const msgMama = cat.mensajesDe('feliz-cumpleanos-mama')[0];
   assert.equal(clasificarMensaje(msgMama, cat.hubDe(msgMama)).palabras > 30, true);
@@ -348,7 +357,7 @@ test('construirSetIndexables prioriza contenido real y unicidad sin minimo artif
   const cat = crearCatalogo(datos);
   const indexables = construirSetIndexables(cat.todosMensajes);
 
-  assert.equal(indexables.size, 22280, `Se esperaban 22280 mensajes con contenido y slug unicos, hay ${indexables.size}`);
+  assert.equal(indexables.size, 22530, `Se esperaban 22530 mensajes con contenido y slug unicos, hay ${indexables.size}`);
   const cuerpos = new Set<string>();
   for (const m of cat.todosMensajes) {
     assert.ok(indexables.has(m.slug), `Mensaje con contenido valido excluido: ${m.slug}`);
@@ -371,7 +380,7 @@ test('guias editoriales cumplen checklist completo SEO y GEO 2026 para guias act
       .normalize('NFD')
       .replace(/[\u0300-\u036f]/g, '');
 
-  assert.equal(GUIAS_EDITORIALES.length, 53, `Se esperaban 53 guias editoriales, hay ${GUIAS_EDITORIALES.length}`);
+  assert.equal(GUIAS_EDITORIALES.length, 57, `Se esperaban 57 guias editoriales, hay ${GUIAS_EDITORIALES.length}`);
   const slugsGuias = new Set<string>();
   for (const g of GUIAS_EDITORIALES) {
     assert.ok(!slugsGuias.has(g.slug), `Slug de guia duplicado: ${g.slug}`);
@@ -516,7 +525,7 @@ test('personalizador adapta saludos, cartas, bilingues, poemas y firma sin corta
   assert.equal(Object.keys(FORMATOS_TARJETA).length, 2);
 });
 
-test('generarUrlsSitio y generarSitemapXml cubren las 24791 URLs indexables sin duplicados y priorizan hubs y mensajes antes que paginacion', () => {
+test('generarUrlsSitio y generarSitemapXml cubren las 25070 URLs indexables sin duplicados y priorizan hubs y mensajes antes que paginacion', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
   const slugsGuias = GUIAS_EDITORIALES.map((g) => g.slug);
@@ -528,14 +537,23 @@ test('generarUrlsSitio y generarSitemapXml cubren las 24791 URLs indexables sin 
   assert.equal(TAROT_78_ARCANOS.length, 78);
   assert.equal(TAROT_MAYORES_22.length, 22);
   assert.equal(TAROT_TIRADAS.length, 4);
-  assert.equal(urls.length, 24791, `Se esperaban 24791 URLs indexables, se obtuvieron ${urls.length}`);
-  assert.equal(new Set(urls).size, 24791, 'Las URLs del sitemap deben ser todas unicas');
+  assert.equal(urls.length, 25070, `Se esperaban 25070 URLs indexables, se obtuvieron ${urls.length}`);
+  assert.equal(new Set(urls).size, 25070, 'Las URLs del sitemap deben ser todas unicas');
   assert.ok(urls.every((url) => url.startsWith('https://paracumpleanos.com/')));
   assert.ok(urls.every((url) => !/[?#]/.test(url)));
   assert.ok(urls.includes('https://paracumpleanos.com/'));
   assert.ok(urls.includes('https://paracumpleanos.com/tarot-egipcio/'));
   assert.ok(urls.includes('https://paracumpleanos.com/tarot-egipcio/el-mago/'));
   assert.ok(urls.includes('https://paracumpleanos.com/tarot-egipcio/el-loco/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/feliz-dia-de-la-virgen/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/frases-para-el-arbolito-de-navidad/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/mensajes-de-feliz-navidad/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/frases-de-fin-de-ano/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/frases-comienzo-de-ano-nuevo/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/guias/navidad-y-nochebuena-frases-mensajes-y-como-felicitar-sin-cadenas/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/guias/dia-de-la-virgen-y-arbolito-de-navidad-8-de-diciembre-mensajes-y-significado/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/guias/fin-de-ano-y-comienzo-de-ano-nuevo-frases-balance-y-brindis-reales/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/guias/dia-de-reyes-6-de-enero-mensajes-notitas-para-chicos-y-tradiciones/'));
   assert.ok(urls.includes('https://paracumpleanos.com/guias/como-celebrar-y-escribir-por-el-cumpleanos-de-perros-y-gatos/'));
   assert.ok(urls.includes('https://paracumpleanos.com/categorias/'));
   assert.ok(urls.includes('https://paracumpleanos.com/calendario/'));
@@ -574,7 +592,7 @@ test('generarUrlsSitio y generarSitemapXml cubren las 24791 URLs indexables sin 
   const lastHubIdx = Math.max(...cat.hubs.map((h) => urls.indexOf(`https://paracumpleanos.com/${h.slug}/`)));
   assert.equal(urls[0], 'https://paracumpleanos.com/');
   assert.equal(urls[1], 'https://paracumpleanos.com/categorias/');
-  assert.ok(lastHubIdx < firstMsgIdx, 'Todas las 441 categorias pilar deben preceder a los mensajes individuales en sitemap.xml');
+  assert.ok(lastHubIdx < firstMsgIdx, 'Todas las 446 categorias pilar deben preceder a los mensajes individuales en sitemap.xml');
   assert.ok(firstPagIdx > lastMsgIdx, 'Hubs y mensajes deben ubicarse antes de las URLs paginadas en sitemap.xml');
 
   const urlsPilares = construirUrlsPilaresCategorias(cat, true);
@@ -598,19 +616,19 @@ test('generarUrlsSitio y generarSitemapXml cubren las 24791 URLs indexables sin 
   }
 
   const indexables = construirSetIndexables(cat.todosMensajes);
-  assert.equal(indexables.size, 22280);
+  assert.equal(indexables.size, 22530);
 
   const xmlSinLastmod = generarSitemapXml(urls);
   assert.ok(xmlSinLastmod.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
   assert.ok(xmlSinLastmod.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
   const locs = xmlSinLastmod.match(/<loc>/g) || [];
-  assert.equal(locs.length, 24791);
+  assert.equal(locs.length, 25070);
   assert.ok(!xmlSinLastmod.includes('<lastmod>'), 'Sin mapa lastmod no debe emitir etiquetas lastmod');
 
   const mapaLastmod = construirMapaLastmodSitemap(cat, GUIAS_EDITORIALES, slugsSignos, slugsPaises, '2026-11-22', undefined, slugsTarot);
   const xmlConLastmod = generarSitemapXml(urls, mapaLastmod, mapaPrioridades);
   const lastmods = xmlConLastmod.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || [];
-  assert.equal(lastmods.length, 24791, 'Cada una de las 24791 URLs debe recibir su lastmod real YYYY-MM-DD');
+  assert.equal(lastmods.length, 25070, 'Cada una de las 25070 URLs debe recibir su lastmod real YYYY-MM-DD');
   assert.ok(
     xmlConLastmod.includes('<loc>https://paracumpleanos.com/banderines-de-cumpleanos-para-imprimir/</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>'),
     'El sitemap debe reflejar lastmod y prioridad 0.9 en banderines'
@@ -618,7 +636,7 @@ test('generarUrlsSitio y generarSitemapXml cubren las 24791 URLs indexables sin 
   assert.throws(() => generarSitemapXml(['https://paracumpleanos.com/'], { 'https://paracumpleanos.com/': '2026-02-31' }));
 });
 
-test('Bing IndexNow cubre las 24791 URLs en lotes validos de hasta 10000 y tiene archivo de clave valido', () => {
+test('Bing IndexNow cubre las 25070 URLs en lotes validos de hasta 10000 y tiene archivo de clave valido', () => {
   const keyFile = path.resolve('public', `${INDEXNOW_KEY}.txt`);
   assert.ok(fs.existsSync(keyFile), `Falta archivo de clave IndexNow: ${keyFile}`);
   assert.equal(fs.readFileSync(keyFile, 'utf8'), INDEXNOW_KEY);
@@ -632,14 +650,14 @@ test('Bing IndexNow cubre las 24791 URLs en lotes validos de hasta 10000 y tiene
   const slugsTarot = TAROT_MAYORES_22.map((a) => a.slug);
   const xml = generarSitemapXml(generarUrlsSitio(cat, slugsGuias, slugsSignos, slugsPaises, slugsTarot));
   const extraidas = extraerUrlsDeSitemap(xml);
-  assert.equal(extraidas.length, 24791);
+  assert.equal(extraidas.length, 25070);
 
   const payloads = construirPayloadsIndexNow(extraidas);
   assert.equal(payloads.length, 3);
-  assert.equal(payloads.reduce((total, p) => total + p.urlList.length, 0), 24791);
+  assert.equal(payloads.reduce((total, p) => total + p.urlList.length, 0), 25070);
   assert.equal(payloads[0].urlList.length, INDEXNOW_MAX_BATCH);
   assert.equal(payloads[1].urlList.length, INDEXNOW_MAX_BATCH);
-  assert.equal(payloads[2].urlList.length, 4791);
+  assert.equal(payloads[2].urlList.length, 5070);
   for (const p of payloads) {
     assert.equal(p.host, INDEXNOW_HOST);
     assert.equal(p.key, INDEXNOW_KEY);
@@ -811,7 +829,7 @@ test('favicons completos presentes en public, copia sin titulo en componentes y 
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
   const fechasEsp = cat.hubsPorGrupo.get('fechas_especiales') || [];
-  assert.equal(fechasEsp.length, 17, `Se esperaban 17 hubs en fechas_especiales, hay ${fechasEsp.length}`);
+  assert.equal(fechasEsp.length, 22, `Se esperaban 22 hubs en fechas_especiales, hay ${fechasEsp.length}`);
   const dudaMsg = cat.todosMensajes.find((m) => m.slug === 'converti-las-dudas-en-preguntas-concretas-hoy');
   assert.ok(dudaMsg && dudaMsg.texto.split(/\s+/).length >= 90, 'El mensaje de dudas concretas debe tener desarrollo accionable amplio');
 });
@@ -951,7 +969,7 @@ test('calidad editorial SEO en Trabajo/Profesion (g08) y Condolencias/Recuerdos 
   }
 });
 
-test('orden mas reciente primero, filtros universales en las 441 categorias, aniversario +10 anos personalizable y popularidad dinamica', () => {
+test('orden mas reciente primero, filtros universales en las 446 categorias, aniversario +10 anos personalizable y popularidad dinamica', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
 
@@ -967,9 +985,9 @@ test('orden mas reciente primero, filtros universales en las 441 categorias, ani
     ['nuevo2', 'nuevo1', 'medio', 'viejo'],
     'Las publicaciones mas recientes deben aparecer primero de arriba hacia abajo'
   );
-  assert.equal(cat.hubs[0].actualizado, '2026-11-22', 'El primer hub del catalogo debe ser de la fecha mas reciente');
+  assert.equal(cat.hubs[0].actualizado, '2026-12-09', 'El primer hub del catalogo debe ser de la fecha mas reciente');
 
-  // 2. Filtros de segmentacion en TODAS las 441 categorias (incluyendo cartas, cristiano, profesionales y duelo_recuerdos)
+  // 2. Filtros de segmentacion en TODAS las 446 categorias (incluyendo cartas, cristiano, profesionales y duelo_recuerdos)
   for (const hub of cat.hubs) {
     const msgs = cat.mensajesDe(hub.slug);
     const filtros = calcularFiltrosHub(msgs, hub, Math.min(12, msgs.length));
@@ -1130,9 +1148,20 @@ test('AdSense pub-7756135514831267 etiqueta todas las paginas, ads.txt y robots.
   assert.ok(baseSrc.includes('pc-favoritas-barra') && baseSrc.includes('/tarot-egipcio/'), 'Base.astro debe incluir barra de guardadas y enlace a /tarot-egipcio/');
   assert.ok(fs.existsSync(path.resolve('public/compartidos-historial.json')), 'Debe existir public/compartidos-historial.json');
   assert.ok(indexSrc.includes('id="lo-mas-compartido"') && indexSrc.includes('/tarot-egipcio/'), 'index.astro debe incluir #lo-mas-compartido y /tarot-egipcio/');
+  for (const enlaceFiestas of [
+    'id="especial-fiestas-temporada"',
+    '/feliz-dia-de-la-virgen/',
+    '/frases-para-el-arbolito-de-navidad/',
+    '/mensajes-de-feliz-navidad/',
+    '/frases-de-fin-de-ano/',
+    '/frases-comienzo-de-ano-nuevo/',
+    '/feliz-dia-de-reyes/'
+  ]) {
+    assert.ok(indexSrc.includes(enlaceFiestas), `index.astro debe destacar en portada ${enlaceFiestas}`);
+  }
 });
 
-test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts/* GSC resuelven, explicacionCosmica (22280) y paginacion (1775) 100% unicas', () => {
+test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts/* GSC resuelven, explicacionCosmica (22530) y paginacion 100% unicas', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
 
@@ -1172,7 +1201,7 @@ test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts
   const idxBanderin = slugSrc.indexOf('class="guia-banderin-articulo"');
   assert.ok(idxCtx !== -1 && idxDetalle > idxCtx && idxBanderin > idxCtx, 'La explicacion cosmica debe renderizarse antes de la frase/guia');
 
-  // 4. explicacionCosmicaMensaje: 22280/22280 unicas y sin contaminacion de tono ni duelo con "Festeja"
+  // 4. explicacionCosmicaMensaje: 22530/22530 unicas y sin contaminacion de tono ni duelo con "Festeja"
   const explicaciones = new Set<string>();
   for (const m of cat.todosMensajes) {
     const hub = cat.hubDe(m)!;
@@ -1198,7 +1227,7 @@ test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts
       assert.ok(!/cumpleaños/i.test(blobCompleto), `Explicacion de aniversario menciona cumpleanos en ${m.slug}`);
     }
   }
-  assert.equal(explicaciones.size, 22280, `Las 22280 explicaciones deben ser unicas, hay ${explicaciones.size}`);
+  assert.equal(explicaciones.size, 22530, `Las 22530 explicaciones deben ser unicas, hay ${explicaciones.size}`);
 
   // 5. editorialPaginaHub: meta y lead unicos en todas las paginas /2/..total
   const pagMetas = new Set<string>();
@@ -1220,7 +1249,7 @@ test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts
   assert.equal(pagLeads.size, totalPags, 'Cada pagina /2/..N debe tener lead unico');
 });
 
-test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 2026-12-02 sin fechas obsoletas ni validacion PR rota', () => {
+test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 2026-12-09 sin fechas obsoletas ni validacion PR rota', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
   const slugsGuias = GUIAS_EDITORIALES.map((g) => g.slug);
@@ -1234,19 +1263,21 @@ test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 
     slugsSignos,
     slugsPaises,
     '2026-11-22',
-    '2026-12-02',
+    '2026-12-09',
     slugsTarot
   );
 
-  assert.equal(mapaActual['https://paracumpleanos.com/'], '2026-12-02');
-  assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/'], '2026-12-02');
-  assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/el-mago/'], '2026-12-02');
-  assert.equal(mapaActual['https://paracumpleanos.com/feliz-cumpleanos-mama/'], '2026-12-02');
-  assert.equal(mapaActual['https://paracumpleanos.com/feliz-cumpleanos-mama/2/'], '2026-12-02');
+  assert.equal(mapaActual['https://paracumpleanos.com/'], '2026-12-09');
+  assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/'], '2026-12-09');
+  assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/el-mago/'], '2026-12-09');
+  assert.equal(mapaActual['https://paracumpleanos.com/feliz-cumpleanos-mama/'], '2026-12-09');
+  assert.equal(mapaActual['https://paracumpleanos.com/feliz-cumpleanos-mama/2/'], '2026-12-09');
+  assert.equal(mapaActual['https://paracumpleanos.com/feliz-dia-de-la-virgen/'], '2026-12-09');
+  assert.equal(mapaActual['https://paracumpleanos.com/frases-de-fin-de-ano/'], '2026-12-09');
   assert.equal(mapaActual['https://paracumpleanos.com/hitos-historicos/argentina/'], '2026-11-22');
   assert.equal(mapaActual['https://paracumpleanos.com/horoscopo/geminis/'], '2026-11-22');
   for (const m of cat.todosMensajes) {
-    assert.equal(mapaActual[`https://paracumpleanos.com/${m.slug}/`], '2026-12-02', `Mensaje ${m.slug} debe reflejar 2026-12-02`);
+    assert.equal(mapaActual[`https://paracumpleanos.com/${m.slug}/`], '2026-12-09', `Mensaje ${m.slug} debe reflejar 2026-12-09`);
   }
   for (const g of GUIAS_EDITORIALES) {
     assert.equal(mapaActual[`https://paracumpleanos.com/guias/${g.slug}/`], g.fechaActualizacion || g.fechaPublicacion);
@@ -1254,16 +1285,56 @@ test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 
   assert.equal(Object.keys(mapaActual).length, urls.length);
 
   const sitemapSrc = fs.readFileSync(path.resolve('src/pages/sitemap.xml.ts'), 'utf8');
-  assert.ok(sitemapSrc.includes("'2026-12-02'"), 'sitemap.xml.ts debe incluir fecha de edicion 2026-12-02');
+  assert.ok(sitemapSrc.includes("'2026-12-09'"), 'sitemap.xml.ts debe incluir fecha de edicion 2026-12-09');
 
   const sitemapCatSrc = fs.readFileSync(path.resolve('src/pages/sitemap-categorias.xml.ts'), 'utf8');
-  assert.ok(sitemapCatSrc.includes("'2026-12-02'"), 'sitemap-categorias.xml.ts debe incluir fecha de edicion 2026-12-02');
+  assert.ok(sitemapCatSrc.includes("'2026-12-09'"), 'sitemap-categorias.xml.ts debe incluir fecha de edicion 2026-12-09');
 
   const slugSrc = fs.readFileSync(path.resolve('src/pages/[slug].astro'), 'utf8');
-  assert.ok(slugSrc.includes("'2026-12-02'"), '[slug].astro debe alinear actualizado con 2026-12-02');
+  assert.ok(slugSrc.includes("'2026-12-09'"), '[slug].astro debe alinear actualizado con 2026-12-09');
 
   const prWf = fs.readFileSync(path.resolve('.github/workflows/validate-pr.yml'), 'utf8');
   assert.ok(!prWf.includes('18814'), 'validate-pr.yml no debe hardcodear 18814 URLs');
   assert.ok(!prWf.includes('No usar lastmod'), 'validate-pr.yml debe validar lastmod ISO en lugar de prohibirlo');
 });
+
+test('calidad de prosa natural: 0 y ilusion, 0 duplicaciones lexicas y g11/g12/g13/g18 sin cliches ni eco literal del titulo', () => {
+  const cat = crearCatalogo(cargarDatosCompletos());
+  const rxYIlusion = /(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])y\s+ilusi[oó]n/i;
+  const rxRaizDupe = /celebr\w+\s+celebr\w+|brind\w+\s+brind\w+|salud\w+\s+salud\w+|alegr[ií]a\s+alegr[ií]a|serenidad,\s+serenidad|logros\s+lograd/i;
+  const rxClichesEstacionales = /(certeza tranquila|dejan raíz honda|deja huella duradera|empeño diario|en su sentido profundo|en tiempos apurados donde casi todo se responde)/i;
+
+  for (const m of cat.todosMensajes) {
+    const tit = String(m.titulo || '');
+    const txt = String(m.texto || '');
+    assert.ok(!rxYIlusion.test(`${tit} ${txt}`), `Error ortografico y ilusion en ${m.slug}`);
+    assert.ok(!rxRaizDupe.test(`${tit} ${txt}`), `Duplicacion de raiz en ${m.slug}`);
+  }
+
+  const archivosEstacionales = ['g11-meses.json', 'g12-fechas-hitos.json', 'g13-fechas-anuales.json', 'g18-navidad-fiestas-fin-de-ano.json'];
+  for (const archivo of archivosEstacionales) {
+    const regs = JSON.parse(fs.readFileSync(path.resolve('data/categorias', archivo), 'utf8'));
+    for (const r of regs) {
+      if (r.tipo !== 'mensaje') continue;
+      assert.ok(!r.texto.startsWith(r.titulo), `${archivo}/${r.slug} repite su titulo al inicio`);
+      assert.ok(!rxClichesEstacionales.test(r.texto), `${archivo}/${r.slug} contiene frase hecha mecanica`);
+    }
+  }
+
+  const rxPoseRoto = /\b(tu (?:fin de año|día (?:de la|de los|de reyes|del trabajador|del niño|del amigo|del maestro)|arbolito|recién nacido|para mí|año nuevo|comienzo de año|navidad|nochebuena|pascuas|halloween|motivaciones|banderines|invitaciones|estados de whatsapp|respuesta a saludos|brindis en fiesta)|orientados a tu\b|apodo (?:real|habitual) de tu cumpleaños\b|quien celebra (?:para mí|bebé|pareja 25)|apodo (?:real|habitual) de esta ocasión|apodo de celebrar|obsequio hacia tu (?:fin de año|navidad|día|arbolito|pascuas|halloween))/i;
+  for (const h of cat.hubs) {
+    const ed = editorialHubCompleto(h, cat.mensajesDe(h.slug));
+    assert.ok(!rxPoseRoto.test(ed.resumenColeccion + ' ' + ed.claves.join(' ')), `Pose o destinatario roto en hub ${h.slug}: ${ed.resumenColeccion}`);
+    assert.ok(!/(0 intermedios|0 cartas|promedio de \d+ palabras|breves whatsapp|poéticos \/ en verso)/i.test(ed.resumenColeccion), `Telemetria robotica en resumenColeccion de ${h.slug}: ${ed.resumenColeccion}`);
+  }
+  for (const m of cat.todosMensajes) {
+    const h = cat.hubDe(m)!;
+    const ex = explicacionCosmicaMensaje(m, h);
+    const titLower = String(m.titulo || '').trim().toLowerCase();
+    const pSinTitulo = ex.parrafos.join(' ').replace(titLower, '').replace(String(m.titulo || ''), '');
+    const blobEx = `${ex.titulo} ${pSinTitulo} ${ex.cuandoUsar} ${ex.detallePersonalizar} ${ex.faqMensaje.pregunta}`;
+    assert.ok(!rxPoseRoto.test(blobEx), `Pose roto en explicacion de ${m.slug}: ${blobEx}`);
+  }
+});
+
 

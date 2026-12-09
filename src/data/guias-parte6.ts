@@ -511,7 +511,7 @@ export const GUIAS_PARTE_6: GuiaEditorial[] = [
       },
       {
         "etiqueta": "Día del Maestro con respeto",
-        "texto": "Feliz Día del Maestro, [Nombre]. Gracias por la paciencia, la vocación y la claridad con la que acompañás cada aprendizaje. Tu trabajo deja huella duradera. — [Tu firma]."
+        "texto": "Feliz Día del Maestro, [Nombre]. Gracias por la paciencia, la vocación y la claridad con la que acompañás cada aprendizaje. Tu trabajo marca una diferencia enorme. — [Tu firma]."
       },
       {
         "etiqueta": "Pascuas luminosas en familia",

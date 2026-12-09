@@ -4193,7 +4193,7 @@ export const TAROT_MAYORES_22: ArcanoMayorCompleto[] = [
         "tono": "Emotivo y cercano",
         "palabrasLabel": "",
         "titulo": "Un horizonte despejado y sereno para tu nueva vuelta al sol",
-        "texto": "Deseo de corazón que estos doce meses te regalen noticias buenas, proyectos que entusiasmen y la certeza tranquila de que lo mejor todavía tiene mucho por dar."
+        "texto": "Deseo de corazón que estos doce meses te regalen noticias buenas, proyectos que entusiasmen y la alegría enorme de comprobar que lo mejor todavía tiene mucho por dar."
       },
       {
         "tono": "Breve para WhatsApp",

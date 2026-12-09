@@ -57,6 +57,14 @@ export const FECHAS_ESPECIALES_SITIO: FechaEspecialCalendario[] = [
     dia: 1
   },
   {
+    slug: 'frases-comienzo-de-ano-nuevo',
+    titulo: 'Comienzo de Año Nuevo',
+    emoji: '🌱',
+    notaFecha: '1 de enero',
+    mes: 1,
+    dia: 1
+  },
+  {
     slug: 'feliz-dia-de-reyes',
     titulo: 'Feliz Día de Reyes',
     emoji: '👑',
@@ -177,6 +185,22 @@ export const FECHAS_ESPECIALES_SITIO: FechaEspecialCalendario[] = [
     dia: 31
   },
   {
+    slug: 'feliz-dia-de-la-virgen',
+    titulo: 'Día de la Virgen (Inmaculada Concepción)',
+    emoji: '🙏',
+    notaFecha: '8 de diciembre',
+    mes: 12,
+    dia: 8
+  },
+  {
+    slug: 'frases-para-el-arbolito-de-navidad',
+    titulo: 'Armado del Arbolito de Navidad',
+    emoji: '🎄',
+    notaFecha: '8 de diciembre',
+    mes: 12,
+    dia: 8
+  },
+  {
     slug: 'feliz-nochebuena',
     titulo: 'Nochebuena',
     emoji: '🕯️',
@@ -191,6 +215,22 @@ export const FECHAS_ESPECIALES_SITIO: FechaEspecialCalendario[] = [
     notaFecha: '25 de diciembre',
     mes: 12,
     dia: 25
+  },
+  {
+    slug: 'mensajes-de-feliz-navidad',
+    titulo: 'Mensajes de feliz Navidad',
+    emoji: '⭐',
+    notaFecha: '25 de diciembre',
+    mes: 12,
+    dia: 25
+  },
+  {
+    slug: 'frases-de-fin-de-ano',
+    titulo: 'Fin de Año (cierre el 31 de diciembre)',
+    emoji: '✨',
+    notaFecha: '31 de diciembre',
+    mes: 12,
+    dia: 31
   }
 ];
 

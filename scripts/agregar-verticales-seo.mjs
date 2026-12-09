@@ -739,29 +739,29 @@ function construirRegistrosDesdeSpecs(specs, offsetGlobal) {
       const cierre = cierrePool[(i + sIdx * 2) % cierrePool.length];
       const puentes = _esCumple
         ? [
-            `En esta fecha tan especial merece lugar aparte ${escena}.`,
-            `Cuando llega este momento del calendario elegimos recordar ${escena}.`,
-            `Hoy celebramos de frente lo lindo que significa ${escena}.`,
-            `Nos detuvimos un momento para escribirte celebrando ${escena}.`,
-            `Más allá de la rutina diaria, hoy ponemos en primer plano ${escena}.`
+            `Hoy dejamos las corridas afuera para recordar ${escena}.`,
+            `Cuando llega este mes del año, nos alegra celebrar ${escena}.`,
+            `Qué lindo volver a brindar juntos celebrando ${escena}.`,
+            `Nos tomamos un respiro en la semana para festejar ${escena}.`,
+            `Hoy la mesa tiene motivo claro para reunirse: ${escena}.`
           ]
         : [
-            `En este día tan significativo queremos destacar ${escena}.`,
-            `Elegimos palabras pausadas y reales para agradecer ${escena}.`,
-            `Hoy nos tomamos un rato tranquilo para poner en valor ${escena}.`,
-            `Más allá de cualquier prisa diaria, abrazamos con cariño ${escena}.`,
-            `Queremos dejar por escrito cuánto suma en nuestra vida ${escena}.`
+            `Hoy queremos agradecer de frente ${escena}.`,
+            `Escribimos estas líneas con calma para reconocer ${escena}.`,
+            `Guardamos este rato tranquilo para valorar ${escena}.`,
+            `Lejos de saludos automáticos, hoy destacamos ${escena}.`,
+            `Nos alegra muchísimo poner en palabras cuánto suma ${escena}.`
           ];
 
       const segundos = [
-        `Además valoramos con el corazón ${escenasSec}, porque en esos gestos cotidianos y sin poses se construye lo que de verdad recordamos con los años.`,
-        `También celebramos cada vez que compartimos ${escenasSec}, sabiendo que la cercanía honesta transforma cualquier jornada común en un recuerdo hermoso.`,
-        `Por eso hoy brindamos agradeciendo ${escenasSec}, con la certeza tranquila de que lo sembrado con amor deja huella duradera.`,
-        `Cada detalle vivido alrededor de ${escenasSec} confirma lo valioso que es caminar cerca y celebrar estas fechas como corresponde.`,
-        `Nos quedamos con la alegría enorme de seguir cuidando ${escenasSec}, sumando motivos honestos para encontrarnos sin mirar el reloj.`
+        `Siempre valoramos ${escenasSec}, porque en esos gestos de todos los días se sostiene lo que de verdad importa.`,
+        `También nos da gusto compartir ${escenasSec}, sabiendo que la cercanía honesta vuelve linda cualquier jornada común.`,
+        `Por eso levantamos la copa agradeciendo ${escenasSec}, con ganas reales de seguir cuidando nuestro vínculo.`,
+        `Cada encuentro alrededor de ${escenasSec} confirma cuánto vale caminar cerca en las buenas y en las difíciles.`,
+        `Nos quedamos con la alegría simple de cuidar ${escenasSec} sin mirar tanto el reloj.`
       ];
 
-      const p1 = `${tituloMsg}. ${puentes[(i + sIdx) % puentes.length]}`;
+      const p1 = puentes[(i + sIdx) % puentes.length];
       const p2 = segundos[(i + sIdx * 3) % segundos.length];
       const textoFinal = `${p1}\n\n${p2}\n\n${cierre}`;
 

@@ -6,6 +6,10 @@ import type { GuiaEditorial } from '../data/guias-tipos.ts';
 import type { crearCatalogo } from './catalogo.ts';
 
 export const BASE_POPULARIDAD_GUIAS: Record<string, number> = {
+  'navidad-y-nochebuena-frases-mensajes-y-como-felicitar-sin-cadenas': 210,
+  'fin-de-ano-y-comienzo-de-ano-nuevo-frases-balance-y-brindis-reales': 202,
+  'dia-de-la-virgen-y-arbolito-de-navidad-8-de-diciembre-mensajes-y-significado': 194,
+  'dia-de-reyes-6-de-enero-mensajes-notitas-para-chicos-y-tradiciones': 188,
   'banderines-de-cumpleanos-para-imprimir-medidas-y-plantillas': 185,
   'invitaciones-y-postales-de-cumpleanos-para-imprimir-y-editar': 170,
   'tematicas-de-cumpleanos-ideas-originales-para-fiestas': 162,
@@ -32,11 +36,17 @@ export const BASE_POPULARIDAD_GUIAS: Record<string, number> = {
 };
 
 export const BASE_POPULARIDAD_CATEGORIAS: Record<string, number> = {
+  'mensajes-de-feliz-navidad': 205,
   'feliz-cumpleanos-amiga': 200,
+  'frases-de-fin-de-ano': 198,
   'feliz-cumpleanos-mama': 195,
+  'feliz-dia-de-la-virgen': 192,
   'feliz-cumpleanos-papa': 190,
+  'frases-para-el-arbolito-de-navidad': 188,
   'feliz-cumpleanos-para-mi-esposo': 186,
+  'frases-comienzo-de-ano-nuevo': 184,
   'feliz-cumpleanos-para-mi-esposa': 182,
+  'feliz-dia-de-reyes': 180,
   'feliz-cumpleanos-hermana': 178,
   'feliz-cumpleanos-para-un-hermano': 174,
   'banderines-de-cumpleanos-para-imprimir': 170,

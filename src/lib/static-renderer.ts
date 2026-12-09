@@ -297,7 +297,7 @@ function renderMensajeEstandar(registro: any, cssLinksHtml: string): string {
 
   const creado = hub.creado || '2026-11-15';
   const actualizadoBase = hub.actualizado || '2026-11-22';
-  const actualizado = actualizadoBase > '2026-12-02' ? actualizadoBase : '2026-12-02';
+  const actualizado = actualizadoBase > '2026-12-09' ? actualizadoBase : '2026-12-09';
   const urlMsg = SITIO + '/' + registro.slug + '/';
   const nomHubEsc = escHtml(nombreHub(hub));
   const titMsgEsc = escHtml(registro.titulo);

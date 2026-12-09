@@ -868,6 +868,26 @@ const CONTEXTO_FECHAS_ANUALES: Record<string, { origen: string; consejo: string 
   'feliz-dia-de-la-familia': {
     origen: 'Celebra todas las formas reales de hacer hogar: las mesas ruidosas, el apoyo silencioso y los afectos que cuidan siempre.',
     consejo: 'Ideal para enviar al grupo familiar completo o imprimir en una postal junto a una foto reciente.'
+  },
+  'feliz-dia-de-la-virgen': {
+    origen: 'Cada 8 de diciembre la solemnidad de la Inmaculada Concepción reúne flores blancas, velas encendidas y gratitud familiar sencilla bajo el amparo de María.',
+    consejo: 'Saludá temprano a madres, abuelas y madrinas con una bendición serena que nombre la salud y la paz cotidiana del hogar.'
+  },
+  'frases-para-el-arbolito-de-navidad': {
+    origen: 'En gran parte del mundo hispano el 8 de diciembre inaugura el armado del árbol navideño en familia, llenando ramas de luces, estrella y adornos heredados.',
+    consejo: 'Sumá nombres reales o colgá deseos escritos a mano en las ramas para transformar el armado en un recuerdo imborrable.'
+  },
+  'mensajes-de-feliz-navidad': {
+    origen: 'El 25 de diciembre invita a pausar la prisa comercial y celebrar la cercanía real entre amistades, colegas, vecinos y familiares que están lejos.',
+    consejo: 'Reemplazá las cadenas reenviadas por tres líneas dedicadas con nombre propio y un recuerdo amable de este año.'
+  },
+  'frases-de-fin-de-ano': {
+    origen: 'El 31 de diciembre marca el balance sincero de los doce meses vividos: agradecer apoyos firmes, reconocer aprendizajes y cerrar la etapa en paz.',
+    consejo: 'Un buen saludo de fin de año evita promesas irreales y agradece con verdad a quienes sostuvieron el paso en momentos clave.'
+  },
+  'frases-comienzo-de-ano-nuevo': {
+    origen: 'El arranque de enero abre un ciclo limpio para proponer hábitos posibles, cuidar la salud mental y proyectar encuentros reales durante todo el año.',
+    consejo: 'Deseá calma, trabajo justo y tiempo compartido sin presiones rígidas desde los primeros mensajes del calendario.'
   }
 };
 
