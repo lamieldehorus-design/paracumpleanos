@@ -20,6 +20,7 @@ interface Props {
   ogType?: 'website' | 'article';
   relPrev?: string;
   relNext?: string;
+  sidebarCompacto?: boolean;
 }
 const {
   titulo,
@@ -31,7 +32,8 @@ const {
   esPortal = false,
   ogType = 'website',
   relPrev,
-  relNext
+  relNext,
+  sidebarCompacto = false
 } = Astro.props;
 const url = 'https://paracumpleanos.com' + Astro.url.pathname;
 ---
@@ -229,7 +231,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
     </div>
   ) : (
     <div class="contenedor">
-      <aside class="sidebar" aria-label="Todas las categorías" set:html={obtenerSidebarHtml(grupoActual, slugActual)} />
+      <aside class="sidebar" aria-label="Todas las categorías" set:html={obtenerSidebarHtml(grupoActual, slugActual, sidebarCompacto)} />
       <main class="contenido">
         <slot />
       </main>

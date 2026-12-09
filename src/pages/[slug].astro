@@ -37,7 +37,17 @@ import {
 } from '../lib/layout-cache.ts';
 
 export function getStaticPaths() {
-  return contenido.map(function (r) {
+  const fastBuild = process.env['PC_FAST_BUILD'] === '1';
+  const lista = fastBuild
+    ? contenido.filter(function (r) {
+        return (
+          r.tipo === 'hub' ||
+          r.categoria === 'mas-de-10-anos-de-novios' ||
+          r.categoria === 'banderines-de-cumpleanos-para-imprimir'
+        );
+      })
+    : contenido;
+  return lista.map(function (r) {
     return { params: { slug: r.slug }, props: { registro: r } };
   });
 }
@@ -174,6 +184,7 @@ const textoEnviar = esHub ? '' : registro.texto;
   noindex={noindexPagina}
   ogType={esHub ? 'website' : 'article'}
   relNext={esHub && totalPaginas > 1 ? '/' + registro.slug + '/2/' : undefined}
+  sidebarCompacto={!esHub}
 >
   <nav class="migas" aria-label="Migas de pan">
     <a href="/">Inicio</a> › {esHub ? <span>{nombreHub(hub)}</span> : <a href={'/' + hub.slug + '/'}>{nombreHub(hub)}</a>}

@@ -201,9 +201,9 @@ export function construirSetIndexables(todosMensajes: any[]): Set<string> {
   for (const m of todosMensajes) {
     const slug = String(m.slug || '').trim();
     const titulo = String(m.titulo || '').trim();
-    const texto = String(m.texto || '').normalize('NFC').replace(/\s+/g, ' ').trim();
+    const texto = String(m.texto || '').replace(/\s+/g, ' ').trim();
     const categoria = String(m.categoria || '').trim();
-    const claveTexto = texto.toLocaleLowerCase('es');
+    const claveTexto = texto.toLowerCase();
 
     // La indexabilidad depende de señales editoriales básicas, no de un
     // mínimo arbitrario de palabras: contenido, título, categoría y unicidad.

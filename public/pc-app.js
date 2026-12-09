@@ -517,24 +517,140 @@
           }
         }
       } catch (_) {}
-      // Filtro rapido para los 196 paises en el menu lateral
-      var filtroPaises = document.getElementById('sidebar-filtro-paises');
-      var listaPaises = document.getElementById('sidebar-paises-lista');
-      if (filtroPaises && listaPaises) {
-        filtroPaises.addEventListener('input', function () {
-          var q = String(filtroPaises.value || '')
-            .trim()
-            .toLowerCase()
-            .normalize('NFD')
-            .replace(/[\u0300-\u036f]/g, '');
-          var items = listaPaises.children;
-          for (var i = 0; i < items.length; i++) {
-            var li = items[i];
-            var nombre = li.getAttribute('data-pais') || '';
-            li.hidden = q.length > 0 && nombre.indexOf(q) === -1;
+      // Filtro rapido para los 196 paises en el menu lateral + hidratacion diferida en paginas de mensaje/paginacion
+      document.addEventListener('input', function (ev) {
+        var inp = ev.target;
+        if (!inp || inp.id !== 'sidebar-filtro-paises') return;
+        var listaPaises = document.getElementById('sidebar-paises-lista');
+        if (!listaPaises) return;
+        var q = String(inp.value || '')
+          .trim()
+          .toLowerCase()
+          .normalize('NFD')
+          .replace(/[\u0300-\u036f]/g, '');
+        var items = listaPaises.children;
+        for (var i = 0; i < items.length; i++) {
+          var li = items[i];
+          var nombre = li.getAttribute('data-pais') || '';
+          li.hidden = q.length > 0 && nombre.indexOf(q) === -1;
+        }
+      });
+
+      (function () {
+        var sidebarEl = document.querySelector('aside.sidebar');
+        if (!sidebarEl || !sidebarEl.querySelector('[data-sidebar-grupo], [data-sidebar-hitos]')) return;
+        var cacheMem = null;
+        var promesaCarga = null;
+        var SS_KEY = 'pc_sidebar_datos_v1';
+
+        function obtenerDatosSidebar() {
+          if (cacheMem) return Promise.resolve(cacheMem);
+          try {
+            var raw = sessionStorage.getItem(SS_KEY);
+            if (raw) {
+              cacheMem = JSON.parse(raw);
+              return Promise.resolve(cacheMem);
+            }
+          } catch (_) {}
+          if (!promesaCarga) {
+            promesaCarga = fetch('/sidebar-datos.json')
+              .then(function (r) {
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+              })
+              .then(function (data) {
+                cacheMem = data;
+                try { sessionStorage.setItem(SS_KEY, JSON.stringify(data)); } catch (_) {}
+                return data;
+              });
           }
+          return promesaCarga;
+        }
+
+        function hidratarDetalle(det) {
+          if (!det || det.getAttribute('data-sidebar-cargado') === '1') return;
+          var grupoId = det.getAttribute('data-sidebar-grupo');
+          var esHitos = det.getAttribute('data-sidebar-hitos') === '1';
+          if (!grupoId && !esHitos) return;
+          det.setAttribute('data-sidebar-cargado', '1');
+          obtenerDatosSidebar()
+            .then(function (datos) {
+              if (!datos) return;
+              if (grupoId && datos.grupos && Array.isArray(datos.grupos[grupoId])) {
+                var ul = document.createElement('ul');
+                var lista = datos.grupos[grupoId];
+                for (var i = 0; i < lista.length; i++) {
+                  var par = lista[i];
+                  var li = document.createElement('li');
+                  var a = document.createElement('a');
+                  a.href = '/' + par[0] + '/';
+                  a.textContent = par[1];
+                  li.appendChild(a);
+                  ul.appendChild(li);
+                }
+                det.appendChild(ul);
+              } else if (esHitos && Array.isArray(datos.paises)) {
+                var paises = datos.paises;
+                var ulAcc = document.createElement('ul');
+                ulAcc.className = 'sidebar-hitos-accesos';
+                [
+                  ['/hitos-historicos/', 'Atlas completo (' + paises.length + ' países)'],
+                  ['/calendario/', 'Calendario sin año (366 días)'],
+                  ['/herramientas/#banderines-imprimir', 'Banderines A4 para imprimir']
+                ].forEach(function (acc) {
+                  var liA = document.createElement('li');
+                  var aA = document.createElement('a');
+                  aA.href = acc[0];
+                  aA.textContent = acc[1];
+                  liA.appendChild(aA);
+                  ulAcc.appendChild(liA);
+                });
+                det.appendChild(ulAcc);
+
+                var boxBusc = document.createElement('div');
+                boxBusc.className = 'sidebar-paises-buscador';
+                var lbl = document.createElement('label');
+                lbl.className = 'sr-only';
+                lbl.setAttribute('for', 'sidebar-filtro-paises');
+                lbl.textContent = 'Buscar entre los ' + paises.length + ' países';
+                var inpP = document.createElement('input');
+                inpP.type = 'search';
+                inpP.id = 'sidebar-filtro-paises';
+                inpP.className = 'sidebar-paises-filtro';
+                inpP.placeholder = 'Buscar entre ' + paises.length + ' países…';
+                inpP.autocomplete = 'off';
+                boxBusc.appendChild(lbl);
+                boxBusc.appendChild(inpP);
+                det.appendChild(boxBusc);
+
+                var ulP = document.createElement('ul');
+                ulP.className = 'sidebar-paises-lista';
+                ulP.id = 'sidebar-paises-lista';
+                ulP.setAttribute('aria-label', 'Los ' + paises.length + ' países del mundo');
+                for (var j = 0; j < paises.length; j++) {
+                  var p = paises[j];
+                  var liP = document.createElement('li');
+                  liP.setAttribute('data-pais', p[1]);
+                  var aP = document.createElement('a');
+                  aP.href = '/hitos-historicos/' + p[0] + '/';
+                  aP.textContent = p[2];
+                  liP.appendChild(aP);
+                  ulP.appendChild(liP);
+                }
+                det.appendChild(ulP);
+              }
+            })
+            .catch(function () {
+              det.removeAttribute('data-sidebar-cargado');
+            });
+        }
+
+        sidebarEl.querySelectorAll('details[data-sidebar-grupo], details[data-sidebar-hitos]').forEach(function (det) {
+          det.addEventListener('toggle', function () {
+            if (det.open) hidratarDetalle(det);
+          });
         });
-      }
+      })();
 
       // Favoritas guardadas + Contador de lo mas compartido por red (WhatsApp, Instagram, Facebook, Copiar)
       (function () {

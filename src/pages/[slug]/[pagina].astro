@@ -8,8 +8,16 @@ import EstudioBanderines from '../../components/EstudioBanderines.astro';
 import { hubs, POR_PAGINA, SITIO, MARCA, mensajesDe, nombreHub, migasLd } from '../../lib/contenido.ts';
 import { guiaRelacionadaParaHub, editorialPaginaHub } from '../../lib/editorial.ts';
 export function getStaticPaths() {
+  const fastBuild = process.env['PC_FAST_BUILD'] === '1';
   const paths: any[] = [];
   hubs.forEach(function (h) {
+    if (
+      fastBuild &&
+      h.slug !== 'mas-de-10-anos-de-novios' &&
+      h.slug !== 'banderines-de-cumpleanos-para-imprimir'
+    ) {
+      return;
+    }
     const total = Math.ceil(mensajesDe(h.slug).length / POR_PAGINA);
     for (let p = 2; p <= total; p++) {
       paths.push({ params: { slug: h.slug, pagina: String(p) }, props: { hub: h, pagina: p, total: total } });
@@ -70,6 +78,7 @@ const jsonld = [
   slugActual={hub.slug}
   relPrev={urlPrev}
   relNext={next <= total ? '/' + hub.slug + '/' + next + '/' : undefined}
+  sidebarCompacto={true}
 >
   <nav class="migas" aria-label="Migas de pan">
     <a href="/">Inicio</a> › <a href={'/' + hub.slug + '/'}>{nombreHub(hub)}</a> › <span>Página {pagina}</span>

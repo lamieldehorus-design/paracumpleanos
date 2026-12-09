@@ -51,6 +51,7 @@ export function formatearParrafosHtml(texto: string): string {
 
 interface SidebarGrupoBlock {
   id: string;
+  summary: string;
   body: string;
   slugs: Set<string>;
 }
@@ -58,37 +59,48 @@ interface SidebarGrupoBlock {
 const SIDEBAR_HEADER = `<h2>Categorías (${hubs.length})</h2>`;
 
 const SIDEBAR_GRUPOS: SidebarGrupoBlock[] = [];
+const SIDEBAR_GRUPOS_JSON: Record<string, Array<[string, string]>> = {};
 for (const g of GRUPOS) {
   const lista = hubsPorGrupo.get(g.id) || [];
   if (!lista.length) continue;
   const slugs = new Set<string>();
+  const jsonItems: Array<[string, string]> = [];
   let items = '';
   for (const h of lista) {
     slugs.add(h.slug);
-    items += `<li><a href="/${h.slug}/">${escHtml(nombreHub(h))}</a></li>`;
+    const nom = nombreHub(h);
+    jsonItems.push([h.slug, nom]);
+    items += `<li><a href="/${h.slug}/">${escHtml(nom)}</a></li>`;
   }
-  const body =
+  const summary =
     `<summary><span>${escHtml(g.emoji)} ${escHtml(g.nombre)}</span>` +
-    `<span class="sidebar-count">${lista.length}</span></summary>` +
-    `<ul>${items}</ul></details>`;
-  SIDEBAR_GRUPOS.push({ id: g.id, body, slugs });
+    `<span class="sidebar-count">${lista.length}</span></summary>`;
+  const body = `${summary}<ul>${items}</ul></details>`;
+  SIDEBAR_GRUPOS.push({ id: g.id, summary, body, slugs });
+  SIDEBAR_GRUPOS_JSON[g.id] = jsonItems;
 }
 
 let paisesHtml = '';
+const SIDEBAR_PAISES_JSON: Array<[string, string, string]> = [];
 for (const pais of PAISES_HITOS) {
   const paisNorm = pais.nombre
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '');
+  const label = `${pais.bandera} ${pais.nombre}`;
+  SIDEBAR_PAISES_JSON.push([pais.slug, paisNorm, label]);
   paisesHtml +=
     `<li data-pais="${escHtml(paisNorm)}">` +
-    `<a href="/hitos-historicos/${pais.slug}/">${escHtml(pais.bandera)} ${escHtml(pais.nombre)}</a>` +
+    `<a href="/hitos-historicos/${pais.slug}/">${escHtml(label)}</a>` +
     `</li>`;
 }
 
-const HITOS_BODY =
+const HITOS_SUMMARY =
   `<summary><span>🌍 Hitos históricos y calendario</span>` +
-  `<span class="sidebar-count">${PAISES_HITOS.length}</span></summary>` +
+  `<span class="sidebar-count">${PAISES_HITOS.length}</span></summary>`;
+
+const HITOS_BODY =
+  HITOS_SUMMARY +
   `<ul class="sidebar-hitos-accesos">` +
   `<li><a href="/hitos-historicos/">Atlas completo (${PAISES_HITOS.length} países)</a></li>` +
   `<li><a href="/calendario/">Calendario sin año (366 días)</a></li>` +
@@ -101,17 +113,37 @@ const HITOS_BODY =
   `<ul class="sidebar-paises-lista" id="sidebar-paises-lista" aria-label="Los ${PAISES_HITOS.length} países del mundo">${paisesHtml}</ul>` +
   `</details>`;
 
+let sidebarDatosJsonCache: string | null = null;
+export function obtenerSidebarDatosJson(): string {
+  if (sidebarDatosJsonCache === null) {
+    sidebarDatosJsonCache = JSON.stringify({
+      grupos: SIDEBAR_GRUPOS_JSON,
+      paises: SIDEBAR_PAISES_JSON
+    });
+  }
+  return sidebarDatosJsonCache;
+}
+
 const sidebarCache = new Map<string, string>();
 
-export function obtenerSidebarHtml(grupoActual: string, slugActual: string): string {
-  const key = `${grupoActual}\0${slugActual}`;
+export function obtenerSidebarHtml(
+  grupoActual: string,
+  slugActual: string,
+  compacto = false
+): string {
+  const key = `${compacto ? '1' : '0'}\0${grupoActual}\0${slugActual}`;
   const cached = sidebarCache.get(key);
   if (cached !== undefined) return cached;
 
   let html = SIDEBAR_HEADER;
   for (let i = 0; i < SIDEBAR_GRUPOS.length; i++) {
     const g = SIDEBAR_GRUPOS[i];
-    const openAttr = g.id === grupoActual ? ' open' : '';
+    const esAbierto = g.id === grupoActual;
+    if (compacto && !esAbierto) {
+      html += `<details class="sidebar-grupo" data-sidebar-grupo="${escHtml(g.id)}">${g.summary}</details>`;
+      continue;
+    }
+    const openAttr = esAbierto ? ' open' : '';
     let body = g.body;
     if (slugActual && g.slugs.has(slugActual)) {
       const target = `href="/${slugActual}/"`;
@@ -120,18 +152,23 @@ export function obtenerSidebarHtml(grupoActual: string, slugActual: string): str
     html += `<details class="sidebar-grupo"${openAttr}>${body}`;
   }
 
-  const hitosOpen = grupoActual === 'hitos_calendario' ? ' open' : '';
-  let hb = HITOS_BODY;
-  if (slugActual === 'hitos-historicos') {
-    hb = hb.replace('href="/hitos-historicos/"', 'href="/hitos-historicos/" aria-current="page"');
-  } else if (slugActual === 'calendario') {
-    hb = hb.replace('href="/calendario/"', 'href="/calendario/" aria-current="page"');
-  } else if (slugActual.startsWith('hito:')) {
-    const ps = slugActual.slice(5);
-    const target = `href="/hitos-historicos/${ps}/"`;
-    hb = hb.replace(target, `${target} aria-current="page"`);
+  const esHitosAbierto = grupoActual === 'hitos_calendario';
+  if (compacto && !esHitosAbierto) {
+    html += `<details class="sidebar-grupo sidebar-grupo--hitos" data-sidebar-hitos="1">${HITOS_SUMMARY}</details>`;
+  } else {
+    const hitosOpen = esHitosAbierto ? ' open' : '';
+    let hb = HITOS_BODY;
+    if (slugActual === 'hitos-historicos') {
+      hb = hb.replace('href="/hitos-historicos/"', 'href="/hitos-historicos/" aria-current="page"');
+    } else if (slugActual === 'calendario') {
+      hb = hb.replace('href="/calendario/"', 'href="/calendario/" aria-current="page"');
+    } else if (slugActual.startsWith('hito:')) {
+      const ps = slugActual.slice(5);
+      const target = `href="/hitos-historicos/${ps}/"`;
+      hb = hb.replace(target, `${target} aria-current="page"`);
+    }
+    html += `<details class="sidebar-grupo sidebar-grupo--hitos"${hitosOpen}>${hb}`;
   }
-  html += `<details class="sidebar-grupo sidebar-grupo--hitos"${hitosOpen}>${hb}`;
 
   sidebarCache.set(key, html);
   return html;

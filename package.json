@@ -8,7 +8,7 @@
     "lint": "node scripts/validador-titulos.cjs && node --check astro.config.mjs",
     "svd": "node scripts/verificar-svd.mjs",
     "prebuild": "node scripts/validador-titulos.cjs",
-    "build": "astro build",
+    "build": "astro build --silent",
     "preview": "astro preview --host 0.0.0.0 --port 3000",
     "indexnow": "node scripts/enviar-indexnow.mjs",
     "google-notify": "node scripts/notificar-google.mjs"
