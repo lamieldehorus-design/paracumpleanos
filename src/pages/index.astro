@@ -18,6 +18,8 @@ import { TEMAS_TARJETA } from '../lib/personalizador.ts';
 import { ZODIACOS } from '../lib/horoscopo.ts';
 import { PAISES_HITOS, HITOS_MUNDIALES } from '../data/hitos-historicos.ts';
 import { TAROT_MAYORES_22 } from '../data/tarot-egipcio.ts';
+import { DICIEMBRE_DIAS } from '../data/diciembre-dias.ts';
+import { urlDiaDiciembre } from '../lib/diciembre-dias.ts';
 import { rankearGuiasPorPopularidad, seleccionarPoolPopularMixto } from '../lib/popularidad.ts';
 import { ETIQUETAS_SEGMENTOS, type SegmentoTono } from '../lib/editorial.ts';
 
@@ -103,6 +105,20 @@ const indiceBuscador = hubs
       emoji: '📅',
       q: 'calendario fechas celebraciones efemerides hoy dia mes hitos historicos signo motivacion duelo sin ano'.toLowerCase()
     },
+    {
+      titulo: 'Categoría Diciembre: cumpleaños del 1 al 31',
+      slug: '/diciembre/',
+      tipo: 'Categoría Diciembre',
+      emoji: '🗓️',
+      q: 'categoria diciembre cumpleanos 1 al 31 dia por dia mensajes sagitario capricornio efemerides'.toLowerCase()
+    },
+    ...DICIEMBRE_DIAS.map((d) => ({
+      titulo: `Cumpleaños el ${d.fechaCorta} (${d.signoNombre})`,
+      slug: urlDiaDiciembre(d.dia),
+      tipo: 'Diciembre día',
+      emoji: d.signoSimbolo,
+      q: `cumpleanos ${d.fechaCorta} ${d.dia} diciembre ${d.signoNombre} ${d.pulsoCalendario}`.toLowerCase()
+    })),
     {
       titulo: `Hitos históricos mundiales: los ${PAISES_HITOS.length} países del mundo`,
       slug: '/hitos-historicos/',
@@ -400,6 +416,22 @@ const jsonld = [
           <a href="/guias/dia-de-reyes-6-de-enero-mensajes-notitas-para-chicos-y-tradiciones/">Guía de Reyes</a>
         </p>
       </article>
+    </div>
+
+    <div class="dic-strip-portal" aria-label="Guías de cumpleaños del 1 al 31 de diciembre">
+      <div class="dic-strip-head">
+        <h3>🎂 Categoría Diciembre: cumpleaños del 1 al 31</h3>
+        <a href="/diciembre/">Abrir las 31 publicaciones diarias →</a>
+      </div>
+      <div class="dic-mini-grid">
+        {DICIEMBRE_DIAS.map(function (d) {
+          return (
+            <a class="dic-mini-chip" href={urlDiaDiciembre(d.dia)} title={`Cumpleaños el ${d.fechaCorta} (${d.signoNombre})`}>
+              {d.dia}
+            </a>
+          );
+        })}
+      </div>
     </div>
   </section>
 

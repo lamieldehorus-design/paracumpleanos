@@ -143,8 +143,9 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     ]
   },
   'cumpleanos-en-diciembre': {
-    texto: 'Celebraciones de Diciembre y cierre de año:',
+    texto: 'Categoría Diciembre (1 al 31) y fechas del mes:',
     enlaces: [
+      { href: '/diciembre/', label: 'Cumpleaños día por día (1–31 dic.)' },
       { href: '/feliz-dia-de-la-virgen/', label: 'Día de la Virgen (8 de dic.)' },
       { href: '/frases-para-el-arbolito-de-navidad/', label: 'Arbolito de Navidad (8 de dic.)' },
       { href: '/feliz-nochebuena/', label: 'Feliz Nochebuena (24 de dic.)' },
@@ -263,6 +264,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     texto: 'Ruta completa del 8 de diciembre y fiestas en casa:',
     enlaces: [
       { href: '/frases-para-el-arbolito-de-navidad/', label: 'Frases para el arbolito de Navidad' },
+      { href: '/diciembre/8/', label: 'Cumpleaños el 8 de diciembre' },
       { href: '/feliz-nochebuena/', label: 'Feliz Nochebuena (24 de dic.)' },
       { href: '/mensajes-de-feliz-navidad/', label: 'Mensajes de feliz Navidad' },
       { href: '/guias/dia-de-la-virgen-y-arbolito-de-navidad-8-de-diciembre-mensajes-y-significado/', label: 'Guía del 8 de diciembre: Virgen y arbolito' }
@@ -272,6 +274,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     texto: 'Celebrá el 8 de diciembre y seguí con las fiestas:',
     enlaces: [
       { href: '/feliz-dia-de-la-virgen/', label: 'Feliz Día de la Virgen (8 de dic.)' },
+      { href: '/diciembre/8/', label: 'Cumpleaños el 8 de diciembre' },
       { href: '/feliz-navidad-en-familia/', label: 'Feliz Navidad en familia' },
       { href: '/mensajes-de-feliz-navidad/', label: 'Mensajes de feliz Navidad' },
       { href: '/guias/dia-de-la-virgen-y-arbolito-de-navidad-8-de-diciembre-mensajes-y-significado/', label: 'Significado del árbol y adornos (Guía)' }
@@ -281,6 +284,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     texto: 'Completá tus saludos de Diciembre y fiestas:',
     enlaces: [
       { href: '/mensajes-de-feliz-navidad/', label: 'Mensajes de feliz Navidad (amigos y trabajo)' },
+      { href: '/diciembre/24/', label: 'Cumpleaños el 24 de diciembre' },
       { href: '/feliz-navidad-en-familia/', label: 'Feliz Navidad en familia' },
       { href: '/frases-para-el-arbolito-de-navidad/', label: 'Arbolito de Navidad (8 de dic.)' },
       { href: '/guias/navidad-y-nochebuena-frases-mensajes-y-como-felicitar-sin-cadenas/', label: 'Guía de Navidad sin cadenas' }
@@ -290,6 +294,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     texto: 'Más dedicatorias navideñas y cierre de año:',
     enlaces: [
       { href: '/feliz-navidad-en-familia/', label: 'Feliz Navidad en familia' },
+      { href: '/diciembre/25/', label: 'Cumpleaños el 25 de diciembre' },
       { href: '/feliz-nochebuena/', label: 'Feliz Nochebuena (24 de dic.)' },
       { href: '/frases-de-fin-de-ano/', label: 'Frases de fin de año (31 de dic.)' },
       { href: '/guias/navidad-y-nochebuena-frases-mensajes-y-como-felicitar-sin-cadenas/', label: 'Cómo felicitar en Navidad sin cadenas' }
@@ -299,6 +304,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     texto: 'Toda la ruta de fiestas en Diciembre:',
     enlaces: [
       { href: '/mensajes-de-feliz-navidad/', label: 'Mensajes de feliz Navidad' },
+      { href: '/diciembre/25/', label: 'Cumpleaños el 25 de diciembre' },
       { href: '/feliz-nochebuena/', label: 'Feliz Nochebuena (24 de dic.)' },
       { href: '/frases-de-fin-de-ano/', label: 'Frases de fin de año (31 de dic.)' },
       { href: '/guias/navidad-y-nochebuena-frases-mensajes-y-como-felicitar-sin-cadenas/', label: 'Guía completa de Navidad' }
@@ -308,8 +314,9 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     texto: 'Del cierre del 31 de diciembre al arranque de enero:',
     enlaces: [
       { href: '/frases-comienzo-de-ano-nuevo/', label: 'Comienzo de Año Nuevo (enero)' },
+      { href: '/diciembre/31/', label: 'Cumpleaños el 31 de diciembre' },
+      { href: '/diciembre/', label: 'Categoría Diciembre (1 al 31)' },
       { href: '/feliz-ano-nuevo-familia/', label: 'Feliz Año Nuevo en familia' },
-      { href: '/mensajes-de-feliz-navidad/', label: 'Mensajes de feliz Navidad' },
       { href: '/guias/fin-de-ano-y-comienzo-de-ano-nuevo-frases-balance-y-brindis-reales/', label: 'Guía de fin de año y brindis' }
     ]
   },

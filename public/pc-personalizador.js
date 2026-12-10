@@ -289,7 +289,8 @@
 
     function renderizarTarjetasListado(nombre, firma, posdata) {
       var hayPers = Boolean(limpiarCampo(nombre, 40) || limpiarCampo(firma, 40) || limpiarCampo(posdata, 120));
-      document.querySelectorAll('[data-card-personalizable]').forEach(function (card) {
+      var cards = document.querySelectorAll('[data-card-personalizable]');
+      cards.forEach(function (card) {
         var origTxt = card.getAttribute('data-orig-texto') || '';
         var origRes = card.getAttribute('data-orig-resumen') || '';
         var persTxt = personalizar(origTxt, nombre, firma, posdata);
@@ -297,18 +298,32 @@
 
         var resEl = card.querySelector('.card-resumen');
         if (resEl) {
-          resEl.textContent = hayPers ? resumirTexto(persTxt) : origRes;
+          if (resEl.classList.contains('dic-msg-cuerpo')) {
+            resEl.textContent = hayPers ? persTxt : origRes;
+          } else {
+            resEl.textContent = hayPers ? resumirTexto(persTxt) : origRes;
+          }
         }
         var btnCop = card.querySelector('.btn-copiar');
         if (btnCop) btnCop.setAttribute('data-text', completo);
         var btnWa = card.querySelector('.btn-wa');
         if (btnWa) btnWa.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(completo));
+        var btnDl = card.querySelector('.btn-descargar');
+        if (btnDl) btnDl.setAttribute('data-body', persTxt);
         var btnIg = card.querySelector('.btn-ig');
         if (btnIg) {
           btnIg.setAttribute('data-ig-body', persTxt);
           btnIg.setAttribute('data-ig-text', completo);
         }
       });
+
+      if (!document.getElementById('mensaje-cuerpo') && cards.length) {
+        var firstOrig = cards[0].getAttribute('data-orig-texto') || '';
+        var firstPers = personalizar(firstOrig, nombre, firma, posdata);
+        document.querySelectorAll('.tarjeta-visual-extracto').forEach(function (extEl) {
+          renderizarParrafosDom(extEl, firstPers);
+        });
+      }
     }
 
     function aplicarTodo(guardar) {

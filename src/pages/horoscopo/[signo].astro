@@ -4,6 +4,8 @@ import Compartir from '../../components/Compartir.astro';
 import PersonalizadorTarjeta from '../../components/PersonalizadorTarjeta.astro';
 import { SITIO, MARCA, migasLd, mensajesDe } from '../../lib/contenido.ts';
 import { ZODIACOS, MESES_CON_SIGNOS, type SignoZodiaco } from '../../lib/horoscopo.ts';
+import { DICIEMBRE_DIAS } from '../../data/diciembre-dias.ts';
+import { urlDiaDiciembre } from '../../lib/diciembre-dias.ts';
 
 export function getStaticPaths() {
   return ZODIACOS.map((signo) => ({
@@ -35,6 +37,10 @@ const mesesVinculados = signo.mesesSlugs.map((slugMes, idx) => {
 });
 
 const otrosSignos = ZODIACOS.filter((z) => z.slug !== signo.slug);
+const diasDiciembreSigno =
+  signo.slug === 'sagitario' || signo.slug === 'capricornio'
+    ? DICIEMBRE_DIAS.filter((d) => d.signoSlug === signo.slug)
+    : [];
 
 const etiquetasTono: Record<string, string> = {
   emotivo: 'Emotivo y cercano',
@@ -111,6 +117,21 @@ const jsonld = [
       <a href="/herramientas/#calculadora-edad">Calcular edad exacta y 10.000 días →</a>
       <a href="/horoscopo/">Ver tabla completa de los 12 signos →</a>
     </p>
+    {diasDiciembreSigno.length > 0 ? (
+      <div class="dic-strip-portal" aria-label={`Días de diciembre correspondientes a ${signo.nombre}`}>
+        <div class="dic-strip-head">
+          <h3>{signo.simbolo} Cumpleaños día por día de {signo.nombre} en diciembre</h3>
+          <a href="/diciembre/">Ver Categoría Diciembre (1 al 31) →</a>
+        </div>
+        <div class="dic-mini-grid">
+          {diasDiciembreSigno.map((d) => (
+            <a class="dic-mini-chip" href={urlDiaDiciembre(d.dia)} title={`Cumpleaños el ${d.fechaCorta}`}>
+              {d.dia}
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : null}
   </aside>
 
   <dl class="horoscopo-ficha-dl">

@@ -56,7 +56,8 @@ const jsonld = [
   <div class="chips" style="margin-top:12px;">
     {GRUPOS.map(function (g) {
       const lista = hubsPorGrupo.get(g.id) || [];
-      return <a class="chip" href={'#' + g.id}>{g.emoji} {g.nombre} ({lista.length})</a>;
+      const cantChip = g.id === 'meses' ? lista.length + 1 : lista.length;
+      return <a class="chip" href={'#' + g.id}>{g.emoji} {g.nombre} ({cantChip})</a>;
     })}
     <a class="chip" href="#hitos-historicos-seccion">🌍 Hitos históricos mundiales ({PAISES_HITOS.length})</a>
     <a class="chip" href="#calendario-herramientas-seccion">📅 Calendario, Horóscopo y Herramientas</a>
@@ -66,11 +67,18 @@ const jsonld = [
     {GRUPOS.map(function (g) {
       const lista = hubsPorGrupo.get(g.id) || [];
       if (!lista.length) return null;
-      const totalGrupo = lista.reduce((acc, h) => acc + mensajesDe(h.slug).length, 0);
+      const esMeses = g.id === 'meses';
+      const cantGrupo = esMeses ? lista.length + 1 : lista.length;
+      const totalGrupo = lista.reduce((acc, h) => acc + mensajesDe(h.slug).length, 0) + (esMeses ? 31 : 0);
       return (
         <section class="cat-grupo-bloque" id={g.id}>
-          <h2>{g.emoji} {g.nombre} ({lista.length} categorías · {totalGrupo.toLocaleString('es-AR')} publicaciones)</h2>
+          <h2>{g.emoji} {g.nombre} ({cantGrupo} categorías · {totalGrupo.toLocaleString('es-AR')} publicaciones)</h2>
           <ul class="cat-lista">
+            {esMeses ? (
+              <li data-cat="diciembre cumpleanos dia por dia 1 al 31 sagitario capricornio meses categoria diciembre">
+                <a href="/diciembre/">🗓️ Diciembre día por día (1 al 31)</a> — 31 publicaciones diarias (124 dedicatorias)
+              </li>
+            ) : null}
             {lista.map(function (h) {
               const cant = mensajesDe(h.slug).length;
               const esSereno = g.id === 'duelo_recuerdos';

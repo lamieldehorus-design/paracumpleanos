@@ -236,7 +236,8 @@ function ordenarHubsPorPilar(catalogo: ReturnType<typeof crearCatalogo>): any[] 
 
 export function construirUrlsPilaresCategorias(
   catalogo: ReturnType<typeof crearCatalogo>,
-  incluirPortalesPrincipales: boolean = true
+  incluirPortalesPrincipales: boolean = true,
+  incluirCategoriaDiciembre: boolean = false
 ): string[] {
   const hubsOrdenados = ordenarHubsPorPilar(catalogo);
   const urls: string[] = incluirPortalesPrincipales
@@ -244,6 +245,7 @@ export function construirUrlsPilaresCategorias(
         `${SITIO}/`,
         `${SITIO}/categorias/`,
         ...hubsOrdenados.map((h) => `${SITIO}/${h.slug}/`),
+        ...(incluirCategoriaDiciembre ? [`${SITIO}/diciembre/`] : []),
         `${SITIO}/guias/`,
         `${SITIO}/calendario/`,
         `${SITIO}/horoscopo/`,
@@ -260,7 +262,8 @@ export function generarUrlsSitio(
   slugsGuias: string[] = [],
   slugsSignos: string[] = [],
   slugsPaises: string[] = [],
-  slugsTarot: string[] = []
+  slugsTarot: string[] = [],
+  diasDiciembre: number[] = []
 ): string[] {
   const hubsOrdenados = ordenarHubsPorPilar(catalogo);
 
@@ -286,6 +289,10 @@ export function generarUrlsSitio(
     urls.push(`${SITIO}/tarot-egipcio/`);
   }
 
+  if (diasDiciembre.length > 0) {
+    urls.push(`${SITIO}/diciembre/`);
+  }
+
   for (const slugGuia of slugsGuias) {
     urls.push(`${SITIO}/guias/${slugGuia}/`);
   }
@@ -301,6 +308,12 @@ export function generarUrlsSitio(
   if (slugsTarot.length > 0) {
     for (const slugTarot of slugsTarot) {
       urls.push(`${SITIO}/tarot-egipcio/${slugTarot}/`);
+    }
+  }
+
+  if (diasDiciembre.length > 0) {
+    for (const dia of diasDiciembre) {
+      urls.push(`${SITIO}/diciembre/${dia}/`);
     }
   }
 
@@ -339,7 +352,8 @@ export function construirMapaPrioridadesSitemap(
   slugsSignos: string[] = [],
   slugsPaises: string[] = [],
   slugsTarot: string[] = [],
-  prioridadHub: string = '0.9'
+  prioridadHub: string = '0.9',
+  diasDiciembre: number[] = []
 ): Record<string, SitemapMetaUrl> {
   const mapa: Record<string, SitemapMetaUrl> = {
     [`${SITIO}/`]: { changefreq: 'weekly', priority: '1.0' },
@@ -355,6 +369,13 @@ export function construirMapaPrioridadesSitemap(
     mapa[`${SITIO}/tarot-egipcio/`] = { changefreq: 'weekly', priority: '0.8' };
     for (const s of slugsTarot) {
       mapa[`${SITIO}/tarot-egipcio/${s}/`] = { changefreq: 'monthly', priority: '0.7' };
+    }
+  }
+
+  if (diasDiciembre.length > 0) {
+    mapa[`${SITIO}/diciembre/`] = { changefreq: 'weekly', priority: '0.9' };
+    for (const d of diasDiciembre) {
+      mapa[`${SITIO}/diciembre/${d}/`] = { changefreq: 'weekly', priority: '0.85' };
     }
   }
 
@@ -412,13 +433,18 @@ export function construirMapaLastmodSitemap(
   slugsPaises: string[] = [],
   fechaBaseSitio: string = '2026-11-20',
   fechaEdicionCatalogo?: string,
-  slugsTarot: string[] = []
+  slugsTarot: string[] = [],
+  diasDiciembre: number[] = [],
+  fechaDiciembre?: string
 ): Record<string, string> {
   if (!esFechaIsoValida(fechaBaseSitio)) {
     throw new Error(`Fecha base lastmod inválida: ${fechaBaseSitio}`);
   }
   if (fechaEdicionCatalogo !== undefined && !esFechaIsoValida(fechaEdicionCatalogo)) {
     throw new Error(`Fecha edición catálogo lastmod inválida: ${fechaEdicionCatalogo}`);
+  }
+  if (fechaDiciembre !== undefined && !esFechaIsoValida(fechaDiciembre)) {
+    throw new Error(`Fecha diciembre lastmod inválida: ${fechaDiciembre}`);
   }
 
   const aplicarEdicion = (fecha: string): string =>
@@ -474,6 +500,15 @@ export function construirMapaLastmodSitemap(
     const fFinal = aplicarEdicion(fMsg);
     mapa[`${SITIO}/${m.slug}/`] = fFinal;
     fechasGlobales.push(fFinal);
+  }
+
+  if (diasDiciembre.length > 0) {
+    const fDic = fechaDiciembre || fechaEdicionCatalogo || fechaBaseSitio;
+    fechasGlobales.push(fDic);
+    mapa[`${SITIO}/diciembre/`] = fDic;
+    for (const d of diasDiciembre) {
+      mapa[`${SITIO}/diciembre/${d}/`] = fDic;
+    }
   }
 
   const fechaMasRecienteSitio = fechasGlobales.sort().slice(-1)[0] || fechaBaseSitio;

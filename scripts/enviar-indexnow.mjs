@@ -92,6 +92,20 @@ function cargarSlugsTarot() {
   return Array.from(new Set(slugs));
 }
 
+function cargarDiasDiciembre() {
+  const files = ['diciembre-dias-1-15.ts', 'diciembre-dias-16-31.ts'];
+  const dias = [];
+  for (const f of files) {
+    const p = path.resolve('src/data', f);
+    if (!fs.existsSync(p)) continue;
+    const src = fs.readFileSync(p, 'utf8');
+    for (const m of src.matchAll(/(?:\.\.\.crearBaseDia\(\s*(\d+)\s*\)|\n\s{2,4}dia:\s*(\d+))/g)) {
+      dias.push(Number(m[1] || m[2]));
+    }
+  }
+  return Array.from(new Set(dias)).sort((a, b) => a - b);
+}
+
 function cargarUrlsDesdeCatalogo() {
   const base = JSON.parse(fs.readFileSync(path.resolve('data/contenido.json'), 'utf8'));
   const catDir = path.resolve('data/categorias');
@@ -134,6 +148,14 @@ function cargarUrlsDesdeCatalogo() {
     urls.push(`https://${HOST}/tarot-egipcio/`);
     for (const slugTarot of slugsTarot) {
       urls.push(`https://${HOST}/tarot-egipcio/${slugTarot}/`);
+    }
+  }
+
+  const diasDiciembre = cargarDiasDiciembre();
+  if (diasDiciembre.length > 0) {
+    urls.push(`https://${HOST}/diciembre/`);
+    for (const dia of diasDiciembre) {
+      urls.push(`https://${HOST}/diciembre/${dia}/`);
     }
   }
 

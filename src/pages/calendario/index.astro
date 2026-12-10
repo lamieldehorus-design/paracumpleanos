@@ -130,6 +130,10 @@ const jsonLd = [
         <strong>Condolencias y fecha de duelo</strong>
         <span>40 publicaciones serenas y selector para recordar fechas sensibles.</span>
       </a>
+      <a class="pais-enlace-card" href="/diciembre/">
+        <strong>Categoría Diciembre: cumpleaños del 1 al 31</strong>
+        <span>Mensajes por día, signo zodiacal (Sagitario o Capricornio) y efemérides de diciembre.</span>
+      </a>
       <a class="pais-enlace-card" href="/horoscopo/">
         <strong>Horóscopo de cumpleaños</strong>
         <span>Los 12 signos del zodíaco con rasgos, compatibilidades y saludos.</span>
@@ -437,12 +441,29 @@ const jsonLd = [
           })
           .join('');
 
+        var cardDiaDiciembre =
+          mesActual === 12
+            ? '<a class="cal-card cal-card--especial" href="/diciembre/' +
+              diaActual +
+              '/">' +
+              '<div class="cal-card__meta">🗓️ Guía diaria de diciembre</div>' +
+              '<h4>Cumpleaños el ' +
+              escHtml(dato.etiqueta) +
+              ': 4 mensajes y signo</h4>' +
+              '<p>Decanato zodiacal, efemérides reales, ideas para celebrar sin taparlo con las fiestas y tarjeta PNG.</p>' +
+              '<span class="cal-card__link">Abrir guía del ' +
+              escHtml(dato.etiqueta) +
+              ' →</span>' +
+              '</a>'
+            : '';
+
         secciones.push(
           '<section class="cal-seccion">' +
             '<h3>🎂 Cumpleaños y horóscopo para el ' +
             escHtml(dato.etiqueta) +
             '</h3>' +
             '<div class="cal-cards cal-cards--dos">' +
+            cardDiaDiciembre +
             '<a class="cal-card" href="/' +
             escHtml(dato.hubMesSlug) +
             '/">' +
@@ -450,8 +471,8 @@ const jsonLd = [
             '<h4>' +
             escHtml(dato.hubMesTitulo) +
             '</h4>' +
-            '<p>60 textos inéditos de cumpleaños para dedicar a quienes cumplen años en este mes.</p>' +
-            '<span class="cal-card__link">Ver 60 dedicatorias →</span>' +
+            '<p>70 textos inéditos de cumpleaños para dedicar a quienes cumplen años en este mes.</p>' +
+            '<span class="cal-card__link">Ver 70 dedicatorias →</span>' +
             '</a>' +
             '<a class="cal-card" href="/horoscopo/' +
             escHtml(dato.signoSlug) +

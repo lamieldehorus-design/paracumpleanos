@@ -66,15 +66,21 @@ for (const g of GRUPOS) {
   const slugs = new Set<string>();
   const jsonItems: Array<[string, string]> = [];
   let items = '';
+  if (g.id === 'meses') {
+    slugs.add('diciembre');
+    jsonItems.push(['diciembre', 'Diciembre día por día (1–31)']);
+    items += `<li><a href="/diciembre/">Diciembre día por día (1–31)</a></li>`;
+  }
   for (const h of lista) {
     slugs.add(h.slug);
     const nom = nombreHub(h);
     jsonItems.push([h.slug, nom]);
     items += `<li><a href="/${h.slug}/">${escHtml(nom)}</a></li>`;
   }
+  const cantGrupo = g.id === 'meses' ? lista.length + 1 : lista.length;
   const summary =
     `<summary><span>${escHtml(g.emoji)} ${escHtml(g.nombre)}</span>` +
-    `<span class="sidebar-count">${lista.length}</span></summary>`;
+    `<span class="sidebar-count">${cantGrupo}</span></summary>`;
   const body = `${summary}<ul>${items}</ul></details>`;
   SIDEBAR_GRUPOS.push({ id: g.id, summary, body, slugs });
   SIDEBAR_GRUPOS_JSON[g.id] = jsonItems;
@@ -104,6 +110,7 @@ const HITOS_BODY =
   `<ul class="sidebar-hitos-accesos">` +
   `<li><a href="/hitos-historicos/">Atlas completo (${PAISES_HITOS.length} países)</a></li>` +
   `<li><a href="/calendario/">Calendario sin año (366 días)</a></li>` +
+  `<li><a href="/diciembre/">Categoría Diciembre (1–31)</a></li>` +
   `<li><a href="/herramientas/#banderines-imprimir">Banderines A4 para imprimir</a></li>` +
   `</ul>` +
   `<div class="sidebar-paises-buscador">` +
@@ -162,6 +169,8 @@ export function obtenerSidebarHtml(
       hb = hb.replace('href="/hitos-historicos/"', 'href="/hitos-historicos/" aria-current="page"');
     } else if (slugActual === 'calendario') {
       hb = hb.replace('href="/calendario/"', 'href="/calendario/" aria-current="page"');
+    } else if (slugActual === 'diciembre') {
+      hb = hb.replace('href="/diciembre/"', 'href="/diciembre/" aria-current="page"');
     } else if (slugActual.startsWith('hito:')) {
       const ps = slugActual.slice(5);
       const target = `href="/hitos-historicos/${ps}/"`;

@@ -1,0 +1,384 @@
+---
+import Base from '../../layouts/Base.astro';
+import Compartir from '../../components/Compartir.astro';
+import PersonalizadorTarjeta from '../../components/PersonalizadorTarjeta.astro';
+import OpinionesModeradas from '../../components/OpinionesModeradas.astro';
+import { DICIEMBRE_DIAS, obtenerDiaDiciembre } from '../../data/diciembre-dias.ts';
+import {
+  ACTUALIZADO_DICIEMBRE,
+  URL_CATEGORIA_DICIEMBRE,
+  urlDiaDiciembre,
+  type PublicacionDiaDiciembre
+} from '../../lib/diciembre-dias.ts';
+import {
+  formatearAnioHistorico,
+  hitosGlobalesPorDiaMes,
+  hitosPaisesPorDiaMes
+} from '../../data/hitos-historicos.ts';
+import { SITIO, MARCA, migasLd } from '../../lib/contenido.ts';
+
+export function getStaticPaths() {
+  return DICIEMBRE_DIAS.map((item) => ({
+    params: { dia: item.slugNumero },
+    props: { item }
+  }));
+}
+
+interface Props {
+  item: PublicacionDiaDiciembre;
+}
+
+const { item } = Astro.props;
+const urlRel = urlDiaDiciembre(item.dia);
+const urlPagina = `${SITIO}${urlRel}`;
+
+const diaPrev = item.dia > 1 ? obtenerDiaDiciembre(item.dia - 1) : undefined;
+const diaSig = item.dia < 31 ? obtenerDiaDiciembre(item.dia + 1) : undefined;
+
+const relPrev = diaPrev ? urlDiaDiciembre(diaPrev.dia) : undefined;
+const relNext = diaSig ? urlDiaDiciembre(diaSig.dia) : undefined;
+
+const hitosPaisesDia = hitosPaisesPorDiaMes(12, item.dia);
+const hitosGlobalesDia = hitosGlobalesPorDiaMes(12, item.dia);
+
+const textoTotalPalabras = [
+  item.h1,
+  ...item.lead,
+  item.perfilTitulo,
+  item.perfilIntro,
+  ...item.perfilClaves.map((c) => `${c.negrita} ${c.texto}`),
+  item.efemeridesTitulo,
+  item.efemeridesIntro,
+  ...item.efemeridesLista.map((e) => `${e.etiqueta} ${e.detalle}`),
+  item.celebrarTitulo,
+  item.celebrarIntro,
+  ...item.celebrarTips.map((t) => `${t.negrita} ${t.texto}`),
+  ...item.mensajes.map((m) => `${m.titulo} ${m.texto}`),
+  ...item.faqs.map((f) => `${f.pregunta} ${f.respuesta}`)
+]
+  .join(' ')
+  .trim()
+  .split(/\s+/).length;
+
+const jsonld = [
+  migasLd([
+    { name: 'Inicio', url: `${SITIO}/` },
+    { name: 'Categorías', url: `${SITIO}/categorias/` },
+    { name: 'Diciembre (1 al 31)', url: `${SITIO}${URL_CATEGORIA_DICIEMBRE}` },
+    { name: item.fechaCorta, url: urlPagina }
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: item.h1,
+    description: item.meta,
+    url: urlPagina,
+    inLanguage: 'es-AR',
+    articleSection: 'Diciembre',
+    wordCount: textoTotalPalabras,
+    datePublished: ACTUALIZADO_DICIEMBRE,
+    dateModified: ACTUALIZADO_DICIEMBRE,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': urlPagina },
+    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/` },
+    publisher: {
+      '@type': 'Organization',
+      name: MARCA,
+      url: `${SITIO}/`,
+      logo: { '@type': 'ImageObject', url: `${SITIO}/logopc.png` }
+    }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: item.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: f.respuesta }
+    }))
+  }
+];
+---
+
+<Base
+  titulo={item.seoTitle}
+  descripcion={item.meta}
+  jsonld={jsonld}
+  grupoActual="meses"
+  slugActual="diciembre"
+  ogType="article"
+  relPrev={relPrev}
+  relNext={relNext}
+  sidebarCompacto={true}
+>
+  <nav class="migas" aria-label="Migas de pan">
+    <a href="/">Inicio</a> › <a href="/categorias/">Categorías</a> ›{' '}
+    <a href={URL_CATEGORIA_DICIEMBRE}>Diciembre</a> › <span>{item.fechaCorta}</span>
+  </nav>
+
+  <h1>{item.h1}</h1>
+  <p class="meta-linea-editorial dic-meta-p">
+    <span>Categoría Diciembre</span> · <span>{item.signoSimbolo} {item.signoNombre}</span> ·{' '}
+    <span>{item.pulsoCalendario}</span> ·{' '}
+    <span>Actualizado el <time datetime={ACTUALIZADO_DICIEMBRE}>{ACTUALIZADO_DICIEMBRE}</time></span>
+  </p>
+
+  <div class="lead-bloque">
+    {item.lead.map((p) => (
+      <p class="lead">{p}</p>
+    ))}
+  </div>
+
+  <dl class="horoscopo-ficha-dl">
+    <div>
+      <dt>Fecha exacta</dt>
+      <dd>{item.fechaCorta}</dd>
+    </div>
+    <div>
+      <dt>Signo zodiacal</dt>
+      <dd>
+        <a href={`/horoscopo/${item.signoSlug}/`}>
+          {item.signoSimbolo} {item.signoNombre}
+        </a>
+      </dd>
+    </div>
+    <div>
+      <dt>Decanato</dt>
+      <dd>{item.decano}</dd>
+    </div>
+    <div>
+      <dt>Estación</dt>
+      <dd>{item.estacionSurNorte}</dd>
+    </div>
+  </dl>
+
+  {item.enlacesFestivos && item.enlacesFestivos.length > 0 ? (
+    <aside class="enlace-par-contextual" aria-label={`Páginas relacionadas con el ${item.fechaCorta}`}>
+      <span>Contenido relacionado con esta fecha:</span>
+      {item.enlacesFestivos.map((en) => (
+        <a href={en.href}>{en.label} →</a>
+      ))}
+    </aside>
+  ) : null}
+
+  <section class="dic-bloque" aria-labelledby="dic-perfil-tit">
+    <h2 id="dic-perfil-tit">{item.perfilTitulo}</h2>
+    <p>{item.perfilIntro}</p>
+    <ul class="lista-editorial">
+      {item.perfilClaves.map((c) => (
+        <li>
+          <strong>{c.negrita}</strong> {c.texto}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="dic-bloque" aria-labelledby="dic-mensajes-tit" id="mensajes-del-dia">
+    <h2 id="dic-mensajes-tit">4 mensajes de cumpleaños para dedicar el {item.fechaCorta}</h2>
+    <p>
+      Escribí abajo el nombre, tu firma o una posdata breve para actualizar estos 4 textos, los enlaces de WhatsApp e Instagram y la tarjeta PNG descargable.
+    </p>
+
+    <PersonalizadorTarjeta modo="hub" />
+
+    <div class="tarjeta-visual" role="img" aria-label={`Tarjeta de cumpleaños para el ${item.fechaCorta}`}>
+      <div class="tarjeta-visual-emoji">{item.signoSimbolo}</div>
+      <p class="tarjeta-visual-subtitulo" hidden></p>
+      <p class="tarjeta-visual-titulo">Feliz cumpleaños · {item.fechaCorta}</p>
+      <p class="tarjeta-visual-extracto" data-orig-extracto={item.mensajes[0].texto}>{item.mensajes[0].texto}</p>
+      <p class="tarjeta-visual-marca">paracumpleanos.com</p>
+    </div>
+
+    <div class="filtros-tono" role="toolbar" aria-label={`Filtrar dedicatorias del ${item.fechaCorta} por tono`}>
+      <button type="button" class="filtro-btn activo" data-dic-msg-filtro="todos" aria-pressed="true">
+        Todos ({item.mensajes.length})
+      </button>
+      <button type="button" class="filtro-btn" data-dic-msg-filtro="breve" aria-pressed="false">
+        Breve WhatsApp
+      </button>
+      <button type="button" class="filtro-btn" data-dic-msg-filtro="emotivo" aria-pressed="false">
+        Emotivo
+      </button>
+      <button type="button" class="filtro-btn" data-dic-msg-filtro="humor" aria-pressed="false">
+        Humor sano
+      </button>
+      <button type="button" class="filtro-btn" data-dic-msg-filtro="carta" aria-pressed="false">
+        Tarjeta o carta
+      </button>
+    </div>
+
+    <div class="grilla" id="dic-grilla-mensajes">
+      {item.mensajes.map((m) => (
+        <article
+          class="card"
+          data-card-personalizable="1"
+          data-dic-tono={m.tono}
+          data-orig-titulo={m.titulo}
+          data-orig-texto={m.texto}
+          data-orig-resumen={m.texto}
+        >
+          <p class="card-meta">
+            <span>{m.tonoLabel}</span>
+            <span aria-hidden="true">·</span>
+            <span>{item.fechaCorta}</span>
+          </p>
+          <h3>{m.titulo}</h3>
+          <p class="card-resumen dic-msg-cuerpo">{m.texto}</p>
+          <Compartir
+            texto={m.texto}
+            url={urlPagina}
+            tituloCard={m.titulo}
+            cuerpoCard={m.texto}
+            emojiCard={item.signoSimbolo}
+            mostrarDescarga={true}
+          />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="dic-bloque" aria-labelledby="dic-efem-tit">
+    <h2 id="dic-efem-tit">{item.efemeridesTitulo}</h2>
+    <p>{item.efemeridesIntro}</p>
+    <ul class="lista-editorial">
+      {item.efemeridesLista.map((ef) => (
+        <li>
+          <strong>{ef.etiqueta}</strong> {ef.detalle}
+        </li>
+      ))}
+    </ul>
+
+    {hitosPaisesDia.length > 0 || hitosGlobalesDia.length > 0 ? (
+      <div class="dic-hitos-atlas">
+        <h3>Efemérides registradas en nuestro atlas para el {item.fechaCorta}</h3>
+        <div class="cal-cards">
+          {hitosPaisesDia.map((hp) => (
+            <article class="cal-card cal-card--hito">
+              <div class="cal-card__meta">
+                {hp.pais.bandera} <strong>{hp.pais.nombre}</strong> · {formatearAnioHistorico(hp.evento.anioHistorico)}
+              </div>
+              <h4>
+                <a href={`/hitos-historicos/${hp.pais.slug}/`}>{hp.evento.titulo}</a>
+              </h4>
+              <p>{hp.evento.resumen}</p>
+              <a class="cal-card__link" href={`/hitos-historicos/${hp.pais.slug}/`}>
+                Leer historia de {hp.pais.nombre} →
+              </a>
+            </article>
+          ))}
+          {hitosGlobalesDia.map((hg) => (
+            <article class="cal-card cal-card--global">
+              <div class="cal-card__meta">
+                {hg.icono} <strong>{hg.ambito}</strong> · {formatearAnioHistorico(hg.anioHistorico)}
+              </div>
+              <h4>{hg.titulo}</h4>
+              <p>{hg.explicacion}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    ) : null}
+  </section>
+
+  <section class="dic-bloque" aria-labelledby="dic-celebrar-tit">
+    <h2 id="dic-celebrar-tit">{item.celebrarTitulo}</h2>
+    <p>{item.celebrarIntro}</p>
+    <ul class="lista-editorial">
+      {item.celebrarTips.map((tip) => (
+        <li>
+          <strong>{tip.negrita}</strong> {tip.texto}
+        </li>
+      ))}
+    </ul>
+    <p class="ver-tambien">
+      Consultá también <a href="/cumpleanos-en-diciembre/">Cumpleaños en diciembre (70 textos generales) →</a>,{' '}
+      <a href={`/calendario/?mes=12&dia=${item.dia}`}>efemérides del {item.fechaCorta} en el calendario →</a> o{' '}
+      <a href="/herramientas/#banderines-imprimir">banderines A4 para imprimir →</a>.
+    </p>
+  </section>
+
+  <section class="faqs-hub" aria-labelledby="dic-day-faq-tit">
+    <h2 id="dic-day-faq-tit">Preguntas frecuentes sobre nacidos el {item.fechaCorta}</h2>
+    <div class="faq-lista">
+      {item.faqs.map((f, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{f.pregunta}</summary>
+          <p>{f.respuesta}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <OpinionesModeradas
+    idPagina={`diciembre-dia:${item.dia}`}
+    tituloPagina={item.h1}
+    rutaPagina={urlRel}
+    tipoLabel="artículo"
+  />
+
+  <nav class="tarot-nav-seq" aria-label="Navegación entre días de diciembre">
+    {diaPrev ? (
+      <a class="tarot-nav-seq-card" href={urlDiaDiciembre(diaPrev.dia)}>
+        <span class="tarot-nav-dir">‹ Día anterior</span>
+        <strong>{diaPrev.fechaCorta} ({diaPrev.signoNombre})</strong>
+      </a>
+    ) : (
+      <a class="tarot-nav-seq-card" href="/cumpleanos-en-noviembre/">
+        <span class="tarot-nav-dir">‹ Mes anterior</span>
+        <strong>Cumpleaños en noviembre</strong>
+      </a>
+    )}
+    <a class="tarot-nav-seq-card tarot-nav-seq-card--centro" href={URL_CATEGORIA_DICIEMBRE}>
+      <span class="tarot-nav-dir">Categoría Diciembre</span>
+      <strong>Ver los 31 días (1 al 31)</strong>
+    </a>
+    {diaSig ? (
+      <a class="tarot-nav-seq-card tarot-nav-seq-card--der" href={urlDiaDiciembre(diaSig.dia)}>
+        <span class="tarot-nav-dir">Día siguiente ›</span>
+        <strong>{diaSig.fechaCorta} ({diaSig.signoNombre})</strong>
+      </a>
+    ) : (
+      <a class="tarot-nav-seq-card tarot-nav-seq-card--der" href="/cumpleanos-en-enero/">
+        <span class="tarot-nav-dir">Mes siguiente ›</span>
+        <strong>Cumpleaños en enero</strong>
+      </a>
+    )}
+  </nav>
+
+  <section class="dic-mini-calendario" aria-labelledby="dic-mini-cal-tit">
+    <h2 id="dic-mini-cal-tit">Días del 1 al 31 de diciembre</h2>
+    <div class="dic-mini-grid">
+      {DICIEMBRE_DIAS.map((d) =>
+        d.dia === item.dia ? (
+          <span class="dic-mini-chip dic-mini-chip--activo" aria-current="page">
+            {d.dia}
+          </span>
+        ) : (
+          <a class="dic-mini-chip" href={urlDiaDiciembre(d.dia)} title={`Cumpleaños el ${d.fechaCorta}`}>
+            {d.dia}
+          </a>
+        )
+      )}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('[data-dic-msg-filtro]');
+      var grilla = document.getElementById('dic-grilla-mensajes');
+      if (!btns.length || !grilla) return;
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-dic-msg-filtro') || 'todos';
+          btns.forEach(function (b) {
+            var act = b === btn;
+            b.classList.toggle('activo', act);
+            b.setAttribute('aria-pressed', act ? 'true' : 'false');
+          });
+          grilla.querySelectorAll('[data-dic-tono]').forEach(function (card) {
+            card.style.display = f === 'todos' || card.getAttribute('data-dic-tono') === f ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</Base>
