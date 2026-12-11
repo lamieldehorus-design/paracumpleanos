@@ -4640,44 +4640,30 @@ input, textarea, select { font-size: 16px; }
   border-color: var(--rosa-oscuro);
   color: #fff;
 }
-.dic-strip-portal {
-  margin-top: 20px;
-  padding: 18px 20px;
-  background: var(--superficie);
-  border: 1px solid var(--borde);
-  border-radius: 14px;
-}
-.dic-strip-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 16px;
-  margin-bottom: 12px;
-}
-.dic-strip-head h3 {
+.dic-card-links {
   margin: 0;
-  font-size: 1.06rem;
+  font-size: 0.84rem;
+  color: var(--texto-suave);
+  line-height: 1.5;
 }
-.dic-strip-head a {
-  font-size: 0.88rem;
+.dic-card-links span:first-child {
   font-weight: 700;
+  color: var(--texto);
+  margin-right: 4px;
+}
+.dic-card-links a {
   color: var(--rosa-oscuro);
+  font-weight: 600;
   text-decoration: none;
 }
-.dic-strip-head a:hover {
+.dic-card-links a:hover {
   text-decoration: underline;
 }
 @media (max-width: 640px) {
   .dic-grid {
     grid-template-columns: 1fr;
   }
-  .dic-mini-calendario,
-  .dic-strip-portal {
+  .dic-mini-calendario {
     padding: 15px;
   }
 }
-
-
-
-

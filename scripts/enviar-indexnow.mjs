@@ -92,18 +92,34 @@ function cargarSlugsTarot() {
   return Array.from(new Set(slugs));
 }
 
-function cargarDiasDiciembre() {
-  const files = ['diciembre-dias-1-15.ts', 'diciembre-dias-16-31.ts'];
-  const dias = [];
+function cargarPublicacionesMes(prefijo) {
+  const files = [
+    `${prefijo}-dias-1-8.ts`,
+    `${prefijo}-dias-9-16.ts`,
+    `${prefijo}-dias-17-24.ts`,
+    `${prefijo}-dias-25-31.ts`
+  ];
+  const diasSet = new Set();
+  const pubs = [];
   for (const f of files) {
     const p = path.resolve('src/data', f);
     if (!fs.existsSync(p)) continue;
     const src = fs.readFileSync(p, 'utf8');
-    for (const m of src.matchAll(/(?:\.\.\.crearBaseDia\(\s*(\d+)\s*\)|\n\s{2,4}dia:\s*(\d+))/g)) {
-      dias.push(Number(m[1] || m[2]));
+    const bloques = src.split(/\n  \{\n\s{2,4}dia:\s*(\d+)/);
+    for (let i = 1; i < bloques.length; i += 2) {
+      const dia = Number(bloques[i]);
+      const cuerpo = bloques[i + 1] || '';
+      diasSet.add(dia);
+      const msgsParte = cuerpo.split('mensajes:')[1]?.split(/\n\s{2,4}faqs:/)[0] || '';
+      for (const m of msgsParte.matchAll(/\n\s{6,10}slug:\s*'([^']+)'/g)) {
+        pubs.push({ dia, slug: m[1] });
+      }
     }
   }
-  return Array.from(new Set(dias)).sort((a, b) => a - b);
+  return {
+    dias: Array.from(diasSet).sort((a, b) => a - b),
+    pubs
+  };
 }
 
 function cargarUrlsDesdeCatalogo() {
@@ -151,11 +167,25 @@ function cargarUrlsDesdeCatalogo() {
     }
   }
 
-  const diasDiciembre = cargarDiasDiciembre();
+  const { dias: diasEnero, pubs: pubsEnero } = cargarPublicacionesMes('enero');
+  if (diasEnero.length > 0) {
+    urls.push(`https://${HOST}/enero/`);
+    for (const dia of diasEnero) {
+      urls.push(`https://${HOST}/enero/${dia}/`);
+    }
+    for (const pub of pubsEnero) {
+      urls.push(`https://${HOST}/enero/${pub.dia}/${pub.slug}/`);
+    }
+  }
+
+  const { dias: diasDiciembre, pubs: pubsDiciembre } = cargarPublicacionesMes('diciembre');
   if (diasDiciembre.length > 0) {
     urls.push(`https://${HOST}/diciembre/`);
     for (const dia of diasDiciembre) {
       urls.push(`https://${HOST}/diciembre/${dia}/`);
+    }
+    for (const pub of pubsDiciembre) {
+      urls.push(`https://${HOST}/diciembre/${pub.dia}/${pub.slug}/`);
     }
   }
 

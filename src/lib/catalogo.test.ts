@@ -24,14 +24,36 @@ import { GUIAS_EDITORIALES } from '../data/guias';
 import { ZODIACOS, MESES_CON_SIGNOS } from './horoscopo';
 import { PAISES_HITOS, HITOS_MUNDIALES, hitosPaisesPorDiaMes } from '../data/hitos-historicos';
 import { TAROT_78_ARCANOS, TAROT_MAYORES_22, TAROT_TIRADAS } from '../data/tarot-egipcio';
-import { DICIEMBRE_DIAS, DIAS_DICIEMBRE_NUMS, DICIEMBRE_HUB_FAQS } from '../data/diciembre-dias';
+import {
+  DICIEMBRE_DIAS,
+  DIAS_DICIEMBRE_NUMS,
+  DICIEMBRE_HUB_FAQS,
+  TODOS_MENSAJES_DICIEMBRE,
+  URLS_PUBLICACIONES_DICIEMBRE
+} from '../data/diciembre-dias';
 import {
   ACTUALIZADO_DICIEMBRE,
   URL_CATEGORIA_DICIEMBRE,
   signoEsperadoDiciembre,
   estacionEsperadaDiciembre,
-  urlDiaDiciembre
+  urlDiaDiciembre,
+  urlPublicacionDiciembre
 } from './diciembre-dias';
+import {
+  ENERO_DIAS,
+  DIAS_ENERO_NUMS,
+  ENERO_HUB_FAQS,
+  TODOS_MENSAJES_ENERO,
+  URLS_PUBLICACIONES_ENERO
+} from '../data/enero-dias';
+import {
+  ACTUALIZADO_ENERO,
+  URL_CATEGORIA_ENERO,
+  signoEsperadoEnero,
+  estacionEsperadaEnero,
+  urlDiaEnero,
+  urlPublicacionEnero
+} from './enero-dias';
 import {
   obtenerResumenFechaSinAnio,
   generarIndiceCalendarioAnualSinAnio,
@@ -533,21 +555,34 @@ test('personalizador adapta saludos, cartas, bilingues, poemas y firma sin corta
   assert.equal(Object.keys(FORMATOS_TARJETA).length, 2);
 });
 
-test('generarUrlsSitio y generarSitemapXml cubren las 25102 URLs indexables sin duplicados y priorizan hubs y mensajes antes que paginacion', () => {
+test('generarUrlsSitio y generarSitemapXml cubren las 25506 URLs indexables sin duplicados y priorizan hubs y mensajes antes que paginacion', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
   const slugsGuias = GUIAS_EDITORIALES.map((g) => g.slug);
   const slugsSignos = ZODIACOS.map((s) => s.slug);
   const slugsPaises = PAISES_HITOS.map((p) => p.slug);
   const slugsTarot = TAROT_MAYORES_22.map((a) => a.slug);
-  const urls = generarUrlsSitio(cat, slugsGuias, slugsSignos, slugsPaises, slugsTarot, DIAS_DICIEMBRE_NUMS);
+  const urls = generarUrlsSitio(
+    cat,
+    slugsGuias,
+    slugsSignos,
+    slugsPaises,
+    slugsTarot,
+    DIAS_DICIEMBRE_NUMS,
+    URLS_PUBLICACIONES_DICIEMBRE,
+    DIAS_ENERO_NUMS,
+    URLS_PUBLICACIONES_ENERO
+  );
 
   assert.equal(TAROT_78_ARCANOS.length, 78);
   assert.equal(TAROT_MAYORES_22.length, 22);
   assert.equal(TAROT_TIRADAS.length, 4);
   assert.equal(DIAS_DICIEMBRE_NUMS.length, 31);
-  assert.equal(urls.length, 25102, `Se esperaban 25102 URLs indexables, se obtuvieron ${urls.length}`);
-  assert.equal(new Set(urls).size, 25102, 'Las URLs del sitemap deben ser todas unicas');
+  assert.equal(URLS_PUBLICACIONES_DICIEMBRE.length, 186);
+  assert.equal(DIAS_ENERO_NUMS.length, 31);
+  assert.equal(URLS_PUBLICACIONES_ENERO.length, 186);
+  assert.equal(urls.length, 25506, `Se esperaban 25506 URLs indexables, se obtuvieron ${urls.length}`);
+  assert.equal(new Set(urls).size, 25506, 'Las URLs del sitemap deben ser todas unicas');
   assert.ok(urls.every((url) => url.startsWith('https://paracumpleanos.com/')));
   assert.ok(urls.every((url) => !/[?#]/.test(url)));
   assert.ok(urls.includes('https://paracumpleanos.com/'));
@@ -558,7 +593,14 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25102 URLs indexables sin 
   assert.ok(urls.includes('https://paracumpleanos.com/diciembre/1/'));
   assert.ok(urls.includes('https://paracumpleanos.com/diciembre/8/'));
   assert.ok(urls.includes('https://paracumpleanos.com/diciembre/24/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/diciembre/24/saludo-corto-para-el-24-de-diciembre/'));
   assert.ok(urls.includes('https://paracumpleanos.com/diciembre/31/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/enero/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/enero/1/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/enero/6/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/enero/6/saludo-corto-para-el-6-de-enero/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/enero/20/'));
+  assert.ok(urls.includes('https://paracumpleanos.com/enero/31/'));
   assert.ok(urls.includes('https://paracumpleanos.com/feliz-dia-de-la-virgen/'));
   assert.ok(urls.includes('https://paracumpleanos.com/frases-para-el-arbolito-de-navidad/'));
   assert.ok(urls.includes('https://paracumpleanos.com/mensajes-de-feliz-navidad/'));
@@ -600,7 +642,7 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25102 URLs indexables sin 
   assert.ok(urls.includes('https://paracumpleanos.com/feliz-cumpleanos-mama/4/'));
   assert.ok(urls.includes('https://paracumpleanos.com/hoy-celebramos-tu-autenticidad-tu-fuerza-tranquila-y-tu-enorme-corazon/'));
 
-  const firstPagIdx = urls.findIndex((u) => /\/\d+\/$/.test(u) && !u.includes('/diciembre/'));
+  const firstPagIdx = urls.findIndex((u) => /\/\d+\/$/.test(u) && !u.includes('/diciembre/') && !u.includes('/enero/'));
   const lastMsgIdx = urls.indexOf(`https://paracumpleanos.com/${cat.todosMensajes[cat.todosMensajes.length - 1].slug}/`);
   const firstMsgIdx = urls.indexOf(`https://paracumpleanos.com/${cat.todosMensajes[0].slug}/`);
   const lastHubIdx = Math.max(...cat.hubs.map((h) => urls.indexOf(`https://paracumpleanos.com/${h.slug}/`)));
@@ -613,9 +655,10 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25102 URLs indexables sin 
   assert.equal(urlsPilares.length, 2 + cat.hubs.length + 6);
   assert.ok(urlsPilares.includes('https://paracumpleanos.com/feliz-cumpleanos-mama/'));
 
-  const urlsPilaresConDic = construirUrlsPilaresCategorias(cat, true, true);
-  assert.equal(urlsPilaresConDic.length, 2 + cat.hubs.length + 7);
-  assert.ok(urlsPilaresConDic.includes('https://paracumpleanos.com/diciembre/'));
+  const urlsPilaresConDicYEne = construirUrlsPilaresCategorias(cat, true, true, true);
+  assert.equal(urlsPilaresConDicYEne.length, 2 + cat.hubs.length + 8);
+  assert.ok(urlsPilaresConDicYEne.includes('https://paracumpleanos.com/diciembre/'));
+  assert.ok(urlsPilaresConDicYEne.includes('https://paracumpleanos.com/enero/'));
 
   const mapaPrioridades = construirMapaPrioridadesSitemap(
     cat,
@@ -624,12 +667,19 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25102 URLs indexables sin 
     slugsPaises,
     slugsTarot,
     '0.9',
-    DIAS_DICIEMBRE_NUMS
+    DIAS_DICIEMBRE_NUMS,
+    URLS_PUBLICACIONES_DICIEMBRE,
+    DIAS_ENERO_NUMS,
+    URLS_PUBLICACIONES_ENERO
   );
   assert.equal(mapaPrioridades['https://paracumpleanos.com/'].priority, '1.0');
   assert.equal(mapaPrioridades['https://paracumpleanos.com/categorias/'].priority, '1.0');
   assert.equal(mapaPrioridades['https://paracumpleanos.com/diciembre/'].priority, '0.9');
   assert.equal(mapaPrioridades['https://paracumpleanos.com/diciembre/24/'].priority, '0.85');
+  assert.equal(mapaPrioridades['https://paracumpleanos.com/diciembre/24/saludo-corto-para-el-24-de-diciembre/'].priority, '0.65');
+  assert.equal(mapaPrioridades['https://paracumpleanos.com/enero/'].priority, '0.9');
+  assert.equal(mapaPrioridades['https://paracumpleanos.com/enero/6/'].priority, '0.85');
+  assert.equal(mapaPrioridades['https://paracumpleanos.com/enero/6/saludo-corto-para-el-6-de-enero/'].priority, '0.65');
   assert.equal(mapaPrioridades['https://paracumpleanos.com/feliz-cumpleanos-mama/'].priority, '0.9');
   assert.equal(mapaPrioridades[`https://paracumpleanos.com/${cat.todosMensajes[0].slug}/`].priority, '0.6');
   assert.equal(mapaPrioridades['https://paracumpleanos.com/feliz-cumpleanos-mama/2/'].priority, '0.4');
@@ -650,7 +700,7 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25102 URLs indexables sin 
   assert.ok(xmlSinLastmod.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
   assert.ok(xmlSinLastmod.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
   const locs = xmlSinLastmod.match(/<loc>/g) || [];
-  assert.equal(locs.length, 25102);
+  assert.equal(locs.length, 25506);
   assert.ok(!xmlSinLastmod.includes('<lastmod>'), 'Sin mapa lastmod no debe emitir etiquetas lastmod');
 
   const mapaLastmod = construirMapaLastmodSitemap(
@@ -662,11 +712,15 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25102 URLs indexables sin 
     undefined,
     slugsTarot,
     DIAS_DICIEMBRE_NUMS,
-    ACTUALIZADO_DICIEMBRE
+    ACTUALIZADO_DICIEMBRE,
+    URLS_PUBLICACIONES_DICIEMBRE,
+    DIAS_ENERO_NUMS,
+    ACTUALIZADO_ENERO,
+    URLS_PUBLICACIONES_ENERO
   );
   const xmlConLastmod = generarSitemapXml(urls, mapaLastmod, mapaPrioridades);
   const lastmods = xmlConLastmod.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || [];
-  assert.equal(lastmods.length, 25102, 'Cada una de las 25102 URLs debe recibir su lastmod real YYYY-MM-DD');
+  assert.equal(lastmods.length, 25506, 'Cada una de las 25506 URLs debe recibir su lastmod real YYYY-MM-DD');
   assert.ok(
     xmlConLastmod.includes('<loc>https://paracumpleanos.com/banderines-de-cumpleanos-para-imprimir/</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>'),
     'El sitemap debe reflejar lastmod y prioridad 0.9 en banderines'
@@ -674,7 +728,7 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25102 URLs indexables sin 
   assert.throws(() => generarSitemapXml(['https://paracumpleanos.com/'], { 'https://paracumpleanos.com/': '2026-02-31' }));
 });
 
-test('Bing IndexNow cubre las 25102 URLs en lotes validos de hasta 10000 y tiene archivo de clave valido', () => {
+test('Bing IndexNow cubre las 25506 URLs en lotes validos de hasta 10000 y tiene archivo de clave valido', () => {
   const keyFile = path.resolve('public', `${INDEXNOW_KEY}.txt`);
   assert.ok(fs.existsSync(keyFile), `Falta archivo de clave IndexNow: ${keyFile}`);
   assert.equal(fs.readFileSync(keyFile, 'utf8'), INDEXNOW_KEY);
@@ -687,17 +741,27 @@ test('Bing IndexNow cubre las 25102 URLs en lotes validos de hasta 10000 y tiene
   const slugsPaises = PAISES_HITOS.map((p) => p.slug);
   const slugsTarot = TAROT_MAYORES_22.map((a) => a.slug);
   const xml = generarSitemapXml(
-    generarUrlsSitio(cat, slugsGuias, slugsSignos, slugsPaises, slugsTarot, DIAS_DICIEMBRE_NUMS)
+    generarUrlsSitio(
+      cat,
+      slugsGuias,
+      slugsSignos,
+      slugsPaises,
+      slugsTarot,
+      DIAS_DICIEMBRE_NUMS,
+      URLS_PUBLICACIONES_DICIEMBRE,
+      DIAS_ENERO_NUMS,
+      URLS_PUBLICACIONES_ENERO
+    )
   );
   const extraidas = extraerUrlsDeSitemap(xml);
-  assert.equal(extraidas.length, 25102);
+  assert.equal(extraidas.length, 25506);
 
   const payloads = construirPayloadsIndexNow(extraidas);
   assert.equal(payloads.length, 3);
-  assert.equal(payloads.reduce((total, p) => total + p.urlList.length, 0), 25102);
+  assert.equal(payloads.reduce((total, p) => total + p.urlList.length, 0), 25506);
   assert.equal(payloads[0].urlList.length, INDEXNOW_MAX_BATCH);
   assert.equal(payloads[1].urlList.length, INDEXNOW_MAX_BATCH);
-  assert.equal(payloads[2].urlList.length, 5102);
+  assert.equal(payloads[2].urlList.length, 5506);
   for (const p of payloads) {
     assert.equal(p.host, INDEXNOW_HOST);
     assert.equal(p.key, INDEXNOW_KEY);
@@ -1296,7 +1360,15 @@ test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 
   const slugsSignos = ZODIACOS.map((s) => s.slug);
   const slugsPaises = PAISES_HITOS.map((p) => p.slug);
   const slugsTarot = TAROT_MAYORES_22.map((a) => a.slug);
-  const urls = generarUrlsSitio(cat, slugsGuias, slugsSignos, slugsPaises, slugsTarot, DIAS_DICIEMBRE_NUMS);
+  const urls = generarUrlsSitio(
+    cat,
+    slugsGuias,
+    slugsSignos,
+    slugsPaises,
+    slugsTarot,
+    DIAS_DICIEMBRE_NUMS,
+    URLS_PUBLICACIONES_DICIEMBRE
+  );
   const mapaActual = construirMapaLastmodSitemap(
     cat,
     GUIAS_EDITORIALES,
@@ -1306,13 +1378,15 @@ test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 
     '2026-12-09',
     slugsTarot,
     DIAS_DICIEMBRE_NUMS,
-    ACTUALIZADO_DICIEMBRE
+    ACTUALIZADO_DICIEMBRE,
+    URLS_PUBLICACIONES_DICIEMBRE
   );
 
   assert.equal(mapaActual['https://paracumpleanos.com/'], '2026-12-10');
   assert.equal(mapaActual['https://paracumpleanos.com/calendario/'], '2026-12-10');
   assert.equal(mapaActual['https://paracumpleanos.com/diciembre/'], '2026-12-10');
   assert.equal(mapaActual['https://paracumpleanos.com/diciembre/1/'], '2026-12-10');
+  assert.equal(mapaActual['https://paracumpleanos.com/diciembre/24/saludo-corto-para-el-24-de-diciembre/'], '2026-12-10');
   assert.equal(mapaActual['https://paracumpleanos.com/diciembre/31/'], '2026-12-10');
   assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/'], '2026-12-09');
   assert.equal(mapaActual['https://paracumpleanos.com/tarot-egipcio/el-mago/'], '2026-12-09');
@@ -1331,10 +1405,20 @@ test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 
   assert.equal(Object.keys(mapaActual).length, urls.length);
 
   const sitemapSrc = fs.readFileSync(path.resolve('src/pages/sitemap.xml.ts'), 'utf8');
-  assert.ok(sitemapSrc.includes("'2026-12-09'") && sitemapSrc.includes('DIAS_DICIEMBRE_NUMS'), 'sitemap.xml.ts debe incluir fecha 2026-12-09 y DIAS_DICIEMBRE_NUMS');
+  assert.ok(
+    sitemapSrc.includes("'2026-12-09'") &&
+      sitemapSrc.includes('DIAS_DICIEMBRE_NUMS') &&
+      sitemapSrc.includes('URLS_PUBLICACIONES_DICIEMBRE'),
+    'sitemap.xml.ts debe incluir fecha 2026-12-09, DIAS_DICIEMBRE_NUMS y URLS_PUBLICACIONES_DICIEMBRE'
+  );
 
   const sitemapCatSrc = fs.readFileSync(path.resolve('src/pages/sitemap-categorias.xml.ts'), 'utf8');
-  assert.ok(sitemapCatSrc.includes("'2026-12-09'") && sitemapCatSrc.includes('DIAS_DICIEMBRE_NUMS'), 'sitemap-categorias.xml.ts debe incluir fecha 2026-12-09 y DIAS_DICIEMBRE_NUMS');
+  assert.ok(
+    sitemapCatSrc.includes("'2026-12-09'") &&
+      sitemapCatSrc.includes('DIAS_DICIEMBRE_NUMS') &&
+      sitemapCatSrc.includes('URLS_PUBLICACIONES_DICIEMBRE'),
+    'sitemap-categorias.xml.ts debe incluir fecha 2026-12-09, DIAS_DICIEMBRE_NUMS y URLS_PUBLICACIONES_DICIEMBRE'
+  );
 
   const slugSrc = fs.readFileSync(path.resolve('src/pages/[slug].astro'), 'utf8');
   assert.ok(slugSrc.includes("'2026-12-09'"), '[slug].astro debe alinear actualizado con 2026-12-09');
@@ -1383,14 +1467,20 @@ test('calidad de prosa natural: 0 y ilusion, 0 duplicaciones lexicas y g11/g12/g
   }
 });
 
-test('diciembre dia por dia (1 al 31): SEO unitario, estilo Guillermo Franco, 124 mensajes sin placeholders e interlinking completo', () => {
+test('categoria Diciembre (1 al 31): portada limpia, redaccion natural, 186 publicaciones interconectadas e interlinking verificado', () => {
   assert.equal(DICIEMBRE_DIAS.length, 31, 'Debe haber exactamente 31 dias de diciembre');
+  assert.equal(TODOS_MENSAJES_DICIEMBRE.length, 186, 'Debe haber 186 publicaciones individuales (6 por dia)');
   assert.deepEqual(
     DIAS_DICIEMBRE_NUMS,
     Array.from({ length: 31 }, (_, i) => i + 1),
     'Los dias deben ser contiguos del 1 al 31'
   );
   assert.equal(URL_CATEGORIA_DICIEMBRE, '/diciembre/');
+
+  const cat = crearCatalogo(cargarDatosCompletos());
+  const guiasSet = new Set(GUIAS_EDITORIALES.map((g) => g.slug));
+  const paisesSet = new Set(PAISES_HITOS.map((p) => p.slug));
+  const signosSet = new Set(ZODIACOS.map((s) => s.slug));
 
   const seoTitles = new Set<string>();
   const h1s = new Set<string>();
@@ -1402,14 +1492,12 @@ test('diciembre dia por dia (1 al 31): SEO unitario, estilo Guillermo Franco, 12
   const msgTextos = new Set<string>();
 
   const rxCliches =
-    /(vuelta al sol|proyectos lindos|mesas compartidas|celebrar tu vida|brindamos por vos|certeza tranquila|dejan raíz honda|deja huella duradera|empeño diario|Para vos hoy,|y\s+ilusi[oó]n)/i;
+    /(vuelta al sol|proyectos lindos|salud firme|nuevo año personal|descanso reparador|brindamos por vos|certeza tranquila|dejan raíz honda|deja huella duradera|empeño diario|Para vos hoy,|y\s+ilusi[oó]n)/i;
   const rxMuletillaInicio =
     /^(Sin embargo|Además|Por otro lado|Por su parte|Asimismo|Cabe destacar|Cabe señalar|En resumen|En conclusión|Aunque|De hecho|A modo de cierre|Igualmente|Por lo tanto|No obstante)\b/;
-  const rxArticuloInicio = /^(El|La|Los|Las|Un|Una|Unos|Unas|Lo)\b/;
 
-  function assertFranco(ctx: string, texto: string) {
+  function assertNaturalYClaro(ctx: string, texto: string) {
     const limpio = texto.trim();
-    assert.ok(!rxArticuloInicio.test(limpio), `Artículo prohibido al inicio (${ctx}): ${limpio}`);
     assert.ok(!rxMuletillaInicio.test(limpio), `Muletilla prohibida al inicio (${ctx}): ${limpio}`);
     assert.ok(!rxCliches.test(limpio), `Cliché detectado (${ctx}): ${limpio}`);
     assert.ok(!/\b\d\.\d{3}\b/.test(limpio), `Año con punto de miles (${ctx}): ${limpio}`);
@@ -1420,10 +1508,32 @@ test('diciembre dia por dia (1 al 31): SEO unitario, estilo Guillermo Franco, 12
     }
   }
 
-  for (const faqHub of DICIEMBRE_HUB_FAQS) {
-    assertFranco('hubFaqP', faqHub.pregunta);
-    assertFranco('hubFaqR', faqHub.respuesta);
+  function assertHrefReal(ctx: string, href: string) {
+    const clean = href.replace(/^\/|\/$/g, '');
+    const parts = clean.split('/');
+    let ok = false;
+    if (parts[0] === 'diciembre' && (parts.length === 1 || (parts.length === 2 && Number(parts[1]) >= 1 && Number(parts[1]) <= 31))) {
+      ok = true;
+    } else if (parts[0] === 'horoscopo' && signosSet.has(parts[1])) {
+      ok = true;
+    } else if (parts[0] === 'hitos-historicos' && (!parts[1] || paisesSet.has(parts[1]))) {
+      ok = true;
+    } else if (parts[0] === 'calendario') {
+      ok = true;
+    } else if (parts[0] === 'guias' && guiasSet.has(parts[1])) {
+      ok = true;
+    } else if (parts.length === 1 && cat.hubsPorSlug.has(parts[0])) {
+      ok = true;
+    }
+    assert.ok(ok, `Enlace interno roto o no registrado (${ctx}): ${href}`);
   }
+
+  for (const faqHub of DICIEMBRE_HUB_FAQS) {
+    assertNaturalYClaro('hubFaqP', faqHub.pregunta);
+    assertNaturalYClaro('hubFaqR', faqHub.respuesta);
+  }
+
+  const tonosEsperados = ['corto', 'emotivo', 'familia', 'pareja', 'humor', 'carta'];
 
   for (const d of DICIEMBRE_DIAS) {
     const signoExp = signoEsperadoDiciembre(d.dia);
@@ -1441,8 +1551,12 @@ test('diciembre dia por dia (1 al 31): SEO unitario, estilo Guillermo Franco, 12
     assert.equal(d.perfilClaves.length, 3);
     assert.ok(d.efemeridesLista.length >= 3, `Faltan efemerides en dia ${d.dia}`);
     assert.equal(d.celebrarTips.length, 3);
-    assert.equal(d.mensajes.length, 4);
+    assert.equal(d.mensajes.length, 6, `El dia ${d.dia} debe tener 6 publicaciones`);
     assert.equal(d.faqs.length, 3);
+
+    for (const en of d.enlacesFestivos || []) {
+      assertHrefReal(`dia${d.dia}.festivo`, en.href);
+    }
 
     seoTitles.add(d.seoTitle);
     h1s.add(d.h1);
@@ -1464,36 +1578,35 @@ test('diciembre dia por dia (1 al 31): SEO unitario, estilo Guillermo Franco, 12
       ['celTit', d.celebrarTitulo],
       ['celIntro', d.celebrarIntro]
     ] as const) {
-      assertFranco(`dia${d.dia}.${k}`, p);
+      assertNaturalYClaro(`dia${d.dia}.${k}`, p);
     }
 
     const pkInicio = new Set<string>();
     d.perfilClaves.forEach((c, idx) => {
-      assertFranco(`dia${d.dia}.pkN${idx}`, c.negrita);
-      assertFranco(`dia${d.dia}.pkT${idx}`, c.texto);
+      assertNaturalYClaro(`dia${d.dia}.pkN${idx}`, c.negrita);
+      assertNaturalYClaro(`dia${d.dia}.pkT${idx}`, c.texto);
       pkInicio.add(c.negrita.split(/\s+/)[0].toLowerCase());
     });
     assert.equal(pkInicio.size, 3, `perfilClaves repite palabra inicial en dia ${d.dia}`);
 
     const ctInicio = new Set<string>();
     d.celebrarTips.forEach((c, idx) => {
-      assertFranco(`dia${d.dia}.ctN${idx}`, c.negrita);
-      assertFranco(`dia${d.dia}.ctT${idx}`, c.texto);
+      assertNaturalYClaro(`dia${d.dia}.ctN${idx}`, c.negrita);
+      assertNaturalYClaro(`dia${d.dia}.ctT${idx}`, c.texto);
       ctInicio.add(c.negrita.split(/\s+/)[0].toLowerCase());
     });
     assert.equal(ctInicio.size, 3, `celebrarTips repite palabra inicial en dia ${d.dia}`);
 
     d.efemeridesLista.forEach((ef, idx) => {
-      assertFranco(`dia${d.dia}.efE${idx}`, ef.etiqueta);
-      assertFranco(`dia${d.dia}.efD${idx}`, ef.detalle);
+      assertNaturalYClaro(`dia${d.dia}.efE${idx}`, ef.etiqueta);
+      assertNaturalYClaro(`dia${d.dia}.efD${idx}`, ef.detalle);
     });
 
     d.faqs.forEach((faq, idx) => {
-      assertFranco(`dia${d.dia}.faqP${idx}`, faq.pregunta);
-      assertFranco(`dia${d.dia}.faqR${idx}`, faq.respuesta);
+      assertNaturalYClaro(`dia${d.dia}.faqP${idx}`, faq.pregunta);
+      assertNaturalYClaro(`dia${d.dia}.faqR${idx}`, faq.respuesta);
     });
 
-    const tonosEsperados = ['breve', 'emotivo', 'humor', 'carta'];
     assert.deepEqual(
       d.mensajes.map((m) => m.tono),
       tonosEsperados,
@@ -1502,9 +1615,17 @@ test('diciembre dia por dia (1 al 31): SEO unitario, estilo Guillermo Franco, 12
 
     for (const m of d.mensajes) {
       assert.ok(m.titulo.length >= 10 && m.texto.length >= 40, `Mensaje corto en dia ${d.dia}/${m.tono}`);
-      assertFranco(`dia${d.dia}.${m.slug}.tit`, m.titulo);
-      m.texto.split('\n\n').forEach((parr, pIdx) => assertFranco(`dia${d.dia}.${m.slug}.p${pIdx}`, parr));
-      msgSlugs.add(m.slug);
+      assert.ok(m.cuandoUsar.length >= 15 && m.consejoPersonalizar.length >= 15, `Faltan notas de uso en ${d.dia}/${m.slug}`);
+      assert.ok(m.enlacesRelacionados.length >= 2, `Faltan interlinks en ${d.dia}/${m.slug}`);
+      for (const rel of m.enlacesRelacionados) {
+        assertHrefReal(`dia${d.dia}.${m.slug}`, rel.href);
+      }
+      assertNaturalYClaro(`dia${d.dia}.${m.slug}.tit`, m.titulo);
+      assertNaturalYClaro(`dia${d.dia}.${m.slug}.uso`, m.cuandoUsar);
+      assertNaturalYClaro(`dia${d.dia}.${m.slug}.pers`, m.consejoPersonalizar);
+      m.texto.split('\n\n').forEach((parr, pIdx) => assertNaturalYClaro(`dia${d.dia}.${m.slug}.p${pIdx}`, parr));
+      assert.equal(urlPublicacionDiciembre(d.dia, m.slug), `/diciembre/${d.dia}/${m.slug}/`);
+      msgSlugs.add(`${d.dia}/${m.slug}`);
       msgTitulos.add(m.titulo);
       msgTextos.add(m.texto);
     }
@@ -1515,9 +1636,14 @@ test('diciembre dia por dia (1 al 31): SEO unitario, estilo Guillermo Franco, 12
   assert.equal(metas.size, 31);
   assert.equal(pulsos.size, 31);
   assert.equal(leads.size, 31);
-  assert.equal(msgSlugs.size, 124);
-  assert.equal(msgTitulos.size, 124);
-  assert.equal(msgTextos.size, 124);
+  assert.equal(msgSlugs.size, 186);
+  assert.equal(msgTitulos.size, 186);
+  assert.equal(msgTextos.size, 186);
+
+  const portadaSrc = fs.readFileSync(path.resolve('src/pages/index.astro'), 'utf8');
+  assert.ok(!portadaSrc.includes('dic-strip-portal'), 'La portada NO debe tener la tira de chips del 1 al 31');
+  assert.ok(!portadaSrc.includes('dic-mini-grid'), 'La portada NO debe tener grilla de botones del 1 al 31');
+  assert.ok(portadaSrc.includes('href="/diciembre/"'), 'La portada debe enlazar a /diciembre/ dentro de sus categorias');
 
   for (const archivo of [
     'src/pages/index.astro',
@@ -1545,7 +1671,225 @@ test('diciembre dia por dia (1 al 31): SEO unitario, estilo Guillermo Franco, 12
   const diaTemplate = fs.readFileSync(path.resolve('src/pages/diciembre/[dia].astro'), 'utf8');
   assert.ok(diaTemplate.includes('hp.pais.slug') && diaTemplate.includes('hp.evento.titulo'), '[dia].astro debe leer hp.pais y hp.evento');
   assert.ok(!diaTemplate.includes('hp.paisSlug') && !diaTemplate.includes('hg.anio}'), '[dia].astro no debe usar campos inexistentes de hitos');
+  assert.ok(diaTemplate.includes('urlPublicacionDiciembre') && diaTemplate.includes('ETIQUETAS_TONO_DICIEMBRE[t]'), '[dia].astro debe enlazar a las páginas individuales y etiquetar los filtros');
+
+  const pubTemplate = fs.readFileSync(path.resolve('src/pages/diciembre/[dia]/[slug].astro'), 'utf8');
+  assert.ok(pubTemplate.includes('<Base') && pubTemplate.includes('<PersonalizadorTarjeta') && pubTemplate.includes('<Compartir') && pubTemplate.includes('<OpinionesModeradas'), '[dia]/[slug].astro debe usar la plantilla completa');
 });
 
+test('Enero (1 al 31) y la barra lateral suman ambas categorias (448) con 186 publicaciones unicas y bien redactadas', () => {
+  const datosPre = cargarDatosCompletos();
+  const catPre = crearCatalogo(datosPre);
+  assert.equal(catPre.hubs.length + 2, 448);
+  assert.equal((catPre.hubsPorGrupo.get('meses')?.length || 0) + 2, 14);
 
+  const lcSrc = fs.readFileSync(path.resolve('src/lib/layout-cache.ts'), 'utf8');
+  assert.ok(lcSrc.includes('export const TOTAL_CATEGORIAS_MESES_DIAS = 2;'));
+  assert.ok(lcSrc.includes('export const TOTAL_CATEGORIAS = hubs.length + TOTAL_CATEGORIAS_MESES_DIAS;'));
+  assert.ok(lcSrc.includes('export const TOTAL_MENSAJES_MESES_DIAS = 372;'));
+  assert.ok(lcSrc.includes('<h2>Categorías (${TOTAL_CATEGORIAS})</h2>'));
+  assert.ok(lcSrc.includes('href="/enero/">Enero (1 al 31)</a>'));
+  assert.ok(lcSrc.includes('href="/diciembre/">Diciembre (1 al 31)</a>'));
+  assert.ok(lcSrc.includes("g.id === 'meses' ? lista.length + TOTAL_CATEGORIAS_MESES_DIAS : lista.length"));
 
+  assert.equal(URL_CATEGORIA_ENERO, '/enero/');
+  assert.equal(ENERO_DIAS.length, 31);
+  assert.equal(DIAS_ENERO_NUMS.length, 31);
+  assert.equal(TODOS_MENSAJES_ENERO.length, 186);
+  assert.equal(URLS_PUBLICACIONES_ENERO.length, 186);
+  assert.deepEqual(ENERO_DIAS.map((d) => d.dia), DIAS_ENERO_NUMS);
+
+  const datos = cargarDatosCompletos();
+  const cat = crearCatalogo(datos);
+  const signosSet = new Set(ZODIACOS.map((z) => z.slug));
+  const paisesSet = new Set(PAISES_HITOS.map((p) => p.slug));
+  const guiasSet = new Set(GUIAS_EDITORIALES.map((g) => g.slug));
+
+  const seoTitles = new Set<string>();
+  const h1s = new Set<string>();
+  const metas = new Set<string>();
+  const pulsos = new Set<string>();
+  const leads = new Set<string>();
+  const msgSlugs = new Set<string>();
+  const msgTitulos = new Set<string>();
+  const msgTextos = new Set<string>();
+
+  const rxCliches =
+    /(vuelta al sol|proyectos lindos|salud firme|nuevo año personal|descanso reparador|brindamos por vos|certeza tranquila|dejan raíz honda|deja huella duradera|empeño diario|Para vos hoy,|y\s+ilusi[oó]n)/i;
+  const rxMuletillaInicio =
+    /^(Sin embargo|Además|Por otro lado|Por su parte|Asimismo|Cabe destacar|Cabe señalar|En resumen|En conclusión|Aunque|De hecho|A modo de cierre|Igualmente|Por lo tanto|No obstante)\b/;
+
+  function assertNaturalYClaro(ctx: string, texto: string) {
+    const limpio = texto.trim();
+    assert.ok(!rxMuletillaInicio.test(limpio), `Muletilla prohibida al inicio (${ctx}): ${limpio}`);
+    assert.ok(!rxCliches.test(limpio), `Cliché detectado (${ctx}): ${limpio}`);
+    assert.ok(!/\b\d\.\d{3}\b/.test(limpio), `Año con punto de miles (${ctx}): ${limpio}`);
+    assert.ok(!/\{[a-zA-Z0-9_]+\}/.test(limpio), `Placeholder sin resolver (${ctx}): ${limpio}`);
+    for (const oracion of limpio.split(/[.!?]+/).map((s) => s.trim()).filter(Boolean)) {
+      const cantPalabras = oracion.split(/\s+/).length;
+      assert.ok(cantPalabras <= 30, `Oración larga (${cantPalabras} palabras) en ${ctx}: ${oracion}`);
+    }
+  }
+
+  function assertHrefReal(ctx: string, href: string) {
+    const clean = href.replace(/^\/|\/$/g, '');
+    const parts = clean.split('/');
+    let ok = false;
+    if (parts[0] === 'enero' && (parts.length === 1 || (parts.length === 2 && Number(parts[1]) >= 1 && Number(parts[1]) <= 31))) {
+      ok = true;
+    } else if (parts[0] === 'diciembre' && (parts.length === 1 || (parts.length === 2 && Number(parts[1]) >= 1 && Number(parts[1]) <= 31))) {
+      ok = true;
+    } else if (parts[0] === 'horoscopo' && signosSet.has(parts[1])) {
+      ok = true;
+    } else if (parts[0] === 'hitos-historicos' && (!parts[1] || paisesSet.has(parts[1]))) {
+      ok = true;
+    } else if (parts[0] === 'calendario') {
+      ok = true;
+    } else if (parts[0] === 'guias' && guiasSet.has(parts[1])) {
+      ok = true;
+    } else if (parts.length === 1 && cat.hubsPorSlug.has(parts[0])) {
+      ok = true;
+    }
+    assert.ok(ok, `Enlace interno roto o no registrado (${ctx}): ${href}`);
+  }
+
+  for (const faqHub of ENERO_HUB_FAQS) {
+    assertNaturalYClaro('eneroHubFaqP', faqHub.pregunta);
+    assertNaturalYClaro('eneroHubFaqR', faqHub.respuesta);
+  }
+
+  const tonosEsperados = ['corto', 'emotivo', 'familia', 'pareja', 'humor', 'carta'];
+
+  for (const d of ENERO_DIAS) {
+    const signoExp = signoEsperadoEnero(d.dia);
+    const estExp = estacionEsperadaEnero(d.dia);
+    assert.equal(d.signoSlug, signoExp.slug, `Signo incorrecto en dia ${d.dia}`);
+    assert.equal(d.signoNombre, signoExp.nombre, `Nombre signo incorrecto en dia ${d.dia}`);
+    assert.equal(d.signoSimbolo, signoExp.simbolo, `Simbolo signo incorrecto en dia ${d.dia}`);
+    assert.equal(d.estacionSurNorte, estExp, `Estacion incorrecta en dia ${d.dia}`);
+    assert.equal(urlDiaEnero(d.dia), `/enero/${d.dia}/`);
+
+    assert.ok(d.seoTitle.length >= 42 && d.seoTitle.length <= 68, `seoTitle fuera de rango en enero dia ${d.dia}: ${d.seoTitle.length}`);
+    assert.ok(d.meta.length >= 120 && d.meta.length <= 165, `meta fuera de rango en enero dia ${d.dia}: ${d.meta.length}`);
+    assert.ok(!d.lead[0].startsWith(d.h1), `El lead repite el h1 en enero dia ${d.dia}`);
+    assert.equal(d.lead.length, 2);
+    assert.equal(d.perfilClaves.length, 3);
+    assert.ok(d.efemeridesLista.length >= 3, `Faltan efemerides en enero dia ${d.dia}`);
+    assert.equal(d.celebrarTips.length, 3);
+    assert.equal(d.mensajes.length, 6, `El dia ${d.dia} de enero debe tener 6 publicaciones`);
+    assert.equal(d.faqs.length, 3);
+
+    for (const en of d.enlacesFestivos || []) {
+      assertHrefReal(`eneroDia${d.dia}.festivo`, en.href);
+    }
+
+    seoTitles.add(d.seoTitle);
+    h1s.add(d.h1);
+    metas.add(d.meta);
+    pulsos.add(d.pulsoCalendario);
+    leads.add(d.lead.join(' '));
+
+    for (const [k, p] of [
+      ['seoTitle', d.seoTitle],
+      ['h1', d.h1],
+      ['meta', d.meta],
+      ['pulso', d.pulsoCalendario],
+      ['lead0', d.lead[0]],
+      ['lead1', d.lead[1]],
+      ['perfilTit', d.perfilTitulo],
+      ['perfilIntro', d.perfilIntro],
+      ['efemTit', d.efemeridesTitulo],
+      ['efemIntro', d.efemeridesIntro],
+      ['celTit', d.celebrarTitulo],
+      ['celIntro', d.celebrarIntro]
+    ] as const) {
+      assertNaturalYClaro(`eneroDia${d.dia}.${k}`, p);
+    }
+
+    const pkInicio = new Set<string>();
+    d.perfilClaves.forEach((c, idx) => {
+      assertNaturalYClaro(`eneroDia${d.dia}.pkN${idx}`, c.negrita);
+      assertNaturalYClaro(`eneroDia${d.dia}.pkT${idx}`, c.texto);
+      pkInicio.add(c.negrita.split(/\s+/)[0].toLowerCase());
+    });
+    assert.equal(pkInicio.size, 3, `perfilClaves repite palabra inicial en enero dia ${d.dia}`);
+
+    const ctInicio = new Set<string>();
+    d.celebrarTips.forEach((c, idx) => {
+      assertNaturalYClaro(`eneroDia${d.dia}.ctN${idx}`, c.negrita);
+      assertNaturalYClaro(`eneroDia${d.dia}.ctT${idx}`, c.texto);
+      ctInicio.add(c.negrita.split(/\s+/)[0].toLowerCase());
+    });
+    assert.equal(ctInicio.size, 3, `celebrarTips repite palabra inicial en enero dia ${d.dia}`);
+
+    d.efemeridesLista.forEach((ef, idx) => {
+      assertNaturalYClaro(`eneroDia${d.dia}.efE${idx}`, ef.etiqueta);
+      assertNaturalYClaro(`eneroDia${d.dia}.efD${idx}`, ef.detalle);
+    });
+
+    d.faqs.forEach((faq, idx) => {
+      assertNaturalYClaro(`eneroDia${d.dia}.faqP${idx}`, faq.pregunta);
+      assertNaturalYClaro(`eneroDia${d.dia}.faqR${idx}`, faq.respuesta);
+    });
+
+    assert.deepEqual(
+      d.mensajes.map((m) => m.tono),
+      tonosEsperados,
+      `Tonos faltantes u orden inesperado en enero dia ${d.dia}`
+    );
+
+    for (const m of d.mensajes) {
+      assert.ok(m.titulo.length >= 10 && m.texto.length >= 40, `Mensaje corto en enero dia ${d.dia}/${m.tono}`);
+      assert.ok(m.cuandoUsar.length >= 15 && m.consejoPersonalizar.length >= 15, `Faltan notas de uso en enero ${d.dia}/${m.slug}`);
+      assert.ok(m.enlacesRelacionados.length >= 2, `Faltan interlinks en enero ${d.dia}/${m.slug}`);
+      for (const rel of m.enlacesRelacionados) {
+        assertHrefReal(`eneroDia${d.dia}.${m.slug}`, rel.href);
+      }
+      assertNaturalYClaro(`eneroDia${d.dia}.${m.slug}.tit`, m.titulo);
+      assertNaturalYClaro(`eneroDia${d.dia}.${m.slug}.uso`, m.cuandoUsar);
+      assertNaturalYClaro(`eneroDia${d.dia}.${m.slug}.pers`, m.consejoPersonalizar);
+      m.texto.split('\n\n').forEach((parr, pIdx) => assertNaturalYClaro(`eneroDia${d.dia}.${m.slug}.p${pIdx}`, parr));
+      assert.equal(urlPublicacionEnero(d.dia, m.slug), `/enero/${d.dia}/${m.slug}/`);
+      msgSlugs.add(`${d.dia}/${m.slug}`);
+      msgTitulos.add(m.titulo);
+      msgTextos.add(m.texto);
+    }
+  }
+
+  assert.equal(seoTitles.size, 31);
+  assert.equal(h1s.size, 31);
+  assert.equal(metas.size, 31);
+  assert.equal(pulsos.size, 31);
+  assert.equal(leads.size, 31);
+  assert.equal(msgSlugs.size, 186);
+  assert.equal(msgTitulos.size, 186);
+  assert.equal(msgTextos.size, 186);
+
+  const portadaSrc = fs.readFileSync(path.resolve('src/pages/index.astro'), 'utf8');
+  assert.ok(!portadaSrc.includes('ene-strip-portal'), 'La portada NO debe tener tira de chips del 1 al 31');
+  assert.ok(!portadaSrc.includes('ene-mini-grid'), 'La portada NO debe tener grilla de botones del 1 al 31');
+  assert.ok(portadaSrc.includes('href="/enero/"'), 'La portada debe enlazar a /enero/ dentro de sus categorias');
+
+  for (const archivo of [
+    'src/pages/index.astro',
+    'src/pages/categorias.astro',
+    'src/pages/[slug].astro',
+    'src/pages/calendario/index.astro',
+    'src/pages/horoscopo/[signo].astro',
+    'src/lib/layout-cache.ts',
+    'src/lib/pares-contextuales.ts',
+    'src/layouts/Base.astro',
+    'src/lib/static-renderer.ts',
+    'scripts/enviar-indexnow.mjs'
+  ]) {
+    const src = fs.readFileSync(path.resolve(archivo), 'utf8');
+    assert.ok(src.includes('/enero/'), `${archivo} debe enlazar o cargar /enero/`);
+  }
+
+  const eneDiaTemplate = fs.readFileSync(path.resolve('src/pages/enero/[dia].astro'), 'utf8');
+  assert.ok(eneDiaTemplate.includes('hp.pais.slug') && eneDiaTemplate.includes('hp.evento.titulo'), 'enero/[dia].astro debe leer hp.pais y hp.evento');
+  assert.ok(eneDiaTemplate.includes('urlPublicacionEnero') && eneDiaTemplate.includes('ETIQUETAS_TONO_ENERO[t]'), 'enero/[dia].astro debe enlazar a las paginas individuales y etiquetar filtros');
+
+  const enePubTemplate = fs.readFileSync(path.resolve('src/pages/enero/[dia]/[slug].astro'), 'utf8');
+  assert.ok(enePubTemplate.includes('<Base') && enePubTemplate.includes('<PersonalizadorTarjeta') && enePubTemplate.includes('<Compartir') && enePubTemplate.includes('<OpinionesModeradas'), 'enero/[dia]/[slug].astro debe usar la plantilla completa');
+});

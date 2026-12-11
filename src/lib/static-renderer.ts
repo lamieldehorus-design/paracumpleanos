@@ -22,7 +22,7 @@ import {
   editorialPaginaHub
 } from './editorial.ts';
 import {
-  TOTAL_HUBS,
+  TOTAL_CATEGORIAS,
   TOTAL_PAISES,
   TOTAL_GUIAS,
   TOTAL_MENSAJES_FMT,
@@ -94,7 +94,7 @@ const BODY_TOP_ANTES_NAV =
   `<img src="/logopc.png" alt="ParaCumpleanos" class="logo-img" width="210" height="48" decoding="async" fetchpriority="high" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />` +
   `<span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span></a>` +
   `<div class="cabecera-acciones-movil"><button type="button" id="nav-mobile-btn" class="nav-mobile-btn" aria-expanded="false" aria-controls="nav-principal-menu">Menú <span aria-hidden="true">▾</span></button>` +
-  `<a class="nav-cta" href="/categorias/">${TOTAL_HUBS} categorías</a></div>` +
+  `<a class="nav-cta" href="/categorias/">${TOTAL_CATEGORIAS} categorías</a></div>` +
   `<nav id="nav-principal-menu" class="nav-principal" aria-label="Navegación principal">` +
   renderNavLinksHtml('/__pc_default__/');
 
@@ -107,7 +107,8 @@ const BODY_TOP_DESPUES_NAV =
   `<a href="/categorias/#edades">🎈 Edades e hitos</a>` +
   `<a href="/mas-de-10-anos-de-novios/">💑 Aniversarios personalizables</a>` +
   `<a href="/categorias/#meses">📅 Cumpleaños por mes</a>` +
-  `<a href="/diciembre/">🗓️ Categoría Diciembre (1–31)</a>` +
+  `<a href="/enero/">🗓️ Enero</a>` +
+  `<a href="/diciembre/">🗓️ Diciembre</a>` +
   `<a href="/categorias/#fechas_especiales">🎉 Fechas especiales</a>` +
   `<a href="/motivaciones/">✨ Motivaciones diarias</a>` +
   `<a href="/sobre-nosotros/">ℹ️ Sobre nosotros</a>` +
@@ -119,7 +120,7 @@ const BODY_FOOTER_TAIL =
   `<div class="pie-marca"><a href="/" class="pie-logo" aria-label="ParaCumpleanos — Volver al inicio">` +
   `<img src="/logopc.png" alt="ParaCumpleanos" class="pie-logo-img" width="180" height="44" loading="lazy" decoding="async" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />` +
   `<span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span></a></div>` +
-  `<p>ParaCumpleanos — ${TOTAL_HUBS} colecciones, ${TOTAL_PAISES} hitos históricos mundiales, ${TOTAL_GUIAS} guías prácticas y ${TOTAL_MENSAJES_FMT} textos originales en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>` +
+  `<p>ParaCumpleanos — ${TOTAL_CATEGORIAS} colecciones, ${TOTAL_PAISES} hitos históricos mundiales, ${TOTAL_GUIAS} guías prácticas y ${TOTAL_MENSAJES_FMT} textos originales en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>` +
   `<div class="pie-gsc-strip" aria-label="Colecciones más buscadas"><p class="pie-gsc-titulo">Colecciones más buscadas:</p><div class="pie-gsc-links">` +
   `<a href="/feliz-cumpleanos-prima-dios-te-bendiga/">Prima, Dios te bendiga</a>` +
   `<a href="/feliz-cumpleanos-sobrina-dios-te-bendiga/">Sobrina, Dios te bendiga</a>` +

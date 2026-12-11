@@ -1,0 +1,236 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Compartir from '../../../components/Compartir.astro';
+import PersonalizadorTarjeta from '../../../components/PersonalizadorTarjeta.astro';
+import OpinionesModeradas from '../../../components/OpinionesModeradas.astro';
+import { ENERO_DIAS, obtenerDiaEnero } from '../../../data/enero-dias.ts';
+import {
+  ACTUALIZADO_ENERO,
+  URL_CATEGORIA_ENERO,
+  urlDiaEnero,
+  urlPublicacionEnero,
+  type MensajeDiaEnero,
+  type PublicacionDiaEnero
+} from '../../../lib/enero-dias.ts';
+import { SITIO, MARCA, migasLd, metaDe } from '../../../lib/contenido.ts';
+import { formatearParrafosHtml } from '../../../lib/layout-cache.ts';
+
+export function getStaticPaths() {
+  return ENERO_DIAS.flatMap((diaData) =>
+    diaData.mensajes.map((pub) => ({
+      params: { dia: diaData.slugNumero, slug: pub.slug },
+      props: { diaData, pub }
+    }))
+  );
+}
+
+interface Props {
+  diaData: PublicacionDiaEnero;
+  pub: MensajeDiaEnero;
+}
+
+const { diaData, pub } = Astro.props;
+const urlRel = urlPublicacionEnero(diaData.dia, pub.slug);
+const urlDiaRel = urlDiaEnero(diaData.dia);
+const urlCompleta = `${SITIO}${urlRel}`;
+const pubKey = `enero/${diaData.dia}/${pub.slug}`;
+const palabras = String(pub.texto || '').trim().split(/\s+/).filter(Boolean).length;
+const parrafosHtml = formatearParrafosHtml(pub.texto);
+
+const descripcion = metaDe(
+  `${pub.texto.replace(/\s+/g, ' ').trim()} (${diaData.fechaCorta} · ${pub.tonoLabel}). Editá nombre y descargá la tarjeta gratis.`,
+  158
+);
+const titulo = `${pub.titulo} - ${MARCA}`;
+
+const otrasPublicacionesDia = diaData.mensajes.filter((m) => m.slug !== pub.slug);
+const diaPrev = diaData.dia > 1 ? obtenerDiaEnero(diaData.dia - 1) : undefined;
+const diaSig = diaData.dia < 31 ? obtenerDiaEnero(diaData.dia + 1) : undefined;
+
+const enlacesCrudos = [
+  { href: urlDiaRel, label: `Ver las 6 publicaciones del ${diaData.fechaCorta}` },
+  ...(pub.enlacesRelacionados || []),
+  { href: `/horoscopo/${diaData.signoSlug}/`, label: `${diaData.signoSimbolo} Signo ${diaData.signoNombre}` },
+  { href: '/cumpleanos-en-enero/', label: 'Cumpleaños en enero (guía general)' },
+  { href: URL_CATEGORIA_ENERO, label: 'Categoría Enero (1 al 31)' }
+];
+const vistosHref = new Set<string>();
+const enlacesInternos = enlacesCrudos.filter((el) => {
+  if (vistosHref.has(el.href)) return false;
+  vistosHref.add(el.href);
+  return true;
+});
+
+const jsonld = [
+  migasLd([
+    { name: 'Inicio', url: `${SITIO}/` },
+    { name: 'Categorías', url: `${SITIO}/categorias/` },
+    { name: 'Enero', url: `${SITIO}${URL_CATEGORIA_ENERO}` },
+    { name: diaData.fechaCorta, url: `${SITIO}${urlDiaRel}` },
+    { name: pub.titulo, url: urlCompleta }
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: pub.titulo,
+    description: descripcion,
+    url: urlCompleta,
+    inLanguage: 'es-AR',
+    articleSection: `Enero · ${diaData.fechaCorta}`,
+    wordCount: palabras,
+    datePublished: ACTUALIZADO_ENERO,
+    dateModified: ACTUALIZADO_ENERO,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': urlCompleta },
+    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/` },
+    publisher: {
+      '@type': 'Organization',
+      name: MARCA,
+      url: `${SITIO}/`,
+      logo: { '@type': 'ImageObject', url: `${SITIO}/logopc.png` }
+    }
+  }
+];
+---
+
+<Base
+  titulo={titulo}
+  descripcion={descripcion}
+  jsonld={jsonld}
+  grupoActual="meses"
+  slugActual="enero"
+  ogType="article"
+  sidebarCompacto={true}
+>
+  <nav class="migas" aria-label="Migas de pan">
+    <a href="/">Inicio</a> › <a href="/categorias/">Categorías</a> ›{' '}
+    <a href={URL_CATEGORIA_ENERO}>Enero</a> ›{' '}
+    <a href={urlDiaRel}>{diaData.fechaCorta}</a> › <span>{pub.titulo}</span>
+  </nav>
+
+  <h1>{pub.titulo}</h1>
+  <p class="meta-linea-editorial dic-meta-p">
+    <a href={urlDiaRel}>{diaData.fechaCorta}</a>
+    <span aria-hidden="true">·</span>
+    <span>{pub.tonoLabel}</span>
+    <span aria-hidden="true">·</span>
+    <span>Para: {pub.destinatario}</span>
+    <span aria-hidden="true">·</span>
+    <span>{diaData.signoSimbolo} {diaData.signoNombre}</span>
+    <span aria-hidden="true">·</span>
+    <span>{palabras} palabras</span>
+  </p>
+
+  <section class="contexto-frase-cosmico" aria-labelledby="ene-pub-ctx-tit">
+    <p class="contexto-frase-kicker">Categoría Enero · {diaData.fechaCorta}</p>
+    <h2 id="ene-pub-ctx-tit">Cuándo conviene enviarlo y cómo adaptarlo</h2>
+    <p>{diaData.pulsoCalendario}. {diaData.estacionSurNorte}.</p>
+    <div class="contexto-claves-grid">
+      <div class="contexto-clave-item">
+        <span class="contexto-clave-etiqueta">Cuándo funciona mejor</span>
+        <p>{pub.cuandoUsar}</p>
+      </div>
+      <div class="contexto-clave-item">
+        <span class="contexto-clave-etiqueta">Cómo personalizarlo</span>
+        <p>{pub.consejoPersonalizar}</p>
+      </div>
+    </div>
+  </section>
+
+  <PersonalizadorTarjeta modo="mensaje" />
+
+  <div id="mensaje-detalle-bloque">
+    <div
+      id="mensaje-cuerpo"
+      class="mensaje"
+      data-slug={pubKey}
+      data-orig-texto={pub.texto}
+      data-orig-titulo={pub.titulo}
+      set:html={parrafosHtml}
+    />
+    <div class="tarjeta-visual" role="img" aria-label={`Tarjeta lista para compartir: ${pub.titulo}`}>
+      <div class="tarjeta-visual-emoji">{diaData.signoSimbolo}</div>
+      <p class="tarjeta-visual-subtitulo" hidden></p>
+      <div class="tarjeta-visual-foto-wrap" hidden>
+        <img class="tarjeta-visual-foto" alt="Foto personalizada para la tarjeta" />
+      </div>
+      <div class="tarjeta-visual-extracto" set:html={parrafosHtml} />
+      <p class="tarjeta-visual-marca">paracumpleanos.com</p>
+    </div>
+    <Compartir
+      texto={pub.texto}
+      url={urlCompleta}
+      tituloCard={pub.titulo}
+      cuerpoCard={pub.texto}
+      emojiCard={diaData.signoSimbolo}
+      mostrarDescarga={true}
+    />
+  </div>
+
+  <aside class="enlace-par-contextual" aria-label="Enlaces internos relacionados con esta publicación">
+    <span>Seguí explorando temas parecidos:</span>
+    {enlacesInternos.map((el) => (
+      <a href={el.href}>{el.label} →</a>
+    ))}
+  </aside>
+
+  <section class="relacionadas" aria-labelledby="ene-otras-dia-tit">
+    <h2 id="ene-otras-dia-tit">Otras 5 publicaciones para el {diaData.fechaCorta}</h2>
+    <ul>
+      {otrasPublicacionesDia.map((otro) => (
+        <li>
+          <a href={urlPublicacionEnero(diaData.dia, otro.slug)}>
+            {otro.titulo} ({otro.tonoLabel})
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  <nav class="tarot-nav-seq" aria-label="Navegación rápida de enero">
+    {diaPrev ? (
+      <a class="tarot-nav-seq-card" href={urlDiaEnero(diaPrev.dia)}>
+        <span class="tarot-nav-dir">‹ Día anterior</span>
+        <strong>{diaPrev.fechaCorta} ({diaPrev.signoNombre})</strong>
+      </a>
+    ) : (
+      <a class="tarot-nav-seq-card" href="/diciembre/31/">
+        <span class="tarot-nav-dir">‹ Mes anterior</span>
+        <strong>31 de diciembre (Diciembre)</strong>
+      </a>
+    )}
+    <a class="tarot-nav-seq-card tarot-nav-seq-card--centro" href={urlDiaRel}>
+      <span class="tarot-nav-dir">Publicaciones del día</span>
+      <strong>Volver al {diaData.fechaCorta}</strong>
+    </a>
+    {diaSig ? (
+      <a class="tarot-nav-seq-card tarot-nav-seq-card--der" href={urlDiaEnero(diaSig.dia)}>
+        <span class="tarot-nav-dir">Día siguiente ›</span>
+        <strong>{diaSig.fechaCorta} ({diaSig.signoNombre})</strong>
+      </a>
+    ) : (
+      <a class="tarot-nav-seq-card tarot-nav-seq-card--der" href="/cumpleanos-en-febrero/">
+        <span class="tarot-nav-dir">Mes siguiente ›</span>
+        <strong>Cumpleaños en febrero</strong>
+      </a>
+    )}
+  </nav>
+
+  <OpinionesModeradas
+    idPagina={`enero-pub:${diaData.dia}:${pub.slug}`}
+    tituloPagina={pub.titulo}
+    rutaPagina={urlRel}
+    tipoLabel="saludo"
+  />
+</Base>
+
+<script is:inline>
+  (function () {
+    var det = document.getElementById('mensaje-cuerpo');
+    if (det) {
+      var slug = det.getAttribute('data-slug') || '';
+      if (slug && window.pcRegistrarPopularidadPub) {
+        window.pcRegistrarPopularidadPub(slug, 1);
+      }
+    }
+  })();
+</script>

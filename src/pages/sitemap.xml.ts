@@ -23,8 +23,10 @@ import { GUIAS_EDITORIALES } from '../data/guias.ts';
 import { PAISES_HITOS } from '../data/hitos-historicos.ts';
 import { ZODIACOS } from '../lib/horoscopo.ts';
 import { TAROT_MAYORES_22 } from '../data/tarot-egipcio.ts';
-import { DIAS_DICIEMBRE_NUMS } from '../data/diciembre-dias.ts';
+import { DIAS_DICIEMBRE_NUMS, URLS_PUBLICACIONES_DICIEMBRE } from '../data/diciembre-dias.ts';
 import { ACTUALIZADO_DICIEMBRE } from '../lib/diciembre-dias.ts';
+import { DIAS_ENERO_NUMS, URLS_PUBLICACIONES_ENERO } from '../data/enero-dias.ts';
+import { ACTUALIZADO_ENERO } from '../lib/enero-dias.ts';
 
 export const GET: APIRoute = () => {
   const catalogo = {
@@ -46,7 +48,17 @@ export const GET: APIRoute = () => {
   const slugsPaises = PAISES_HITOS.map((p) => p.slug);
   const slugsTarot = TAROT_MAYORES_22.map((a) => a.slug);
 
-  const urls = generarUrlsSitio(catalogo, slugsGuias, slugsSignos, slugsPaises, slugsTarot, DIAS_DICIEMBRE_NUMS);
+  const urls = generarUrlsSitio(
+    catalogo,
+    slugsGuias,
+    slugsSignos,
+    slugsPaises,
+    slugsTarot,
+    DIAS_DICIEMBRE_NUMS,
+    URLS_PUBLICACIONES_DICIEMBRE,
+    DIAS_ENERO_NUMS,
+    URLS_PUBLICACIONES_ENERO
+  );
   const lastmodPorUrl = construirMapaLastmodSitemap(
     catalogo,
     GUIAS_EDITORIALES,
@@ -56,7 +68,11 @@ export const GET: APIRoute = () => {
     '2026-12-09',
     slugsTarot,
     DIAS_DICIEMBRE_NUMS,
-    ACTUALIZADO_DICIEMBRE
+    ACTUALIZADO_DICIEMBRE,
+    URLS_PUBLICACIONES_DICIEMBRE,
+    DIAS_ENERO_NUMS,
+    ACTUALIZADO_ENERO,
+    URLS_PUBLICACIONES_ENERO
   );
   const prioridadesPorUrl = construirMapaPrioridadesSitemap(
     catalogo,
@@ -65,7 +81,10 @@ export const GET: APIRoute = () => {
     slugsPaises,
     slugsTarot,
     '0.9',
-    DIAS_DICIEMBRE_NUMS
+    DIAS_DICIEMBRE_NUMS,
+    URLS_PUBLICACIONES_DICIEMBRE,
+    DIAS_ENERO_NUMS,
+    URLS_PUBLICACIONES_ENERO
   );
   const xml = generarSitemapXml(urls, lastmodPorUrl, prioridadesPorUrl);
 

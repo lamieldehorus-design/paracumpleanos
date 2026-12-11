@@ -2,17 +2,32 @@
 import Base from '../layouts/Base.astro';
 import { hubs, nombreHub, todosMensajes } from '../lib/contenido.ts';
 
-const indiceHubs = hubs.map((h) => ({
-  slug: h.slug,
-  nombre: nombreHub(h),
-  emoji: h.emoji || '🎂',
-  dest: h.destinatario || ''
-}));
-const totalHubs = hubs.length;
+const indiceHubs = [
+  ...hubs.map((h) => ({
+    slug: h.slug,
+    nombre: nombreHub(h),
+    emoji: h.emoji || '🎂',
+    dest: h.destinatario || ''
+  })),
+  {
+    slug: 'enero',
+    nombre: 'Enero (1 al 31)',
+    emoji: '🗓️',
+    dest: 'cumpleaños en enero día por día capricornio acuario reyes'
+  },
+  {
+    slug: 'diciembre',
+    nombre: 'Diciembre (1 al 31)',
+    emoji: '🗓️',
+    dest: 'cumpleaños en diciembre día por día sagitario capricornio navidad'
+  }
+];
+const totalHubs = indiceHubs.length;
+const totalTextos = todosMensajes.length + 372;
 ---
 <Base
   titulo="Página no encontrada — Encontrá tu dedicatoria en ParaCumpleanos"
-  descripcion={`Buscá entre las ${hubs.length} categorías y ${todosMensajes.length.toLocaleString('es-AR')} textos originales de ParaCumpleanos.`}
+  descripcion={`Buscá entre las ${totalHubs} categorías y ${totalTextos.toLocaleString('es-AR')} textos originales de ParaCumpleanos.`}
   noindex={true}
   esPortal={true}
 >
@@ -20,7 +35,7 @@ const totalHubs = hubs.length;
     <p class="card-meta"><span>Error 404 · Ruta movida o inexistente</span></p>
     <h1>No encontramos esa dirección exacta, pero tu dedicatoria está acá</h1>
     <p class="lead">
-      Si llegaste desde un enlace antiguo, escribí a quién querés saludar o elegí una de nuestras {hubs.length} colecciones actualizadas.
+      Si llegaste desde un enlace antiguo, escribí a quién querés saludar o elegí una de nuestras {totalHubs} colecciones actualizadas.
     </p>
 
     <div id="sugerencia-404" class="comparacion-concreta" style="margin: 18px 0;" hidden>
@@ -35,7 +50,7 @@ const totalHubs = hubs.length;
       <label for="buscador-404" class="portal-buscador-label">Buscá destinatario, edad o motivo:</label>
       <div class="portal-buscador-fila">
         <input id="buscador-404" type="search" placeholder="Ej.: papá, abuelos, primo, hija de 5 años, motivaciones…" autocomplete="off" />
-        <a class="btn btn-descargar" href="/categorias/">Ver todas ({hubs.length})</a>
+        <a class="btn btn-descargar" href="/categorias/">Ver todas ({totalHubs})</a>
       </div>
       <ul id="resultados-404" class="portal-resultados" hidden></ul>
     </div>

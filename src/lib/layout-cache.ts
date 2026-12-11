@@ -18,9 +18,12 @@ import {
 } from './personalizador';
 
 export const TOTAL_HUBS = hubs.length;
+export const TOTAL_CATEGORIAS_MESES_DIAS = 2;
+export const TOTAL_CATEGORIAS = hubs.length + TOTAL_CATEGORIAS_MESES_DIAS;
+export const TOTAL_MENSAJES_MESES_DIAS = 372;
 export const TOTAL_PAISES = PAISES_HITOS.length;
 export const TOTAL_GUIAS = GUIAS_EDITORIALES.length;
-export const TOTAL_MENSAJES_FMT = todosMensajes.length.toLocaleString('es-AR');
+export const TOTAL_MENSAJES_FMT = (todosMensajes.length + TOTAL_MENSAJES_MESES_DIAS).toLocaleString('es-AR');
 
 export function escHtml(val: unknown): string {
   return String(val ?? '')
@@ -56,7 +59,7 @@ interface SidebarGrupoBlock {
   slugs: Set<string>;
 }
 
-const SIDEBAR_HEADER = `<h2>Categorías (${hubs.length})</h2>`;
+const SIDEBAR_HEADER = `<h2>Categorías (${TOTAL_CATEGORIAS})</h2>`;
 
 const SIDEBAR_GRUPOS: SidebarGrupoBlock[] = [];
 const SIDEBAR_GRUPOS_JSON: Record<string, Array<[string, string]>> = {};
@@ -67,9 +70,12 @@ for (const g of GRUPOS) {
   const jsonItems: Array<[string, string]> = [];
   let items = '';
   if (g.id === 'meses') {
+    slugs.add('enero');
+    jsonItems.push(['enero', 'Enero (1 al 31)']);
+    items += `<li><a href="/enero/">Enero (1 al 31)</a></li>`;
     slugs.add('diciembre');
-    jsonItems.push(['diciembre', 'Diciembre día por día (1–31)']);
-    items += `<li><a href="/diciembre/">Diciembre día por día (1–31)</a></li>`;
+    jsonItems.push(['diciembre', 'Diciembre (1 al 31)']);
+    items += `<li><a href="/diciembre/">Diciembre (1 al 31)</a></li>`;
   }
   for (const h of lista) {
     slugs.add(h.slug);
@@ -77,7 +83,7 @@ for (const g of GRUPOS) {
     jsonItems.push([h.slug, nom]);
     items += `<li><a href="/${h.slug}/">${escHtml(nom)}</a></li>`;
   }
-  const cantGrupo = g.id === 'meses' ? lista.length + 1 : lista.length;
+  const cantGrupo = g.id === 'meses' ? lista.length + TOTAL_CATEGORIAS_MESES_DIAS : lista.length;
   const summary =
     `<summary><span>${escHtml(g.emoji)} ${escHtml(g.nombre)}</span>` +
     `<span class="sidebar-count">${cantGrupo}</span></summary>`;
@@ -110,7 +116,8 @@ const HITOS_BODY =
   `<ul class="sidebar-hitos-accesos">` +
   `<li><a href="/hitos-historicos/">Atlas completo (${PAISES_HITOS.length} países)</a></li>` +
   `<li><a href="/calendario/">Calendario sin año (366 días)</a></li>` +
-  `<li><a href="/diciembre/">Categoría Diciembre (1–31)</a></li>` +
+  `<li><a href="/enero/">Enero (1 al 31)</a></li>` +
+  `<li><a href="/diciembre/">Diciembre (1 al 31)</a></li>` +
   `<li><a href="/herramientas/#banderines-imprimir">Banderines A4 para imprimir</a></li>` +
   `</ul>` +
   `<div class="sidebar-paises-buscador">` +
@@ -169,6 +176,8 @@ export function obtenerSidebarHtml(
       hb = hb.replace('href="/hitos-historicos/"', 'href="/hitos-historicos/" aria-current="page"');
     } else if (slugActual === 'calendario') {
       hb = hb.replace('href="/calendario/"', 'href="/calendario/" aria-current="page"');
+    } else if (slugActual === 'enero') {
+      hb = hb.replace('href="/enero/"', 'href="/enero/" aria-current="page"');
     } else if (slugActual === 'diciembre') {
       hb = hb.replace('href="/diciembre/"', 'href="/diciembre/" aria-current="page"');
     } else if (slugActual.startsWith('hito:')) {

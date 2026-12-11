@@ -6,6 +6,8 @@ import { SITIO, MARCA, migasLd, mensajesDe } from '../../lib/contenido.ts';
 import { ZODIACOS, MESES_CON_SIGNOS, type SignoZodiaco } from '../../lib/horoscopo.ts';
 import { DICIEMBRE_DIAS } from '../../data/diciembre-dias.ts';
 import { urlDiaDiciembre } from '../../lib/diciembre-dias.ts';
+import { ENERO_DIAS } from '../../data/enero-dias.ts';
+import { urlDiaEnero } from '../../lib/enero-dias.ts';
 
 export function getStaticPaths() {
   return ZODIACOS.map((signo) => ({
@@ -40,6 +42,10 @@ const otrosSignos = ZODIACOS.filter((z) => z.slug !== signo.slug);
 const diasDiciembreSigno =
   signo.slug === 'sagitario' || signo.slug === 'capricornio'
     ? DICIEMBRE_DIAS.filter((d) => d.signoSlug === signo.slug)
+    : [];
+const diasEneroSigno =
+  signo.slug === 'capricornio' || signo.slug === 'acuario'
+    ? ENERO_DIAS.filter((d) => d.signoSlug === signo.slug)
     : [];
 
 const etiquetasTono: Record<string, string> = {
@@ -121,11 +127,26 @@ const jsonld = [
       <div class="dic-strip-portal" aria-label={`Días de diciembre correspondientes a ${signo.nombre}`}>
         <div class="dic-strip-head">
           <h3>{signo.simbolo} Cumpleaños día por día de {signo.nombre} en diciembre</h3>
-          <a href="/diciembre/">Ver Categoría Diciembre (1 al 31) →</a>
+          <a href="/diciembre/">Ir a la categoría Diciembre (1 al 31) →</a>
         </div>
         <div class="dic-mini-grid">
           {diasDiciembreSigno.map((d) => (
             <a class="dic-mini-chip" href={urlDiaDiciembre(d.dia)} title={`Cumpleaños el ${d.fechaCorta}`}>
+              {d.dia}
+            </a>
+          ))}
+        </div>
+      </div>
+    ) : null}
+    {diasEneroSigno.length > 0 ? (
+      <div class="dic-strip-portal" aria-label={`Días de enero correspondientes a ${signo.nombre}`}>
+        <div class="dic-strip-head">
+          <h3>{signo.simbolo} Cumpleaños día por día de {signo.nombre} en enero</h3>
+          <a href="/enero/">Ir a la categoría Enero (1 al 31) →</a>
+        </div>
+        <div class="dic-mini-grid">
+          {diasEneroSigno.map((d) => (
+            <a class="dic-mini-chip" href={urlDiaEnero(d.dia)} title={`Cumpleaños el ${d.fechaCorta}`}>
               {d.dia}
             </a>
           ))}

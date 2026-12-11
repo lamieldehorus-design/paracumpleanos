@@ -130,9 +130,13 @@ const jsonLd = [
         <strong>Condolencias y fecha de duelo</strong>
         <span>40 publicaciones serenas y selector para recordar fechas sensibles.</span>
       </a>
+      <a class="pais-enlace-card" href="/enero/">
+        <strong>Enero: cumpleaños del 1 al 31</strong>
+        <span>31 guías diarias y 186 publicaciones listas para dedicar, con signo zodiacal e hitos.</span>
+      </a>
       <a class="pais-enlace-card" href="/diciembre/">
-        <strong>Categoría Diciembre: cumpleaños del 1 al 31</strong>
-        <span>Mensajes por día, signo zodiacal (Sagitario o Capricornio) y efemérides de diciembre.</span>
+        <strong>Diciembre: cumpleaños del 1 al 31</strong>
+        <span>31 guías diarias y 186 publicaciones listas para dedicar, con signo zodiacal e hitos.</span>
       </a>
       <a class="pais-enlace-card" href="/horoscopo/">
         <strong>Horóscopo de cumpleaños</strong>
@@ -441,6 +445,22 @@ const jsonLd = [
           })
           .join('');
 
+        var cardDiaEnero =
+          mesActual === 1
+            ? '<a class="cal-card cal-card--especial" href="/enero/' +
+              diaActual +
+              '/">' +
+              '<div class="cal-card__meta">🗓️ Guía diaria de enero</div>' +
+              '<h4>Cumpleaños el ' +
+              escHtml(dato.etiqueta) +
+              ': 6 mensajes y signo</h4>' +
+              '<p>Decanato zodiacal, efemérides reales, ideas para celebrar en vacaciones o verano y tarjeta PNG.</p>' +
+              '<span class="cal-card__link">Abrir guía del ' +
+              escHtml(dato.etiqueta) +
+              ' →</span>' +
+              '</a>'
+            : '';
+
         var cardDiaDiciembre =
           mesActual === 12
             ? '<a class="cal-card cal-card--especial" href="/diciembre/' +
@@ -449,7 +469,7 @@ const jsonLd = [
               '<div class="cal-card__meta">🗓️ Guía diaria de diciembre</div>' +
               '<h4>Cumpleaños el ' +
               escHtml(dato.etiqueta) +
-              ': 4 mensajes y signo</h4>' +
+              ': 6 mensajes y signo</h4>' +
               '<p>Decanato zodiacal, efemérides reales, ideas para celebrar sin taparlo con las fiestas y tarjeta PNG.</p>' +
               '<span class="cal-card__link">Abrir guía del ' +
               escHtml(dato.etiqueta) +
@@ -463,6 +483,7 @@ const jsonLd = [
             escHtml(dato.etiqueta) +
             '</h3>' +
             '<div class="cal-cards cal-cards--dos">' +
+            cardDiaEnero +
             cardDiaDiciembre +
             '<a class="cal-card" href="/' +
             escHtml(dato.hubMesSlug) +

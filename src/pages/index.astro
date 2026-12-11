@@ -18,8 +18,10 @@ import { TEMAS_TARJETA } from '../lib/personalizador.ts';
 import { ZODIACOS } from '../lib/horoscopo.ts';
 import { PAISES_HITOS, HITOS_MUNDIALES } from '../data/hitos-historicos.ts';
 import { TAROT_MAYORES_22 } from '../data/tarot-egipcio.ts';
-import { DICIEMBRE_DIAS } from '../data/diciembre-dias.ts';
+import { DICIEMBRE_DIAS, TODOS_MENSAJES_DICIEMBRE } from '../data/diciembre-dias.ts';
 import { urlDiaDiciembre } from '../lib/diciembre-dias.ts';
+import { ENERO_DIAS, TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
+import { urlDiaEnero } from '../lib/enero-dias.ts';
 import { rankearGuiasPorPopularidad, seleccionarPoolPopularMixto } from '../lib/popularidad.ts';
 import { ETIQUETAS_SEGMENTOS, type SegmentoTono } from '../lib/editorial.ts';
 
@@ -106,11 +108,25 @@ const indiceBuscador = hubs
       q: 'calendario fechas celebraciones efemerides hoy dia mes hitos historicos signo motivacion duelo sin ano'.toLowerCase()
     },
     {
-      titulo: 'Categoría Diciembre: cumpleaños del 1 al 31',
-      slug: '/diciembre/',
-      tipo: 'Categoría Diciembre',
+      titulo: 'Enero: cumpleaños del 1 al 31',
+      slug: '/enero/',
+      tipo: 'Categoría',
       emoji: '🗓️',
-      q: 'categoria diciembre cumpleanos 1 al 31 dia por dia mensajes sagitario capricornio efemerides'.toLowerCase()
+      q: 'enero cumpleanos 1 al 31 dia por dia mensajes capricornio acuario reyes ano nuevo efemerides'.toLowerCase()
+    },
+    ...ENERO_DIAS.map((d) => ({
+      titulo: `Cumpleaños el ${d.fechaCorta} (${d.signoNombre})`,
+      slug: urlDiaEnero(d.dia),
+      tipo: 'Enero día',
+      emoji: d.signoSimbolo,
+      q: `cumpleanos ${d.fechaCorta} ${d.dia} enero ${d.signoNombre} ${d.pulsoCalendario}`.toLowerCase()
+    })),
+    {
+      titulo: 'Diciembre: cumpleaños del 1 al 31',
+      slug: '/diciembre/',
+      tipo: 'Categoría',
+      emoji: '🗓️',
+      q: 'diciembre cumpleanos 1 al 31 dia por dia mensajes sagitario capricornio efemerides'.toLowerCase()
     },
     ...DICIEMBRE_DIAS.map((d) => ({
       titulo: `Cumpleaños el ${d.fechaCorta} (${d.signoNombre})`,
@@ -164,7 +180,9 @@ const indiceBuscador = hubs
   ]);
 
 const temas = Object.values(TEMAS_TARJETA);
-const totalPublicacionesPortal = todosMensajes.length + PAISES_HITOS.length + GUIAS_EDITORIALES.length;
+const totalCategoriasPortal = hubs.length + 2;
+const totalTextosPortal = todosMensajes.length + TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length;
+const totalPublicacionesPortal = totalTextosPortal + PAISES_HITOS.length + GUIAS_EDITORIALES.length;
 
 const faqsHome = [
   {
@@ -195,7 +213,7 @@ const jsonld = [
     name: MARCA,
     url: SITIO + '/',
     inLanguage: 'es-AR',
-    description: `Biblioteca gratuita en español con ${hubs.length} colecciones de mensajes, cartas, aniversarios, condolencias, calendario sin año e imprimibles.`,
+    description: `Biblioteca gratuita en español con ${totalCategoriasPortal} colecciones de mensajes, cartas, aniversarios, condolencias, calendario sin año e imprimibles.`,
     potentialAction: {
       '@type': 'SearchAction',
       target: SITIO + '/categorias/?q={search_term_string}',
@@ -246,7 +264,7 @@ const jsonld = [
 ---
 <Base
   titulo="ParaCumpleanos · Frases, cartas, tarjetas y calendario gratis"
-  descripcion={`Encontrá palabras reales en ${hubs.length} colecciones y ${todosMensajes.length.toLocaleString('es-AR')} dedicatorias por vínculo, edad, aniversario o duelo. Personalizá postales, banderines A4 y calendario sin registro.`}
+  descripcion={`Encontrá palabras reales en ${totalCategoriasPortal} colecciones y ${totalTextosPortal.toLocaleString('es-AR')} dedicatorias por vínculo, edad, aniversario o duelo. Personalizá postales, banderines A4 y calendario sin registro.`}
   jsonld={jsonld}
   esPortal={true}
 >
@@ -254,7 +272,7 @@ const jsonld = [
     <div class="portal-hero portal-hero--centrado">
       <div class="portal-hero-texto">
         <p class="portal-kicker">
-          En español · {hubs.length} colecciones · {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias y saludos · {PAISES_HITOS.length} países
+          En español · {totalCategoriasPortal} colecciones · {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias y saludos · {PAISES_HITOS.length} países
         </p>
         <h1 id="portal-h1">🎂 Frases y mensajes pensados para llegar al corazón</h1>
         <p class="portal-sub">
@@ -263,7 +281,7 @@ const jsonld = [
 
         <div class="portal-badge-row" aria-label="Destacados del portal">
           <span class="portal-hero-badge">✨ {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias reales</span>
-          <span class="portal-hero-badge">💌 {hubs.length} colecciones por vínculo</span>
+          <span class="portal-hero-badge">💌 {totalCategoriasPortal} colecciones por vínculo</span>
           <span class="portal-hero-badge">🎨 Tarjetas y banderines gratis</span>
         </div>
 
@@ -293,6 +311,8 @@ const jsonld = [
 
     <div class="portal-accesos-rapidos" aria-label="Accesos directos frecuentes">
       <span class="accesos-titulo">Accesos rápidos:</span>
+      <a class="portal-acceso-chip" href="/enero/">Enero</a>
+      <a class="portal-acceso-chip" href="/diciembre/">Diciembre</a>
       <a class="portal-acceso-chip" href="/mensajes-de-feliz-navidad/">Navidad</a>
       <a class="portal-acceso-chip" href="/feliz-dia-de-la-virgen/">Día de la Virgen</a>
       <a class="portal-acceso-chip" href="/frases-para-el-arbolito-de-navidad/">Arbolito</a>
@@ -327,7 +347,7 @@ const jsonld = [
       <div class="portal-bienvenida-pilares" aria-label="Lo que podés hacer en el sitio">
         <div class="pilar-humano">
           <strong>1. Elegí según el vínculo real</strong>
-          <span>Recorré {hubs.length} colecciones ordenadas por persona, edad exacta, meses de novios, cartas para emocionar, trabajo o condolencias serenas.</span>
+          <span>Recorré {totalCategoriasPortal} colecciones ordenadas por persona, edad exacta, meses de novios, cartas para emocionar, trabajo o condolencias serenas.</span>
         </div>
         <div class="pilar-humano">
           <strong>2. Hacé tuyo cada texto</strong>
@@ -417,22 +437,6 @@ const jsonld = [
         </p>
       </article>
     </div>
-
-    <div class="dic-strip-portal" aria-label="Guías de cumpleaños del 1 al 31 de diciembre">
-      <div class="dic-strip-head">
-        <h3>🎂 Categoría Diciembre: cumpleaños del 1 al 31</h3>
-        <a href="/diciembre/">Abrir las 31 publicaciones diarias →</a>
-      </div>
-      <div class="dic-mini-grid">
-        {DICIEMBRE_DIAS.map(function (d) {
-          return (
-            <a class="dic-mini-chip" href={urlDiaDiciembre(d.dia)} title={`Cumpleaños el ${d.fechaCorta} (${d.signoNombre})`}>
-              {d.dia}
-            </a>
-          );
-        })}
-      </div>
-    </div>
   </section>
 
   <section class="portal-ideas-sec" aria-labelledby="titulo-ideas-portal">
@@ -484,7 +488,7 @@ const jsonld = [
         <p class="banda-kicker">Para elegir según la ocasión</p>
         <h2 id="titulo-muestra-portal">💬 Dedicatorias destacadas, filtradas para vos</h2>
       </div>
-      <a class="enlace-directorio" href="/categorias/">Explorar las {todosMensajes.length.toLocaleString('es-AR')} publicaciones →</a>
+      <a class="enlace-directorio" href="/categorias/">Explorar las {totalTextosPortal.toLocaleString('es-AR')} publicaciones →</a>
     </div>
 
     <div class="filtros-tono" role="toolbar" aria-label="Filtrar textos populares de todas las categorías por estilo">
@@ -587,26 +591,40 @@ const jsonld = [
         <p class="banda-kicker">Explorá por tema</p>
         <h2 id="titulo-secciones-portal">Categorías por vínculo, edad, fecha e hitos del mundo</h2>
       </div>
-      <a class="enlace-directorio" href="/categorias/">Ver directorio ({hubs.length} categorías) →</a>
+      <a class="enlace-directorio" href="/categorias/">Ver directorio ({totalCategoriasPortal} categorías) →</a>
     </div>
 
     <div class="portal-secciones-grid">
       {GRUPOS.map(function (g) {
         const lista = hubsPorGrupo.get(g.id) || [];
         if (!lista.length) return null;
-        const destacadas = lista.slice(0, 6);
-        const totalMsgsGrupo = lista.reduce((acc, h) => acc + mensajesDe(h.slug).length, 0);
+        const esMeses = g.id === 'meses';
+        const cantGrupo = esMeses ? lista.length + 2 : lista.length;
+        const destacadas = esMeses ? lista.slice(0, 4) : lista.slice(0, 6);
+        const totalMsgsGrupo =
+          lista.reduce((acc, h) => acc + mensajesDe(h.slug).length, 0) +
+          (esMeses ? TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length : 0);
         return (
           <article class="portal-seccion-card">
             <div class="portal-seccion-top">
               <h3><a href={`/categorias/#${g.id}`}>{g.emoji} {g.nombre}</a></h3>
               <p class="card-meta">
-                <span>{lista.length} colecciones</span>
+                <span>{cantGrupo} colecciones</span>
                 <span aria-hidden="true">·</span>
                 <span>{totalMsgsGrupo.toLocaleString('es-AR')} textos</span>
               </p>
             </div>
             <ul class="portal-seccion-links">
+              {esMeses ? (
+                <>
+                  <li>
+                    <a href="/enero/">Enero (cumpleaños del 1 al 31)</a>
+                  </li>
+                  <li>
+                    <a href="/diciembre/">Diciembre (cumpleaños del 1 al 31)</a>
+                  </li>
+                </>
+              ) : null}
               {destacadas.map(function (h) {
                 return (
                   <li>
@@ -616,7 +634,7 @@ const jsonld = [
               })}
             </ul>
             <p class="portal-seccion-pie">
-              <a href={`/categorias/#${g.id}`}>Explorar todas en {g.nombre} ({lista.length}) →</a>
+              <a href={`/categorias/#${g.id}`}>Explorar todas en {g.nombre} ({cantGrupo}) →</a>
             </p>
           </article>
         );

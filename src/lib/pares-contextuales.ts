@@ -64,8 +64,9 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   },
   // Meses del año vinculados con fechas especiales del calendario
   'cumpleanos-en-enero': {
-    texto: 'Fechas especiales y arranques de Enero:',
+    texto: 'Categoría Enero y fechas del mes:',
     enlaces: [
+      { href: '/enero/', label: 'Enero: cumpleaños del 1 al 31' },
       { href: '/frases-comienzo-de-ano-nuevo/', label: 'Comienzo de Año Nuevo (enero)' },
       { href: '/feliz-ano-nuevo-familia/', label: 'Feliz Año Nuevo en familia' },
       { href: '/feliz-dia-de-reyes/', label: 'Feliz Día de Reyes (6 de enero)' },
@@ -143,9 +144,9 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     ]
   },
   'cumpleanos-en-diciembre': {
-    texto: 'Categoría Diciembre (1 al 31) y fechas del mes:',
+    texto: 'Categoría Diciembre y fechas del mes:',
     enlaces: [
-      { href: '/diciembre/', label: 'Cumpleaños día por día (1–31 dic.)' },
+      { href: '/diciembre/', label: 'Diciembre: cumpleaños del 1 al 31' },
       { href: '/feliz-dia-de-la-virgen/', label: 'Día de la Virgen (8 de dic.)' },
       { href: '/frases-para-el-arbolito-de-navidad/', label: 'Arbolito de Navidad (8 de dic.)' },
       { href: '/feliz-nochebuena/', label: 'Feliz Nochebuena (24 de dic.)' },
@@ -157,6 +158,8 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'feliz-dia-de-reyes': {
     texto: 'Relacionado con Enero, Año Nuevo e infancias:',
     enlaces: [
+      { href: '/enero/6/', label: 'Cumpleaños el 6 de enero (Reyes)' },
+      { href: '/enero/', label: 'Enero: cumpleaños del 1 al 31' },
       { href: '/frases-comienzo-de-ano-nuevo/', label: 'Comienzo de Año Nuevo' },
       { href: '/cumpleanos-en-enero/', label: 'Cumpleaños en Enero' },
       { href: '/feliz-dia-del-nino/', label: 'Día del Niño' },
@@ -315,7 +318,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
     enlaces: [
       { href: '/frases-comienzo-de-ano-nuevo/', label: 'Comienzo de Año Nuevo (enero)' },
       { href: '/diciembre/31/', label: 'Cumpleaños el 31 de diciembre' },
-      { href: '/diciembre/', label: 'Categoría Diciembre (1 al 31)' },
+      { href: '/diciembre/', label: 'Diciembre (cumpleaños del 1 al 31)' },
       { href: '/feliz-ano-nuevo-familia/', label: 'Feliz Año Nuevo en familia' },
       { href: '/guias/fin-de-ano-y-comienzo-de-ano-nuevo-frases-balance-y-brindis-reales/', label: 'Guía de fin de año y brindis' }
     ]
@@ -323,6 +326,8 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'feliz-ano-nuevo-familia': {
     texto: 'Cierre de Diciembre y comienzo de Enero:',
     enlaces: [
+      { href: '/enero/1/', label: 'Cumpleaños el 1 de enero' },
+      { href: '/enero/', label: 'Enero (cumpleaños del 1 al 31)' },
       { href: '/frases-de-fin-de-ano/', label: 'Frases de fin de año (31 de dic.)' },
       { href: '/frases-comienzo-de-ano-nuevo/', label: 'Frases para el comienzo de Año Nuevo' },
       { href: '/feliz-dia-de-reyes/', label: 'Feliz Día de Reyes (6 de enero)' },
@@ -332,6 +337,8 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'frases-comienzo-de-ano-nuevo': {
     texto: 'Arranque de enero, familia y Reyes:',
     enlaces: [
+      { href: '/enero/1/', label: 'Cumpleaños el 1 de enero' },
+      { href: '/enero/', label: 'Enero (cumpleaños del 1 al 31)' },
       { href: '/feliz-ano-nuevo-familia/', label: 'Feliz Año Nuevo en familia' },
       { href: '/frases-de-fin-de-ano/', label: 'Frases de fin de año (balance)' },
       { href: '/feliz-dia-de-reyes/', label: 'Feliz Día de Reyes (6 de enero)' },

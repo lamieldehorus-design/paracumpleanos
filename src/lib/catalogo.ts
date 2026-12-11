@@ -237,7 +237,8 @@ function ordenarHubsPorPilar(catalogo: ReturnType<typeof crearCatalogo>): any[] 
 export function construirUrlsPilaresCategorias(
   catalogo: ReturnType<typeof crearCatalogo>,
   incluirPortalesPrincipales: boolean = true,
-  incluirCategoriaDiciembre: boolean = false
+  incluirCategoriaDiciembre: boolean = false,
+  incluirCategoriaEnero: boolean = false
 ): string[] {
   const hubsOrdenados = ordenarHubsPorPilar(catalogo);
   const urls: string[] = incluirPortalesPrincipales
@@ -245,6 +246,7 @@ export function construirUrlsPilaresCategorias(
         `${SITIO}/`,
         `${SITIO}/categorias/`,
         ...hubsOrdenados.map((h) => `${SITIO}/${h.slug}/`),
+        ...(incluirCategoriaEnero ? [`${SITIO}/enero/`] : []),
         ...(incluirCategoriaDiciembre ? [`${SITIO}/diciembre/`] : []),
         `${SITIO}/guias/`,
         `${SITIO}/calendario/`,
@@ -263,11 +265,14 @@ export function generarUrlsSitio(
   slugsSignos: string[] = [],
   slugsPaises: string[] = [],
   slugsTarot: string[] = [],
-  diasDiciembre: number[] = []
+  diasDiciembre: number[] = [],
+  urlsPubsDiciembre: string[] = [],
+  diasEnero: number[] = [],
+  urlsPubsEnero: string[] = []
 ): string[] {
   const hubsOrdenados = ordenarHubsPorPilar(catalogo);
 
-  // Jerarquia centrada en pilares: primero portada, directorio maestro y las 441 categorias pilar
+  // Jerarquia centrada en pilares: primero portada, directorio maestro y las 446 categorias pilar
   const urls: string[] = [
     `${SITIO}/`,
     `${SITIO}/categorias/`
@@ -287,6 +292,10 @@ export function generarUrlsSitio(
 
   if (slugsTarot.length > 0) {
     urls.push(`${SITIO}/tarot-egipcio/`);
+  }
+
+  if (diasEnero.length > 0) {
+    urls.push(`${SITIO}/enero/`);
   }
 
   if (diasDiciembre.length > 0) {
@@ -311,10 +320,26 @@ export function generarUrlsSitio(
     }
   }
 
+  if (diasEnero.length > 0) {
+    for (const dia of diasEnero) {
+      urls.push(`${SITIO}/enero/${dia}/`);
+    }
+  }
+
+  for (const relPub of urlsPubsEnero) {
+    const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
+    urls.push(`${SITIO}${rutaNorm}`);
+  }
+
   if (diasDiciembre.length > 0) {
     for (const dia of diasDiciembre) {
       urls.push(`${SITIO}/diciembre/${dia}/`);
     }
+  }
+
+  for (const relPub of urlsPubsDiciembre) {
+    const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
+    urls.push(`${SITIO}${rutaNorm}`);
   }
 
   const indexables = construirSetIndexables(catalogo.todosMensajes);
@@ -353,7 +378,10 @@ export function construirMapaPrioridadesSitemap(
   slugsPaises: string[] = [],
   slugsTarot: string[] = [],
   prioridadHub: string = '0.9',
-  diasDiciembre: number[] = []
+  diasDiciembre: number[] = [],
+  urlsPubsDiciembre: string[] = [],
+  diasEnero: number[] = [],
+  urlsPubsEnero: string[] = []
 ): Record<string, SitemapMetaUrl> {
   const mapa: Record<string, SitemapMetaUrl> = {
     [`${SITIO}/`]: { changefreq: 'weekly', priority: '1.0' },
@@ -372,11 +400,28 @@ export function construirMapaPrioridadesSitemap(
     }
   }
 
+  if (diasEnero.length > 0) {
+    mapa[`${SITIO}/enero/`] = { changefreq: 'weekly', priority: '0.9' };
+    for (const d of diasEnero) {
+      mapa[`${SITIO}/enero/${d}/`] = { changefreq: 'weekly', priority: '0.85' };
+    }
+  }
+
+  for (const relPub of urlsPubsEnero) {
+    const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
+    mapa[`${SITIO}${rutaNorm}`] = { changefreq: 'monthly', priority: '0.65' };
+  }
+
   if (diasDiciembre.length > 0) {
     mapa[`${SITIO}/diciembre/`] = { changefreq: 'weekly', priority: '0.9' };
     for (const d of diasDiciembre) {
       mapa[`${SITIO}/diciembre/${d}/`] = { changefreq: 'weekly', priority: '0.85' };
     }
+  }
+
+  for (const relPub of urlsPubsDiciembre) {
+    const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
+    mapa[`${SITIO}${rutaNorm}`] = { changefreq: 'monthly', priority: '0.65' };
   }
 
   for (const h of catalogo.hubs) {
@@ -435,7 +480,11 @@ export function construirMapaLastmodSitemap(
   fechaEdicionCatalogo?: string,
   slugsTarot: string[] = [],
   diasDiciembre: number[] = [],
-  fechaDiciembre?: string
+  fechaDiciembre?: string,
+  urlsPubsDiciembre: string[] = [],
+  diasEnero: number[] = [],
+  fechaEnero?: string,
+  urlsPubsEnero: string[] = []
 ): Record<string, string> {
   if (!esFechaIsoValida(fechaBaseSitio)) {
     throw new Error(`Fecha base lastmod inválida: ${fechaBaseSitio}`);
@@ -445,6 +494,9 @@ export function construirMapaLastmodSitemap(
   }
   if (fechaDiciembre !== undefined && !esFechaIsoValida(fechaDiciembre)) {
     throw new Error(`Fecha diciembre lastmod inválida: ${fechaDiciembre}`);
+  }
+  if (fechaEnero !== undefined && !esFechaIsoValida(fechaEnero)) {
+    throw new Error(`Fecha enero lastmod inválida: ${fechaEnero}`);
   }
 
   const aplicarEdicion = (fecha: string): string =>
@@ -502,12 +554,33 @@ export function construirMapaLastmodSitemap(
     fechasGlobales.push(fFinal);
   }
 
-  if (diasDiciembre.length > 0) {
+  if (diasDiciembre.length > 0 || urlsPubsDiciembre.length > 0) {
     const fDic = fechaDiciembre || fechaEdicionCatalogo || fechaBaseSitio;
     fechasGlobales.push(fDic);
-    mapa[`${SITIO}/diciembre/`] = fDic;
-    for (const d of diasDiciembre) {
-      mapa[`${SITIO}/diciembre/${d}/`] = fDic;
+    if (diasDiciembre.length > 0) {
+      mapa[`${SITIO}/diciembre/`] = fDic;
+      for (const d of diasDiciembre) {
+        mapa[`${SITIO}/diciembre/${d}/`] = fDic;
+      }
+    }
+    for (const relPub of urlsPubsDiciembre) {
+      const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
+      mapa[`${SITIO}${rutaNorm}`] = fDic;
+    }
+  }
+
+  if (diasEnero.length > 0 || urlsPubsEnero.length > 0) {
+    const fEne = fechaEnero || fechaEdicionCatalogo || fechaBaseSitio;
+    fechasGlobales.push(fEne);
+    if (diasEnero.length > 0) {
+      mapa[`${SITIO}/enero/`] = fEne;
+      for (const d of diasEnero) {
+        mapa[`${SITIO}/enero/${d}/`] = fEne;
+      }
+    }
+    for (const relPub of urlsPubsEnero) {
+      const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
+      mapa[`${SITIO}${rutaNorm}`] = fEne;
     }
   }
 

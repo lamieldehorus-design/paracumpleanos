@@ -4,8 +4,12 @@ import { GRUPOS, hubs, todosMensajes, hubsPorGrupo, mensajesDe, nombreHub, SITIO
 import { PAISES_HITOS, HITOS_MUNDIALES } from '../data/hitos-historicos.ts';
 import { GUIAS_EDITORIALES } from '../data/guias.ts';
 import { ZODIACOS } from '../lib/horoscopo.ts';
+import { TODOS_MENSAJES_DICIEMBRE } from '../data/diciembre-dias.ts';
+import { TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
 
-const totalPublicacionesWeb = todosMensajes.length + PAISES_HITOS.length + GUIAS_EDITORIALES.length;
+const totalCategorias = hubs.length + 2;
+const totalTextos = todosMensajes.length + TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length;
+const totalPublicacionesWeb = totalTextos + PAISES_HITOS.length + GUIAS_EDITORIALES.length;
 const continentes = [
   { id: 'america', nombre: 'América' },
   { id: 'europa', nombre: 'Europa' },
@@ -29,25 +33,25 @@ const jsonld = [
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `Directorio completo de ${hubs.length} categorías temáticas - ParaCumpleanos`,
-    description: `Índice completo de las ${hubs.length} categorías temáticas de ParaCumpleanos con sus guías prácticas y ${todosMensajes.length.toLocaleString('es-AR')} textos originales.`,
+    name: `Directorio completo de ${totalCategorias} categorías temáticas - ParaCumpleanos`,
+    description: `Índice completo de las ${totalCategorias} categorías temáticas de ParaCumpleanos con sus guías prácticas y ${totalTextos.toLocaleString('es-AR')} textos originales.`,
     url: SITIO + '/categorias/',
     inLanguage: 'es-AR',
-    numberOfItems: hubs.length
+    numberOfItems: totalCategorias
   }
 ];
 ---
 <Base
-  titulo={`${hubs.length} Categorías Temáticas, Hitos Históricos y Calendario - ParaCumpleanos`}
-  descripcion={`Explorá las ${hubs.length} categorías temáticas (${todosMensajes.length.toLocaleString('es-AR')} textos originales), ${PAISES_HITOS.length} hitos históricos mundiales, ${GUIAS_EDITORIALES.length} guías y el calendario anual sin año.`}
+  titulo={`${totalCategorias} Categorías Temáticas, Hitos Históricos y Calendario - ParaCumpleanos`}
+  descripcion={`Explorá las ${totalCategorias} categorías temáticas (${totalTextos.toLocaleString('es-AR')} textos originales), ${PAISES_HITOS.length} hitos históricos mundiales, ${GUIAS_EDITORIALES.length} guías y el calendario anual sin año.`}
   jsonld={jsonld}
 >
   <nav class="migas" aria-label="Migas de pan">
     <a href="/">Inicio</a> › <span>Categorías</span>
   </nav>
-  <h1>Todas las categorías temáticas ({hubs.length} colecciones)</h1>
+  <h1>Todas las categorías temáticas ({totalCategorias} colecciones)</h1>
   <p class="lead">
-    Cada una de estas <strong>{hubs.length} categorías funciona como guía completa</strong> para nuestras <strong>{todosMensajes.length.toLocaleString('es-AR')} dedicatorias y textos únicos</strong>: incluye criterios de tono según el vínculo o la edad, comparativa práctica de aciertos, tarjetas editables e ideas concretas para acompañar tu saludo, además de <strong>{PAISES_HITOS.length} hitos históricos mundiales</strong>, <strong>{GUIAS_EDITORIALES.length} guías prácticas</strong> y el <strong>calendario perpetuo de 366 días sin año</strong> ({totalPublicacionesWeb.toLocaleString('es-AR')} publicaciones originales en total).
+    Cada una de estas <strong>{totalCategorias} categorías funciona como guía completa</strong> para nuestras <strong>{totalTextos.toLocaleString('es-AR')} dedicatorias y textos únicos</strong>: incluye criterios de tono según el vínculo o la edad, comparativa práctica de aciertos, tarjetas editables e ideas concretas para acompañar tu saludo, además de <strong>{PAISES_HITOS.length} hitos históricos mundiales</strong>, <strong>{GUIAS_EDITORIALES.length} guías prácticas</strong> y el <strong>calendario perpetuo de 366 días sin año</strong> ({totalPublicacionesWeb.toLocaleString('es-AR')} publicaciones originales en total).
   </p>
 
   <label for="filtro-cats" style="display:block;font-weight:600;margin-top:12px;">Buscar categoría, destinatario, país o herramienta:</label>
@@ -56,7 +60,7 @@ const jsonld = [
   <div class="chips" style="margin-top:12px;">
     {GRUPOS.map(function (g) {
       const lista = hubsPorGrupo.get(g.id) || [];
-      const cantChip = g.id === 'meses' ? lista.length + 1 : lista.length;
+      const cantChip = g.id === 'meses' ? lista.length + 2 : lista.length;
       return <a class="chip" href={'#' + g.id}>{g.emoji} {g.nombre} ({cantChip})</a>;
     })}
     <a class="chip" href="#hitos-historicos-seccion">🌍 Hitos históricos mundiales ({PAISES_HITOS.length})</a>
@@ -68,16 +72,23 @@ const jsonld = [
       const lista = hubsPorGrupo.get(g.id) || [];
       if (!lista.length) return null;
       const esMeses = g.id === 'meses';
-      const cantGrupo = esMeses ? lista.length + 1 : lista.length;
-      const totalGrupo = lista.reduce((acc, h) => acc + mensajesDe(h.slug).length, 0) + (esMeses ? 31 : 0);
+      const cantGrupo = esMeses ? lista.length + 2 : lista.length;
+      const totalGrupo =
+        lista.reduce((acc, h) => acc + mensajesDe(h.slug).length, 0) +
+        (esMeses ? TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length : 0);
       return (
         <section class="cat-grupo-bloque" id={g.id}>
           <h2>{g.emoji} {g.nombre} ({cantGrupo} categorías · {totalGrupo.toLocaleString('es-AR')} publicaciones)</h2>
           <ul class="cat-lista">
             {esMeses ? (
-              <li data-cat="diciembre cumpleanos dia por dia 1 al 31 sagitario capricornio meses categoria diciembre">
-                <a href="/diciembre/">🗓️ Diciembre día por día (1 al 31)</a> — 31 publicaciones diarias (124 dedicatorias)
-              </li>
+              <>
+                <li data-cat="enero cumpleanos dia por dia 1 al 31 capricornio acuario meses">
+                  <a href="/enero/">🗓️ Enero</a> — 31 días ({TODOS_MENSAJES_ENERO.length} publicaciones de cumpleaños del 1 al 31)
+                </li>
+                <li data-cat="diciembre cumpleanos dia por dia 1 al 31 sagitario capricornio meses">
+                  <a href="/diciembre/">🗓️ Diciembre</a> — 31 días ({TODOS_MENSAJES_DICIEMBRE.length} publicaciones de cumpleaños del 1 al 31)
+                </li>
+              </>
             ) : null}
             {lista.map(function (h) {
               const cant = mensajesDe(h.slug).length;

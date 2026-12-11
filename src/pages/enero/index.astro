@@ -1,0 +1,204 @@
+---
+import Base from '../../layouts/Base.astro';
+import {
+  ENERO_DIAS,
+  ENERO_HUB_FAQS,
+  TODOS_MENSAJES_ENERO
+} from '../../data/enero-dias.ts';
+import {
+  ACTUALIZADO_ENERO,
+  URL_CATEGORIA_ENERO,
+  urlDiaEnero
+} from '../../lib/enero-dias.ts';
+import { SITIO, MARCA, migasLd } from '../../lib/contenido.ts';
+
+const totalPublicaciones = TODOS_MENSAJES_ENERO.length;
+const titulo = 'Enero: publicaciones de cumpleaños del 1 al 31';
+const descripcion =
+  `Categoría Enero con publicaciones de cumpleaños del 1 al 31: ${totalPublicaciones} dedicatorias listas (6 por día), signos Capricornio y Acuario, historia e ideas para celebrar.`;
+
+const diasEspecialesSet = new Set([1, 5, 6, 10, 15, 20, 21, 27, 31]);
+
+const jsonld = [
+  migasLd([
+    { name: 'Inicio', url: `${SITIO}/` },
+    { name: 'Categorías', url: `${SITIO}/categorias/` },
+    { name: 'Enero', url: `${SITIO}${URL_CATEGORIA_ENERO}` }
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: titulo,
+    description: descripcion,
+    url: `${SITIO}${URL_CATEGORIA_ENERO}`,
+    inLanguage: 'es-AR',
+    dateModified: ACTUALIZADO_ENERO,
+    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/` },
+    publisher: { '@type': 'Organization', name: MARCA, url: `${SITIO}/` }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: 'Cumpleaños en enero del 1 al 31',
+    numberOfItems: ENERO_DIAS.length,
+    itemListElement: ENERO_DIAS.map((d, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: d.h1,
+      url: `${SITIO}${urlDiaEnero(d.dia)}`
+    }))
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: ENERO_HUB_FAQS.map((f) => ({
+      '@type': 'Question',
+      name: f.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: f.respuesta }
+    }))
+  }
+];
+---
+
+<Base
+  titulo={titulo}
+  descripcion={descripcion}
+  jsonld={jsonld}
+  grupoActual="meses"
+  slugActual="enero"
+>
+  <nav class="migas" aria-label="Migas de pan">
+    <a href="/">Inicio</a> › <a href="/categorias/">Categorías</a> › <span>Enero</span>
+  </nav>
+
+  <h1>Enero: publicaciones de cumpleaños del 1 al 31</h1>
+  <p class="meta-linea-editorial dic-meta-p">
+    <span>Categoría Enero · 31 días completos · {totalPublicaciones} publicaciones (6 por día)</span> ·{' '}
+    <span>♑ Capricornio (1–19) y ♒ Acuario (20–31)</span> ·{' '}
+    <span>Actualizado el <time datetime={ACTUALIZADO_ENERO}>{ACTUALIZADO_ENERO}</time></span>
+  </p>
+
+  <div class="lead-bloque">
+    <p class="lead">
+      Celebrar un cumpleaños en enero tiene su ritmo particular: el brindis recién pasado del 1, la noche de Reyes el 6, vacaciones partidas y mesas que cambian de horario según el calor del sur o el frío del norte. Por eso cada jornada pide un saludo pensado para ese momento del mes.
+    </p>
+    <p class="lead">
+      Quienes nacen del 1 al 19 pertenecen a <strong>Capricornio</strong>, y quienes cumplen del 20 al 31 son de <strong>Acuario</strong>. Elegí debajo el día exacto para leer sus 6 publicaciones (corto, emotivo, familia, pareja, humor y carta larga), descargar tarjetas PNG y consultar ideas pensadas para esa fecha.
+    </p>
+  </div>
+
+  <aside class="enlace-par-contextual" aria-label="Páginas relacionadas con enero">
+    <span>Rutas relacionadas con enero:</span>
+    <a href="/cumpleanos-en-enero/">Cumpleaños en enero (guía general) →</a>
+    <a href="/horoscopo/capricornio/">♑ Signo Capricornio (1–19 ene) →</a>
+    <a href="/horoscopo/acuario/">♒ Signo Acuario (20–31 ene) →</a>
+    <a href="/frases-comienzo-de-ano-nuevo/">Comienzo de Año Nuevo (1 ene) →</a>
+    <a href="/feliz-dia-de-reyes/">Día de Reyes (6 ene) →</a>
+    <a href="/diciembre/">Categoría Diciembre (1 al 31) →</a>
+  </aside>
+
+  <section aria-labelledby="ene-dir-titulo">
+    <div class="banda-cabecera">
+      <h2 id="ene-dir-titulo">Todos los días de enero (del 1 al 31)</h2>
+    </div>
+
+    <div class="filtros-tono" role="toolbar" aria-label="Filtrar los días de enero por signo o fecha especial">
+      <button type="button" class="filtro-btn activo" data-ene-filtro="todos" aria-pressed="true">
+        Todos los días (31)
+      </button>
+      <button type="button" class="filtro-btn" data-ene-filtro="capricornio" aria-pressed="false">
+        ♑ Capricornio (1 al 19)
+      </button>
+      <button type="button" class="filtro-btn" data-ene-filtro="acuario" aria-pressed="false">
+        ♒ Acuario (20 al 31)
+      </button>
+      <button type="button" class="filtro-btn" data-ene-filtro="especial" aria-pressed="false">
+        🗓️ Fechas clave ({diasEspecialesSet.size})
+      </button>
+    </div>
+
+    <div class="dic-grid" id="ene-dias-grid">
+      {ENERO_DIAS.map((d) => {
+        const esEspecial = diasEspecialesSet.has(d.dia);
+        return (
+          <article
+            class="dic-card"
+            data-ene-signo={d.signoSlug}
+            data-ene-especial={esEspecial ? '1' : '0'}
+          >
+            <p class="dic-card-meta">
+              <span class="dic-card-fecha">{d.fechaCorta}</span>
+              <span aria-hidden="true">·</span>
+              <span>{d.signoSimbolo} {d.signoNombre}</span>
+            </p>
+            <h3>
+              <a href={urlDiaEnero(d.dia)}>Cumpleaños el {d.fechaCorta}</a>
+            </h3>
+            <p class="dic-card-pulso">{d.pulsoCalendario}</p>
+            <p class="dic-card-resumen">{d.lead[0]}</p>
+            <p class="dic-card-pie">
+              <a href={urlDiaEnero(d.dia)}>Ver {d.mensajes.length} publicaciones e ideas →</a>
+            </p>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <section class="guia-categoria" aria-labelledby="ene-criterio-titulo">
+    <h2 id="ene-criterio-titulo">Cómo organizar el festejo según la semana de enero</h2>
+    <ul class="lista-editorial">
+      <li>
+        <strong>Primera semana (1 al 6 de enero):</strong> conviene separar bien el cumpleaños de <a href="/frases-comienzo-de-ano-nuevo/">Año Nuevo (1)</a> y del <a href="/feliz-dia-de-reyes/">Día de Reyes (6)</a> usando papel común y horario propio.
+      </li>
+      <li>
+        <strong>Segunda semana (7 al 14 de enero):</strong> es un tramo calmo de vacaciones partidas donde conviene chequear quién está cerca antes de reservar mesa.
+      </li>
+      <li>
+        <strong>Mitad y cambio zodiacal (15 al 22 de enero):</strong> los días pasan de la calma capricorniana al aire creativo de <a href="/horoscopo/acuario/">Acuario</a> desde el 20, ideal para planes distintos al aire libre o bajo techo según el clima.
+      </li>
+      <li>
+        <strong>Última semana (23 al 31 de enero):</strong> la agenda de la ciudad está más despejada y permite cenas tranquilas, charlas largas o un brindis para cerrar el primer mes antes de febrero.
+      </li>
+    </ul>
+  </section>
+
+  <section class="faqs-hub" aria-labelledby="ene-faqs-titulo">
+    <h2 id="ene-faqs-titulo">Preguntas frecuentes sobre la categoría Enero</h2>
+    <div class="faq-lista">
+      {ENERO_HUB_FAQS.map((f, idx) => (
+        <details class="faq-item" open={idx === 0}>
+          <summary>{f.pregunta}</summary>
+          <p>{f.respuesta}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var btns = document.querySelectorAll('[data-ene-filtro]');
+      var grid = document.getElementById('ene-dias-grid');
+      if (!btns.length || !grid) return;
+      btns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var f = btn.getAttribute('data-ene-filtro') || 'todos';
+          btns.forEach(function (b) {
+            var act = b === btn;
+            b.classList.toggle('activo', act);
+            b.setAttribute('aria-pressed', act ? 'true' : 'false');
+          });
+          grid.querySelectorAll('.dic-card').forEach(function (card) {
+            var signo = card.getAttribute('data-ene-signo');
+            var esp = card.getAttribute('data-ene-especial') === '1';
+            var ver =
+              f === 'todos' ||
+              (f === 'especial' && esp) ||
+              signo === f;
+            card.style.display = ver ? '' : 'none';
+          });
+        });
+      });
+    })();
+  </script>
+</Base>

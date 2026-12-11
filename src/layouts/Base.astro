@@ -4,7 +4,7 @@ import {
   obtenerSidebarHtml,
   renderJsonLdHtml,
   renderNavLinksHtml,
-  TOTAL_HUBS,
+  TOTAL_CATEGORIAS,
   TOTAL_PAISES,
   TOTAL_GUIAS,
   TOTAL_MENSAJES_FMT
@@ -199,7 +199,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
         <button type="button" id="nav-mobile-btn" class="nav-mobile-btn" aria-expanded="false" aria-controls="nav-principal-menu">
           Menú <span aria-hidden="true">▾</span>
         </button>
-        <a class="nav-cta" href="/categorias/">{TOTAL_HUBS} categorías</a>
+        <a class="nav-cta" href="/categorias/">{TOTAL_CATEGORIAS} categorías</a>
       </div>
       <nav id="nav-principal-menu" class="nav-principal" aria-label="Navegación principal">
         <Fragment set:html={renderNavLinksHtml(Astro.url.pathname)} />
@@ -213,7 +213,8 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
             <a href="/categorias/#edades">🎈 Edades e hitos</a>
             <a href="/mas-de-10-anos-de-novios/">💑 Aniversarios personalizables</a>
             <a href="/categorias/#meses">📅 Cumpleaños por mes</a>
-            <a href="/diciembre/">🗓️ Categoría Diciembre (1–31)</a>
+            <a href="/enero/">🗓️ Enero</a>
+            <a href="/diciembre/">🗓️ Diciembre</a>
             <a href="/categorias/#fechas_especiales">🎉 Fechas especiales</a>
             <a href="/motivaciones/">✨ Motivaciones diarias</a>
             <a href="/sobre-nosotros/">ℹ️ Sobre nosotros</a>
@@ -255,7 +256,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
         <span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span>
       </a>
     </div>
-    <p>ParaCumpleanos — {TOTAL_HUBS} colecciones, {TOTAL_PAISES} hitos históricos mundiales, {TOTAL_GUIAS} guías prácticas y {TOTAL_MENSAJES_FMT} textos originales en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>
+    <p>ParaCumpleanos — {TOTAL_CATEGORIAS} colecciones, {TOTAL_PAISES} hitos históricos mundiales, {TOTAL_GUIAS} guías prácticas y {TOTAL_MENSAJES_FMT} textos originales en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>
     <div class="pie-gsc-strip" aria-label="Colecciones más buscadas">
       <p class="pie-gsc-titulo">Colecciones más buscadas:</p>
       <div class="pie-gsc-links">
