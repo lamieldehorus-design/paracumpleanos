@@ -12,7 +12,8 @@ import {
   type MensajeDiaDiciembre,
   type PublicacionDiaDiciembre
 } from '../../../lib/diciembre-dias.ts';
-import { SITIO, MARCA, migasLd, metaDe } from '../../../lib/contenido.ts';
+import { SITIO, MARCA, migasLd } from '../../../lib/contenido.ts';
+import { formatearTituloSeo, formatearMetaSeo } from '../../../lib/seo.ts';
 import { formatearParrafosHtml } from '../../../lib/layout-cache.ts';
 
 export function getStaticPaths() {
@@ -37,11 +38,13 @@ const pubKey = `diciembre/${diaData.dia}/${pub.slug}`;
 const palabras = String(pub.texto || '').trim().split(/\s+/).filter(Boolean).length;
 const parrafosHtml = formatearParrafosHtml(pub.texto);
 
-const descripcion = metaDe(
-  `${pub.texto.replace(/\s+/g, ' ').trim()} (${diaData.fechaCorta} · ${pub.tonoLabel}). Editá nombre y descargá la tarjeta gratis.`,
+const descripcion = formatearMetaSeo(
+  pub.texto,
+  `${diaData.fechaCorta} · ${pub.tonoLabel}. Editá nombre y descargá la tarjeta gratis.`,
+  120,
   158
 );
-const titulo = `${pub.titulo} - ${MARCA}`;
+const titulo = formatearTituloSeo(pub.titulo, MARCA);
 
 const otrasPublicacionesDia = diaData.mensajes.filter((m) => m.slug !== pub.slug);
 const diaPrev = diaData.dia > 1 ? obtenerDiaDiciembre(diaData.dia - 1) : undefined;

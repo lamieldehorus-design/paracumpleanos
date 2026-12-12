@@ -7,6 +7,7 @@ import PersonalizadorAniosAniversario from '../../components/PersonalizadorAnios
 import EstudioBanderines from '../../components/EstudioBanderines.astro';
 import { hubs, POR_PAGINA, SITIO, MARCA, mensajesDe, nombreHub, migasLd } from '../../lib/contenido.ts';
 import { guiaRelacionadaParaHub, editorialPaginaHub } from '../../lib/editorial.ts';
+import { formatearTituloSeo, formatearMetaSeo } from '../../lib/seo.ts';
 export function getStaticPaths() {
   const fastBuild = process.env['PC_FAST_BUILD'] === '1';
   const paths: any[] = [];
@@ -32,8 +33,8 @@ const prev = pagina - 1;
 const next = pagina + 1;
 const urlPrev = prev === 1 ? '/' + hub.slug + '/' : '/' + hub.slug + '/' + prev + '/';
 const edPag = editorialPaginaHub(hub, lote, pagina, total);
-const titulo = nombreHub(hub) + ' (página ' + pagina + ') - ' + MARCA;
-const descripcion = edPag.metaDescripcion;
+const titulo = formatearTituloSeo(`${nombreHub(hub)} (página ${pagina})`, MARCA);
+const descripcion = formatearMetaSeo(edPag.metaDescripcion);
 const guia = guiaRelacionadaParaHub(hub);
 const esAnivPersonalizable = hub.slug === 'mas-de-10-anos-de-novios';
 const esBanderines = hub.slug === 'banderines-de-cumpleanos-para-imprimir';

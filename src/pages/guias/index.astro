@@ -21,8 +21,8 @@ const jsonld = [
 ];
 ---
 <Base
-  titulo={`Guías para escribir felicitaciones y celebrar mejor - ${MARCA}`}
-  descripcion={`Artículos y ${GUIAS_EDITORIALES.length} guías prácticas escritas por el Equipo Editorial de ${MARCA}: cartas emotivas, regalos según la edad, motivación diaria, redes y más.`}
+  titulo="Guías para escribir felicitaciones y celebrar mejor"
+  descripcion={`Leé ${GUIAS_EDITORIALES.length} guías prácticas de ${MARCA}: cartas emotivas, regalos por edad, motivación diaria y consejos para redes sociales.`}
   jsonld={jsonld}
 >
   <nav class="migas" aria-label="Migas de pan">
@@ -54,7 +54,7 @@ const jsonld = [
           </p>
           <h2><a href={`/guias/${guia.slug}/`}>{guia.titulo}</a></h2>
           <p>{guia.resumen}</p>
-          <p class="guia-leer"><a href={`/guias/${guia.slug}/`}>Leer guía completa →</a></p>
+          <p class="guia-leer"><a href={`/guias/${guia.slug}/`} aria-label={`Leer guía completa: ${guia.titulo}`}>Leer guía completa →</a></p>
         </article>
       );
     })}

@@ -21,6 +21,7 @@ import {
   migasLd,
   esMensajeIndexable
 } from '../lib/contenido.ts';
+import { formatearTituloSeo, formatearMetaSeo } from '../lib/seo.ts';
 import {
   editorialHubCompleto,
   guiaAdaptacionMensaje,
@@ -61,8 +62,9 @@ const totalMensajesHub = mensajesHub.length;
 const totalPaginas = Math.ceil(mensajesCat.length / POR_PAGINA);
 const mensajesPagina = mensajesCat.slice(0, POR_PAGINA);
 const relacionadas = esHub ? [] : relacionadasDe(registro);
-const titulo = esHub ? registro.titulo : registro.titulo + ' - ' + MARCA;
-const descripcion = esHub ? registro.meta : metaDe(registro.texto);
+const titulo = esHub
+  ? formatearTituloSeo(registro.titulo, MARCA)
+  : formatearTituloSeo(registro.titulo, MARCA);
 const noindexPagina = !esHub && !esMensajeIndexable(registro);
 
 const editorialHub = esHub ? editorialHubCompleto(registro, mensajesCat) : null;
@@ -70,10 +72,13 @@ const mesZodiaco = esHub && hub.grupo === 'meses' ? mesInfoPorSlug(hub.slug) : u
 const guiaMsg = !esHub ? guiaAdaptacionMensaje(registro, hub) : null;
 const explMsg = !esHub ? explicacionCosmicaMensaje(registro, hub) : null;
 const descripcionFinal = esHub
-  ? registro.meta
-  : descripcion.length < 118
-  ? metaDe(`${descripcion} (${nombreHub(hub)}). Editá nombre, posdata y firma gratis.`, 158)
-  : descripcion;
+  ? formatearMetaSeo(registro.meta)
+  : formatearMetaSeo(
+      registro.texto,
+      `${nombreHub(hub)}. Editá nombre, posdata y firma gratis.`,
+      120,
+      158
+    );
 const esAnivPersonalizable = hub.slug === 'mas-de-10-anos-de-novios';
 const esBanderines = hub.slug === 'banderines-de-cumpleanos-para-imprimir';
 

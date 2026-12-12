@@ -1,5 +1,6 @@
 ---
 import { SITIO, MARCA, hubs } from '../lib/contenido.ts';
+import { formatearTituloSeo } from '../lib/seo.ts';
 import '../styles/global.css';
 
 interface Props {
@@ -13,14 +14,17 @@ const { titulo, destinoSlug, alternativoSlug, alternativoTexto } = Astro.props;
 const rutaDestino = '/' + destinoSlug + '/';
 const urlDestino = SITIO + rutaDestino;
 const rutaAlt = alternativoSlug ? '/' + alternativoSlug + '/' : '';
+const tituloSeo = formatearTituloSeo(titulo, MARCA);
+const descSeo = `Colección actualizada en ${MARCA}: 50 dedicatorias originales, personalizador con nombre y descarga gratis en tarjeta PNG o Story.`;
 ---
 <!doctype html>
 <html lang="es">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="robots" content="follow" />
-  <title>{titulo} — {MARCA}</title>
+  <meta name="robots" content="noindex, follow" />
+  <title>{tituloSeo}</title>
+  <meta name="description" content={descSeo} />
   <link rel="canonical" href={urlDestino} />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
@@ -69,7 +73,7 @@ const rutaAlt = alternativoSlug ? '/' + alternativoSlug + '/' : '';
       }, 320);
     })();
   </script>
-  <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank" rel="noopener"><img class="statcounter" src="https://c.statcounter.com/13334162/0/3e891d7b/1/" alt="Web Analytics Made Easy - Statcounter" referrerpolicy="no-referrer-when-downgrade" /></a></div></noscript>
+  <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank" rel="noopener noreferrer nofollow"><img class="statcounter" src="https://c.statcounter.com/13334162/0/3e891d7b/1/" alt="Web Analytics Made Easy - Statcounter" width="1" height="1" referrerpolicy="no-referrer-when-downgrade" /></a></div></noscript>
   <main class="contenedor-portal" style="padding: 48px 18px; max-width: 720px; margin: 0 auto;">
     <section class="card" style="padding: 28px;">
       <p class="card-meta"><span>Colección actualizada</span></p>

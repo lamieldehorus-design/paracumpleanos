@@ -71,13 +71,13 @@ const esBanderinGuia = hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir'
             ♡ Guardar
           </button>
         </div>
-        <a class="card-cta-tarjeta" href={'/' + m.slug + '/'}>Tarjeta PNG / Story →</a>
+        <a class="card-cta-tarjeta" href={'/' + m.slug + '/'} aria-label={'Abrir tarjeta PNG de: ' + m.titulo}>Tarjeta PNG / Story →</a>
       </div>
     </>
   ) : null}
   {esBanderinGuia ? (
     <p class="card-guia-leer">
-      <a class="btn btn-copiar" href={'/' + m.slug + '/'}>Leer guía completa →</a>
+      <a class="btn btn-copiar" href={'/' + m.slug + '/'} aria-label={'Leer guía completa: ' + m.titulo}>Leer guía completa →</a>
     </p>
   ) : (
     <Compartir

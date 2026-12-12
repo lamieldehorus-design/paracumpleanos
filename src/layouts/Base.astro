@@ -9,6 +9,15 @@ import {
   TOTAL_GUIAS,
   TOTAL_MENSAJES_FMT
 } from '../lib/layout-cache.ts';
+import {
+  normalizarUrlCanonica,
+  formatearTituloSeo,
+  formatearMetaSeo,
+  enriquecerJsonLdGoogle,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT
+} from '../lib/seo.ts';
 interface Props {
   titulo: string;
   descripcion: string;
@@ -35,7 +44,10 @@ const {
   relNext,
   sidebarCompacto = false
 } = Astro.props;
-const url = 'https://paracumpleanos.com' + Astro.url.pathname;
+const url = normalizarUrlCanonica(Astro.url.pathname);
+const tituloSeo = formatearTituloSeo(titulo);
+const descripcionSeo = formatearMetaSeo(descripcion);
+const jsonldEnriquecido = enriquecerJsonLdGoogle(jsonld);
 ---
 <!doctype html>
 <html lang="es">
@@ -45,17 +57,17 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
   <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1'} />
   <meta name="yandex-verification" content="3c0fa054dfa66068" />
   <meta name="google-adsense-account" content="ca-pub-7756135514831267" />
-  <title>{titulo}</title>
-  <meta name="description" content={descripcion} />
-  <link rel="canonical" href={url} />
+  <title>{tituloSeo}</title>
+  <meta name="description" content={descripcionSeo} />
+  {!noindex ? <link rel="canonical" href={url} /> : null}
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
   <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
   <link rel="manifest" href="/site.webmanifest" />
   <meta name="theme-color" content="#9f1239" />
-  {relPrev ? <link rel="prev" href={'https://paracumpleanos.com' + relPrev} /> : null}
-  {relNext ? <link rel="next" href={'https://paracumpleanos.com' + relNext} /> : null}
+  {relPrev ? <link rel="prev" href={normalizarUrlCanonica(relPrev)} /> : null}
+  {relNext ? <link rel="next" href={normalizarUrlCanonica(relNext)} /> : null}
   <link rel="alternate" type="application/rss+xml" title="ParaCumpleanos RSS" href="https://paracumpleanos.com/rss.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -121,19 +133,23 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
   {!noindex ? (
     <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7756135514831267" crossorigin="anonymous"></script>
   ) : null}
-  <meta property="og:title" content={titulo} />
-  <meta property="og:description" content={descripcion} />
+  <meta property="og:title" content={tituloSeo} />
+  <meta property="og:description" content={descripcionSeo} />
   <meta property="og:type" content={ogType} />
   <meta property="og:url" content={url} />
-  <meta property="og:image" content="https://paracumpleanos.com/logopc.png" />
-  <meta property="og:image:alt" content="ParaCumpleanos — Dedicatorias, cartas y tarjetas personalizadas" />
+  <meta property="og:image" content={OG_IMAGE_URL} />
+  <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
+  <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:alt" content={tituloSeo} />
   <meta property="og:site_name" content="ParaCumpleanos" />
   <meta property="og:locale" content="es_AR" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content={titulo} />
-  <meta name="twitter:description" content={descripcion} />
-  <meta name="twitter:image" content="https://paracumpleanos.com/logopc.png" />
-  <Fragment set:html={renderJsonLdHtml(jsonld)} />
+  <meta name="twitter:title" content={tituloSeo} />
+  <meta name="twitter:description" content={descripcionSeo} />
+  <meta name="twitter:image" content={OG_IMAGE_URL} />
+  <meta name="twitter:image:alt" content={tituloSeo} />
+  <Fragment set:html={renderJsonLdHtml(jsonldEnriquecido)} />
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -179,7 +195,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
   })();
   </script>
   <script is:inline type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async onerror="window.__pcScEnviarFallback && window.__pcScEnviarFallback()"></script>
-  <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank" rel="noopener"><img class="statcounter" src="https://c.statcounter.com/13334162/0/3e891d7b/1/" alt="Web Analytics Made Easy - Statcounter" referrerpolicy="no-referrer-when-downgrade" /></a></div></noscript>
+  <noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank" rel="noopener noreferrer nofollow"><img class="statcounter" src="https://c.statcounter.com/13334162/0/3e891d7b/1/" alt="Web Analytics Made Easy - Statcounter" width="1" height="1" referrerpolicy="no-referrer-when-downgrade" /></a></div></noscript>
   <header class="cabecera">
     <div class="cabecera-inner">
       <a href="/" class="logo" aria-label="ParaCumpleanos — Inicio">
@@ -187,7 +203,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
           src="/logopc.png"
           alt="ParaCumpleanos"
           class="logo-img"
-          width="210"
+          width="143"
           height="48"
           decoding="async"
           fetchpriority="high"
@@ -247,7 +263,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
           src="/logopc.png"
           alt="ParaCumpleanos"
           class="pie-logo-img"
-          width="180"
+          width="131"
           height="44"
           loading="lazy"
           decoding="async"
@@ -314,7 +330,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
       <button type="button" role="tab" id="pc-tab-comp" class="pc-fav-tab" aria-selected="false" aria-controls="pc-panel-comp">📊 Más compartidos (<span id="pc-tab-comp-count">0</span>)</button>
     </div>
     <div class="pc-aviso-local pc-aviso-local--modal" role="note">
-      <strong>Aviso importante:</strong> tus dedicatorias guardadas se almacenan solo en este navegador. Si borrás cookies o datos del sitio, limpiás el navegador o usás modo incógnito, tus guardadas se perderán (usá <em>Copiar respaldo</em>). Las estadísticas e historial de compartidos son públicos para todo visitante en <a href="/compartidos-historial.json" target="_blank" rel="noopener"><code>/compartidos-historial.json</code></a>.
+      <strong>Aviso importante:</strong> tus dedicatorias guardadas se almacenan solo en este navegador. Si borrás cookies o datos del sitio, limpiás el navegador o usás modo incógnito, tus guardadas se perderán (usá <em>Copiar respaldo</em>). Las estadísticas e historial de compartidos son públicos para todo visitante en <a href="/compartidos-historial.json" target="_blank" rel="noopener noreferrer nofollow"><code>/compartidos-historial.json</code></a>.
     </div>
     <div id="pc-panel-favs" class="pc-fav-panel" role="tabpanel" aria-labelledby="pc-tab-favs">
       <div id="pc-fav-lista" class="pc-fav-lista"></div>
@@ -331,7 +347,7 @@ const url = 'https://paracumpleanos.com' + Astro.url.pathname;
       <div class="pc-fav-pie-izq">
         <button type="button" id="pc-fav-respaldo" class="btn-leer-mas">Copiar respaldo</button>
         <button type="button" id="pc-fav-vaciar" class="btn-leer-mas">Vaciar lista</button>
-        <a href="/compartidos-historial.json" target="_blank" rel="noopener" id="pc-modal-comp-archivo" class="btn-leer-mas comp-archivo-link" hidden>Ver archivo (.json)</a>
+        <a href="/compartidos-historial.json" target="_blank" rel="noopener noreferrer nofollow" id="pc-modal-comp-archivo" class="btn-leer-mas comp-archivo-link" hidden>Ver archivo (.json)</a>
         <button type="button" id="pc-modal-comp-descargar" class="btn-leer-mas" hidden>Descargar (.json)</button>
       </div>
       <button type="button" id="pc-fav-listo" class="btn btn-copiar">Seguir explorando</button>

@@ -41,6 +41,15 @@ import {
   renderMensajeDetalleInnerHtml,
   renderMensajePostDetalleHtml
 } from './layout-cache.ts';
+import {
+  normalizarUrlCanonica,
+  formatearTituloSeo,
+  formatearMetaSeo,
+  enriquecerJsonLdGoogle,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT
+} from './seo.ts';
 
 const HEAD_ICONS_FONTS_CONSENT_GTM =
   `<meta name="yandex-verification" content="3c0fa054dfa66068" />` +
@@ -88,10 +97,10 @@ const BODY_TOP_ANTES_NAV =
   `document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden')window.__pcScEnviarFallback();});})();` +
   `</script>` +
   `<script type="text/javascript" src="https://www.statcounter.com/counter/counter.js" async onerror="window.__pcScEnviarFallback && window.__pcScEnviarFallback()"></script>` +
-  `<noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank" rel="noopener"><img class="statcounter" src="https://c.statcounter.com/13334162/0/3e891d7b/1/" alt="Web Analytics Made Easy - Statcounter" referrerpolicy="no-referrer-when-downgrade" /></a></div></noscript>` +
+  `<noscript><div class="statcounter"><a title="Web Analytics Made Easy - Statcounter" href="https://statcounter.com/" target="_blank" rel="noopener noreferrer nofollow"><img class="statcounter" src="https://c.statcounter.com/13334162/0/3e891d7b/1/" alt="Web Analytics Made Easy - Statcounter" width="1" height="1" referrerpolicy="no-referrer-when-downgrade" /></a></div></noscript>` +
   `<header class="cabecera"><div class="cabecera-inner">` +
   `<a href="/" class="logo" aria-label="ParaCumpleanos — Inicio">` +
-  `<img src="/logopc.png" alt="ParaCumpleanos" class="logo-img" width="210" height="48" decoding="async" fetchpriority="high" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />` +
+  `<img src="/logopc.png" alt="ParaCumpleanos" class="logo-img" width="143" height="48" decoding="async" fetchpriority="high" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />` +
   `<span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span></a>` +
   `<div class="cabecera-acciones-movil"><button type="button" id="nav-mobile-btn" class="nav-mobile-btn" aria-expanded="false" aria-controls="nav-principal-menu">Menú <span aria-hidden="true">▾</span></button>` +
   `<a class="nav-cta" href="/categorias/">${TOTAL_CATEGORIAS} categorías</a></div>` +
@@ -118,7 +127,7 @@ const BODY_TOP_DESPUES_NAV =
 const BODY_FOOTER_TAIL =
   `<footer class="pie">` +
   `<div class="pie-marca"><a href="/" class="pie-logo" aria-label="ParaCumpleanos — Volver al inicio">` +
-  `<img src="/logopc.png" alt="ParaCumpleanos" class="pie-logo-img" width="180" height="44" loading="lazy" decoding="async" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />` +
+  `<img src="/logopc.png" alt="ParaCumpleanos" class="pie-logo-img" width="131" height="44" loading="lazy" decoding="async" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />` +
   `<span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span></a></div>` +
   `<p>ParaCumpleanos — ${TOTAL_CATEGORIAS} colecciones, ${TOTAL_PAISES} hitos históricos mundiales, ${TOTAL_GUIAS} guías prácticas y ${TOTAL_MENSAJES_FMT} textos originales en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>` +
   `<div class="pie-gsc-strip" aria-label="Colecciones más buscadas"><p class="pie-gsc-titulo">Colecciones más buscadas:</p><div class="pie-gsc-links">` +
@@ -154,7 +163,7 @@ const BODY_FOOTER_TAIL =
   `<div class="pc-fav-tabs" role="tablist" aria-label="Secciones de tu actividad">` +
   `<button type="button" role="tab" id="pc-tab-favs" class="pc-fav-tab activo" aria-selected="true" aria-controls="pc-panel-favs">♥ Guardadas (<span id="pc-tab-favs-count">0</span>)</button>` +
   `<button type="button" role="tab" id="pc-tab-comp" class="pc-fav-tab" aria-selected="false" aria-controls="pc-panel-comp">📊 Más compartidos (<span id="pc-tab-comp-count">0</span>)</button></div>` +
-  `<div class="pc-aviso-local pc-aviso-local--modal" role="note"><strong>Aviso importante:</strong> tus dedicatorias guardadas se almacenan solo en este navegador. Si borrás cookies o datos del sitio, limpiás el navegador o usás modo incógnito, tus guardadas se perderán (usá <em>Copiar respaldo</em>). Las estadísticas e historial de compartidos son públicos para todo visitante en <a href="/compartidos-historial.json" target="_blank" rel="noopener"><code>/compartidos-historial.json</code></a>.</div>` +
+  `<div class="pc-aviso-local pc-aviso-local--modal" role="note"><strong>Aviso importante:</strong> tus dedicatorias guardadas se almacenan solo en este navegador. Si borrás cookies o datos del sitio, limpiás el navegador o usás modo incógnito, tus guardadas se perderán (usá <em>Copiar respaldo</em>). Las estadísticas e historial de compartidos son públicos para todo visitante en <a href="/compartidos-historial.json" target="_blank" rel="noopener noreferrer nofollow"><code>/compartidos-historial.json</code></a>.</div>` +
   `<div id="pc-panel-favs" class="pc-fav-panel" role="tabpanel" aria-labelledby="pc-tab-favs"><div id="pc-fav-lista" class="pc-fav-lista"></div></div>` +
   `<div id="pc-panel-comp" class="pc-fav-panel" role="tabpanel" aria-labelledby="pc-tab-comp" hidden>` +
   `<div class="pc-comp-modal-resumen" id="pc-modal-comp-redes"></div><div id="pc-modal-comp-lista" class="pc-fav-lista"></div>` +
@@ -162,7 +171,7 @@ const BODY_FOOTER_TAIL =
   `<div class="pc-fav-pie"><div class="pc-fav-pie-izq">` +
   `<button type="button" id="pc-fav-respaldo" class="btn-leer-mas">Copiar respaldo</button>` +
   `<button type="button" id="pc-fav-vaciar" class="btn-leer-mas">Vaciar lista</button>` +
-  `<a href="/compartidos-historial.json" target="_blank" rel="noopener" id="pc-modal-comp-archivo" class="btn-leer-mas comp-archivo-link" hidden>Ver archivo (.json)</a>` +
+  `<a href="/compartidos-historial.json" target="_blank" rel="noopener noreferrer nofollow" id="pc-modal-comp-archivo" class="btn-leer-mas comp-archivo-link" hidden>Ver archivo (.json)</a>` +
   `<button type="button" id="pc-modal-comp-descargar" class="btn-leer-mas" hidden>Descargar (.json)</button></div>` +
   `<button type="button" id="pc-fav-listo" class="btn btn-copiar">Seguir explorando</button></div></dialog>` +
   `<aside id="pc-cmp-banner" class="pc-cmp-banner" role="region" aria-label="Aviso de privacidad y cookies RGPD" hidden>` +
@@ -213,32 +222,37 @@ function renderBaseHtml(opts: {
   cssLinksHtml: string;
   mainHtml: string;
 }): string {
-  const titEsc = escHtml(opts.titulo);
-  const descEsc = escHtml(opts.descripcion);
-  const urlEsc = escHtml(SITIO + opts.pathname);
+  const titEsc = escHtml(formatearTituloSeo(opts.titulo));
+  const descEsc = escHtml(formatearMetaSeo(opts.descripcion));
+  const urlCanonica = normalizarUrlCanonica(opts.pathname);
+  const urlEsc = escHtml(urlCanonica);
   const robots = opts.noindex
     ? 'noindex, follow'
     : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
-  const relPrevHtml = opts.relPrev ? `<link rel="prev" href="${escHtml(SITIO + opts.relPrev)}" />` : '';
-  const relNextHtml = opts.relNext ? `<link rel="next" href="${escHtml(SITIO + opts.relNext)}" />` : '';
+  const canonicalHtml = opts.noindex ? '' : `<link rel="canonical" href="${urlEsc}" />`;
+  const relPrevHtml = opts.relPrev ? `<link rel="prev" href="${escHtml(normalizarUrlCanonica(opts.relPrev))}" />` : '';
+  const relNextHtml = opts.relNext ? `<link rel="next" href="${escHtml(normalizarUrlCanonica(opts.relNext))}" />` : '';
+  const jsonldFinal = enriquecerJsonLdGoogle(opts.jsonld);
 
   return (
     `<!doctype html><html lang="es"><head>` +
     `<meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />` +
     `<meta name="robots" content="${robots}" />` +
     `<title>${titEsc}</title><meta name="description" content="${descEsc}" />` +
-    `<link rel="canonical" href="${urlEsc}" />` +
+    canonicalHtml +
     relPrevHtml +
     relNextHtml +
     HEAD_ICONS_FONTS_CONSENT_GTM +
     `<meta property="og:title" content="${titEsc}" /><meta property="og:description" content="${descEsc}" />` +
     `<meta property="og:type" content="${opts.ogType}" /><meta property="og:url" content="${urlEsc}" />` +
-    `<meta property="og:image" content="https://paracumpleanos.com/logopc.png" />` +
-    `<meta property="og:image:alt" content="ParaCumpleanos — Dedicatorias, cartas y tarjetas personalizadas" />` +
+    `<meta property="og:image" content="${OG_IMAGE_URL}" />` +
+    `<meta property="og:image:width" content="${OG_IMAGE_WIDTH}" /><meta property="og:image:height" content="${OG_IMAGE_HEIGHT}" />` +
+    `<meta property="og:image:type" content="image/png" /><meta property="og:image:alt" content="${titEsc}" />` +
     `<meta property="og:site_name" content="ParaCumpleanos" /><meta property="og:locale" content="es_AR" />` +
     `<meta name="twitter:card" content="summary_large_image" /><meta name="twitter:title" content="${titEsc}" />` +
-    `<meta name="twitter:description" content="${descEsc}" /><meta name="twitter:image" content="https://paracumpleanos.com/logopc.png" />` +
-    renderJsonLdHtml(opts.jsonld) +
+    `<meta name="twitter:description" content="${descEsc}" /><meta name="twitter:image" content="${OG_IMAGE_URL}" />` +
+    `<meta name="twitter:image:alt" content="${titEsc}" />` +
+    renderJsonLdHtml(jsonldFinal) +
     opts.cssLinksHtml +
     `</head><body>` +
     BODY_TOP_ANTES_NAV +
@@ -277,7 +291,7 @@ function renderTarjetaMensajeHtml(m: any, hub: any): string {
     `<div class="card-expand-row"><div class="card-expand-izq">` +
     `<button type="button" class="btn-leer-mas" aria-expanded="false" aria-label="Leer completo: ${titEsc}">Leer completo ▾</button>` +
     `<button type="button" class="btn-favorita" aria-pressed="false" data-fav-slug="${slugEsc}" data-fav-titulo="${titEsc}" data-fav-emoji="${emojiEsc}" aria-label="Guardar en favoritas: ${titEsc}">♡ Guardar</button>` +
-    `</div><a class="card-cta-tarjeta" href="/${slugEsc}/">Tarjeta PNG / Story →</a></div>` +
+    `</div><a class="card-cta-tarjeta" href="/${slugEsc}/" aria-label="Abrir tarjeta PNG de: ${titEsc}">Tarjeta PNG / Story →</a></div>` +
     renderCompartirHtml(textoStr, SITIO + '/' + m.slug + '/', m.titulo, textoStr, hub.emoji || '🎂', false) +
     `</article>`
   );
@@ -288,14 +302,15 @@ function renderMensajeEstandar(registro: any, cssLinksHtml: string): string {
   const urlHub = SITIO + '/' + hub.slug + '/';
   const totalMensajesHub = mensajesDe(hub.slug).length;
   const relacionadas = relacionadasDe(registro);
-  const titulo = registro.titulo + ' - ' + MARCA;
-  const descripcion = metaDe(registro.texto);
+  const titulo = formatearTituloSeo(registro.titulo, MARCA);
   const guiaMsg = guiaAdaptacionMensaje(registro, hub);
   const explMsg = explicacionCosmicaMensaje(registro, hub);
-  const descripcionFinal =
-    descripcion.length < 118
-      ? metaDe(`${descripcion} (${nombreHub(hub)}). Editá nombre, posdata y firma gratis.`, 158)
-      : descripcion;
+  const descripcionFinal = formatearMetaSeo(
+    registro.texto,
+    `${nombreHub(hub)}. Editá nombre, posdata y firma gratis.`,
+    120,
+    158
+  );
 
   const creado = hub.creado || '2026-11-15';
   const actualizadoBase = hub.actualizado || '2026-11-22';
@@ -392,8 +407,8 @@ function renderPaginaEstandar(hub: any, pagina: number, total: number, cssLinksH
   const urlPrev = prev === 1 ? '/' + hub.slug + '/' : '/' + hub.slug + '/' + prev + '/';
   const edPag = editorialPaginaHub(hub, lote, pagina, total);
   const nomHubStr = nombreHub(hub);
-  const titulo = nomHubStr + ' (página ' + pagina + ') - ' + MARCA;
-  const descripcion = edPag.metaDescripcion;
+  const titulo = formatearTituloSeo(`${nomHubStr} (página ${pagina})`, MARCA);
+  const descripcion = formatearMetaSeo(edPag.metaDescripcion);
   const guia = guiaRelacionadaParaHub(hub);
   const urlPagina = SITIO + '/' + hub.slug + '/' + pagina + '/';
 

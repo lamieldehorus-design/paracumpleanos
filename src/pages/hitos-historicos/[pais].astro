@@ -14,6 +14,7 @@ import {
 import { SLUGS_MESES } from '../../lib/calendario.ts';
 import { MARCA, SITIO } from '../../lib/contenido.ts';
 import { resolverSignoPorDiaMes } from '../../lib/horoscopo.ts';
+import { formatearTituloSeo, formatearMetaSeo } from '../../lib/seo.ts';
 
 export function getStaticPaths() {
   return PAISES_HITOS.map((pais) => ({
@@ -41,8 +42,13 @@ const mismosDia = hitosPaisesPorDiaMes(hito.mes, hito.dia).filter(
 );
 const vecinos = paisesVecinosMismoContinente(pais, 6);
 
-const tituloSeo = `${pais.nombre}: qué se festeja el ${fechaSinAnio} (${anioTexto})`.slice(0, 60);
-const descripcionSeo = `${hito.titulo} (${fechaSinAnio} de ${anioTexto}): historia completa de ${pais.nombre}, qué ocurrió, tradiciones y saludo conmemorativo listo para compartir.`.slice(0, 160);
+const tituloSeo = formatearTituloSeo(`${pais.nombre}: qué se festeja el ${fechaSinAnio} (${anioTexto})`, MARCA);
+const descripcionSeo = formatearMetaSeo(
+  `${hito.titulo} (${fechaSinAnio} de ${anioTexto}): historia de ${pais.nombre}, qué ocurrió, tradiciones y saludo conmemorativo.`,
+  'Historia y saludos para compartir.',
+  120,
+  158
+);
 
 const faqs = [
   {
@@ -174,7 +180,7 @@ const jsonLd = [
           href={`https://wa.me/?text=${encodeURIComponent(hito.saludoSugerido)}`}
           class="btn btn--secundario"
           target="_blank"
-          rel="noopener noreferrer"
+          rel="noopener noreferrer nofollow"
         >
           Compartir por WhatsApp
         </a>

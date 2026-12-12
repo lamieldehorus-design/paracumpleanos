@@ -414,9 +414,9 @@ export function renderCompartirHtml(
     : '';
   return (
     `<div class="acciones">` +
-    `<a class="btn btn-wa" data-red="whatsapp" href="${waHref}" target="_blank" rel="noopener">WhatsApp</a>` +
+    `<a class="btn btn-wa" data-red="whatsapp" href="${waHref}" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>` +
     `<button class="btn btn-ig" type="button" data-red="instagram" data-ig-title="${titEsc}" data-ig-body="${bodyEsc}" data-ig-emoji="${emojiEsc}" data-ig-text="${txtEsc}" data-ig-url="${urlEsc}">Instagram</button>` +
-    `<a class="btn btn-fb" data-red="facebook" href="${fbHref}" target="_blank" rel="noopener">Facebook</a>` +
+    `<a class="btn btn-fb" data-red="facebook" href="${fbHref}" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>` +
     `<button class="btn btn-copiar" type="button" data-red="copiar" data-text="${txtEsc}">Copiar</button>` +
     descHtml +
     `</div><p class="acciones-stats" data-share-resumen hidden aria-live="polite"></p>`

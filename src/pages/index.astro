@@ -225,7 +225,13 @@ const jsonld = [
     '@type': 'Organization',
     name: MARCA,
     url: SITIO + '/',
-    logo: SITIO + '/logopc.png',
+    logo: {
+      '@type': 'ImageObject',
+      url: SITIO + '/logopc.png',
+      width: 422,
+      height: 142
+    },
+    publishingPrinciples: SITIO + '/sobre-nosotros/#criterio-editorial',
     email: 'lamieldehorus@gmail.com',
     contactPoint: {
       '@type': 'ContactPoint',
@@ -264,7 +270,7 @@ const jsonld = [
 ---
 <Base
   titulo="ParaCumpleanos · Frases, cartas, tarjetas y calendario gratis"
-  descripcion={`Encontrá palabras reales en ${totalCategoriasPortal} colecciones y ${totalTextosPortal.toLocaleString('es-AR')} dedicatorias por vínculo, edad, aniversario o duelo. Personalizá postales, banderines A4 y calendario sin registro.`}
+  descripcion={`Encontrá frases reales en ${totalCategoriasPortal} colecciones y ${totalTextosPortal.toLocaleString('es-AR')} dedicatorias de cumpleaños, cartas o duelo. Personalizá postales y banderines gratis.`}
   jsonld={jsonld}
   esPortal={true}
 >

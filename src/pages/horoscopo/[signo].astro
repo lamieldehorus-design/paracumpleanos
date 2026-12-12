@@ -21,9 +21,9 @@ interface Props {
 }
 
 const { signo } = Astro.props;
-const titulo = `Cumpleaños de ${signo.nombre} (${signo.rangoTexto}): ${signo.frasesCumpleanos.length} frases y meses - ${MARCA}`;
+const titulo = `Cumpleaños de ${signo.nombre} (${signo.rangoTexto}): ${signo.frasesCumpleanos.length} frases`;
 const descripcion =
-  `${signo.frasesCumpleanos.length} frases de cumpleaños para ${signo.nombre} (${signo.rangoTexto}), ideas de regalos según su elemento ${signo.elemento} y colecciones completas de ${signo.mesesNombres[0]} y ${signo.mesesNombres[1]}.`;
+  `${signo.frasesCumpleanos.length} frases para ${signo.nombre} (${signo.rangoTexto}), ideas de regalos (${signo.elemento}) y mensajes de ${signo.mesesNombres[0]} y ${signo.mesesNombres[1]}.`;
 
 const mesesVinculados = signo.mesesSlugs.map((slugMes, idx) => {
   const mesInfo = MESES_CON_SIGNOS.find((m) => m.slug === slugMes);

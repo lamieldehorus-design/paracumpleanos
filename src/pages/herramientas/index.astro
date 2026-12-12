@@ -17,9 +17,9 @@ import {
 } from '../../lib/horoscopo.ts';
 import { TEMAS_TARJETA } from '../../lib/personalizador.ts';
 
-const titulo = `Herramientas: banderines para imprimir, edad, acróstico y duelo - ${MARCA}`;
+const titulo = 'Herramientas: banderines A4, edad, acróstico y duelo';
 const descripcion =
-  'Creá banderines de cumpleaños para imprimir en A4, calculá edad exacta y 10.000 días, armá acrósticos y dedicatorias, y agendá cumpleaños o fechas de duelo (.ics).';
+  'Creá banderines de cumpleaños para imprimir en A4, calculá edad exacta y 10.000 días, armá acrósticos y agendá fechas (.ics).';
 
 const demoCalc = calcularEstadisticasCumpleanos('1995-06-05');
 const demoAcrostico = generarAcrostico('SOFÍA', 'emotivo');
@@ -232,7 +232,7 @@ const signosCliente = ZODIACOS.map((s) => ({
         class="btn btn-wa"
         href={'https://wa.me/?text=' + encodeURIComponent(demoAcrosticoTexto)}
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer nofollow"
       >
         WhatsApp
       </a>
@@ -370,7 +370,7 @@ const signosCliente = ZODIACOS.map((s) => ({
         class="btn btn-wa"
         href={'https://wa.me/?text=' + encodeURIComponent(demoDedicatoria)}
         target="_blank"
-        rel="noopener"
+        rel="noopener noreferrer nofollow"
       >
         WhatsApp
       </a>
@@ -1076,7 +1076,7 @@ const signosCliente = ZODIACOS.map((s) => ({
           btnGcal.className = 'btn btn-wa btn-sm';
           btnGcal.href = urlGoogleCalendarCli(item);
           btnGcal.target = '_blank';
-          btnGcal.rel = 'noopener noreferrer';
+          btnGcal.rel = 'noopener noreferrer nofollow';
           btnGcal.textContent = 'Google Calendar +';
 
           var btnIcs = document.createElement('button');
