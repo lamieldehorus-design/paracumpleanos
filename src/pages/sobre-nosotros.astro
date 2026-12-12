@@ -3,38 +3,112 @@ import Base from '../layouts/Base.astro';
 import { MARCA, SITIO, GRUPOS, hubs, todosMensajes, migasLd } from '../lib/contenido.ts';
 import { GUIAS_EDITORIALES } from '../data/guias.ts';
 import { PAISES_HITOS } from '../data/hitos-historicos.ts';
+import { TODOS_MENSAJES_DICIEMBRE } from '../data/diciembre-dias.ts';
+import { TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
+
+const totalCategorias = hubs.length + 2;
+const totalTextos = todosMensajes.length + TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length;
 
 const jsonld = [
   migasLd([
     { name: 'Inicio', url: `${SITIO}/` },
-    { name: 'Sobre nosotros', url: `${SITIO}/sobre-nosotros/` }
-  ])
+    { name: 'Sobre nosotros y criterio editorial', url: `${SITIO}/sobre-nosotros/` }
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'AboutPage',
+    name: `Sobre nosotros y criterio editorial - ${MARCA}`,
+    description: `Conocé cómo redactamos, verificamos y mantenemos ${totalCategorias} colecciones, ${PAISES_HITOS.length} hitos históricos y guías gratuitas en ${MARCA}.`,
+    url: `${SITIO}/sobre-nosotros/`,
+    inLanguage: 'es-AR',
+    mainEntity: {
+      '@type': 'Organization',
+      name: MARCA,
+      url: `${SITIO}/`,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${SITIO}/logopc.png`,
+        width: 422,
+        height: 142
+      },
+      publishingPrinciples: `${SITIO}/sobre-nosotros/#criterio-editorial`,
+      email: 'lamieldehorus@gmail.com',
+      contactPoint: {
+        '@type': 'ContactPoint',
+        email: 'lamieldehorus@gmail.com',
+        contactType: 'customer support',
+        availableLanguage: ['es']
+      }
+    }
+  }
 ];
 ---
 <Base
-  titulo={`Sobre nosotros - ${MARCA}`}
-  descripcion={`Conocé ${MARCA}: ${hubs.length + 2} colecciones de mensajes, ${PAISES_HITOS.length} hitos históricos mundiales, ${GUIAS_EDITORIALES.length} guías prácticas y herramientas gratuitas para personalizar tarjetas y banderines.`}
+  titulo={`Sobre nosotros y criterio editorial - ${MARCA}`}
+  descripcion={`Conocé ${MARCA}: cómo redactamos ${totalCategorias} colecciones, verificamos ${PAISES_HITOS.length} hitos históricos y mantenemos herramientas gratuitas.`}
   jsonld={jsonld}
 >
   <nav class="migas" aria-label="Migas de pan">
     <a href="/">Inicio</a> › <span>Sobre nosotros</span>
   </nav>
-  <h1>Sobre nosotros</h1>
-  <p class="lead"><strong>{MARCA}</strong> nació con una idea simple: ayudarte a encontrar las palabras justas para saludar, agradecer o acompañar a las personas que querés en su cumpleaños, aniversario o momento especial.</p>
+  <h1>Sobre {MARCA} y nuestro criterio editorial</h1>
+  <p class="lead">
+    <strong>{MARCA}</strong> es una biblioteca editorial en español creada para ayudar a encontrar palabras humanas, honestas y listas para adaptar cuando querés saludar, agradecer o acompañar a alguien que querés en un cumpleaños, aniversario, fecha patria o momento de duelo.
+  </p>
 
-  <h2 id="criterio-editorial">Qué vas a encontrar en {MARCA}</h2>
-  <p>Reunimos <strong>{hubs.length + 2} colecciones temáticas</strong> organizadas en {GRUPOS.length} grandes secciones —familia, amistad, pareja, cartas largas, bendiciones, edades especiales, aniversarios de 1 mes a +10 años, meses día por día, condolencias y fechas señaladas— junto con <a href="/hitos-historicos/">{PAISES_HITOS.length} celebraciones nacionales del mundo</a>, un <a href="/calendario/">calendario perpetuo sin año</a>, <a href="/tarot-egipcio/">Tarot Egipcio</a> y <a href="/guias/">{GUIAS_EDITORIALES.length} guías prácticas</a>.</p>
+  <h2 id="criterio-editorial">Criterio editorial y cómo elaboramos el contenido</h2>
+  <p>
+    Cada sección de {MARCA} se publica y revisa bajo principios claros de utilidad real, redacción natural y transparencia sobre el alcance de cada tema. No usamos cadenas copiadas al azar ni rellenos automáticos sin sentido: cada texto busca sonar como habla una persona cercana en la vida diaria.
+  </p>
 
+  <div class="sobre-pilares-grid">
+    <article class="sobre-pilar-card">
+      <h3>1. Redacción natural por vínculo y contexto</h3>
+      <p>
+        Organizamos <strong>{totalCategorias} colecciones</strong> y <strong>{totalTextos.toLocaleString('es-AR')} textos originales</strong> en {GRUPOS.length} secciones temáticas (familia, amistad, pareja, cartas largas, edades, aniversarios, meses día por día, condolencias y fechas especiales) con tono diferenciado para cada relación.
+      </p>
+    </article>
+
+    <article class="sobre-pilar-card">
+      <h3>2. Verificación de hitos históricos (196 países)</h3>
+      <p>
+        Las fechas patrias, independencias y conmemoraciones cívicas de <a href="/hitos-historicos/">los {PAISES_HITOS.length} países</a> se contrastan con referencias históricas públicas y calendarios oficiales. Si detectás un error en un año o dato cívico, podés reportarlo directo desde <a href="/contacto/">Contacto</a> para revisarlo y corregirlo.
+      </p>
+    </article>
+
+    <article class="sobre-pilar-card">
+      <h3>3. Alcance simbólico en Horóscopo y Tarot Egipcio</h3>
+      <p>
+        Las páginas de <a href="/horoscopo/">Horóscopo de cumpleaños</a> y <a href="/tarot-egipcio/">Tarot Egipcio (78 arcanos)</a> se ofrecen con enfoque <strong>cultural, simbólico y recreativo</strong> para acompañar saludos y reflexiones personales. Nunca reemplazan el asesoramiento médico, psicológico, legal o financiero.
+      </p>
+    </article>
+
+    <article class="sobre-pilar-card">
+      <h3>4. Respeto en secciones de condolencias y duelo</h3>
+      <p>
+        Los textos de <a href="/condolencias/">condolencias</a>, aniversario luctuoso y recuerdos serenos mantienen un registro sobrio, libre de lenguaje festivo, pensado únicamente como apoyo humano cercano y no como orientación terapéutica o clínica.
+      </p>
+    </article>
+  </div>
+
+  <h2>Herramientas gratuitas sin registro ni subida a servidores</h2>
   <ul class="lista-editorial">
-    <li><strong>Búsqueda rápida por ocasión:</strong> navegá directo por destinatario, edad o estilo para llegar al mensaje que necesitás sin dar vueltas.</li>
-    <li><strong>Personalizador gratis en vivo:</strong> agregá nombre, firma, posdata o foto a cualquier dedicatoria y descargala como tarjeta cuadrada o Story para compartir por WhatsApp e Instagram.</li>
-    <li><strong>Banderines y recordatorios:</strong> armá guirnaldas imprimibles en hoja A4 desde <a href="/herramientas/#banderines-imprimir">nuestro estudio de banderines</a> o agendá cumpleaños en tu calendario con un clic.</li>
-    <li><strong>Siempre abierto a nuevas ideas:</strong> sumamos colecciones y mejoras a partir de lo que nos piden quienes visitan la web todos los días.</li>
+    <li><strong>Estudio de tarjetas en vivo:</strong> personalizás nombre, firma, posdata, estilo o foto local directamente en tu navegador y descargás tarjetas cuadradas o Story sin crear cuenta.</li>
+    <li><strong>Banderines A4 y utilidades diarias:</strong> armás guirnaldas imprimibles en <a href="/herramientas/#banderines-imprimir">Herramientas</a>, calculás edad exacta, generás acrósticos o guardás recordatorios locales en tu agenda <code>.ics</code>.</li>
+    <li><strong>Calendario perpetuo sin año:</strong> consultás <a href="/calendario/">366 días con efemérides</a>, signos y conmemoraciones sin necesidad de iniciar sesión.</li>
+    <li><strong>Guías prácticas paso a paso:</strong> reunimos <a href="/guias/">{GUIAS_EDITORIALES.length} guías editoriales</a> con comparativas, listas de verificación y fuentes consultadas.</li>
   </ul>
 
-  <h2>Proyecto gratuito e independiente</h2>
-  <p>{MARCA} es un sitio de acceso libre y sin registros. Para sostener el alojamiento y seguir sumando herramientas gratuitas, mostramos anuncios a través de plataformas como Google AdSense, siguiendo las pautas detalladas en nuestra <a href="/privacidad/">Política de privacidad</a>.</p>
+  <h2>Financiación, publicidad e independencia editorial</h2>
+  <p>
+    {MARCA} es un sitio de acceso libre y gratuito. Para sostener el alojamiento, las actualizaciones y el desarrollo de nuevas herramientas, mostramos anuncios mediante plataformas publicitarias como Google AdSense (<code>ca-pub-7756135514831267</code>), claramente separados del contenido editorial y sujetos a las preferencias de cookies RGPD detalladas en nuestra <a href="/privacidad/">Política de privacidad</a> y en los <a href="/terminos-de-uso/">Términos de uso</a>.
+  </p>
+  <p>
+    Ningún anunciante ni patrocinio determina las dedicatorias, guías o reseñas que publicamos en el sitio.
+  </p>
 
-  <h2>Contacto</h2>
-  <p>Si querés sugerir una categoría nueva, enviarnos una dedicatoria o hacernos una consulta, escribinos directamente a <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a> o pasá por nuestra <a href="/contacto/">página de contacto</a>.</p>
+  <h2>Contacto directo, sugerencias y correcciones</h2>
+  <p>
+    Valoramos los aportes de quienes visitan la web todos los días. Si querés proponer una categoría nueva, señalar un error ortográfico o histórico, o enviarnos una consulta sobre privacidad o publicidad, escribinos a <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a> o usá el formulario de nuestra <a href="/contacto/">página de contacto</a>.
+  </p>
 </Base>

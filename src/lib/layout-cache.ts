@@ -569,10 +569,15 @@ export function renderMensajePostDetalleHtml(
   relacionadas: any[]
 ): string {
   const esMotiv = guiaMsg.perfil === 'motivaciones';
+  const esDuelo = guiaMsg.perfil === 'duelo';
+  const avisoDueloHtml = esDuelo
+    ? `<aside class="aviso-editorial-nota" role="note"><strong>Acompañamiento respetuoso:</strong> estas líneas buscan acercar palabras serenas en momentos de pérdida y no sustituyen orientación psicológica o terapéutica profesional.</aside>`
+    : '';
   const faqHtml = explMsg
     ? `<details class="faq-item faq-item--mensaje" open><summary>${escHtml(explMsg.faqMensaje.pregunta)}</summary><p>${escHtml(explMsg.faqMensaje.respuesta)}</p></details>`
     : '';
   return (
+    avisoDueloHtml +
     `<blockquote class="cita-editorial">${escHtml(guiaMsg.citaDestacada)}</blockquote>` +
     `<section class="consejo-mensaje" aria-labelledby="consejo-adaptar-titulo">` +
     `<h2 id="consejo-adaptar-titulo">${esMotiv ? 'Cómo aplicar esta idea en tu día' : 'Personalizá este mensaje antes de enviarlo'}</h2>` +
@@ -585,6 +590,7 @@ export function renderMensajePostDetalleHtml(
     `<ol class="lista-editorial lista-numerada">${renderListaLiHtml(guiaMsg.pasos)}</ol>` +
     faqHtml +
     `<p class="ver-tambien">Guía relacionada: <a href="/guias/${escHtml(guiaMsg.guia.slug)}/">${escHtml(guiaMsg.guia.titulo)} →</a></p>` +
+    `<p class="fechas-meta">Revisado bajo nuestro <a href="/sobre-nosotros/#criterio-editorial">criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a></p>` +
     `</section>` +
     `<section class="relacionadas"><h2>Otras dedicatorias únicas de ${escHtml(guiaMsg.destinatarioNombre)}</h2><ul>${renderRelacionadasLiHtml(relacionadas)}</ul></section>`
   );

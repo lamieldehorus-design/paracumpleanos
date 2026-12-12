@@ -82,6 +82,10 @@ const signosBuscador = ZODIACOS.map((s) => ({
     Elegí el signo zodiacal de la persona homenajeada o ingresá su día y mes de nacimiento para descubrir qué tono de mensaje conecta mejor, ideas de regalo concretas y las colecciones completas de cumpleaños del mes correspondiente.
   </p>
 
+  <aside class="aviso-editorial-nota" role="note">
+    <strong>Enfoque cultural y recreativo:</strong> los rasgos y afinidades de cada signo sirven como inspiración amena para elegir saludos o regalos de cumpleaños, no como certezas predictivas ni orientación profesional. Leé nuestro <a href="/sobre-nosotros/#criterio-editorial">criterio editorial</a>.
+  </aside>
+
   <!-- BUSCADOR INSTANTANEO POR DIA Y MES -->
   <section class="horoscopo-buscador-box" aria-labelledby="hor-busq-tit">
     <h2 id="hor-busq-tit">Calculá rápido el signo según día y mes de nacimiento</h2>
@@ -201,6 +205,19 @@ const signosBuscador = ZODIACOS.map((s) => ({
       ))}
     </div>
   </section>
+
+  <aside class="autor-bio-box" aria-label="Criterio editorial">
+    <div class="autor-bio-cabecera">
+      <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+      <span class="autor-bio-rol">· Horóscopo y colecciones mensuales</span>
+    </div>
+    <p class="autor-bio-texto">
+      Guía zodiacal diseñada para conectar fechas de nacimiento con dedicatorias originales y tarjetas personalizables.
+    </p>
+    <p class="fechas-meta">
+      <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Contacto y sugerencias</a>
+    </p>
+  </aside>
 
   <script id="hor-signos-json" type="application/json" set:html={JSON.stringify(signosBuscador)} />
   <script is:inline>

@@ -338,32 +338,44 @@ const jsonld = [
     </div>
   </section>
 
-  <section id="sobre-esta-web" class="portal-bienvenida" aria-labelledby="titulo-sobre-esta-web">
-    <div class="portal-bienvenida-grid">
-      <div class="portal-bienvenida-relato">
-        <p class="banda-kicker">Un espacio pensado con calma y cariño</p>
-        <h2 id="titulo-sobre-esta-web">¿Qué es ParaCumpleanos y cómo te ayuda hoy?</h2>
-        <p>
-          Muchas veces llega el cumpleaños de mamá, el aniversario con tu pareja, un amigo que se mudó lejos o el día difícil en que toca abrazar a alguien que extraña a un ser querido, y sentimos que un «¡Feliz día!» frío no alcanza para decir todo lo que guardamos adentro.
-        </p>
-        <p>
-          Creamos esta web como un lugar tranquilo para encontrar palabras honestas, escritas como habla la gente de verdad en la mesa diaria —sin cadenas repetidas ni frases de plástico— y adaptarlas en segundos con el apodo real, un recuerdo compartido y tu firma. Además, si querés sumar un gesto tangible, tenés <strong>postales con tu foto</strong>, <strong>banderines A4 para imprimir en casa</strong>, <strong>calendario por fecha sin año</strong>, <strong>hitos de {PAISES_HITOS.length} países</strong>, <strong>horóscopo</strong> y <strong>Tarot Egipcio</strong>, todo abierto y gratis.
-        </p>
+  <section id="frases-destacadas" class="portal-banda" aria-labelledby="titulo-muestra-portal">
+    <div class="banda-cabecera">
+      <div>
+        <p class="banda-kicker">Para elegir según la ocasión</p>
+        <h2 id="titulo-muestra-portal">💬 Dedicatorias destacadas, filtradas para vos</h2>
       </div>
-      <div class="portal-bienvenida-pilares" aria-label="Lo que podés hacer en el sitio">
-        <div class="pilar-humano">
-          <strong>1. Elegí según el vínculo real</strong>
-          <span>Recorré {totalCategoriasPortal} colecciones ordenadas por persona, edad exacta, meses de novios, cartas para emocionar, trabajo o condolencias serenas.</span>
-        </div>
-        <div class="pilar-humano">
-          <strong>2. Hacé tuyo cada texto</strong>
-          <span>Entrá en la frase que más se parezca a tu historia, sumá su nombre y una posdata personal o descargala como imagen cuadrada o Story IG en {temas.length} estilos.</span>
-        </div>
-        <div class="pilar-humano">
-          <strong>3. Prepará detalles para celebrar o recordar</strong>
-          <span>Armá guirnaldas con su nombre listas para recortar, descubrí qué pasó en su fecha de nacimiento o agendá fechas importantes sin depender de redes.</span>
-        </div>
-      </div>
+      <a class="enlace-directorio" href="/categorias/">Explorar las {totalTextosPortal.toLocaleString('es-AR')} publicaciones →</a>
+    </div>
+
+    <div class="filtros-tono" role="toolbar" aria-label="Filtrar textos populares de todas las categorías por estilo">
+      {filtrosHome.map(function (f, idx) {
+        return (
+          <button
+            type="button"
+            class={'filtro-btn' + (idx === 0 ? ' activo' : '')}
+            data-home-filtro={f.id}
+            aria-pressed={idx === 0 ? 'true' : 'false'}
+          >
+            {f.label} ({f.count})
+          </button>
+        );
+      })}
+    </div>
+
+    <div class="grilla grilla--portal" id="home-muestra-grilla">
+      {poolPopular.map(function (it, idx) {
+        return (
+          <div class="home-pub-slot" data-home-idx={idx} data-home-slug={it.mensaje.slug} data-home-score={it.scoreBase} data-home-segmentos={it.segmentos.join(',')} style={idx >= 6 ? 'display:none' : undefined}>
+            <TarjetaMensaje m={it.mensaje} hub={it.hub} mostrarCategoria={true} scoreBase={it.scoreBase} />
+          </div>
+        );
+      })}
+    </div>
+
+    <div class="home-mas-wrap">
+      <button type="button" class="btn btn-copiar home-mas-btn" id="home-ver-mas-populares">
+        Mostrar más publicaciones populares ({poolPopular.length - 6} más)
+      </button>
     </div>
   </section>
 
@@ -485,47 +497,6 @@ const jsonld = [
         <span class="portal-idea-desc">Calculá su Arcano de cumpleaños según su fecha para regalarle un mensaje lleno de significado.</span>
         <span class="portal-idea-link">Descubrir Arcano →</span>
       </a>
-    </div>
-  </section>
-
-  <section id="frases-destacadas" class="portal-banda" aria-labelledby="titulo-muestra-portal">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Para elegir según la ocasión</p>
-        <h2 id="titulo-muestra-portal">💬 Dedicatorias destacadas, filtradas para vos</h2>
-      </div>
-      <a class="enlace-directorio" href="/categorias/">Explorar las {totalTextosPortal.toLocaleString('es-AR')} publicaciones →</a>
-    </div>
-
-    <div class="filtros-tono" role="toolbar" aria-label="Filtrar textos populares de todas las categorías por estilo">
-      {filtrosHome.map(function (f, idx) {
-        return (
-          <button
-            type="button"
-            class={'filtro-btn' + (idx === 0 ? ' activo' : '')}
-            data-home-filtro={f.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            {f.label} ({f.count})
-          </button>
-        );
-      })}
-    </div>
-
-    <div class="grilla grilla--portal" id="home-muestra-grilla">
-      {poolPopular.map(function (it, idx) {
-        return (
-          <div class="home-pub-slot" data-home-idx={idx} data-home-slug={it.mensaje.slug} data-home-score={it.scoreBase} data-home-segmentos={it.segmentos.join(',')} style={idx >= 6 ? 'display:none' : undefined}>
-            <TarjetaMensaje m={it.mensaje} hub={it.hub} mostrarCategoria={true} scoreBase={it.scoreBase} />
-          </div>
-        );
-      })}
-    </div>
-
-    <div class="home-mas-wrap">
-      <button type="button" class="btn btn-copiar home-mas-btn" id="home-ver-mas-populares">
-        Mostrar más publicaciones populares ({poolPopular.length - 6} más)
-      </button>
     </div>
   </section>
 
@@ -668,6 +639,35 @@ const jsonld = [
           <a href="/hitos-historicos/">Explorar los {PAISES_HITOS.length} hitos históricos →</a>
         </p>
       </article>
+    </div>
+  </section>
+
+  <section id="sobre-esta-web" class="portal-bienvenida" aria-labelledby="titulo-sobre-esta-web">
+    <div class="portal-bienvenida-grid">
+      <div class="portal-bienvenida-relato">
+        <p class="banda-kicker">Un espacio pensado con calma y cariño</p>
+        <h2 id="titulo-sobre-esta-web">¿Qué es ParaCumpleanos y cómo te ayuda hoy?</h2>
+        <p>
+          Muchas veces llega el cumpleaños de mamá, el aniversario con tu pareja, un amigo que se mudó lejos o el día difícil en que toca abrazar a alguien que extraña a un ser querido, y sentimos que un «¡Feliz día!» frío no alcanza para decir todo lo que guardamos adentro.
+        </p>
+        <p>
+          Creamos esta web como un lugar tranquilo para encontrar palabras honestas, escritas como habla la gente de verdad en la mesa diaria —sin cadenas repetidas ni frases de plástico— y adaptarlas en segundos con el apodo real, un recuerdo compartido y tu firma. Además, si querés sumar un gesto tangible, tenés <strong>postales con tu foto</strong>, <strong>banderines A4 para imprimir en casa</strong>, <strong>calendario por fecha sin año</strong>, <strong>hitos de {PAISES_HITOS.length} países</strong>, <strong>horóscopo</strong> y <strong>Tarot Egipcio</strong>, todo abierto y gratis.
+        </p>
+      </div>
+      <div class="portal-bienvenida-pilares" aria-label="Lo que podés hacer en el sitio">
+        <div class="pilar-humano">
+          <strong>1. Elegí según el vínculo real</strong>
+          <span>Recorré {totalCategoriasPortal} colecciones ordenadas por persona, edad exacta, meses de novios, cartas para emocionar, trabajo o condolencias serenas.</span>
+        </div>
+        <div class="pilar-humano">
+          <strong>2. Hacé tuyo cada texto</strong>
+          <span>Entrá en la frase que más se parezca a tu historia, sumá su nombre y una posdata personal o descargala como imagen cuadrada o Story IG en {temas.length} estilos.</span>
+        </div>
+        <div class="pilar-humano">
+          <strong>3. Prepará detalles para celebrar o recordar</strong>
+          <span>Armá guirnaldas con su nombre listas para recortar, descubrí qué pasó en su fecha de nacimiento o agendá fechas importantes sin depender de redes.</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -820,8 +820,8 @@ const jsonld = [
         <p>Personalizá postales en {temas.length} estilos con tu foto, descargá <a href="/herramientas/#banderines-imprimir">banderines A4 para imprimir</a> o consultá el <a href="/calendario/">calendario sin año</a> y <a href="/tarot-egipcio/">Tarot Egipcio</a> sin registro.</p>
       </div>
       <div class="estandar-item">
-        <h3>03. Navegación simple y directa</h3>
-        <p>Guardá tus dedicatorias favoritas en tu navegador y compartilas por WhatsApp, Instagram o Facebook en un clic. Conocé más en <a href="/sobre-nosotros/">Sobre nosotros</a> y <a href="/privacidad/">Privacidad</a>.</p>
+        <h3>03. Criterio editorial y navegación directa</h3>
+        <p>Guardá tus dedicatorias favoritas en tu navegador y compartilas por WhatsApp, Instagram o Facebook en un clic. Conocé nuestro <a href="/sobre-nosotros/#criterio-editorial">criterio editorial</a> y nuestra política de <a href="/privacidad/">Privacidad</a>.</p>
       </div>
     </div>
   </section>
@@ -856,8 +856,9 @@ const jsonld = [
       });
 
       if (inputBusq && listaRes) {
-        inputBusq.addEventListener('input', function () {
-          var q = norm(inputBusq.value.trim());
+        function filtrarPortalBuscador() {
+          var raw = inputBusq.value.trim();
+          var q = norm(raw);
           listaRes.innerHTML = '';
           if (q.length < 2) {
             listaRes.hidden = true;
@@ -871,7 +872,7 @@ const jsonld = [
           if (!hits.length) {
             var liVacio = document.createElement('li');
             liVacio.className = 'portal-res-vacio';
-            liVacio.innerHTML = 'No encontramos coincidencias directas. <a href="/categorias/">Explorá todas las categorías →</a>';
+            liVacio.innerHTML = 'No encontramos coincidencias directas. <a href="/categorias/?q=' + encodeURIComponent(raw) + '">Buscar en todas las categorías →</a>';
             listaRes.appendChild(liVacio);
             return;
           }
@@ -883,7 +884,24 @@ const jsonld = [
             li.appendChild(a);
             listaRes.appendChild(li);
           });
+        }
+        inputBusq.addEventListener('input', filtrarPortalBuscador);
+        inputBusq.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') {
+            var qRaw = inputBusq.value.trim();
+            if (qRaw.length >= 2) {
+              ev.preventDefault();
+              window.location.href = '/categorias/?q=' + encodeURIComponent(qRaw);
+            }
+          }
         });
+        try {
+          var qUrl = new URLSearchParams(window.location.search).get('q');
+          if (qUrl) {
+            inputBusq.value = qUrl;
+            filtrarPortalBuscador();
+          }
+        } catch (_) {}
       }
 
       // Re-ranking dinamico de "Guias practicas..." segun visitas acumuladas

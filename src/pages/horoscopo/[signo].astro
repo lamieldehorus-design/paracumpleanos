@@ -68,8 +68,8 @@ const jsonld = [
     description: descripcion,
     url: `${SITIO}/horoscopo/${signo.slug}/`,
     inLanguage: 'es',
-    author: { '@type': 'Organization', name: MARCA, url: SITIO + '/sobre-nosotros/' },
-    publisher: { '@type': 'Organization', name: MARCA, url: SITIO + '/' }
+    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/#criterio-editorial` },
+    publisher: { '@type': 'Organization', name: MARCA, url: `${SITIO}/` }
   },
   {
     '@context': 'https://schema.org',
@@ -104,6 +104,10 @@ const jsonld = [
   <p class="lead">
     Si la persona homenajeada nació bajo <strong>{signo.nombre}</strong>, su cumpleaños cae entre el {signo.rangoTexto}. Acá tenés {signo.frasesCumpleanos.length} dedicatorias por tono adaptadas a su personalidad, ideas de regalos concretas y las colecciones completas de los meses vinculados.
   </p>
+
+  <aside class="aviso-editorial-nota" role="note">
+    <strong>Nota cultural:</strong> el perfil de {signo.nombre} reúne rasgos tradicionales usados de forma recreativa para elegir el tono de tu saludo y no sustituye consejos médicos, psicológicos ni financieros.
+  </aside>
 
   <!-- INTERLINK BIDIRECCIONAL DIRECTO CON CATEGORIAS POR MESES -->
   <aside class="enlace-horoscopo-mes" aria-labelledby="hor-meses-tit-signo">
@@ -178,18 +182,9 @@ const jsonld = [
     </div>
   </dl>
 
-  <PersonalizadorTarjeta modo="hub" />
-
-  <div class="tarjeta-visual" role="img" aria-label={`Tarjeta destacada para cumpleaños de ${signo.nombre}`}>
-    <div class="tarjeta-visual-emoji">{signo.simbolo}</div>
-    <p class="tarjeta-visual-subtitulo" hidden></p>
-    <p class="tarjeta-visual-titulo">Feliz cumpleaños, {signo.nombre}</p>
-    <p class="tarjeta-visual-extracto">{signo.frasesCumpleanos[0].texto}</p>
-    <p class="tarjeta-visual-marca">paracumpleanos.com</p>
-  </div>
-
   <section aria-labelledby="hor-frases-tit">
     <h2 id="hor-frases-tit">{signo.frasesCumpleanos.length} dedicatorias exclusivas para celebrar a {signo.nombre}</h2>
+    <p class="pers-salto-anchor">Elegí una dedicatoria o <a href="#personalizar-signo">personalizala abajo con nombre, firma y tarjeta PNG ↓</a></p>
     <div class="filtros-tono" role="group" aria-label={`Filtrar dedicatorias de ${signo.nombre} por tono`}>
       <button type="button" class="filtro-btn activo" data-hor-filtro="todos" aria-pressed="true">Todas ({signo.frasesCumpleanos.length})</button>
       <button type="button" class="filtro-btn" data-hor-filtro="emotivo" aria-pressed="false">Emotivo</button>
@@ -225,6 +220,18 @@ const jsonld = [
       })}
     </div>
   </section>
+
+  <div id="personalizar-signo">
+    <PersonalizadorTarjeta modo="hub" />
+
+    <div class="tarjeta-visual" role="img" aria-label={`Tarjeta destacada para cumpleaños de ${signo.nombre}`}>
+      <div class="tarjeta-visual-emoji">{signo.simbolo}</div>
+      <p class="tarjeta-visual-subtitulo" hidden></p>
+      <p class="tarjeta-visual-titulo">Feliz cumpleaños, {signo.nombre}</p>
+      <p class="tarjeta-visual-extracto">{signo.frasesCumpleanos[0].texto}</p>
+      <p class="tarjeta-visual-marca">paracumpleanos.com</p>
+    </div>
+  </div>
 
   <section class="guia-categoria" aria-labelledby="hor-consejo-tit">
     <h2 id="hor-consejo-tit">Cómo festeja {signo.nombre} y qué regalar sin errar</h2>
@@ -263,6 +270,19 @@ const jsonld = [
       ))}
     </div>
   </section>
+
+  <aside class="autor-bio-box" aria-label="Criterio editorial">
+    <div class="autor-bio-cabecera">
+      <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+      <span class="autor-bio-rol">· Horóscopo de cumpleaños</span>
+    </div>
+    <p class="autor-bio-texto">
+      Dedicatorias originales redactadas para {signo.nombre} y conectadas con nuestras colecciones por mes.
+    </p>
+    <p class="fechas-meta">
+      <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a>
+    </p>
+  </aside>
 
   <script is:inline>
     (function () {

@@ -337,7 +337,7 @@ function renderMensajeEstandar(registro: any, cssLinksHtml: string): string {
       datePublished: creado,
       dateModified: actualizado,
       mainEntityOfPage: { '@type': 'WebPage', '@id': urlMsg },
-      author: { '@type': 'Organization', name: MARCA, url: SITIO + '/sobre-nosotros/' },
+      author: { '@type': 'Organization', name: MARCA, url: SITIO + '/sobre-nosotros/#criterio-editorial' },
       publisher: {
         '@type': 'Organization',
         name: MARCA,
@@ -376,8 +376,8 @@ function renderMensajeEstandar(registro: any, cssLinksHtml: string): string {
     `<span aria-hidden="true">·</span><span>${guiaMsg.clasificacion.palabras} palabras (${escHtml(guiaMsg.clasificacion.tiempoLectura)})</span>` +
     `</p>` +
     `<section class="contexto-frase-cosmico" aria-labelledby="contexto-frase-titulo">${renderContextoCosmicoInnerHtml(explMsg)}</section>` +
-    persHtml +
     `<div id="mensaje-detalle-bloque">${renderMensajeDetalleInnerHtml(registro, hub, parrafosMsgHtml, registro.texto)}</div>` +
+    persHtml +
     renderMensajePostDetalleHtml(guiaMsg, explMsg, relacionadas) +
     renderOpinionesModeradasHtml(`msg:${registro.slug}`, registro.titulo, `/${registro.slug}/`, 'texto') +
     `<p class="ver-tambien">Ver las ${totalMensajesHub} opciones completas en <a href="/${escHtml(hub.slug)}/">${escHtml(hub.titulo)} →</a></p>` +

@@ -175,6 +175,19 @@ const jsonld = [
     </div>
   </section>
 
+  <aside class="autor-bio-box" aria-label="Criterio editorial">
+    <div class="autor-bio-cabecera">
+      <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+      <span class="autor-bio-rol">· Categoría Enero (1 al 31)</span>
+    </div>
+    <p class="autor-bio-texto">
+      Colección diaria redactada en español natural para los 31 días de enero, con efemérides y consejos de organización revisados.
+    </p>
+    <p class="fechas-meta">
+      Actualizado el <time datetime={ACTUALIZADO_ENERO}>{ACTUALIZADO_ENERO}</time> · <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a>
+    </p>
+  </aside>
+
   <script is:inline>
     (function () {
       var btns = document.querySelectorAll('[data-ene-filtro]');

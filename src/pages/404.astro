@@ -1,70 +1,143 @@
 ---
 import Base from '../layouts/Base.astro';
 import { hubs, nombreHub, todosMensajes } from '../lib/contenido.ts';
+import { GUIAS_EDITORIALES } from '../data/guias.ts';
+import { PAISES_HITOS } from '../data/hitos-historicos.ts';
+import { ZODIACOS } from '../lib/horoscopo.ts';
+import { TAROT_MAYORES_22 } from '../data/tarot-egipcio.ts';
+import { TODOS_MENSAJES_DICIEMBRE } from '../data/diciembre-dias.ts';
+import { TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
 
 const indiceHubs = [
   ...hubs.map((h) => ({
-    slug: h.slug,
+    href: '/' + h.slug + '/',
     nombre: nombreHub(h),
     emoji: h.emoji || '🎂',
-    dest: h.destinatario || ''
+    tipo: 'Colección',
+    q: `${h.slug} ${nombreHub(h)} ${h.destinatario || ''}`
   })),
   {
-    slug: 'enero',
-    nombre: 'Enero (1 al 31)',
+    href: '/enero/',
+    nombre: 'Enero (cumpleaños del 1 al 31)',
     emoji: '🗓️',
-    dest: 'cumpleaños en enero día por día capricornio acuario reyes'
+    tipo: 'Mes día a día',
+    q: 'enero cumpleanos dia por dia 1 al 31 capricornio acuario reyes'
   },
   {
-    slug: 'diciembre',
-    nombre: 'Diciembre (1 al 31)',
+    href: '/diciembre/',
+    nombre: 'Diciembre (cumpleaños del 1 al 31)',
     emoji: '🗓️',
-    dest: 'cumpleaños en diciembre día por día sagitario capricornio navidad'
+    tipo: 'Mes día a día',
+    q: 'diciembre cumpleanos dia por dia 1 al 31 sagitario capricornio navidad'
+  },
+  ...GUIAS_EDITORIALES.map((g) => ({
+    href: `/guias/${g.slug}/`,
+    nombre: g.titulo,
+    emoji: g.emoji,
+    tipo: 'Guía práctica',
+    q: `${g.slug} ${g.titulo} ${g.resumen}`
+  })),
+  ...ZODIACOS.map((z) => ({
+    href: `/horoscopo/${z.slug}/`,
+    nombre: `Cumpleaños de ${z.nombre} (${z.rangoTexto})`,
+    emoji: z.simbolo,
+    tipo: 'Horóscopo',
+    q: `horoscopo ${z.slug} ${z.nombre} ${z.rangoTexto} ${z.elemento}`
+  })),
+  ...TAROT_MAYORES_22.map((a) => ({
+    href: `/tarot-egipcio/${a.slug}/`,
+    nombre: `${a.romano} · ${a.nombre} (Tarot Egipcio)`,
+    emoji: a.glyph,
+    tipo: 'Tarot Egipcio',
+    q: `tarot egipcio arcano ${a.romano} ${a.nombre} ${a.slug} ${a.astrologia}`
+  })),
+  ...PAISES_HITOS.map((p) => ({
+    href: `/hitos-historicos/${p.slug}/`,
+    nombre: `${p.nombre}: ${p.hitoPrincipal.titulo}`,
+    emoji: p.bandera,
+    tipo: 'Hito histórico',
+    q: `hitos historicos ${p.slug} ${p.nombre} ${p.capital} ${p.hitoPrincipal.titulo}`
+  })),
+  {
+    href: '/herramientas/',
+    nombre: 'Herramientas: banderines A4, calculadora de edad y acróstico',
+    emoji: '🛠️',
+    tipo: 'Herramienta',
+    q: 'herramientas banderines imprimir calculadora edad acrostico fecha duelo agenda ics'
+  },
+  {
+    href: '/calendario/',
+    nombre: 'Calendario perpetuo sin año (366 días)',
+    emoji: '📅',
+    tipo: 'Calendario',
+    q: 'calendario fechas celebraciones efemerides hoy sin ano'
+  },
+  {
+    href: '/tarot-egipcio/',
+    nombre: 'Tarot Egipcio gratis: tirada y Arcano natal',
+    emoji: '☀️',
+    tipo: 'Tarot Egipcio',
+    q: 'tarot egipcio tirada gratis arcano cumpleanos 78 laminas'
+  },
+  {
+    href: '/hitos-historicos/',
+    nombre: `Hitos históricos mundiales (${PAISES_HITOS.length} países)`,
+    emoji: '🌍',
+    tipo: 'Atlas histórico',
+    q: 'hitos historicos mundiales paises independencia fecha patria'
   }
 ];
-const totalHubs = indiceHubs.length;
-const totalTextos = todosMensajes.length + 372;
+
+const totalHubs = hubs.length + 2;
+const totalTextos = todosMensajes.length + TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length;
 ---
 <Base
-  titulo={`Página no encontrada - ParaCumpleanos`}
-  descripcion={`No encontramos esa dirección exacta. Buscá entre ${totalHubs} colecciones y ${totalTextos.toLocaleString('es-AR')} dedicatorias reales.`}
+  titulo="Página no encontrada - ParaCumpleanos"
+  descripcion={`No encontramos esa dirección exacta. Buscá entre ${totalHubs} colecciones, ${totalTextos.toLocaleString('es-AR')} textos, ${PAISES_HITOS.length} países y herramientas gratuitas.`}
   noindex={true}
   esPortal={true}
 >
-  <section class="card" style="max-width: 780px; margin: 24px auto; padding: 28px;">
-    <p class="card-meta"><span>Error 404 · Ruta movida o inexistente</span></p>
-    <h1>No encontramos esa dirección exacta, pero tu dedicatoria está acá</h1>
+  <section class="card" style="max-width: 820px; margin: 24px auto; padding: 28px;">
+    <p class="card-meta"><span>Error 404 · Dirección no encontrada o movida</span></p>
+    <h1>No encontramos esa página, pero podés ir directo a lo que buscás</h1>
     <p class="lead">
-      Si llegaste desde un enlace antiguo, escribí a quién querés saludar o elegí una de nuestras {totalHubs} colecciones actualizadas.
+      Es posible que el enlace esté mal escrito o corresponda a una ruta anterior. Escribí lo que estás buscando o usá los accesos rápidos a nuestras {totalHubs} colecciones, guías, hitos históricos y herramientas gratuitas.
     </p>
 
     <div id="sugerencia-404" class="comparacion-concreta" style="margin: 18px 0;" hidden>
       <div class="comp-item comp-mejor" style="grid-column: 1 / -1;">
-        <span class="comp-etiqueta">Coincidencia probable según tu enlace</span>
+        <span class="comp-etiqueta">Coincidencia más cercana a la URL que abriste</span>
         <p id="sugerencia-404-texto" style="margin: 6px 0 12px;"></p>
-        <a id="sugerencia-404-link" class="btn btn-copiar" href="/categorias/">Ir a la colección sugerida →</a>
+        <a id="sugerencia-404-link" class="btn btn-copiar" href="/categorias/">Ir a la página sugerida →</a>
       </div>
     </div>
 
     <div class="portal-buscador-caja" style="margin-top: 16px;">
-      <label for="buscador-404" class="portal-buscador-label">Buscá destinatario, edad o motivo:</label>
+      <label for="buscador-404" class="portal-buscador-label">Buscá destinatario, país, guía, signo o herramienta (presioná Enter para ver todo en Categorías):</label>
       <div class="portal-buscador-fila">
-        <input id="buscador-404" type="search" placeholder="Ej.: papá, abuelos, primo, hija de 5 años, motivaciones…" autocomplete="off" />
-        <a class="btn btn-descargar" href="/categorias/">Ver todas ({totalHubs})</a>
+        <input id="buscador-404" type="search" placeholder="Ej.: mamá, Argentina, 15 años, banderines, tarot, condolencias…" autocomplete="off" />
+        <a class="btn btn-descargar" href="/categorias/">Explorar directorio ({totalHubs})</a>
       </div>
       <ul id="resultados-404" class="portal-resultados" hidden></ul>
     </div>
 
-    <div class="chips" style="margin-top: 22px;">
-      <a class="chip" href="/feliz-cumpleanos-papa/">💙 Papá</a>
+    <h2 style="margin-top: 24px; font-size: 1.08rem;">Secciones principales del sitio</h2>
+    <div class="chips" style="margin-top: 10px;">
+      <a class="chip" href="/">🏠 Inicio</a>
+      <a class="chip" href="/categorias/">📂 Todas las categorías ({totalHubs})</a>
       <a class="chip" href="/feliz-cumpleanos-mama/">💐 Mamá</a>
-      <a class="chip" href="/feliz-cumpleanos-abuelo/">🎩 Abuelo</a>
-      <a class="chip" href="/feliz-cumpleanos-abuela/">🌷 Abuela</a>
-      <a class="chip" href="/feliz-cumpleanos-primo/">🎉 Primo</a>
-      <a class="chip" href="/feliz-cumpleanos-prima-dios-te-bendiga/">🦋 Prima con fe</a>
-      <a class="chip" href="/feliz-cumpleanos-hijo/">🌟 Hijo</a>
-      <a class="chip" href="/motivaciones/">✨ Motivaciones diarias</a>
+      <a class="chip" href="/feliz-cumpleanos-papa/">💙 Papá</a>
+      <a class="chip" href="/calendario/">📅 Calendario sin año</a>
+      <a class="chip" href="/hitos-historicos/">🌍 {PAISES_HITOS.length} Hitos históricos</a>
+      <a class="chip" href="/herramientas/">🛠️ Banderines y herramientas</a>
+      <a class="chip" href="/tarot-egipcio/">☀️ Tarot Egipcio</a>
+      <a class="chip" href="/guias/">📚 Guías prácticas</a>
+      <a class="chip" href="/condolencias/">🕊️ Condolencias</a>
     </div>
+
+    <p class="texto-ayuda" style="margin-top: 16px;">
+      ¿Llegaste desde un enlace roto dentro de ParaCumpleanos? Avisanos en <a href="/contacto/">Contacto</a> para corregirlo cuanto antes.
+    </p>
   </section>
 
   <script id="indice-404-json" type="application/json" set:html={JSON.stringify(indiceHubs)} />
@@ -78,17 +151,23 @@ const totalTextos = todosMensajes.length + 372;
         return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
       }
 
-      var stop = new Set(['posts', 'post', 'frases', 'mensajes', 'cumpleanos', 'feliz', 'para', 'de', 'del', 'la', 'el', 'mi', 'un', 'una']);
+      var stop = new Set(['posts', 'post', 'frases', 'mensajes', 'cumpleanos', 'feliz', 'para', 'de', 'del', 'la', 'el', 'mi', 'un', 'una', 'ruta', 'pagina', 'index', 'html', 'php', 'error', 'inexistente', 'not', 'found']);
       var pathTokens = norm(window.location.pathname).split(/[^a-z0-9]+/).filter(function (t) { return t.length >= 2 && !stop.has(t); });
       if (pathTokens.length && indice.length) {
         var mejor = null;
         var puntaje = 0;
         indice.forEach(function (h) {
-          var hs = norm(h.slug + ' ' + h.nombre + ' ' + h.dest);
+          var hs = norm(h.href + ' ' + h.nombre + ' ' + h.q);
+          var palabras = new Set(hs.split(/[^a-z0-9]+/).filter(Boolean));
           var pts = 0;
           pathTokens.forEach(function (t) {
-            if (hs.indexOf(t) !== -1) pts += 2;
-            else if (t === 'abuelos' && (hs.indexOf('abuelo') !== -1 || hs.indexOf('abuela') !== -1)) pts += 2;
+            if (palabras.has(t)) {
+              pts += 4 + (t.length >= 6 ? 2 : 0);
+            } else if (t.length >= 4 && hs.indexOf(t) !== -1) {
+              pts += 1;
+            } else if (t === 'abuelos' && (palabras.has('abuelo') || palabras.has('abuela'))) {
+              pts += 4;
+            }
           });
           if (pts > puntaje) { puntaje = pts; mejor = h; }
         });
@@ -97,8 +176,8 @@ const totalTextos = todosMensajes.length + 372;
           var txt = document.getElementById('sugerencia-404-texto');
           var lnk = document.getElementById('sugerencia-404-link');
           if (box && txt && lnk) {
-            txt.textContent = mejor.emoji + ' ' + mejor.nombre + ' (dedicatorias originales listas para personalizar y copiar)';
-            lnk.setAttribute('href', '/' + mejor.slug + '/');
+            txt.textContent = mejor.emoji + ' ' + mejor.nombre + ' (' + mejor.tipo + ')';
+            lnk.setAttribute('href', mejor.href);
             box.hidden = false;
           }
         }
@@ -107,26 +186,35 @@ const totalTextos = todosMensajes.length + 372;
       var input = document.getElementById('buscador-404');
       var res = document.getElementById('resultados-404');
       if (input && res) {
+        input.addEventListener('keydown', function (ev) {
+          if (ev.key === 'Enter') {
+            var qRaw = input.value.trim();
+            if (qRaw.length >= 2) {
+              ev.preventDefault();
+              window.location.href = '/categorias/?q=' + encodeURIComponent(qRaw);
+            }
+          }
+        });
         input.addEventListener('input', function () {
           var q = norm(input.value.trim());
           res.innerHTML = '';
           if (q.length < 2) { res.hidden = true; return; }
           var hits = indice.filter(function (h) {
-            return norm(h.nombre + ' ' + h.slug + ' ' + h.dest).indexOf(q) !== -1;
-          }).slice(0, 8);
+            return norm(h.nombre + ' ' + h.href + ' ' + h.q).indexOf(q) !== -1;
+          }).slice(0, 10);
           res.hidden = false;
           if (!hits.length) {
             var liV = document.createElement('li');
             liV.className = 'portal-res-vacio';
-            liV.innerHTML = 'Sin resultados directos. <a href="/categorias/">Explorar las ' + totalHubs + ' categorías →</a>';
+            liV.innerHTML = 'Sin resultados directos. <a href="/categorias/?q=' + encodeURIComponent(input.value.trim()) + '">Buscar en todo el directorio (' + totalHubs + ' categorías) →</a>';
             res.appendChild(liV);
             return;
           }
           hits.forEach(function (h) {
             var li = document.createElement('li');
             var a = document.createElement('a');
-            a.href = '/' + h.slug + '/';
-            a.innerHTML = '<span>' + h.emoji + ' ' + h.nombre + '</span><span class="portal-res-tipo">Colección</span>';
+            a.href = h.href;
+            a.innerHTML = '<span>' + h.emoji + ' ' + h.nombre + '</span><span class="portal-res-tipo">' + h.tipo + '</span>';
             li.appendChild(a);
             res.appendChild(li);
           });

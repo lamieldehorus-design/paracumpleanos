@@ -74,8 +74,13 @@ const jsonLd = [
     inLanguage: 'es',
     datePublished: '2026-11-20',
     dateModified: '2026-11-20',
-    author: { '@type': 'Organization', name: MARCA },
-    publisher: { '@type': 'Organization', name: MARCA, url: SITIO },
+    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/#criterio-editorial` },
+    publisher: {
+      '@type': 'Organization',
+      name: MARCA,
+      url: SITIO,
+      logo: { '@type': 'ImageObject', url: `${SITIO}/logopc.png` }
+    },
     mainEntityOfPage: `${SITIO}/hitos-historicos/${pais.slug}/`
   },
   {
@@ -135,6 +140,13 @@ const jsonLd = [
         <p class="lead">{hito.resumen}</p>
       </div>
     </header>
+
+    <section class="respuesta-directa" aria-label="Respuesta rápida">
+      <p class="respuesta-etiqueta">Respuesta rápida</p>
+      <p>
+        En <strong>{pais.nombre}</strong> se conmemora el <strong>{fechaSinAnio}</strong> ({anioTexto}): <strong>{hito.titulo}</strong>. {hito.resumen}
+      </p>
+    </section>
 
     <section class="pais-ficha" aria-label="Ficha histórica resumida">
       <div class="pais-ficha__dato">
@@ -276,6 +288,19 @@ const jsonLd = [
         ))}
       </div>
     </section>
+
+    <aside class="autor-bio-box" aria-label="Criterio editorial y correcciones">
+      <div class="autor-bio-cabecera">
+        <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+        <span class="autor-bio-rol">· Atlas histórico de {PAISES_HITOS.length} países</span>
+      </div>
+      <p class="autor-bio-texto">
+        Ficha documentada sobre las conmemoraciones cívicas de {pais.nombre} (capital: {pais.capital}). Consultá nuestra metodología en <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a>.
+      </p>
+      <p class="fechas-meta">
+        Publicado: <time datetime="2026-11-20">2026-11-20</time> · <a href="/sobre-nosotros/#criterio-editorial">Sobre nosotros</a> · <a href="/contacto/">Reportar corrección histórica</a>
+      </p>
+    </aside>
   </article>
 
   <script is:inline>

@@ -167,3 +167,72 @@ test('Base.astro y static-renderer.ts no emiten meta keywords y exponen og:image
   assert.ok(baseSrc.includes('{!noindex ? <link rel="canonical" href={url} /> : null}'));
   assert.ok(staticSrc.includes("opts.noindex ? '' : `<link rel=\"canonical\" href=\"${urlEsc}\" />`"));
 });
+
+test('sobre-nosotros.astro cumple transparencia SQEG sin inventar autores ficticios', () => {
+  const src = fs.readFileSync(path.resolve('src/pages/sobre-nosotros.astro'), 'utf8');
+  assert.ok(src.includes("'@type': 'AboutPage'"));
+  assert.ok(src.includes('publishingPrinciples'));
+  assert.ok(src.includes('id="criterio-editorial"'));
+  assert.ok(src.includes('ca-pub-7756135514831267'));
+  assert.ok(src.includes('lamieldehorus@gmail.com'));
+  assert.ok(src.includes('/tarot-egipcio/') && src.includes('/horoscopo/'));
+  assert.ok(src.includes('/condolencias/'));
+  assert.ok(!/Lic\.|Dr\.|Dra\.|Psic\.|Astrólogo/i.test(src));
+});
+
+test('404.astro indexa todas las secciones clave y mantiene noindex', () => {
+  const src = fs.readFileSync(path.resolve('src/pages/404.astro'), 'utf8');
+  assert.ok(src.includes('noindex={true}'));
+  for (const sym of ['PAISES_HITOS', 'GUIAS_EDITORIALES', 'ZODIACOS', 'TAROT_MAYORES_22', '/calendario/', '/herramientas/', '/contacto/']) {
+    assert.ok(src.includes(sym), `404.astro debe incluir ${sym}`);
+  }
+  assert.ok(src.includes('/categorias/?q='));
+});
+
+test('categorias.astro incluye estado de filtro, fallback sin resultados, Tarot Egipcio y soporte ?q=', () => {
+  const src = fs.readFileSync(path.resolve('src/pages/categorias.astro'), 'utf8');
+  assert.ok(src.includes('id="cats-filtro-estado"'));
+  assert.ok(src.includes('id="cats-vacio"'));
+  assert.ok(src.includes('id="cats-vacio-reset"'));
+  assert.ok(src.includes('/tarot-egipcio/'));
+  assert.ok(src.includes("params.get('q')"));
+});
+
+test('tarot-egipcio, horoscopo y hitos-historicos exponen alcance editorial, respuesta rapida y grilla antes del personalizador', () => {
+  const tarotIdx = fs.readFileSync(path.resolve('src/pages/tarot-egipcio/index.astro'), 'utf8');
+  const tarotArc = fs.readFileSync(path.resolve('src/pages/tarot-egipcio/[arcano].astro'), 'utf8');
+  const horIdx = fs.readFileSync(path.resolve('src/pages/horoscopo/index.astro'), 'utf8');
+  const horSig = fs.readFileSync(path.resolve('src/pages/horoscopo/[signo].astro'), 'utf8');
+  const hitosIdx = fs.readFileSync(path.resolve('src/pages/hitos-historicos/index.astro'), 'utf8');
+  const hitosPais = fs.readFileSync(path.resolve('src/pages/hitos-historicos/[pais].astro'), 'utf8');
+
+  for (const s of [tarotIdx, tarotArc, horIdx, horSig, hitosIdx]) {
+    assert.ok(s.includes('aviso-editorial-nota'));
+  }
+  for (const s of [tarotIdx, tarotArc, horIdx, horSig, hitosPais]) {
+    assert.ok(s.includes('autor-bio-box'));
+    assert.ok(s.includes('/sobre-nosotros/#criterio-editorial'));
+  }
+  assert.ok(hitosPais.includes('class="respuesta-directa"'));
+  assert.ok(tarotArc.indexOf('id="tarot-grilla-dedicatorias"') < tarotArc.indexOf('id="personalizar-arcano"'));
+  assert.ok(horSig.indexOf('id="hor-grilla-signo"') < horSig.indexOf('id="personalizar-signo"'));
+});
+
+test('paginas de detalle priorizan el mensaje principal antes del personalizador y portada destaca MC', () => {
+  const slugAstro = fs.readFileSync(path.resolve('src/pages/[slug].astro'), 'utf8');
+  const staticTs = fs.readFileSync(path.resolve('src/lib/static-renderer.ts'), 'utf8');
+  const dicMsg = fs.readFileSync(path.resolve('src/pages/diciembre/[dia]/[slug].astro'), 'utf8');
+  const eneMsg = fs.readFileSync(path.resolve('src/pages/enero/[dia]/[slug].astro'), 'utf8');
+  const indexAstro = fs.readFileSync(path.resolve('src/pages/index.astro'), 'utf8');
+
+  assert.ok(slugAstro.indexOf('class="contexto-frase-cosmico"') < slugAstro.indexOf('id="mensaje-detalle-bloque"'));
+  assert.ok(slugAstro.indexOf('id="mensaje-detalle-bloque"') < slugAstro.indexOf('<PersonalizadorTarjeta modo="mensaje"'));
+  assert.ok(staticTs.indexOf('id="mensaje-detalle-bloque"') < staticTs.indexOf('${persHtml}') || staticTs.indexOf('id="mensaje-detalle-bloque"') < staticTs.indexOf('persHtml +'));
+  assert.ok(dicMsg.indexOf('id="mensaje-detalle-bloque"') < dicMsg.indexOf('<PersonalizadorTarjeta modo="mensaje"'));
+  assert.ok(eneMsg.indexOf('id="mensaje-detalle-bloque"') < eneMsg.indexOf('<PersonalizadorTarjeta modo="mensaje"'));
+
+  assert.ok(indexAstro.indexOf('id="frases-destacadas"') < indexAstro.indexOf('id="sobre-esta-web"'));
+  assert.ok(indexAstro.includes('/sobre-nosotros/#criterio-editorial'));
+  assert.ok(indexAstro.includes("'/categorias/?q='"));
+});
+

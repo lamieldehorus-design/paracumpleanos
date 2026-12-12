@@ -100,6 +100,10 @@ const jsonld = [
     </nav>
   </header>
 
+  <aside class="aviso-editorial-nota" role="note">
+    <strong>Alcance simbólico y recreativo:</strong> esta guía y las tiradas del Tarot Egipcio tienen fines culturales, reflexivos y de inspiración para saludos personales. No constituyen predicciones certeras ni asesoramiento médico, psicológico, legal o financiero. Leé nuestro <a href="/sobre-nosotros/#criterio-editorial">criterio editorial</a>.
+  </aside>
+
   <section id="estudio-tarot" class="tarot-estudio" aria-labelledby="tit-estudio-tarot">
     <div class="tarot-sec-head">
       <p class="banda-kicker">Estudio interactivo 100 % en tu navegador · Sin registro ni guardado externo</p>
@@ -436,6 +440,19 @@ const jsonld = [
       ))}
     </div>
   </section>
+
+  <aside class="autor-bio-box" aria-label="Criterio editorial">
+    <div class="autor-bio-cabecera">
+      <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+      <span class="autor-bio-rol">· Archivo simbólico y dedicatorias</span>
+    </div>
+    <p class="autor-bio-texto">
+      Recopilación cultural de los 78 arcanos del Tarot Egipcio adaptada para acompañar cumpleaños y reflexión personal.
+    </p>
+    <p class="fechas-meta">
+      <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir mejoras o correcciones</a>
+    </p>
+  </aside>
 
   <script id="tarot-todos-json" type="application/json" set:html={JSON.stringify(TAROT_78_ARCANOS)} />
   <script id="tarot-esquemas-json" type="application/json" set:html={JSON.stringify(TAROT_TIRADAS)} />

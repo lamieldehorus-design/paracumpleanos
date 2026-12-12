@@ -41,8 +41,8 @@ const jsonld = [
     description: arcano.metaDesc,
     url: urlArcano,
     inLanguage: 'es',
-    author: { '@type': 'Organization', name: MARCA },
-    publisher: { '@type': 'Organization', name: MARCA }
+    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/#criterio-editorial` },
+    publisher: { '@type': 'Organization', name: MARCA, url: `${SITIO}/` }
   },
   {
     '@context': 'https://schema.org',
@@ -84,6 +84,10 @@ const jsonld = [
     </p>
     <p class="lead">{arcano.lead}</p>
   </header>
+
+  <aside class="aviso-editorial-nota" role="note">
+    <strong>Lectura cultural y simbólica:</strong> las descripciones del Arcano {arcano.romano} ({arcano.nombre}) ofrecen reflexión simbólica e inspiración para dedicatorias de cumpleaños; no representan predicciones ni reemplazan consejo médico, psicológico, legal o financiero.
+  </aside>
 
   <blockquote class="tarot-aforismo" aria-label={`Aforismo tradicional de ${arcano.nombre}`}>
     <p>«{arcano.aforismo}»</p>
@@ -148,18 +152,9 @@ const jsonld = [
     {arcano.filosofiaParrafos[1] ? <p>{arcano.filosofiaParrafos[1]}</p> : null}
   </section>
 
-  <PersonalizadorTarjeta modo="hub" />
-
-  <div class="tarjeta-visual" role="img" aria-label={`Tarjeta destacada inspirada en ${arcano.nombre}`}>
-    <div class="tarjeta-visual-emoji">{arcano.glyph}</div>
-    <p class="tarjeta-visual-subtitulo" hidden></p>
-    <p class="tarjeta-visual-titulo">{arcano.romano} · {arcano.nombre}</p>
-    <p class="tarjeta-visual-extracto">{arcano.dedicatorias[0]?.texto || arcano.esencia}</p>
-    <p class="tarjeta-visual-marca">paracumpleanos.com</p>
-  </div>
-
   <section aria-labelledby="tit-dedicatorias-arcano">
     <h2 id="tit-dedicatorias-arcano">{arcano.dedicatorias.length} dedicatorias de cumpleaños inspiradas en {arcano.nombre}</h2>
+    <p class="pers-salto-anchor">Elegí una frase o <a href="#personalizar-arcano">personalizala abajo con nombre, firma y tarjeta PNG ↓</a></p>
     <div class="filtros-tono" role="group" aria-label={`Filtrar dedicatorias de ${arcano.nombre} por tono`}>
       <button type="button" class="filtro-btn activo" data-tarot-filtro="todos" aria-pressed="true">
         Todas ({arcano.dedicatorias.length})
@@ -194,6 +189,17 @@ const jsonld = [
       ))}
     </div>
   </section>
+
+  <div id="personalizar-arcano">
+    <PersonalizadorTarjeta modo="hub" />
+    <div class="tarjeta-visual" role="img" aria-label={`Tarjeta destacada inspirada en ${arcano.nombre}`}>
+      <div class="tarjeta-visual-emoji">{arcano.glyph}</div>
+      <p class="tarjeta-visual-subtitulo" hidden></p>
+      <p class="tarjeta-visual-titulo">{arcano.romano} · {arcano.nombre}</p>
+      <p class="tarjeta-visual-extracto">{arcano.dedicatorias[0]?.texto || arcano.esencia}</p>
+      <p class="tarjeta-visual-marca">paracumpleanos.com</p>
+    </div>
+  </div>
 
   <section class="faqs-hub" aria-labelledby="tit-faq-arcano">
     <h2 id="tit-faq-arcano">Preguntas frecuentes sobre {arcano.nombre}</h2>
@@ -232,6 +238,19 @@ const jsonld = [
       ))}
     </div>
   </section>
+
+  <aside class="autor-bio-box" aria-label="Criterio editorial">
+    <div class="autor-bio-cabecera">
+      <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+      <span class="autor-bio-rol">· Tarot Egipcio y dedicatorias</span>
+    </div>
+    <p class="autor-bio-texto">
+      Contenido cultural y simbólico escrito para inspirar saludos de cumpleaños y reflexión personal.
+    </p>
+    <p class="fechas-meta">
+      <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a>
+    </p>
+  </aside>
 
   <script is:inline>
     (function () {

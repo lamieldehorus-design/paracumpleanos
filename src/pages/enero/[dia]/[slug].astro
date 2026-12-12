@@ -139,8 +139,6 @@ const jsonld = [
     </div>
   </section>
 
-  <PersonalizadorTarjeta modo="mensaje" />
-
   <div id="mensaje-detalle-bloque">
     <div
       id="mensaje-cuerpo"
@@ -168,6 +166,8 @@ const jsonld = [
       mostrarDescarga={true}
     />
   </div>
+
+  <PersonalizadorTarjeta modo="mensaje" />
 
   <aside class="enlace-par-contextual" aria-label="Enlaces internos relacionados con esta publicación">
     <span>Seguí explorando temas parecidos:</span>
@@ -217,6 +217,16 @@ const jsonld = [
       </a>
     )}
   </nav>
+
+  <aside class="autor-bio-box" aria-label="Criterio editorial">
+    <div class="autor-bio-cabecera">
+      <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+      <span class="autor-bio-rol">· {diaData.fechaCorta}</span>
+    </div>
+    <p class="fechas-meta">
+      Actualizado el <time datetime={ACTUALIZADO_ENERO}>{ACTUALIZADO_ENERO}</time> · <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a>
+    </p>
+  </aside>
 
   <OpinionesModeradas
     idPagina={`enero-pub:${diaData.dia}:${pub.slug}`}

@@ -192,18 +192,8 @@ const jsonld = [
   <section class="dic-bloque" aria-labelledby="dic-mensajes-tit" id="mensajes-del-dia">
     <h2 id="dic-mensajes-tit">6 publicaciones de cumpleaños para el {item.fechaCorta}</h2>
     <p>
-      Elegí según quién cumple y cómo quieras saludarlo. Podés escribir su nombre abajo para adaptar los {item.mensajes.length} textos al instante, copiar directo o abrir cada publicación por separado para editar su tarjeta PNG.
+      Elegí según quién cumple y cómo quieras saludarlo. Podés copiar directo, abrir cada publicación por separado o <a href="#personalizar-dic-dia">personalizar las 6 dedicatorias abajo con su nombre y tarjeta PNG ↓</a>.
     </p>
-
-    <PersonalizadorTarjeta modo="hub" />
-
-    <div class="tarjeta-visual" role="img" aria-label={`Tarjeta de cumpleaños para el ${item.fechaCorta}`}>
-      <div class="tarjeta-visual-emoji">{item.signoSimbolo}</div>
-      <p class="tarjeta-visual-subtitulo" hidden></p>
-      <p class="tarjeta-visual-titulo">Feliz cumpleaños · {item.fechaCorta}</p>
-      <p class="tarjeta-visual-extracto" data-orig-extracto={item.mensajes[0].texto}>{item.mensajes[0].texto}</p>
-      <p class="tarjeta-visual-marca">paracumpleanos.com</p>
-    </div>
 
     <div class="filtros-tono" role="toolbar" aria-label={`Filtrar publicaciones del ${item.fechaCorta} por estilo`}>
       <button type="button" class="filtro-btn activo" data-dic-msg-filtro="todos" aria-pressed="true">
@@ -292,6 +282,18 @@ const jsonld = [
         );
       })}
     </div>
+
+    <div id="personalizar-dic-dia">
+      <PersonalizadorTarjeta modo="hub" />
+
+      <div class="tarjeta-visual" role="img" aria-label={`Tarjeta de cumpleaños para el ${item.fechaCorta}`}>
+        <div class="tarjeta-visual-emoji">{item.signoSimbolo}</div>
+        <p class="tarjeta-visual-subtitulo" hidden></p>
+        <p class="tarjeta-visual-titulo">Feliz cumpleaños · {item.fechaCorta}</p>
+        <p class="tarjeta-visual-extracto" data-orig-extracto={item.mensajes[0].texto}>{item.mensajes[0].texto}</p>
+        <p class="tarjeta-visual-marca">paracumpleanos.com</p>
+      </div>
+    </div>
   </section>
 
   <section class="dic-bloque" aria-labelledby="dic-perfil-tit">
@@ -377,6 +379,19 @@ const jsonld = [
       ))}
     </div>
   </section>
+
+  <aside class="autor-bio-box" aria-label="Criterio editorial">
+    <div class="autor-bio-cabecera">
+      <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+      <span class="autor-bio-rol">· Categoría Diciembre · {item.fechaCorta}</span>
+    </div>
+    <p class="autor-bio-texto">
+      Dedicatorias, efemérides y guía de celebración revisadas para el {item.fechaCorta} ({item.signoNombre}).
+    </p>
+    <p class="fechas-meta">
+      Actualizado el <time datetime={ACTUALIZADO_DICIEMBRE}>{ACTUALIZADO_DICIEMBRE}</time> · <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Reportar corrección</a>
+    </p>
+  </aside>
 
   <OpinionesModeradas
     idPagina={`diciembre-dia:${item.dia}`}

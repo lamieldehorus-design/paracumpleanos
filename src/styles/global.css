@@ -4667,3 +4667,104 @@ input, textarea, select { font-size: 16px; }
     padding: 15px;
   }
 }
+
+/* Transparencia editorial, avisos de alcance y estados de busqueda (SQEG) */
+.aviso-editorial-nota {
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-left: 4px solid var(--dorado);
+  border-radius: 10px;
+  font-size: 0.91rem;
+  line-height: 1.58;
+  color: var(--texto-suave);
+  max-width: 74ch;
+}
+.aviso-editorial-nota strong {
+  color: var(--texto);
+}
+.aviso-editorial-nota a {
+  color: var(--rosa-oscuro);
+  font-weight: 600;
+}
+
+.sobre-pilares-grid {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1fr;
+  margin: 18px 0 22px;
+}
+@media (min-width: 760px) {
+  .sobre-pilares-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+.sobre-pilar-card {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 18px 20px;
+  box-shadow: var(--sombra);
+}
+.sobre-pilar-card h3 {
+  margin: 0 0 8px;
+  font-size: 1.06rem;
+  color: var(--rosa-oscuro);
+}
+.sobre-pilar-card p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.6;
+  color: var(--texto-suave);
+}
+
+.cats-filtro-estado {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 18px;
+  padding: 10px 14px;
+  background: var(--rosa-claro);
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  font-size: 0.93rem;
+  color: var(--texto);
+}
+.cats-filtro-estado[hidden],
+.cats-vacio[hidden] {
+  display: none;
+}
+.cats-vacio {
+  margin: 22px 0;
+  padding: 22px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  box-shadow: var(--sombra);
+}
+.cats-vacio h2 {
+  margin: 0 0 8px;
+  font-size: 1.18rem;
+}
+.cats-vacio p {
+  margin: 0 0 14px;
+  color: var(--texto-suave);
+}
+
+.pers-salto-anchor {
+  margin: 10px 0 6px;
+  font-size: 0.9rem;
+  color: var(--texto-suave);
+}
+.pers-salto-anchor a {
+  font-weight: 700;
+  color: var(--rosa-oscuro);
+  text-decoration: none;
+}
+.pers-salto-anchor a:hover {
+  text-decoration: underline;
+}
+

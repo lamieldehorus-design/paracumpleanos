@@ -55,7 +55,12 @@ const jsonld = [
   </p>
 
   <label for="filtro-cats" style="display:block;font-weight:600;margin-top:12px;">Buscar categoría, destinatario, país o herramienta:</label>
-  <input id="filtro-cats" class="buscador-cats" type="search" placeholder="Ej.: mamá, condolencias, nostalgia, 5 años de novios, banderines, Argentina, calendario…" autocomplete="off" />
+  <input id="filtro-cats" class="buscador-cats" type="search" placeholder="Ej.: mamá, condolencias, nostalgia, 5 años de novios, banderines, Argentina, tarot…" autocomplete="off" />
+
+  <div id="cats-filtro-estado" class="cats-filtro-estado" role="status" aria-live="polite" hidden>
+    <span id="cats-filtro-texto"></span>
+    <button type="button" id="cats-filtro-limpiar" class="btn-leer-mas">Limpiar filtro</button>
+  </div>
 
   <div class="chips" style="margin-top:12px;">
     {GRUPOS.map(function (g) {
@@ -64,7 +69,19 @@ const jsonld = [
       return <a class="chip" href={'#' + g.id}>{g.emoji} {g.nombre} ({cantChip})</a>;
     })}
     <a class="chip" href="#hitos-historicos-seccion">🌍 Hitos históricos mundiales ({PAISES_HITOS.length})</a>
-    <a class="chip" href="#calendario-herramientas-seccion">📅 Calendario, Horóscopo y Herramientas</a>
+    <a class="chip" href="#calendario-herramientas-seccion">📅 Calendario, Horóscopo, Tarot y Herramientas</a>
+  </div>
+
+  <div id="cats-vacio" class="cats-vacio" hidden>
+    <h2>No encontramos coincidencias exactas para esa búsqueda</h2>
+    <p id="cats-vacio-detalle">Probá con otra palabra (como «mamá», «banderines», «Argentina» o «tarot») o limpiá el filtro para ver las {totalCategorias} colecciones completas.</p>
+    <div class="chips">
+      <button type="button" id="cats-vacio-reset" class="btn btn-copiar btn-sm">Ver todas las categorías</button>
+      <a class="chip" href="/hitos-historicos/">🌍 {PAISES_HITOS.length} Hitos históricos</a>
+      <a class="chip" href="/herramientas/">🛠️ Banderines y herramientas</a>
+      <a class="chip" href="/calendario/">📅 Calendario sin año</a>
+      <a class="chip" href="/tarot-egipcio/">☀️ Tarot Egipcio</a>
+    </div>
   </div>
 
   <div id="lista-categorias">
@@ -132,7 +149,7 @@ const jsonld = [
     </section>
 
     <section class="cat-grupo-bloque" id="calendario-herramientas-seccion">
-      <h2>📅 Calendario perpetuo sin año, Horóscopo y Herramientas interactivas</h2>
+      <h2>📅 Calendario perpetuo sin año, Horóscopo, Tarot y Herramientas</h2>
       <ul class="cat-lista">
         <li data-cat="calendario perpetuo sin ano 366 dias fechas celebraciones hitos historicos duelo">
           <a href="/calendario/">📅 Calendario de fechas y celebraciones (sin año)</a> — 366 días con celebraciones, hitos mundiales, signo, motivación y fecha de duelo
@@ -149,6 +166,9 @@ const jsonld = [
         <li data-cat="horoscopo zodiaco 12 signos cumpleanos aries tauro geminis cancer leo virgo libra escorpio sagitario capricornio acuario piscis">
           <a href="/horoscopo/">♈ Horóscopo de cumpleaños ({ZODIACOS.length} signos)</a> — Perfil, fechas exactas y regalos por signo
         </li>
+        <li data-cat="tarot egipcio 78 arcanos mayores menores tirada gratis arcano natal cumpleanos">
+          <a href="/tarot-egipcio/">☀️ Tarot Egipcio gratis (78 láminas)</a> — Tirada interactiva, Arcano de cumpleaños y 22 Arcanos Mayores
+        </li>
         <li data-cat="guias editoriales practicas escribir cartas regalos banderines tematicas condolencias">
           <a href="/guias/">📚 Guías prácticas editoriales ({GUIAS_EDITORIALES.length} guías completas)</a> — Redacción, regalos, fiestas y etiquetas
         </li>
@@ -159,24 +179,67 @@ const jsonld = [
   <script is:inline>
     (function () {
       var input = document.getElementById('filtro-cats');
+      var estadoBox = document.getElementById('cats-filtro-estado');
+      var estadoTxt = document.getElementById('cats-filtro-texto');
+      var btnLimpiar = document.getElementById('cats-filtro-limpiar');
+      var vacioBox = document.getElementById('cats-vacio');
+      var vacioDet = document.getElementById('cats-vacio-detalle');
+      var vacioReset = document.getElementById('cats-vacio-reset');
       if (!input) return;
+
       function norm(s) {
         return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
       }
+
       function filtrar() {
-        var q = norm(input.value);
+        var raw = input.value.trim();
+        var q = norm(raw);
         var items = document.querySelectorAll('#lista-categorias li');
+        var totalVisibles = 0;
         for (var i = 0; i < items.length; i++) {
-          var txt = norm(items[i].getAttribute('data-cat') || '');
-          items[i].style.display = !q || txt.indexOf(q) !== -1 ? '' : 'none';
+          var txt = norm((items[i].getAttribute('data-cat') || '') + ' ' + (items[i].textContent || ''));
+          var ok = !q || txt.indexOf(q) !== -1;
+          items[i].style.display = ok ? '' : 'none';
+          if (ok) totalVisibles++;
         }
         var secs = document.querySelectorAll('.cat-grupo-bloque');
         for (var j = 0; j < secs.length; j++) {
           var visibles = secs[j].querySelectorAll('li:not([style*="display: none"])').length;
           secs[j].style.display = visibles > 0 ? '' : 'none';
         }
+        if (estadoBox && estadoTxt) {
+          if (q) {
+            estadoBox.hidden = false;
+            estadoTxt.textContent = totalVisibles === 1
+              ? 'Mostrando 1 coincidencia para «' + raw + '».'
+              : 'Mostrando ' + totalVisibles + ' coincidencias para «' + raw + '».';
+          } else {
+            estadoBox.hidden = true;
+          }
+        }
+        if (vacioBox) {
+          vacioBox.hidden = !q || totalVisibles > 0;
+          if (q && totalVisibles === 0 && vacioDet) {
+            vacioDet.textContent = 'No encontramos categorías con «' + raw + '». Probá con otro término o revisá los accesos directos debajo.';
+          }
+        }
       }
+
+      function limpiarFiltro() {
+        input.value = '';
+        filtrar();
+        try {
+          if (window.location.search.indexOf('q=') !== -1 && window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.hash);
+          }
+        } catch (_) {}
+        input.focus();
+      }
+
       input.addEventListener('input', filtrar);
+      if (btnLimpiar) btnLimpiar.addEventListener('click', limpiarFiltro);
+      if (vacioReset) vacioReset.addEventListener('click', limpiarFiltro);
+
       try {
         var params = new URLSearchParams(window.location.search);
         var qParam = params.get('q');
