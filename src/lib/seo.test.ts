@@ -5,6 +5,8 @@ import path from 'node:path';
 import {
   normalizarUrlCanonica,
   formatearTituloSeo,
+  contextoPublicacionDesdeHub,
+  formatearTituloPublicacionSeo,
   formatearMetaSeo,
   enriquecerJsonLdGoogle,
   OG_IMAGE_URL,
@@ -54,6 +56,32 @@ test('formatearTituloSeo mantiene marca cuando cabe, evita desbordes y nunca cor
   const conMarcaLarga = formatearTituloSeo('Herramientas: banderines A4, edad, acróstico y duelo - ParaCumpleanos');
   assert.ok(conMarcaLarga.length <= 64);
   assert.equal(conMarcaLarga, 'Herramientas: banderines A4, edad, acróstico y duelo');
+});
+
+test('contextoPublicacionDesdeHub y formatearTituloPublicacionSeo agregan contexto solo cuando falta y sin recortar el titulo base', () => {
+  assert.equal(contextoPublicacionDesdeHub({ slug: 'feliz-cumpleanos-mama', grupo: 'familia', destinatario: 'mamá' }), 'Para mamá');
+  assert.equal(contextoPublicacionDesdeHub({ slug: 'condolencias', grupo: 'duelo_recuerdos', destinatario: 'condolencias' }), 'Condolencias');
+  assert.equal(contextoPublicacionDesdeHub({ slug: 'bodas-de-plata', grupo: 'aniversarios', destinatario: 'esposos' }), 'Bodas de Plata');
+  assert.equal(contextoPublicacionDesdeHub({ slug: 'carta-para-mi-hija', grupo: 'cartas', destinatario: 'hija' }), 'Carta para hija');
+  assert.equal(contextoPublicacionDesdeHub({ slug: 'motivaciones', grupo: 'frases', destinatario: 'general' }), 'Motivación diaria');
+
+  const sinCtxConMarca = formatearTituloPublicacionSeo('Abrazos para cada mañana', 'Para mamá');
+  assert.equal(sinCtxConMarca, 'Abrazos para cada mañana · Para mamá - ParaCumpleanos');
+  assert.ok(sinCtxConMarca.length <= 60);
+
+  const sinCtxSinMarca = formatearTituloPublicacionSeo('El abrazo que sostiene cada mañana', 'Para mamá');
+  assert.equal(sinCtxSinMarca, 'El abrazo que sostiene cada mañana · Para mamá');
+  assert.ok(sinCtxSinMarca.length <= 64);
+
+  const yaTieneCtx = formatearTituloPublicacionSeo('Gracias por cada mañana, mamá', 'Para mamá');
+  assert.equal(yaTieneCtx, 'Gracias por cada mañana, mamá - ParaCumpleanos');
+
+  const largoSinCorte = formatearTituloPublicacionSeo(
+    'Un brindis especial para celebrar este año junto a la familia',
+    'Para mamá'
+  );
+  assert.equal(largoSinCorte, 'Un brindis especial para celebrar este año junto a la familia');
+  assert.ok(!largoSinCorte.includes('· Para mamá'));
 });
 
 test('formatearMetaSeo prefiere oracion completa, enriquece textos breves y respeta limite 120-158', () => {
@@ -123,7 +151,7 @@ test('auditoria global de titulos y meta descriptions en todo el catalogo, paise
 
   for (const m of cat.todosMensajes) {
     const h = cat.hubDe(m);
-    const t = formatearTituloSeo(m.titulo);
+    const t = formatearTituloPublicacionSeo(m.titulo, contextoPublicacionDesdeHub(h));
     const d = formatearMetaSeo(m.texto, `${nombreHub(h)}. Editá nombre, posdata y firma gratis.`);
     assert.ok(t.length >= 15 && t.length <= 64, `Titulo msg excede 64 (${m.slug}): ${t.length}`);
     assert.ok(d.length >= 90 && d.length <= 158, `Meta msg fuera de rango (${m.slug}): ${d.length}`);
@@ -149,7 +177,7 @@ test('auditoria global de titulos y meta descriptions en todo el catalogo, paise
     const tDia = formatearTituloSeo(dia.seoTitle);
     assert.ok(tDia.length <= 64, `Dia ${dia.fechaCorta} titulo excede 64: ${tDia.length}`);
     for (const m of dia.mensajes) {
-      const tPub = formatearTituloSeo(m.titulo);
+      const tPub = formatearTituloPublicacionSeo(m.titulo, dia.fechaCorta);
       const dPub = formatearMetaSeo(m.texto, `${dia.fechaCorta} · ${m.tonoLabel}. Editá nombre y descargá la tarjeta gratis.`);
       assert.ok(tPub.length <= 64, `Pub ${m.slug} titulo excede 64: ${tPub.length}`);
       assert.ok(dPub.length >= 90 && dPub.length <= 158, `Pub ${m.slug} meta fuera de rango: ${dPub.length}`);

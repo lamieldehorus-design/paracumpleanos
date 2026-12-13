@@ -44,6 +44,8 @@ import {
 import {
   normalizarUrlCanonica,
   formatearTituloSeo,
+  formatearTituloPublicacionSeo,
+  contextoPublicacionDesdeHub,
   formatearMetaSeo,
   enriquecerJsonLdGoogle,
   OG_IMAGE_URL,
@@ -302,7 +304,7 @@ function renderMensajeEstandar(registro: any, cssLinksHtml: string): string {
   const urlHub = SITIO + '/' + hub.slug + '/';
   const totalMensajesHub = mensajesDe(hub.slug).length;
   const relacionadas = relacionadasDe(registro);
-  const titulo = formatearTituloSeo(registro.titulo, MARCA);
+  const titulo = formatearTituloPublicacionSeo(registro.titulo, contextoPublicacionDesdeHub(hub), MARCA);
   const guiaMsg = guiaAdaptacionMensaje(registro, hub);
   const explMsg = explicacionCosmicaMensaje(registro, hub);
   const descripcionFinal = formatearMetaSeo(

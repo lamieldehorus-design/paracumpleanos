@@ -225,7 +225,20 @@ test('descripciones lead, seoTitulo y seoTexto son unicos y ningun titulo queda 
       assert.ok(!/cumpleaños/i.test(seoBlob), `Hub de aniversario ${h.slug} menciona cumpleaños en lead/seo`);
     }
   }
+  const rxBrokenPlantilla =
+    /\([^)]*texto\s*\d+\)|^\s*Mi amor\s*\(|Al llegar a estos\s+(?:novios|pareja|novio|novia)|^Para\s+[^:\n]{1,35}\s+en su día:|tu lugar tan querida(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])|\bQuerida\s+(papá|papa|hermano|hijo|novio|esposo|amigo)(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])|\bQuerido\s+(mamá|mama|abuela|hermana|hija|novia|esposa|amiga)(?![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])|al cumplir\s+\d+\s+más\b|\bpara[ \t]+(mamá|papá|abuela|abuelo|hermana|hermano|hija|hijo|amiga|amigo|novia|novio|esposa|esposo|prima|primo|sobrina|sobrino|tía|tío)[ \t]+para\b/i;
+  const rxSubjVerbPlural =
+    /(Quienes te conocemos en lo cotidiano|Quienes vivimos de cerca tu día a día|Tu familia y quienes te eligen de verdad|Nuestros afectos más cercanos)\s+(sabe|nota|agradece|valora|reconoce|descansa|guarda|confirma|celebra|recuerda)\b/;
+  const rxSlopCatalogo =
+    /(hondo entusiasmo|sonrisa genuina|multiplica la chispa|multiplica nuestra plenitud|senderos claros|hermoso sendero|compartir sendero|impulso genuino|mirada serena|gratitud viva|gratitud genuina|vuelta al sol|salud firme|proyectos lindos)/i;
+  const freqOraciones = new Map<string, number>();
+
   for (const m of cat.todosMensajes) {
+    assert.ok(m.titulo.length <= 60, `Mensaje ${m.slug} excede 60 chars en titulo: ${m.titulo.length}`);
+    assert.ok(
+      !m.texto.trim().toLowerCase().startsWith(m.titulo.trim().toLowerCase()),
+      `Mensaje ${m.slug} repite literalmente el titulo al inicio del texto`
+    );
     assert.ok(!cortePrep.test(m.titulo.trim()), `Mensaje ${m.slug} termina en preposicion/articulo: "${m.titulo}"`);
     assert.ok(!/\{[a-zA-Z0-9_]+\}/.test(m.titulo + ' ' + m.texto), `Mensaje ${m.slug} contiene token sin resolver`);
     assert.ok(!/,\s*quien cumple\b|quien cumple\s+de\s+alma|\bpara quien cumple:/i.test(m.texto), `Mensaje ${m.slug} contiene vocativo literal "quien cumple"`);
@@ -234,7 +247,22 @@ test('descripciones lead, seoTitulo y seoTexto son unicos y ningun titulo queda 
     assert.ok(!/\b([a-záéíóúüñ]{2,})\s+\1\b/i.test(m.texto), `Mensaje ${m.slug} tiene palabra duplicada consecutiva`);
     assert.ok(!/de corazón\.\s+Deseo de corazón/i.test(m.texto), `Mensaje ${m.slug} repite "de corazon" pegado`);
     assert.ok(!/(,\s+(hija|hijo|mamá|papá|hermana|hermano|amiga|amigo|novia|novio|esposa|esposo|abuela|abuelo|prima|primo)\.\s+Cuando pienso en tu cumpleaños),\s+\2,/i.test(m.texto), `Mensaje ${m.slug} repite vocativo en oraciones seguidas`);
+    assert.ok(!/^amor,\s*\n/.test(m.texto), `Mensaje ${m.slug} inicia con "amor," en minuscula`);
+    assert.ok(!rxBrokenPlantilla.test(m.titulo) && !rxBrokenPlantilla.test(m.texto), `Mensaje ${m.slug} conserva error de plantilla`);
+    assert.ok(!rxSubjVerbPlural.test(m.texto), `Mensaje ${m.slug} tiene discordancia sujeto-verbo plural`);
+    assert.ok(!rxSlopCatalogo.test(m.titulo + ' ' + m.texto), `Mensaje ${m.slug} contiene cliche repetitivo prohibido`);
+
+    const oraciones = String(m.texto || '')
+      .replace(/\n+/g, ' ')
+      .split(/(?<=[.!?])\s+/)
+      .map((s) => s.trim())
+      .filter((s) => s.length >= 30);
+    for (const s of new Set(oraciones)) {
+      freqOraciones.set(s, (freqOraciones.get(s) || 0) + 1);
+    }
   }
+  const maxFreqOracion = Math.max(...freqOraciones.values());
+  assert.ok(maxFreqOracion <= 140, `Oracion repetida en exceso (${maxFreqOracion} veces > 140) en el catalogo`);
 });
 
 test('cartas largas, poemas en estrofas, duelo respetuoso y aniversarios coherentes', () => {

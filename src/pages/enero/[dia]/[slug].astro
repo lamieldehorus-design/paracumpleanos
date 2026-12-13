@@ -13,7 +13,7 @@ import {
   type PublicacionDiaEnero
 } from '../../../lib/enero-dias.ts';
 import { SITIO, MARCA, migasLd } from '../../../lib/contenido.ts';
-import { formatearTituloSeo, formatearMetaSeo } from '../../../lib/seo.ts';
+import { formatearTituloPublicacionSeo, formatearMetaSeo } from '../../../lib/seo.ts';
 import { formatearParrafosHtml } from '../../../lib/layout-cache.ts';
 
 export function getStaticPaths() {
@@ -44,7 +44,7 @@ const descripcion = formatearMetaSeo(
   120,
   158
 );
-const titulo = formatearTituloSeo(pub.titulo, MARCA);
+const titulo = formatearTituloPublicacionSeo(pub.titulo, diaData.fechaCorta, MARCA);
 
 const otrasPublicacionesDia = diaData.mensajes.filter((m) => m.slug !== pub.slug);
 const diaPrev = diaData.dia > 1 ? obtenerDiaEnero(diaData.dia - 1) : undefined;

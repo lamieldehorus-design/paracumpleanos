@@ -21,7 +21,12 @@ import {
   migasLd,
   esMensajeIndexable
 } from '../lib/contenido.ts';
-import { formatearTituloSeo, formatearMetaSeo } from '../lib/seo.ts';
+import {
+  formatearTituloSeo,
+  formatearTituloPublicacionSeo,
+  contextoPublicacionDesdeHub,
+  formatearMetaSeo
+} from '../lib/seo.ts';
 import {
   editorialHubCompleto,
   guiaAdaptacionMensaje,
@@ -64,7 +69,7 @@ const mensajesPagina = mensajesCat.slice(0, POR_PAGINA);
 const relacionadas = esHub ? [] : relacionadasDe(registro);
 const titulo = esHub
   ? formatearTituloSeo(registro.titulo, MARCA)
-  : formatearTituloSeo(registro.titulo, MARCA);
+  : formatearTituloPublicacionSeo(registro.titulo, contextoPublicacionDesdeHub(hub), MARCA);
 const noindexPagina = !esHub && !esMensajeIndexable(registro);
 
 const editorialHub = esHub ? editorialHubCompleto(registro, mensajesCat) : null;
