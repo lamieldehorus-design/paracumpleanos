@@ -7,10 +7,28 @@ import {
   generarPublicacionesPorMesCalendario
 } from '../../lib/calendario.ts';
 import { SITIO, hubsPorSlug, mensajesDe } from '../../lib/contenido.ts';
+import { FAMOSOS_366 } from '../../data/famosos/index.ts';
+import { MAPA_AMBITOS_FAMOSOS, formatearVidaFamoso, urlDiaFamosos } from '../../lib/famosos.ts';
 
 const totalPaises = PAISES_HITOS.length;
 const indiceCalendario = generarIndiceCalendarioAnualSinAnio(hubsPorSlug, mensajesDe);
 const publicacionesPorMes = generarPublicacionesPorMesCalendario(mensajesDe);
+const famososPorFecha = Object.fromEntries(
+  FAMOSOS_366.map((d) => [
+    `${d.mes}-${d.dia}`,
+    {
+      url: urlDiaFamosos(d.mes, d.dia),
+      protagonista: d.protagonista.nombre,
+      vida: formatearVidaFamoso(d.protagonista.anioNacimiento, d.protagonista.anioFallecimiento),
+      ambito: MAPA_AMBITOS_FAMOSOS[d.protagonista.ambito].nombreCorto,
+      ocupacion: d.protagonista.ocupacion,
+      resumen: d.resumenPortada,
+      acompanantes: d.acompanantes
+        .map((a) => `${a.nombre} (${formatearVidaFamoso(a.anioNacimiento, a.anioFallecimiento)})`)
+        .join(' · ')
+    }
+  ])
+);
 
 const jsonLd = [
   {
@@ -138,6 +156,10 @@ const jsonLd = [
         <strong>Diciembre: cumpleaños del 1 al 31</strong>
         <span>31 guías diarias y 186 publicaciones listas para dedicar, con signo zodiacal e hitos.</span>
       </a>
+      <a class="pais-enlace-card" href="/cumpleanos-de-famosos/">
+        <strong>Cumpleaños de famosos (366 días)</strong>
+        <span>Blog y calendario anual con biografías de celebridades mundiales nacidas cada día del año.</span>
+      </a>
       <a class="pais-enlace-card" href="/horoscopo/">
         <strong>Horóscopo de cumpleaños</strong>
         <span>Los 12 signos del zodíaco con rasgos, compatibilidades y saludos.</span>
@@ -154,6 +176,7 @@ const jsonLd = [
     define:vars={{
       indiceCalendario,
       publicacionesPorMes,
+      famososPorFecha,
       totalPaises,
       mesesNombres: MESES_NOMBRES_HITOS,
       diasPorMes: DIAS_POR_MES_EVERGREEN
@@ -515,6 +538,40 @@ const jsonLd = [
             '</div>' +
             '</section>'
         );
+
+        var famDia = famososPorFecha[mesActual + '-' + diaActual];
+        if (famDia) {
+          secciones.push(
+            '<section class="cal-seccion">' +
+              '<h3>🌟 Cumpleaños de famosos el ' +
+              escHtml(dato.etiqueta) +
+              '</h3>' +
+              '<div class="cal-cards">' +
+              '<a class="cal-card cal-card--especial" href="' +
+              escHtml(famDia.url) +
+              '">' +
+              '<div class="cal-card__meta">' +
+              escHtml(famDia.ambito) +
+              ' · ' +
+              escHtml(famDia.vida) +
+              '</div>' +
+              '<h4>' +
+              escHtml(famDia.protagonista) +
+              ' (' +
+              escHtml(famDia.ocupacion) +
+              ')</h4>' +
+              '<p>' +
+              escHtml(famDia.resumen) +
+              '</p>' +
+              '<p class="cal-card__extra"><strong>También cumplen este día:</strong> ' +
+              escHtml(famDia.acompanantes) +
+              '</p>' +
+              '<span class="cal-card__link">Leer crónica biográfica completa →</span>' +
+              '</a>' +
+              '</div>' +
+              '</section>'
+          );
+        }
 
         // 4. Fecha de duelo y recuerdo respetuoso
         secciones.push(

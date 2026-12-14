@@ -652,6 +652,16 @@
         });
       })();
 
+      (function () {
+        if (window.innerWidth < 960) return;
+        var sidebarEl = document.querySelector('aside.sidebar');
+        if (!sidebarEl) return;
+        var famOpen = sidebarEl.querySelector('.sidebar-grupo--famosos[open]');
+        if (famOpen && sidebarEl.scrollHeight > sidebarEl.clientHeight) {
+          sidebarEl.scrollTop = Math.max(0, famOpen.offsetTop - 20);
+        }
+      })();
+
       // Favoritas guardadas + Contador de lo mas compartido por red (WhatsApp, Instagram, Facebook, Copiar)
       (function () {
         var FAV_KEY = 'pc_favoritas_v1';

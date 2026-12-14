@@ -20,6 +20,8 @@ import {
 } from '../../data/hitos-historicos.ts';
 import { SITIO, MARCA, migasLd } from '../../lib/contenido.ts';
 import { formatearParrafosHtml } from '../../lib/layout-cache.ts';
+import { obtenerDiaFamosos } from '../../data/famosos/index.ts';
+import { MAPA_AMBITOS_FAMOSOS, formatearVidaFamoso, urlDiaFamosos } from '../../lib/famosos.ts';
 
 export function getStaticPaths() {
   return DICIEMBRE_DIAS.map((item) => ({
@@ -44,6 +46,7 @@ const relNext = diaSig ? urlDiaDiciembre(diaSig.dia) : undefined;
 
 const hitosPaisesDia = hitosPaisesPorDiaMes(12, item.dia);
 const hitosGlobalesDia = hitosGlobalesPorDiaMes(12, item.dia);
+const famososDia = obtenerDiaFamosos(12, item.dia);
 
 function resumenDeTexto(texto: string): string {
   const bloques = String(texto || '')
@@ -363,9 +366,27 @@ const jsonld = [
     </ul>
     <p class="ver-tambien">
       Consultá también <a href="/cumpleanos-en-diciembre/">Cumpleaños en diciembre (guía general) →</a>,{' '}
-      <a href={`/calendario/?mes=12&dia=${item.dia}`}>efemérides del {item.fechaCorta} en el calendario →</a> o{' '}
-      <a href="/herramientas/#banderines-imprimir">banderines A4 para imprimir →</a>.
+      <a href={`/calendario/?mes=12&dia=${item.dia}`}>efemérides del {item.fechaCorta} en el calendario →</a>
+      {famososDia ? (
+        <>
+          {', '}
+          <a href={urlDiaFamosos(12, item.dia)}>
+            famosos nacidos el {item.fechaCorta} ({famososDia.protagonista.nombre}) →
+          </a>
+        </>
+      ) : null}{' '}
+      o <a href="/herramientas/#banderines-imprimir">banderines A4 para imprimir →</a>.
     </p>
+    {famososDia ? (
+      <aside class="enlace-par-contextual" aria-label={`Famosos que cumplen años el ${item.fechaCorta}`}>
+        <span>
+          <strong>Cumpleaños de famosos el {item.fechaCorta}:</strong>{' '}
+          {famososDia.protagonista.nombre} ({formatearVidaFamoso(famososDia.protagonista.anioNacimiento, famososDia.protagonista.anioFallecimiento)}, {MAPA_AMBITOS_FAMOSOS[famososDia.protagonista.ambito].nombreCorto})
+          {famososDia.acompanantes.length ? ` y ${famososDia.acompanantes.map((a) => a.nombre).join(', ')}` : ''}.
+        </span>
+        <a href={urlDiaFamosos(12, item.dia)}>Leer biografías del {item.fechaCorta} →</a>
+      </aside>
+    ) : null}
   </section>
 
   <section class="faqs-hub" aria-labelledby="dic-day-faq-tit">

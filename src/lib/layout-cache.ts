@@ -16,6 +16,7 @@ import {
   TIPOGRAFIAS_TARJETA,
   FORMATOS_TARJETA
 } from './personalizador';
+import { AMBITOS_FAMOSOS, MESES_FAMOSOS, URL_BLOG_FAMOSOS } from './famosos';
 
 export const TOTAL_HUBS = hubs.length;
 export const TOTAL_CATEGORIAS_MESES_DIAS = 2;
@@ -127,6 +128,30 @@ const HITOS_BODY =
   `<ul class="sidebar-paises-lista" id="sidebar-paises-lista" aria-label="Los ${PAISES_HITOS.length} países del mundo">${paisesHtml}</ul>` +
   `</details>`;
 
+const FAMOSOS_SUMMARY =
+  `<summary><span>🌟 Cumpleaños de famosos</span>` +
+  `<span class="sidebar-count">366</span></summary>`;
+
+const FAMOSOS_AMBITOS_HTML = AMBITOS_FAMOSOS.map(
+  (a) =>
+    `<li><a href="${URL_BLOG_FAMOSOS}?ambito=${a.id}#archivo-blog">${escHtml(a.nombre)}</a></li>`
+).join('');
+
+const FAMOSOS_MESES_HTML = MESES_FAMOSOS.map(
+  (m) => `<li><a href="${URL_BLOG_FAMOSOS}#mes-${m.mes}">${escHtml(m.nombreCap)}</a></li>`
+).join('');
+
+const FAMOSOS_BODY =
+  FAMOSOS_SUMMARY +
+  `<ul class="sidebar-hitos-accesos fam-sidebar-lista">` +
+  `<li><a href="${URL_BLOG_FAMOSOS}">Blog y calendario anual (366 días)</a></li>` +
+  `</ul>` +
+  `<p class="fam-sidebar-subtitulo">Por disciplina</p>` +
+  `<ul class="fam-sidebar-lista">${FAMOSOS_AMBITOS_HTML}</ul>` +
+  `<p class="fam-sidebar-subtitulo">Por mes</p>` +
+  `<ul class="fam-sidebar-lista fam-sidebar-meses">${FAMOSOS_MESES_HTML}</ul>` +
+  `</details>`;
+
 let sidebarDatosJsonCache: string | null = null;
 export function obtenerSidebarDatosJson(): string {
   if (sidebarDatosJsonCache === null) {
@@ -187,6 +212,17 @@ export function obtenerSidebarHtml(
     }
     html += `<details class="sidebar-grupo sidebar-grupo--hitos"${hitosOpen}>${hb}`;
   }
+
+  const esFamososAbierto = grupoActual === 'famosos';
+  const famososOpen = esFamososAbierto ? ' open' : '';
+  let fb = FAMOSOS_BODY;
+  if (slugActual === 'cumpleanos-de-famosos') {
+    fb = fb.replace(
+      `href="${URL_BLOG_FAMOSOS}"`,
+      `href="${URL_BLOG_FAMOSOS}" aria-current="page"`
+    );
+  }
+  html += `<details class="sidebar-grupo sidebar-grupo--famosos"${famososOpen}>${fb}`;
 
   sidebarCache.set(key, html);
   return html;

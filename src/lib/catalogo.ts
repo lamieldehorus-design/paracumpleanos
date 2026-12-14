@@ -238,7 +238,8 @@ export function construirUrlsPilaresCategorias(
   catalogo: ReturnType<typeof crearCatalogo>,
   incluirPortalesPrincipales: boolean = true,
   incluirCategoriaDiciembre: boolean = false,
-  incluirCategoriaEnero: boolean = false
+  incluirCategoriaEnero: boolean = false,
+  incluirBlogFamosos: boolean = false
 ): string[] {
   const hubsOrdenados = ordenarHubsPorPilar(catalogo);
   const urls: string[] = incluirPortalesPrincipales
@@ -248,6 +249,7 @@ export function construirUrlsPilaresCategorias(
         ...hubsOrdenados.map((h) => `${SITIO}/${h.slug}/`),
         ...(incluirCategoriaEnero ? [`${SITIO}/enero/`] : []),
         ...(incluirCategoriaDiciembre ? [`${SITIO}/diciembre/`] : []),
+        ...(incluirBlogFamosos ? [`${SITIO}/cumpleanos-de-famosos/`] : []),
         `${SITIO}/guias/`,
         `${SITIO}/calendario/`,
         `${SITIO}/horoscopo/`,
@@ -268,7 +270,8 @@ export function generarUrlsSitio(
   diasDiciembre: number[] = [],
   urlsPubsDiciembre: string[] = [],
   diasEnero: number[] = [],
-  urlsPubsEnero: string[] = []
+  urlsPubsEnero: string[] = [],
+  urlsBlogFamosos: string[] = []
 ): string[] {
   const hubsOrdenados = ordenarHubsPorPilar(catalogo);
 
@@ -300,6 +303,13 @@ export function generarUrlsSitio(
 
   if (diasDiciembre.length > 0) {
     urls.push(`${SITIO}/diciembre/`);
+  }
+
+  for (const relFam of urlsBlogFamosos) {
+    const rutaNorm = relFam.startsWith('/') ? relFam : `/${relFam}`;
+    if (rutaNorm === '/cumpleanos-de-famosos/') {
+      urls.push(`${SITIO}${rutaNorm}`);
+    }
   }
 
   for (const slugGuia of slugsGuias) {
@@ -342,6 +352,13 @@ export function generarUrlsSitio(
     urls.push(`${SITIO}${rutaNorm}`);
   }
 
+  for (const relFam of urlsBlogFamosos) {
+    const rutaNorm = relFam.startsWith('/') ? relFam : `/${relFam}`;
+    if (rutaNorm !== '/cumpleanos-de-famosos/') {
+      urls.push(`${SITIO}${rutaNorm}`);
+    }
+  }
+
   const indexables = construirSetIndexables(catalogo.todosMensajes);
   for (const m of catalogo.todosMensajes) {
     if (indexables.has(m.slug)) {
@@ -381,7 +398,8 @@ export function construirMapaPrioridadesSitemap(
   diasDiciembre: number[] = [],
   urlsPubsDiciembre: string[] = [],
   diasEnero: number[] = [],
-  urlsPubsEnero: string[] = []
+  urlsPubsEnero: string[] = [],
+  urlsBlogFamosos: string[] = []
 ): Record<string, SitemapMetaUrl> {
   const mapa: Record<string, SitemapMetaUrl> = {
     [`${SITIO}/`]: { changefreq: 'weekly', priority: '1.0' },
@@ -422,6 +440,14 @@ export function construirMapaPrioridadesSitemap(
   for (const relPub of urlsPubsDiciembre) {
     const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
     mapa[`${SITIO}${rutaNorm}`] = { changefreq: 'monthly', priority: '0.65' };
+  }
+
+  for (const relFam of urlsBlogFamosos) {
+    const rutaNorm = relFam.startsWith('/') ? relFam : `/${relFam}`;
+    mapa[`${SITIO}${rutaNorm}`] =
+      rutaNorm === '/cumpleanos-de-famosos/'
+        ? { changefreq: 'weekly', priority: '0.9' }
+        : { changefreq: 'monthly', priority: '0.8' };
   }
 
   for (const h of catalogo.hubs) {
@@ -484,7 +510,9 @@ export function construirMapaLastmodSitemap(
   urlsPubsDiciembre: string[] = [],
   diasEnero: number[] = [],
   fechaEnero?: string,
-  urlsPubsEnero: string[] = []
+  urlsPubsEnero: string[] = [],
+  urlsBlogFamosos: string[] = [],
+  fechaBlogFamosos?: string
 ): Record<string, string> {
   if (!esFechaIsoValida(fechaBaseSitio)) {
     throw new Error(`Fecha base lastmod inválida: ${fechaBaseSitio}`);
@@ -497,6 +525,9 @@ export function construirMapaLastmodSitemap(
   }
   if (fechaEnero !== undefined && !esFechaIsoValida(fechaEnero)) {
     throw new Error(`Fecha enero lastmod inválida: ${fechaEnero}`);
+  }
+  if (fechaBlogFamosos !== undefined && !esFechaIsoValida(fechaBlogFamosos)) {
+    throw new Error(`Fecha famosos lastmod inválida: ${fechaBlogFamosos}`);
   }
 
   const aplicarEdicion = (fecha: string): string =>
@@ -581,6 +612,15 @@ export function construirMapaLastmodSitemap(
     for (const relPub of urlsPubsEnero) {
       const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
       mapa[`${SITIO}${rutaNorm}`] = fEne;
+    }
+  }
+
+  if (urlsBlogFamosos.length > 0) {
+    const fFam = fechaBlogFamosos || fechaEdicionCatalogo || fechaBaseSitio;
+    fechasGlobales.push(fFam);
+    for (const relFam of urlsBlogFamosos) {
+      const rutaNorm = relFam.startsWith('/') ? relFam : `/${relFam}`;
+      mapa[`${SITIO}${rutaNorm}`] = fFam;
     }
   }
 

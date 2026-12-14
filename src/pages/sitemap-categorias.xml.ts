@@ -27,6 +27,8 @@ import { DIAS_DICIEMBRE_NUMS, URLS_PUBLICACIONES_DICIEMBRE } from '../data/dicie
 import { ACTUALIZADO_DICIEMBRE } from '../lib/diciembre-dias.ts';
 import { DIAS_ENERO_NUMS, URLS_PUBLICACIONES_ENERO } from '../data/enero-dias.ts';
 import { ACTUALIZADO_ENERO } from '../lib/enero-dias.ts';
+import { URLS_FAMOSOS_BLOG } from '../data/famosos/index.ts';
+import { ACTUALIZADO_FAMOSOS } from '../lib/famosos.ts';
 
 export const GET: APIRoute = () => {
   const catalogo = {
@@ -48,7 +50,7 @@ export const GET: APIRoute = () => {
   const slugsPaises = PAISES_HITOS.map((p) => p.slug);
   const slugsTarot = TAROT_MAYORES_22.map((a) => a.slug);
 
-  const urlsPilares = construirUrlsPilaresCategorias(catalogo, true, true, true);
+  const urlsPilares = construirUrlsPilaresCategorias(catalogo, true, true, true, true);
   const lastmodPorUrl = construirMapaLastmodSitemap(
     catalogo,
     GUIAS_EDITORIALES,
@@ -62,7 +64,9 @@ export const GET: APIRoute = () => {
     URLS_PUBLICACIONES_DICIEMBRE,
     DIAS_ENERO_NUMS,
     ACTUALIZADO_ENERO,
-    URLS_PUBLICACIONES_ENERO
+    URLS_PUBLICACIONES_ENERO,
+    URLS_FAMOSOS_BLOG,
+    ACTUALIZADO_FAMOSOS
   );
   const prioridadesPilares = construirMapaPrioridadesSitemap(
     catalogo,
@@ -74,7 +78,8 @@ export const GET: APIRoute = () => {
     DIAS_DICIEMBRE_NUMS,
     URLS_PUBLICACIONES_DICIEMBRE,
     DIAS_ENERO_NUMS,
-    URLS_PUBLICACIONES_ENERO
+    URLS_PUBLICACIONES_ENERO,
+    URLS_FAMOSOS_BLOG
   );
   const xml = generarSitemapXml(urlsPilares, lastmodPorUrl, prioridadesPilares);
 

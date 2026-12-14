@@ -24,6 +24,8 @@ import { ENERO_DIAS, TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
 import { urlDiaEnero } from '../lib/enero-dias.ts';
 import { rankearGuiasPorPopularidad, seleccionarPoolPopularMixto } from '../lib/popularidad.ts';
 import { ETIQUETAS_SEGMENTOS, type SegmentoTono } from '../lib/editorial.ts';
+import { FAMOSOS_366, URL_BLOG_FAMOSOS, totalPersonalidadesFamosas } from '../data/famosos/index.ts';
+import { urlDiaFamosos } from '../lib/famosos.ts';
 
 // Pool mixto de las publicaciones mas populares de TODAS las categorias del sitio
 const poolPopular = seleccionarPoolPopularMixto(catalogo, 32);
@@ -107,6 +109,20 @@ const indiceBuscador = hubs
       emoji: '📅',
       q: 'calendario fechas celebraciones efemerides hoy dia mes hitos historicos signo motivacion duelo sin ano'.toLowerCase()
     },
+    {
+      titulo: `Cumpleaños de famosos: calendario de todo el año (${totalPersonalidadesFamosas()} figuras)`,
+      slug: URL_BLOG_FAMOSOS,
+      tipo: 'Blog famosos',
+      emoji: '🌟',
+      q: 'cumpleanos de famosos celebridades cine musica deportes politica activismo ciencia literatura blog calendario todo el ano'.toLowerCase()
+    },
+    ...FAMOSOS_366.map((d) => ({
+      titulo: `${d.fechaCorta}: ${d.protagonista.nombre} y más famosos`,
+      slug: urlDiaFamosos(d.mes, d.dia),
+      tipo: 'Famosos día',
+      emoji: '🌟',
+      q: `famosos cumpleanos ${d.fechaCorta} ${d.protagonista.nombre} ${d.protagonista.pais} ${d.acompanantes.map((a) => a.nombre).join(' ')}`.toLowerCase()
+    })),
     {
       titulo: 'Enero: cumpleaños del 1 al 31',
       slug: '/enero/',
@@ -333,6 +349,7 @@ const jsonld = [
       <a class="portal-acceso-chip" href="/frases-tristes-para-recordar-momentos/">Recuerdos</a>
       <a class="portal-acceso-chip" href="/condolencias/">Condolencias</a>
       <a class="portal-acceso-chip" href="/calendario/">Calendario</a>
+      <a class="portal-acceso-chip" href="/cumpleanos-de-famosos/">Famosos del año</a>
       <a class="portal-acceso-chip" href="/hitos-historicos/">Hitos históricos</a>
       <a class="portal-acceso-chip" href="/tarot-egipcio/">Tarot Egipcio</a>
     </div>
@@ -530,6 +547,11 @@ const jsonld = [
       <span class="portal-util-titulo">Calendario de fechas</span>
       <span class="portal-util-desc">Efemérides, hitos mundiales, signo y fecha de duelo por día y mes.</span>
     </a>
+    <a class="portal-util-card" href="/cumpleanos-de-famosos/">
+      <span class="portal-util-kicker">Blog anual · 366 días</span>
+      <span class="portal-util-titulo">Cumpleaños de famosos</span>
+      <span class="portal-util-desc">{totalPersonalidadesFamosas()} figuras mundiales de cine, música, deporte, política y ciencia.</span>
+    </a>
     <a class="portal-util-card" href="/hitos-historicos/">
       <span class="portal-util-kicker">{PAISES_HITOS.length} países del mundo</span>
       <span class="portal-util-titulo">Hitos históricos mundiales</span>
@@ -627,6 +649,7 @@ const jsonld = [
           </p>
         </div>
         <ul class="portal-seccion-links">
+          <li><a href="/cumpleanos-de-famosos/">Cumpleaños de famosos (blog de 366 días)</a></li>
           <li><a href="/calendario/">Calendario perpetuo (sin año)</a></li>
           <li><a href="/hitos-historicos/">Todos los {PAISES_HITOS.length} países del mundo</a></li>
           <li><a href="/hitos-historicos/argentina/">Argentina · 9 de julio</a></li>

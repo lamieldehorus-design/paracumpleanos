@@ -4768,3 +4768,565 @@ input, textarea, select { font-size: 16px; }
   text-decoration: underline;
 }
 
+/* Blog anual Cumpleaños de famosos (366 días + calendario 12 meses) */
+.sidebar-grupo--famosos {
+  border-color: var(--borde);
+  background: var(--papel);
+}
+.sidebar-grupo--famosos > summary {
+  color: var(--rosa-oscuro);
+}
+.fam-sidebar-lista {
+  max-height: none;
+}
+.fam-sidebar-subtitulo {
+  margin: 10px 4px 4px;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.fam-sidebar-meses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2px 6px;
+}
+
+.fam-hero {
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--borde-suave);
+}
+.fam-hero-meta {
+  margin: 0 0 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--rosa-oscuro);
+  font-variant-numeric: tabular-nums;
+}
+.fam-hero .lead {
+  max-width: 72ch;
+}
+
+.fam-hoy-banner {
+  margin: 0 0 28px;
+  padding: 20px 22px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-top: 3px solid var(--rosa-oscuro);
+  border-radius: 12px;
+  box-shadow: var(--sombra);
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 820px) {
+  .fam-hoy-banner {
+    grid-template-columns: 1.5fr 1fr;
+    align-items: center;
+    gap: 24px;
+  }
+}
+.fam-hoy-kicker {
+  margin: 0 0 6px;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--rosa-oscuro);
+  font-variant-numeric: tabular-nums;
+}
+.fam-hoy-banner h2 {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 2vw, 1.58rem);
+  color: var(--texto);
+}
+.fam-hoy-banner p {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.62;
+  color: var(--texto-suave);
+}
+.fam-hoy-aside {
+  padding: 14px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.fam-hoy-acomp {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: var(--texto);
+}
+.fam-hoy-acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.fam-ambitos-banda {
+  margin: 0 0 32px;
+}
+.fam-ambitos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+.fam-ambito-card {
+  background: #fff;
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.fam-ambito-card:hover {
+  border-color: var(--rosa-oscuro);
+  transform: translateY(-1px);
+}
+.fam-ambito-card[aria-pressed="true"] {
+  border-color: var(--rosa-oscuro);
+  background: var(--rosa-claro);
+}
+.fam-ambito-card strong {
+  font-family: var(--fuente-display);
+  font-size: 1.02rem;
+  color: var(--texto);
+}
+.fam-ambito-card span {
+  font-size: 0.85rem;
+  line-height: 1.48;
+  color: var(--texto-suave);
+}
+.fam-ambito-count {
+  font-size: 0.8rem !important;
+  font-weight: 700;
+  color: var(--rosa-oscuro) !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.fam-calendario-sec {
+  margin: 0 0 36px;
+}
+.fam-meses-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+@media (min-width: 680px) {
+  .fam-meses-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 1060px) {
+  .fam-meses-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.fam-mes-card {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: var(--sombra);
+  scroll-margin-top: 84px;
+}
+.fam-mes-cab {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--borde-suave);
+}
+.fam-mes-cab h3 {
+  margin: 0;
+  font-size: 1.08rem;
+}
+.fam-mes-cab-meta {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+.fam-mes-dias {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 5px;
+}
+.fam-cal-dia {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  border: 1px solid var(--borde-suave);
+  border-radius: 6px;
+  background: var(--papel);
+  color: var(--texto);
+  font-size: 0.86rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  text-decoration: none;
+  transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.fam-cal-dia:hover {
+  background: var(--rosa-claro);
+  border-color: var(--rosa-oscuro);
+  color: var(--rosa-oscuro);
+}
+.fam-mes-pie {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--borde-suave);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.82rem;
+}
+.fam-mes-filtro-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--rosa-oscuro);
+  cursor: pointer;
+}
+.fam-mes-filtro-btn:hover {
+  text-decoration: underline;
+}
+
+.fam-archivo-sec {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--borde-suave);
+  scroll-margin-top: 84px;
+}
+.fam-controles {
+  margin: 16px 0 18px;
+  padding: 16px;
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.fam-controles-fila {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .fam-controles-fila {
+    grid-template-columns: 2fr 1fr;
+  }
+}
+.fam-campo-wrap label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: var(--texto);
+}
+.fam-input,
+.fam-select {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--papel);
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.94rem;
+}
+.fam-filtros-ambito {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fam-filtro-btn {
+  min-height: 36px;
+  padding: 6px 12px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--texto);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.fam-filtro-btn:hover {
+  border-color: var(--rosa-oscuro);
+  color: var(--rosa-oscuro);
+}
+.fam-filtro-btn.activo {
+  background: var(--rosa-oscuro);
+  border-color: var(--rosa-oscuro);
+  color: #fff;
+}
+.fam-contador-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 0 0 16px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+}
+.fam-feed-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+@media (min-width: 740px) {
+  .fam-feed-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.fam-feed-card {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.15s ease;
+}
+.fam-feed-card:hover {
+  border-color: var(--rosa-oscuro);
+}
+.fam-card-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fam-card-fecha {
+  color: var(--rosa-oscuro);
+}
+.fam-feed-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.32;
+}
+.fam-feed-card h3 a {
+  color: var(--texto);
+  text-decoration: none;
+}
+.fam-feed-card h3 a:hover {
+  color: var(--rosa-oscuro);
+  text-decoration: underline;
+}
+.fam-card-prota {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+.fam-card-resumen {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.58;
+  color: var(--texto-suave);
+  flex: 1;
+}
+.fam-card-acomp {
+  margin: 0;
+  font-size: 0.84rem;
+  line-height: 1.48;
+  color: var(--texto-suave);
+  padding-top: 8px;
+  border-top: 1px solid var(--borde-suave);
+}
+.fam-card-pie {
+  margin: 2px 0 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+.fam-card-pie a {
+  text-decoration: none;
+}
+.fam-card-pie a:hover {
+  text-decoration: underline;
+}
+.fam-ver-todas-wrap {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Página diaria individual de famoso (/cumpleanos-de-famosos/[slug]/) */
+.fam-lead-bloque {
+  margin: 18px 0 22px;
+  max-width: 72ch;
+}
+.fam-lead-bloque p {
+  margin: 0 0 14px;
+  font-size: 1.04rem;
+  line-height: 1.72;
+  color: var(--texto);
+}
+.fam-lead-bloque p:first-child::first-letter {
+  font-family: var(--fuente-display);
+  font-size: 2.9rem;
+  font-weight: 700;
+  line-height: 0.92;
+  float: left;
+  margin: 4px 10px 0 0;
+  color: var(--rosa-oscuro);
+}
+.fam-ficha-dl {
+  margin-bottom: 24px;
+}
+.fam-articulo-bloque {
+  margin-top: 26px;
+  padding-top: 22px;
+  border-top: 1px solid var(--borde-suave);
+}
+.fam-articulo-bloque h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.24rem, 2.1vw, 1.55rem);
+}
+.fam-articulo-bloque p {
+  margin: 0 0 14px;
+  max-width: 72ch;
+  line-height: 1.72;
+  color: var(--texto);
+}
+.fam-cita-editorial {
+  margin: 26px 0;
+  padding: 20px 8px;
+  max-width: 68ch;
+  border-top: 1px solid var(--borde);
+  border-bottom: 1px solid var(--borde);
+}
+.fam-cita-editorial p {
+  margin: 0 0 8px;
+  font-family: var(--fuente-display);
+  font-size: clamp(1.16rem, 2vw, 1.42rem);
+  font-style: italic;
+  line-height: 1.48;
+  color: var(--texto);
+}
+.fam-cita-editorial footer {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--texto-suave);
+}
+.fam-acompanantes-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  margin-top: 14px;
+}
+@media (min-width: 720px) {
+  .fam-acompanantes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.fam-acomp-card {
+  background: #fff;
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: var(--sombra);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fam-acomp-card h3 {
+  margin: 0;
+  font-size: 1.12rem;
+}
+.fam-acomp-ocupacion {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--texto);
+}
+.fam-acomp-resena {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.62;
+  color: var(--texto-suave);
+}
+.fam-interlinks-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+  margin-top: 14px;
+}
+@media (min-width: 680px) {
+  .fam-interlinks-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.fam-interlink-card {
+  background: var(--superficie);
+  border: 1px solid var(--borde-suave);
+  border-radius: 10px;
+  padding: 14px 16px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+.fam-interlink-card:hover {
+  border-color: var(--rosa-oscuro);
+  background: var(--rosa-claro);
+}
+.fam-interlink-ctx {
+  font-size: 0.76rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.fam-interlink-lbl {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--rosa-oscuro);
+}
+
+@media (max-width: 640px) {
+  .fam-hoy-banner {
+    padding: 16px;
+  }
+  .fam-mes-dias {
+    gap: 4px;
+  }
+  .fam-cal-dia {
+    min-height: 34px;
+    font-size: 0.82rem;
+  }
+}
+
+

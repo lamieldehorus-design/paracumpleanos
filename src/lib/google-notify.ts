@@ -34,7 +34,13 @@ export function generarRssXml(
   hubs: any[],
   mensajesDe: (slug: string) => any[],
   fechaBuild: Date = new Date(),
-  guias: any[] = []
+  guias: any[] = [],
+  famosos: Array<{
+    url: string;
+    titulo: string;
+    descripcion: string;
+    fecha?: string;
+  }> = []
 ): string {
   const pubDate = fechaBuild.toUTCString();
   const destacados = hubs.slice(0, 60);
@@ -50,6 +56,21 @@ export function generarRssXml(
       `      <guid isPermaLink="true">${escaparXml(enlace)}</guid>\n` +
       `      <pubDate>${escaparXml(pubItem)}</pubDate>\n` +
       `      <description>${escaparXml(g.descripcion || g.resumen || '')}</description>\n` +
+      '    </item>'
+    );
+  });
+
+  const itemsFamosos = famosos.slice(0, 20).map((f) => {
+    const enlace = f.url.startsWith('http') ? f.url : `${SITIO}${f.url}`;
+    const fechaItem = f.fecha ? new Date(`${f.fecha}T12:00:00Z`) : fechaBuild;
+    const pubItem = Number.isNaN(fechaItem.getTime()) ? pubDate : fechaItem.toUTCString();
+    return (
+      '    <item>\n' +
+      `      <title>${escaparXml(f.titulo)}</title>\n` +
+      `      <link>${escaparXml(enlace)}</link>\n` +
+      `      <guid isPermaLink="true">${escaparXml(enlace)}</guid>\n` +
+      `      <pubDate>${escaparXml(pubItem)}</pubDate>\n` +
+      `      <description>${escaparXml(f.descripcion)}</description>\n` +
       '    </item>'
     );
   });
@@ -75,7 +96,7 @@ export function generarRssXml(
     );
   });
 
-  const items = itemsGuias.concat(itemsHubs).join('\n');
+  const items = itemsFamosos.concat(itemsGuias, itemsHubs).join('\n');
 
   return (
     '<?xml version="1.0" encoding="UTF-8"?>\n' +

@@ -120,6 +120,7 @@ const BODY_TOP_DESPUES_NAV =
   `<a href="/categorias/#meses">📅 Cumpleaños por mes</a>` +
   `<a href="/enero/">🗓️ Enero</a>` +
   `<a href="/diciembre/">🗓️ Diciembre</a>` +
+  `<a href="/cumpleanos-de-famosos/">🌟 Cumpleaños de famosos</a>` +
   `<a href="/categorias/#fechas_especiales">🎉 Fechas especiales</a>` +
   `<a href="/motivaciones/">✨ Motivaciones diarias</a>` +
   `<a href="/sobre-nosotros/">ℹ️ Sobre nosotros</a>` +

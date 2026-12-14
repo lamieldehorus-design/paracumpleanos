@@ -6,6 +6,8 @@ import { GUIAS_EDITORIALES } from '../data/guias.ts';
 import { ZODIACOS } from '../lib/horoscopo.ts';
 import { TODOS_MENSAJES_DICIEMBRE } from '../data/diciembre-dias.ts';
 import { TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
+import { URL_BLOG_FAMOSOS, totalPersonalidadesFamosas } from '../data/famosos/index.ts';
+import { AMBITOS_FAMOSOS } from '../lib/famosos.ts';
 
 const totalCategorias = hubs.length + 2;
 const totalTextos = todosMensajes.length + TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length;
@@ -69,6 +71,7 @@ const jsonld = [
       return <a class="chip" href={'#' + g.id}>{g.emoji} {g.nombre} ({cantChip})</a>;
     })}
     <a class="chip" href="#hitos-historicos-seccion">🌍 Hitos históricos mundiales ({PAISES_HITOS.length})</a>
+    <a class="chip" href="#famosos-blog-seccion">🌟 Cumpleaños de famosos (366 días)</a>
     <a class="chip" href="#calendario-herramientas-seccion">📅 Calendario, Horóscopo, Tarot y Herramientas</a>
   </div>
 
@@ -142,6 +145,22 @@ const jsonld = [
           return (
             <li data-cat={`hito historico ${p.nombre.toLowerCase()} ${nomCont.toLowerCase()} ${p.hitoPrincipal.titulo.toLowerCase()}`}>
               <a href={`/hitos-historicos/${p.slug}/`}>{p.bandera} {p.nombre}: {p.hitoPrincipal.titulo}</a> — {p.hitoPrincipal.dia}/{p.hitoPrincipal.mes} ({nomCont})
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+
+    <section class="cat-grupo-bloque" id="famosos-blog-seccion">
+      <h2>🌟 Cumpleaños de famosos (366 días del año · {totalPersonalidadesFamosas()} personalidades)</h2>
+      <ul class="cat-lista">
+        <li data-cat="cumpleanos de famosos blog calendario anual 366 dias celebridades biografias">
+          <a href={URL_BLOG_FAMOSOS}>🌟 Blog y calendario anual de cumpleaños de famosos</a> — Los 366 días del año con crónicas biográficas verificadas
+        </li>
+        {AMBITOS_FAMOSOS.map(function (amb) {
+          return (
+            <li data-cat={`famosos ${amb.nombre.toLowerCase()} ${amb.id} cumpleanos biografias`}>
+              <a href={`${URL_BLOG_FAMOSOS}?ambito=${amb.id}#archivo-blog`}>🌟 Famosos de {amb.nombre}</a> — {amb.descripcion}
             </li>
           );
         })}

@@ -7,6 +7,8 @@ import { ZODIACOS } from '../lib/horoscopo.ts';
 import { TAROT_MAYORES_22 } from '../data/tarot-egipcio.ts';
 import { TODOS_MENSAJES_DICIEMBRE } from '../data/diciembre-dias.ts';
 import { TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
+import { FAMOSOS_366, URL_BLOG_FAMOSOS } from '../data/famosos/index.ts';
+import { urlDiaFamosos } from '../lib/famosos.ts';
 
 const indiceHubs = [
   ...hubs.map((h) => ({
@@ -30,6 +32,20 @@ const indiceHubs = [
     tipo: 'Mes día a día',
     q: 'diciembre cumpleanos dia por dia 1 al 31 sagitario capricornio navidad'
   },
+  {
+    href: URL_BLOG_FAMOSOS,
+    nombre: 'Cumpleaños de famosos (calendario de 366 días)',
+    emoji: '🌟',
+    tipo: 'Blog famosos',
+    q: 'cumpleanos de famosos celebridades cine musica deporte politica activismo ciencia literatura'
+  },
+  ...FAMOSOS_366.map((d) => ({
+    href: urlDiaFamosos(d.mes, d.dia),
+    nombre: `${d.fechaCorta}: ${d.protagonista.nombre} y más famosos`,
+    emoji: '🌟',
+    tipo: 'Famosos día',
+    q: `cumpleanos famosos ${d.fechaCorta} ${d.protagonista.nombre} ${d.protagonista.pais}`
+  })),
   ...GUIAS_EDITORIALES.map((g) => ({
     href: `/guias/${g.slug}/`,
     nombre: g.titulo,
@@ -128,6 +144,7 @@ const totalTextos = todosMensajes.length + TODOS_MENSAJES_DICIEMBRE.length + TOD
       <a class="chip" href="/feliz-cumpleanos-mama/">💐 Mamá</a>
       <a class="chip" href="/feliz-cumpleanos-papa/">💙 Papá</a>
       <a class="chip" href="/calendario/">📅 Calendario sin año</a>
+      <a class="chip" href="/cumpleanos-de-famosos/">🌟 Cumpleaños de famosos</a>
       <a class="chip" href="/hitos-historicos/">🌍 {PAISES_HITOS.length} Hitos históricos</a>
       <a class="chip" href="/herramientas/">🛠️ Banderines y herramientas</a>
       <a class="chip" href="/tarot-egipcio/">☀️ Tarot Egipcio</a>
