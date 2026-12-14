@@ -13,6 +13,7 @@ import {
   AMBITOS_FAMOSOS,
   MAPA_AMBITOS_FAMOSOS,
   ambitosEnDia,
+  figurasDelDia,
   formatearVidaFamoso,
   normalizarTextoBusqueda,
   urlDiaFamosos
@@ -169,7 +170,7 @@ const jsonld = [
                 id="fam-buscar"
                 class="fam-input"
                 type="search"
-                placeholder="Ej.: Messi, Frida Kahlo, Argentina, premio Nobel, 15 de enero…"
+                placeholder="Ej.: Messi, Phil Collins, Argentina, premio Nobel, 30 de enero…"
                 autocomplete="off"
               />
             </div>
@@ -230,6 +231,7 @@ const jsonld = [
         <div class="fm-feed-list" id="fam-feed-grid">
           {FAMOSOS_366.map((d, idx) => {
             const ambitos = ambitosEnDia(d);
+            const figuras = figurasDelDia(d);
             const vida = formatearVidaFamoso(
               d.protagonista.anioNacimiento,
               d.protagonista.anioFallecimiento
@@ -265,14 +267,19 @@ const jsonld = [
                   </a>
                   <div class="fm-post-copy">
                     <p class="fm-post-meta">
-                      {d.fechaCorta} · {ambCorto} · {vida} · {d.protagonista.pais}
+                      {d.fechaCorta} · {figuras.length} fichas biográficas · {ambCorto} · {vida}
                     </p>
                     <p class="fm-post-excerpt">{d.resumenPortada}</p>
                     <p class="fm-post-acomp">
-                      <strong>También nacieron este día:</strong>{' '}
-                      {d.acompanantes
-                        .map((a) => `${a.nombre} (${formatearVidaFamoso(a.anioNacimiento, a.anioFallecimiento)})`)
-                        .join(' · ')}
+                      <strong>Fichas del día:</strong>{' '}
+                      {figuras.map((fig, fIdx) => (
+                        <>
+                          {fIdx > 0 ? ' · ' : ''}
+                          <a href={fig.tieneBlogCompleto ? fig.urlPersona : `${url}#figura-${fig.slugPersona}`}>
+                            {fig.nombre} ({formatearVidaFamoso(fig.anioNacimiento, fig.anioFallecimiento)})
+                          </a>
+                        </>
+                      ))}
                     </p>
                     <p class="fm-read-more">
                       <a href={url}>[Continuar leyendo...]</a>
@@ -306,20 +313,17 @@ const jsonld = [
                   <span class="fam-mes-cab-meta">{diasMes.length} días</span>
                 </div>
                 <div class="fam-mes-dias" role="list" aria-label={`Días de ${m.nombre}`}>
-                  {diasMes.map((d) => {
-                    const ambCorto = MAPA_AMBITOS_FAMOSOS[d.protagonista.ambito].nombreCorto;
-                    return (
-                      <a
-                        role="listitem"
-                        class="fam-cal-dia"
-                        href={urlDiaFamosos(d.mes, d.dia)}
-                        title={`${d.fechaCorta}: ${d.protagonista.nombre} (${ambCorto})`}
-                        aria-label={`${d.fechaCorta}: ${d.protagonista.nombre}`}
-                      >
-                        {d.dia}
-                      </a>
-                    );
-                  })}
+                  {diasMes.map((d) => (
+                    <a
+                      role="listitem"
+                      class="fam-cal-dia"
+                      href={urlDiaFamosos(d.mes, d.dia)}
+                      title={d.h1}
+                      aria-label={d.h1}
+                    >
+                      {d.dia}
+                    </a>
+                  ))}
                 </div>
                 <div class="fam-mes-pie">
                   <button

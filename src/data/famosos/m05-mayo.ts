@@ -7,7 +7,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '1-de-mayo',
     fechaCorta: '1 de mayo',
     seoTitle: 'Cumpleaños el 1 de mayo: Santiago Ramón y Cajal y Wes Anderson',
-    h1: 'Cumpleaños el 1 de mayo: Ramón y Cajal, Wes Anderson y Collins',
+    h1: '1 de mayo: es cumpleaños de Santiago Ramón y Cajal, Wes Anderson y Judy Collins',
     meta: 'Quiénes cumplen años el 1 de mayo: biografía del Premio Nobel Santiago Ramón y Cajal junto al cineasta Wes Anderson y Judy Collins.',
     resumenPortada: 'Padre español de la neurociencia moderna, realizador de cine simétrico y cantante folk coinciden en esta fecha.',
     protagonista: {
@@ -71,7 +71,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '2-de-mayo',
     fechaCorta: '2 de mayo',
     seoTitle: 'Cumpleaños el 2 de mayo: David Beckham, Dwayne Johnson y Ray',
-    h1: 'Cumpleaños el 2 de mayo: Beckham, Dwayne Johnson y Satyajit Ray',
+    h1: '2 de mayo: es cumpleaños de David Beckham, Dwayne Johnson, Satyajit Ray y Bianca Jagger',
     meta: 'Famosos nacidos el 2 de mayo: biografía de David Beckham junto a Dwayne \'The Rock\' Johnson, el cineasta Satyajit Ray y Bianca Jagger.',
     resumenPortada: 'Capitán de la selección inglesa, astro mundial del cine de acción y gran maestro del cine indio nacieron este día.',
     protagonista: {
@@ -144,7 +144,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '3-de-mayo',
     fechaCorta: '3 de mayo',
     seoTitle: 'Cumpleaños el 3 de mayo: Golda Meir, James Brown y Maquiavelo',
-    h1: 'Cumpleaños el 3 de mayo: Golda Meir, James Brown y Maquiavelo',
+    h1: '3 de mayo: es cumpleaños de Golda Meir, James Brown y Nicolás Maquiavelo',
     meta: 'Quiénes cumplen años el 3 de mayo: historia política de Golda Meir junto al padrino del soul James Brown y Nicolás Maquiavelo.',
     resumenPortada: 'Primera ministra israelí, padre del funk estadounidense y teórico político del Renacimiento florentino comparten fecha.',
     protagonista: {
@@ -210,7 +210,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '4-de-mayo',
     fechaCorta: '4 de mayo',
     seoTitle: 'Cumpleaños el 4 de mayo: Audrey Hepburn y Keith Haring',
-    h1: 'Cumpleaños el 4 de mayo: Audrey Hepburn, Keith Haring y Fàbregas',
+    h1: '4 de mayo: es cumpleaños de Audrey Hepburn, Keith Haring y Cesc Fàbregas',
     meta: 'Famosos nacidos el 4 de abril o mayo: perdón, 4 de mayo — biografía de Audrey Hepburn junto al artista Keith Haring y Cesc Fàbregas.',
     resumenPortada: 'Actriz EGOT embajadora de UNICEF, muralista neoyorquino del arte urbano y campeón del mundo español nacieron hoy.',
     protagonista: {
@@ -279,7 +279,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '5-de-mayo',
     fechaCorta: '5 de mayo',
     seoTitle: 'Cumpleaños el 5 de mayo: Adele, Karl Marx y Carlos Alcaraz',
-    h1: 'Cumpleaños el 5 de mayo: Adele, Karl Marx y Carlos Alcaraz',
+    h1: '5 de mayo: es cumpleaños de Adele, Karl Marx, Carlos Alcaraz y Henry Cavill',
     meta: 'Quiénes cumplen años el 5 de mayo: trayectoria de la cantante Adele junto al filósofo Karl Marx, Henry Cavill y el tenista Carlos Alcaraz.',
     resumenPortada: 'Voz británica récord en premios Grammy, pensador alemán del siglo XIX y campeón español de Grand Slam nacieron hoy.',
     protagonista: {
@@ -352,7 +352,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '6-de-mayo',
     fechaCorta: '6 de mayo',
     seoTitle: 'Cumpleaños el 6 de mayo: Sigmund Freud, Welles y Clooney',
-    h1: 'Cumpleaños el 6 de mayo: Sigmund Freud, Orson Welles y Clooney',
+    h1: '6 de mayo: es cumpleaños de Sigmund Freud, Orson Welles y George Clooney',
     meta: 'Famosos nacidos el 6 de mayo: biografía de Sigmund Freud junto al cineasta Orson Welles, George Clooney y Tony Blair.',
     resumenPortada: 'Fundador del psicoanálisis, autor de \'Ciudadano Kane\' y actor ganador de dos Óscar celebran su fecha natal hoy.',
     protagonista: {
@@ -417,7 +417,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '7-de-mayo',
     fechaCorta: '7 de mayo',
     seoTitle: 'Cumpleaños el 7 de mayo: Chaikovski, Brahms y Tagore',
-    h1: 'Cumpleaños el 7 de mayo: Chaikovski, Brahms, Tagore y Eva Perón',
+    h1: '7 de mayo: es cumpleaños de Piotr Ilich Chaikovski, Johannes Brahms, Rabindranath Tagore y Eva Perón',
     meta: 'Quiénes cumplen años el 7 de mayo: biografía de Piotr Ilich Chaikovski junto a Johannes Brahms, Rabindranath Tagore y Eva Perón.',
     resumenPortada: 'Dos cumbres de la música romántica europea coinciden con el Nobel bengalí de literatura y la líder social argentina.',
     protagonista: {
@@ -493,7 +493,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '8-de-mayo',
     fechaCorta: '8 de mayo',
     seoTitle: 'Cumpleaños el 8 de mayo: David Attenborough y Truman',
-    h1: 'Cumpleaños el 8 de mayo: David Attenborough y referentes globales',
+    h1: '8 de mayo: es cumpleaños de David Attenborough, Harry S. Truman, Enrique Iglesias y Franco Baresi',
     meta: 'Famosos nacidos el 8 de mayo: biografía del naturalista David Attenborough junto a Harry S. Truman, Enrique Iglesias y Franco Baresi.',
     resumenPortada: 'Divulgador británico de la naturaleza durante siete décadas, presidente estadounidense y cantante español comparten fecha.',
     protagonista: {
@@ -566,7 +566,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '9-de-mayo',
     fechaCorta: '9 de mayo',
     seoTitle: 'Cumpleaños el 9 de mayo: Billy Joel, J. M. Barrie y Dawson',
-    h1: 'Cumpleaños el 9 de mayo: Billy Joel, J. M. Barrie y Dawson',
+    h1: '9 de mayo: es cumpleaños de Billy Joel, J. M. Barrie y Rosario Dawson',
     meta: 'Quiénes cumplen años el 9 de mayo: historia musical de Billy Joel junto al creador de Peter Pan J. M. Barrie y Rosario Dawson.',
     resumenPortada: 'El pianista neoyorquino de \'Piano Man\', autor escocés de \'Peter Pan\' y actriz estadounidense coinciden hoy.',
     protagonista: {
@@ -630,7 +630,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '10-de-mayo',
     fechaCorta: '10 de mayo',
     seoTitle: 'Cumpleaños el 10 de mayo: Bono, Fred Astaire y Pérez Galdós',
-    h1: 'Cumpleaños el 10 de mayo: Bono, Fred Astaire y Pérez Galdós',
+    h1: '10 de mayo: es cumpleaños de Bono, Fred Astaire y Benito Pérez Galdós',
     meta: 'Famosos nacidos el 10 de mayo: biografía de Bono, líder de U2, junto al bailarín Fred Astaire y el novelista Benito Pérez Galdós.',
     resumenPortada: 'Vocalista irlandés ganador de veintidós Grammy, genio del baile cinematográfico y maestro del realismo español nacieron hoy.',
     protagonista: {
@@ -695,7 +695,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '11-de-mayo',
     fechaCorta: '11 de mayo',
     seoTitle: 'Cumpleaños el 11 de mayo: Salvador Dalí, Feynman e Iniesta',
-    h1: 'Cumpleaños el 11 de mayo: Salvador Dalí, Feynman e Iniesta',
+    h1: '11 de mayo: es cumpleaños de Salvador Dalí, Richard Feynman, Andrés Iniesta y Martha Graham',
     meta: 'Quiénes cumplen años el 11 de mayo: biografía de Salvador Dalí junto al físico Richard Feynman, Andrés Iniesta y Martha Graham.',
     resumenPortada: 'Maestro surrealista catalán, Nobel estadounidense de electrodinámica cuántica y campeón mundial español nacieron hoy.',
     protagonista: {
@@ -770,7 +770,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '12-de-mayo',
     fechaCorta: '12 de mayo',
     seoTitle: 'Cumpleaños el 12 de mayo: Nightingale y Katharine Hepburn',
-    h1: 'Cumpleaños el 12 de mayo: Nightingale, Hepburn y Mirzakhani',
+    h1: '12 de mayo: es cumpleaños de Florence Nightingale, Katharine Hepburn, Maryam Mirzakhani y Rami Malek',
     meta: 'Famosos nacidos el 12 de mayo: biografía de Florence Nightingale junto a Katharine Hepburn, Maryam Mirzakhani y Rami Malek.',
     resumenPortada: 'Pionera de la enfermería y estadística hospitalaria, actriz récord de cuatro Óscar y medallista Fields nacieron hoy.',
     protagonista: {
@@ -845,7 +845,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '13-de-mayo',
     fechaCorta: '13 de mayo',
     seoTitle: 'Cumpleaños el 13 de mayo: Stevie Wonder y Robert Pattinson',
-    h1: 'Cumpleaños el 13 de mayo: Stevie Wonder, Pattinson y Rodman',
+    h1: '13 de mayo: es cumpleaños de Stevie Wonder, Robert Pattinson y Dennis Rodman',
     meta: 'Quiénes cumplen años el 13 de mayo: biografía musical de Stevie Wonder junto al actor Robert Pattinson y el exjugador Dennis Rodman.',
     resumenPortada: 'Prodigio musical ganador de veinticinco Grammy, protagonista de \'The Batman\' y pentacampeón de la NBA nacieron hoy.',
     protagonista: {
@@ -908,7 +908,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '14-de-mayo',
     fechaCorta: '14 de mayo',
     seoTitle: 'Cumpleaños el 14 de mayo: George Lucas y Cate Blanchett',
-    h1: 'Cumpleaños el 14 de mayo: George Lucas, Blanchett y Zuckerberg',
+    h1: '14 de mayo: es cumpleaños de George Lucas, Cate Blanchett, Mark Zuckerberg y Sofia Coppola',
     meta: 'Famosos nacidos el 14 de mayo: historia cinematográfica de George Lucas junto a Cate Blanchett, Sofia Coppola y Mark Zuckerberg.',
     resumenPortada: 'Creador de \'Star Wars\' e Industrial Light & Magic, doble ganadora del Óscar y cofundador tecnológico coinciden hoy.',
     protagonista: {
@@ -980,7 +980,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '15-de-mayo',
     fechaCorta: '15 de mayo',
     seoTitle: 'Cumpleaños el 15 de mayo: Pierre Curie, Andy Murray y Albright',
-    h1: 'Cumpleaños el 15 de mayo: Pierre Curie, Andy Murray y Albright',
+    h1: '15 de mayo: es cumpleaños de Pierre Curie, Andy Murray, Madeleine Albright y Jasper Johns',
     meta: 'Quiénes cumplen años el 15 de mayo: legado científico de Pierre Curie junto al tenista Andy Murray, Jasper Johns y Madeleine Albright.',
     resumenPortada: 'Premio Nobel francés pionero de la radiactividad y piezoelectricidad coincide con bicampeón olímpico de tenis y diplomática.',
     protagonista: {
@@ -1054,7 +1054,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '16-de-mayo',
     fechaCorta: '16 de mayo',
     seoTitle: 'Cumpleaños el 16 de mayo: Janet Jackson, Sabatini y Fonda',
-    h1: 'Cumpleaños el 16 de mayo: Janet Jackson, Sabatini y Brosnan',
+    h1: '16 de mayo: es cumpleaños de Janet Jackson, Gabriela Sabatini, Pierce Brosnan y Henry Fonda',
     meta: 'Famosos nacidos el 16 de mayo: biografía de Janet Jackson junto a la extenista Gabriela Sabatini, Pierce Brosnan y Henry Fonda.',
     resumenPortada: 'Estrella del pop y baile ganadora de cinco Grammy coincide con campeona argentina del tenis y leyenda de Hollywood.',
     protagonista: {
@@ -1127,7 +1127,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '17-de-mayo',
     fechaCorta: '17 de mayo',
     seoTitle: 'Cumpleaños el 17 de mayo: Edward Jenner, Enya y Alfonso Reyes',
-    h1: 'Cumpleaños el 17 de mayo: Edward Jenner, Enya y Alfonso Reyes',
+    h1: '17 de mayo: es cumpleaños de Edward Jenner, Enya, Alfonso Reyes y Tony Parker',
     meta: 'Quiénes cumplen años el 17 de mayo: historia de Edward Jenner, padre de la inmunología, junto a la cantante Enya y Alfonso Reyes.',
     resumenPortada: 'Médico inglés pionero de la vacunación, voz irlandesa de la música celta y ensayista mexicano nacieron este día.',
     protagonista: {
@@ -1201,7 +1201,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '18-de-mayo',
     fechaCorta: '18 de mayo',
     seoTitle: 'Cumpleaños el 18 de mayo: Bertrand Russell y Juan Pablo II',
-    h1: 'Cumpleaños el 18 de mayo: Bertrand Russell, Juan Pablo II y Capra',
+    h1: '18 de mayo: es cumpleaños de Bertrand Russell, Juan Pablo II, Frank Capra y Tina Fey',
     meta: 'Famosos nacidos el 18 de mayo: biografía del Premio Nobel Bertrand Russell junto al papa Juan Pablo II, Frank Capra y Tina Fey.',
     resumenPortada: 'Filósofo y matemático británico ganador del Nobel, pontífice polaco del siglo XX y director de \'Qué bello es vivir\' nacieron hoy.',
     protagonista: {
@@ -1276,7 +1276,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '19-de-mayo',
     fechaCorta: '19 de mayo',
     seoTitle: 'Cumpleaños el 19 de mayo: Malcolm X, Andrea Pirlo y Townshend',
-    h1: 'Cumpleaños el 19 de mayo: Malcolm X, Andrea Pirlo y Townshend',
+    h1: '19 de mayo: es cumpleaños de Malcolm X, Andrea Pirlo y Pete Townshend',
     meta: 'Quiénes cumplen años el 19 de mayo: biografía de Malcolm X junto al futbolista italiano Andrea Pirlo y Pete Townshend de The Who.',
     resumenPortada: 'Orador de los derechos humanos afroestadounidenses, cerebro italiano campeón del mundo y guitarrista de The Who nacieron hoy.',
     protagonista: {
@@ -1344,7 +1344,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '20-de-mayo',
     fechaCorta: '20 de mayo',
     seoTitle: 'Cumpleaños el 20 de mayo: Cher, Honoré de Balzac e Iker Casillas',
-    h1: 'Cumpleaños el 20 de mayo: Cher, Balzac, Casillas y Stuart Mill',
+    h1: '20 de mayo: es cumpleaños de Cher, Honoré de Balzac, Iker Casillas y John Stuart Mill',
     meta: 'Famosos nacidos el 20 de mayo: biografía de Cher junto al escritor Honoré de Balzac, el arquero Iker Casillas y John Stuart Mill.',
     resumenPortada: 'Artista con siete décadas consecutivas de números uno, maestro de la novela francesa y capitán español nacieron hoy.',
     protagonista: {
@@ -1418,7 +1418,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '21-de-mayo',
     fechaCorta: '21 de mayo',
     seoTitle: 'Cumpleaños el 21 de mayo: Alberto Durero, Sájarov y Biggie',
-    h1: 'Cumpleaños el 21 de mayo: Alberto Durero, Sájarov y Notorious B.I.G.',
+    h1: '21 de mayo: es cumpleaños de Alberto Durero, Andréi Sájarov y The Notorious B.I.G.',
     meta: 'Quiénes cumplen años el 21 de mayo: biografía del pintor Alberto Durero junto al Nobel Andréi Sájarov y el rapero The Notorious B.I.G.',
     resumenPortada: 'Gran maestro alemán del grabado renacentista, físico ganador del Nobel de la Paz y figura clave del hip hop nacieron hoy.',
     protagonista: {
@@ -1484,7 +1484,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '22-de-mayo',
     fechaCorta: '22 de mayo',
     seoTitle: 'Cumpleaños el 22 de mayo: Novak Djokovic, Wagner y Conan Doyle',
-    h1: 'Cumpleaños el 22 de mayo: Djokovic, Wagner y Conan Doyle',
+    h1: '22 de mayo: es cumpleaños de Novak Djokovic, Richard Wagner, Arthur Conan Doyle y Naomi Campbell',
     meta: 'Famosos nacidos el 22 de mayo: historia de Novak Djokovic junto al compositor Richard Wagner, Arthur Conan Doyle y Naomi Campbell.',
     resumenPortada: 'Tenista masculino con más títulos de Grand Slam, renovador de la ópera alemana y creador de Sherlock Holmes coinciden hoy.',
     protagonista: {
@@ -1558,7 +1558,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '23-de-mayo',
     fechaCorta: '23 de mayo',
     seoTitle: 'Cumpleaños el 23 de mayo: Carlos Linneo y John Bardeen',
-    h1: 'Cumpleaños el 23 de mayo: Carlos Linneo, Bardeen y Barrichello',
+    h1: '23 de mayo: es cumpleaños de Carlos Linneo, John Bardeen y Rubens Barrichello',
     meta: 'Quiénes cumplen años el 23 de mayo: biografía del naturalista Carlos Linneo junto al doble Nobel de Física John Bardeen y Rubens Barrichello.',
     resumenPortada: 'Padre sueco de la nomenclatura científica de especies y único ganador de dos premios Nobel de Física coinciden hoy.',
     protagonista: {
@@ -1623,7 +1623,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '24-de-mayo',
     fechaCorta: '24 de mayo',
     seoTitle: 'Cumpleaños el 24 de mayo: Bob Dylan, Reina Victoria y Cantona',
-    h1: 'Cumpleaños el 24 de mayo: Bob Dylan, Reina Victoria y Cantona',
+    h1: '24 de mayo: es cumpleaños de Bob Dylan, Victoria del Reino Unido y Éric Cantona',
     meta: 'Famosos nacidos el 24 de mayo: biografía del Premio Nobel Bob Dylan junto a la reina Victoria del Reino Unido y Éric Cantona.',
     resumenPortada: 'Poeta y músico estadounidense Nobel de Literatura, monarca británica del siglo XIX y exfutbolista francés nacieron hoy.',
     protagonista: {
@@ -1687,7 +1687,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '25-de-mayo',
     fechaCorta: '25 de mayo',
     seoTitle: 'Cumpleaños el 25 de mayo: Ian McKellen, Cillian Murphy y Emerson',
-    h1: 'Cumpleaños el 25 de mayo: Ian McKellen, Cillian Murphy y Emerson',
+    h1: '25 de mayo: es cumpleaños de Ian McKellen, Cillian Murphy, Ralph Waldo Emerson y Octavia Spencer',
     meta: 'Quiénes cumplen años el 25 de mayo: trayectoria de Ian McKellen junto a Cillian Murphy, Octavia Spencer y Ralph Waldo Emerson.',
     resumenPortada: 'Maestro británico del teatro y Gandalf en el cine coincide con el ganador del Óscar por \'Oppenheimer\' y el ensayista Emerson.',
     protagonista: {
@@ -1760,7 +1760,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '26-de-mayo',
     fechaCorta: '26 de mayo',
     seoTitle: 'Cumpleaños el 26 de mayo: Miles Davis, Sally Ride y John Wayne',
-    h1: 'Cumpleaños el 26 de mayo: Miles Davis, Sally Ride y John Wayne',
+    h1: '26 de mayo: es cumpleaños de Miles Davis, Sally Ride, Stevie Nicks y John Wayne',
     meta: 'Famosos nacidos el 26 de mayo: biografía de Miles Davis junto a la astronauta Sally Ride, Stevie Nicks y John Wayne.',
     resumenPortada: 'Trompetista visionario del jazz, primera astronauta estadounidense, voz de Fleetwood Mac y mito del western nacieron hoy.',
     protagonista: {
@@ -1835,7 +1835,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '27-de-mayo',
     fechaCorta: '27 de mayo',
     seoTitle: 'Cumpleaños el 27 de mayo: Rachel Carson y Christopher Lee',
-    h1: 'Cumpleaños el 27 de mayo: Rachel Carson y Christopher Lee',
+    h1: '27 de mayo: es cumpleaños de Rachel Carson, Christopher Lee y André 3000',
     meta: 'Quiénes cumplen años el 27 de mayo: biografía de la bióloga Rachel Carson junto al actor Christopher Lee y el músico André 3000.',
     resumenPortada: 'Autora estadounidense de \'Primavera silenciosa\', veterano actor británico de cine fantástico y referente de OutKast nacieron hoy.',
     protagonista: {
@@ -1900,7 +1900,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '28-de-mayo',
     fechaCorta: '28 de mayo',
     seoTitle: 'Cumpleaños el 28 de mayo: Ian Fleming, Kylie Minogue y Knight',
-    h1: 'Cumpleaños el 28 de mayo: Ian Fleming, Kylie Minogue y Knight',
+    h1: '28 de mayo: es cumpleaños de Ian Fleming, Kylie Minogue y Gladys Knight',
     meta: 'Famosos nacidos el 28 de mayo: biografía de Ian Fleming, creador de James Bond, junto a Kylie Minogue y Gladys Knight.',
     resumenPortada: 'Novelista británico de espionaje, estrella australiana del pop y emperatriz del soul nacieron un 28 de mayo.',
     protagonista: {
@@ -1964,7 +1964,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '29-de-mayo',
     fechaCorta: '29 de mayo',
     seoTitle: 'Cumpleaños el 29 de mayo: John F. Kennedy y Noel Gallagher',
-    h1: 'Cumpleaños el 29 de mayo: John F. Kennedy y Noel Gallagher',
+    h1: '29 de mayo: es cumpleaños de John F. Kennedy, Noel Gallagher y Annette Bening',
     meta: 'Quiénes cumplen años el 29 de mayo: historia política de John F. Kennedy junto al músico británico Noel Gallagher y Annette Bening.',
     resumenPortada: 'Trigésimo quinto presidente estadounidense impulsor del programa Apolo, compositor de Oasis y actriz nominada al Óscar nacieron hoy.',
     protagonista: {
@@ -2028,7 +2028,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '30-de-mayo',
     fechaCorta: '30 de mayo',
     seoTitle: 'Cumpleaños el 30 de mayo: Benny Goodman, Tom Morello y Gerrard',
-    h1: 'Cumpleaños el 30 de mayo: Benny Goodman, Tom Morello y Gerrard',
+    h1: '30 de mayo: es cumpleaños de Benny Goodman, Tom Morello y Steven Gerrard',
     meta: 'Famosos nacidos el 30 de mayo: historia del clarinetista Benny Goodman junto al guitarrista Tom Morello y el futbolista Steven Gerrard.',
     resumenPortada: 'Rey estadounidense del swing que integró racialmente el jazz en vivo, guitarrista de Rage Against the Machine y mito de Liverpool coinciden hoy.',
     protagonista: {
@@ -2092,7 +2092,7 @@ export const FAMOSOS_MAYO: DiaFamosos[] = [
     slug: '31-de-mayo',
     fechaCorta: '31 de mayo',
     seoTitle: 'Cumpleaños el 31 de mayo: Clint Eastwood y Walt Whitman',
-    h1: 'Cumpleaños el 31 de mayo: Clint Eastwood, Walt Whitman y Farrell',
+    h1: '31 de mayo: es cumpleaños de Clint Eastwood, Walt Whitman y Colin Farrell',
     meta: 'Quiénes cumplen años el 31 de mayo: trayectoria de Clint Eastwood junto al poeta Walt Whitman y el actor irlandés Colin Farrell.',
     resumenPortada: 'Actor y director ganador de cuatro Óscar, poeta estadounidense de \'Hojas de hierba\' e intérprete de \'Almas en pena\' nacieron hoy.',
     protagonista: {

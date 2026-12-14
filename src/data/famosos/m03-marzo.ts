@@ -7,7 +7,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '1-de-marzo',
     fechaCorta: '1 de marzo',
     seoTitle: 'Cumpleaños el 1 de marzo: Frédéric Chopin y Javier Bardem',
-    h1: 'Cumpleaños el 1 de marzo: Frédéric Chopin y figuras globales',
+    h1: '1 de marzo: es cumpleaños de Frédéric Chopin, Javier Bardem y Justin Bieber',
     meta: 'Quiénes cumplen años el 1 de marzo: biografía del compositor Frédéric Chopin junto a Javier Bardem, Justin Bieber y Ron Howard.',
     resumenPortada: 'Poeta polaco del piano romántico, actor español ganador del Óscar y estrella del pop canadiense comparten fecha.',
     protagonista: {
@@ -71,7 +71,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '2-de-marzo',
     fechaCorta: '2 de marzo',
     seoTitle: 'Cumpleaños el 2 de marzo: Mijaíl Gorbachov y Daniel Craig',
-    h1: 'Cumpleaños el 2 de marzo: Mijaíl Gorbachov y referentes clave',
+    h1: '2 de marzo: es cumpleaños de Mijaíl Gorbachov, Jon Bon Jovi y Daniel Craig',
     meta: 'Famosos nacidos el 2 de marzo: biografía del Premio Nobel Mijaíl Gorbachov junto a Jon Bon Jovi, Daniel Craig y Chris Martin.',
     resumenPortada: 'Último dirigente soviético galardonado con el Nobel de la Paz coincide con figuras del cine británico y del rock.',
     protagonista: {
@@ -135,7 +135,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '3-de-marzo',
     fechaCorta: '3 de marzo',
     seoTitle: 'Cumpleaños el 3 de marzo: Alexander Graham Bell y Zico',
-    h1: 'Cumpleaños el 3 de marzo: Alexander Graham Bell y Zico',
+    h1: '3 de marzo: es cumpleaños de Alexander Graham Bell, Zico y Camila Cabello',
     meta: 'Quiénes cumplen años el 3 de marzo: biografía del inventor Alexander Graham Bell junto al futbolista brasileño Zico y Camila Cabello.',
     resumenPortada: 'Creador de la telefonía práctica, astro brasileño del fútbol y cantante cubano-estadounidense comparten cumpleaños.',
     protagonista: {
@@ -199,7 +199,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '4-de-marzo',
     fechaCorta: '4 de marzo',
     seoTitle: 'Cumpleaños el 4 de marzo: Antonio Vivaldi y Miriam Makeba',
-    h1: 'Cumpleaños el 4 de marzo: Antonio Vivaldi y Miriam Makeba',
+    h1: '4 de marzo: es cumpleaños de Antonio Vivaldi y Miriam Makeba',
     meta: 'Famosos nacidos el 4 de marzo: historia del compositor barroco Antonio Vivaldi junto a Miriam Makeba, símbolo musical de Sudáfrica.',
     resumenPortada: 'Autor italiano de \'Las cuatro estaciones\' y cantante sudafricana defensora de los derechos humanos nacieron hoy.',
     protagonista: {
@@ -255,7 +255,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '5-de-marzo',
     fechaCorta: '5 de marzo',
     seoTitle: 'Cumpleaños el 5 de marzo: Pier Paolo Pasolini y Rosa Luxemburgo',
-    h1: 'Cumpleaños el 5 de marzo: Pier Paolo Pasolini y Rosa Luxemburgo',
+    h1: '5 de marzo: es cumpleaños de Pier Paolo Pasolini, Rosa Luxemburgo y Eva Mendes',
     meta: 'Quiénes cumplen años el 5 de marzo: biografía del cineasta y poeta Pier Paolo Pasolini junto a Rosa Luxemburgo y Eva Mendes.',
     resumenPortada: 'Director de \'El evangelio según San Mateo\' y teórica política nacida en Polonia coinciden en esta efeméride.',
     protagonista: {
@@ -320,7 +320,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '6-de-marzo',
     fechaCorta: '6 de marzo',
     seoTitle: 'Cumpleaños el 6 de marzo: Miguel Ángel y Gabriel García Márquez',
-    h1: 'Cumpleaños el 6 de marzo: Miguel Ángel y García Márquez',
+    h1: '6 de marzo: es cumpleaños de Gabriel García Márquez, Miguel Ángel Buonarroti y Shaquille O\'Neal',
     meta: 'Famosos nacidos el 6 de marzo: coincidencia de Miguel Ángel Buonarroti y Gabriel García Márquez junto a Shaquille O\'Neal.',
     resumenPortada: 'Genio renacentista de la Capilla Sixtina y Nobel colombiano de \'Cien años de soledad\' nacieron en esta fecha.',
     protagonista: {
@@ -385,7 +385,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '7-de-marzo',
     fechaCorta: '7 de marzo',
     seoTitle: 'Cumpleaños el 7 de marzo: Maurice Ravel y Bryan Cranston',
-    h1: 'Cumpleaños el 7 de marzo: Maurice Ravel y Bryan Cranston',
+    h1: '7 de marzo: es cumpleaños de Maurice Ravel, Bryan Cranston y Rachel Weisz',
     meta: 'Quiénes cumplen años el 7 de marzo: biografía del compositor Maurice Ravel junto a los actores Bryan Cranston y Rachel Weisz.',
     resumenPortada: 'Maestro francés del \'Bolero\' y multipremiado protagonista de \'Breaking Bad\' celebran su aniversario natal hoy.',
     protagonista: {
@@ -449,7 +449,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '8-de-marzo',
     fechaCorta: '8 de marzo',
     seoTitle: 'Cumpleaños el 8 de marzo: Otto Hahn y Petra Kvitová',
-    h1: 'Cumpleaños el 8 de marzo: Otto Hahn, Kvitová y Cyd Charisse',
+    h1: '8 de marzo: es cumpleaños de Otto Hahn, Petra Kvitová y Cyd Charisse',
     meta: 'Famosos nacidos el 8 de marzo: perfil del Premio Nobel Otto Hahn junto a la tenista Petra Kvitová y la bailarina Cyd Charisse.',
     resumenPortada: 'Químico alemán pionero de la fisión nuclear, bicampeona de Wimbledon e ícono del musical clásico coinciden hoy.',
     protagonista: {
@@ -514,7 +514,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '9-de-marzo',
     fechaCorta: '9 de marzo',
     seoTitle: 'Cumpleaños el 9 de marzo: Yuri Gagarin, Bobby Fischer y Binoche',
-    h1: 'Cumpleaños el 9 de marzo: Yuri Gagarin y figuras universales',
+    h1: '9 de marzo: es cumpleaños de Yuri Gagarin, Bobby Fischer y Juliette Binoche',
     meta: 'Quiénes cumplen años el 9 de marzo: biografía del cosmonauta Yuri Gagarin junto a Bobby Fischer, Juliette Binoche y Juan Sebastián Verón.',
     resumenPortada: 'Primer ser humano en orbitar la Tierra, campeón mundial de ajedrez y actriz ganadora del Óscar nacieron un 9 de marzo.',
     protagonista: {
@@ -579,7 +579,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '10-de-marzo',
     fechaCorta: '10 de marzo',
     seoTitle: 'Cumpleaños el 10 de marzo: Bad Bunny, Sharon Stone y Eto\'o',
-    h1: 'Cumpleaños el 10 de marzo: Bad Bunny, Sharon Stone y Samuel Eto\'o',
+    h1: '10 de marzo: es cumpleaños de Bad Bunny, Sharon Stone y Samuel Eto\'o',
     meta: 'Famosos nacidos el 10 de marzo: biografía de Bad Bunny, fenómeno musical latino, junto a Sharon Stone, Chuck Norris y Samuel Eto\'o.',
     resumenPortada: 'Artista puertorriqueño de récord mundial en streaming, actriz de \'Casino\' y goleador camerunés nacieron este día.',
     protagonista: {
@@ -641,7 +641,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '11-de-marzo',
     fechaCorta: '11 de marzo',
     seoTitle: 'Cumpleaños el 11 de marzo: Astor Piazzolla y Didier Drogba',
-    h1: 'Cumpleaños el 11 de marzo: Astor Piazzolla y Didier Drogba',
+    h1: '11 de marzo: es cumpleaños de Astor Piazzolla, Didier Drogba y Jodie Comer',
     meta: 'Quiénes cumplen años el 11 de marzo: biografía del bandoneonista Astor Piazzolla junto al futbolista Didier Drogba y Jodie Comer.',
     resumenPortada: 'Revolucionario argentino del tango contemporáneo y delantero marfileño promotor de la paz coinciden en esta jornada.',
     protagonista: {
@@ -705,7 +705,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '12-de-marzo',
     fechaCorta: '12 de marzo',
     seoTitle: 'Cumpleaños el 12 de marzo: Jack Kerouac y Liza Minnelli',
-    h1: 'Cumpleaños el 12 de marzo: Jack Kerouac y Liza Minnelli',
+    h1: '12 de marzo: es cumpleaños de Jack Kerouac y Liza Minnelli',
     meta: 'Famosos nacidos el 12 de marzo: perfil del escritor Jack Kerouac, referente de la generación beat, junto a la artista Liza Minnelli.',
     resumenPortada: 'Autor estadounidense de \'En el camino\' y artista EGOT protagonista de \'Cabaret\' celebran su cumpleaños.',
     protagonista: {
@@ -760,7 +760,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '13-de-marzo',
     fechaCorta: '13 de marzo',
     seoTitle: 'Cumpleaños el 13 de marzo: Fito Páez, Common y Lowell',
-    h1: 'Cumpleaños el 13 de marzo: Fito Páez, Common y Percival Lowell',
+    h1: '13 de marzo: es cumpleaños de Fito Páez, Common y Percival Lowell',
     meta: 'Quiénes cumplen años el 13 de marzo: trayectoria de Fito Páez junto al rapero ganador del Óscar Common y el astrónomo Percival Lowell.',
     resumenPortada: 'Cantautor argentino de \'El amor después del amor\', artista ganador del Óscar y astrónomo estadounidense coinciden hoy.',
     protagonista: {
@@ -824,7 +824,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '14-de-marzo',
     fechaCorta: '14 de marzo',
     seoTitle: 'Cumpleaños el 14 de marzo: Albert Einstein, Biles y Curry',
-    h1: 'Cumpleaños el 14 de marzo: Albert Einstein, Biles y Curry',
+    h1: '14 de marzo: es cumpleaños de Albert Einstein, Simone Biles, Stephen Curry y Michael Caine',
     meta: 'Famosos nacidos el 14 de marzo: biografía de Albert Einstein junto a la gimnasta Simone Biles, Stephen Curry y Michael Caine.',
     resumenPortada: 'Físico de la relatividad junto a dos gigantes contemporáneos del deporte estadounidense y un mito del cine británico.',
     protagonista: {
@@ -901,7 +901,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '15-de-marzo',
     fechaCorta: '15 de marzo',
     seoTitle: 'Cumpleaños el 15 de marzo: Ruth Bader Ginsburg y Eva Longoria',
-    h1: 'Cumpleaños el 15 de marzo: Ruth Bader Ginsburg y Eva Longoria',
+    h1: '15 de marzo: es cumpleaños de Ruth Bader Ginsburg, Eva Longoria y Paul Pogba',
     meta: 'Quiénes cumplen años el 15 de marzo: historia jurídica de Ruth Bader Ginsburg junto a Eva Longoria y el futbolista Paul Pogba.',
     resumenPortada: 'Magistrada pionera de la Corte Suprema estadounidense, actriz y directora, y campeón mundial francés nacieron este día.',
     protagonista: {
@@ -965,7 +965,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '16-de-marzo',
     fechaCorta: '16 de marzo',
     seoTitle: 'Cumpleaños el 16 de marzo: Bertolucci e Isabelle Huppert',
-    h1: 'Cumpleaños el 16 de marzo: Bertolucci, Huppert y Jerry Lewis',
+    h1: '16 de marzo: es cumpleaños de Bernardo Bertolucci, Isabelle Huppert y Jerry Lewis',
     meta: 'Famosos nacidos el 16 de marzo: biografía del director Bernardo Bertolucci junto a la actriz francesa Isabelle Huppert y Jerry Lewis.',
     resumenPortada: 'Cineasta italiano ganador de nueve premios Óscar por \'El último emperador\' y gran intérprete francesa nacieron hoy.',
     protagonista: {
@@ -1030,7 +1030,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '17-de-marzo',
     fechaCorta: '17 de marzo',
     seoTitle: 'Cumpleaños el 17 de marzo: Nat King Cole y Kurt Russell',
-    h1: 'Cumpleaños el 17 de marzo: Nat King Cole y Kurt Russell',
+    h1: '17 de marzo: es cumpleaños de Nat King Cole, Kurt Russell y John Boyega',
     meta: 'Quiénes cumplen años el 17 de marzo: historia musical de Nat King Cole junto a los actores Kurt Russell y John Boyega.',
     resumenPortada: 'Pianista de jazz convertido en voz universal de la balada y veterano actor estadounidense coinciden en esta fecha.',
     protagonista: {
@@ -1094,7 +1094,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '18-de-marzo',
     fechaCorta: '18 de marzo',
     seoTitle: 'Cumpleaños el 18 de marzo: Queen Latifah, Luc Besson y Stenmark',
-    h1: 'Cumpleaños el 18 de marzo: Queen Latifah, Luc Besson y Stenmark',
+    h1: '18 de marzo: es cumpleaños de Queen Latifah, Luc Besson e Ingemar Stenmark',
     meta: 'Famosos nacidos el 18 de marzo: trayectoria de Queen Latifah junto al cineasta Luc Besson y el esquiador sueco Ingemar Stenmark.',
     resumenPortada: 'Pionera del hip hop ganadora del Grammy, realizador francés de acción y récord histórico del esquí alpino nacieron hoy.',
     protagonista: {
@@ -1157,7 +1157,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '19-de-marzo',
     fechaCorta: '19 de marzo',
     seoTitle: 'Cumpleaños el 19 de marzo: Mario Molina, Bruce Willis y Close',
-    h1: 'Cumpleaños el 19 de marzo: Mario Molina, Bruce Willis y Glenn Close',
+    h1: '19 de marzo: es cumpleaños de Mario Molina, Bruce Willis y Glenn Close',
     meta: 'Quiénes cumplen años el 19 de marzo: historia científica del Nobel Mario Molina junto a los actores Bruce Willis y Glenn Close.',
     resumenPortada: 'Químico mexicano defensor de la capa de ozono, estrella de \'Duro de matar\' y multipremiada actriz nacieron este día.',
     protagonista: {
@@ -1221,7 +1221,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '20-de-marzo',
     fechaCorta: '20 de marzo',
     seoTitle: 'Cumpleaños el 20 de marzo: Henrik Ibsen, Spike Lee y Torres',
-    h1: 'Cumpleaños el 20 de marzo: Henrik Ibsen, Spike Lee y Torres',
+    h1: '20 de marzo: es cumpleaños de Henrik Ibsen, Spike Lee y Fernando Torres',
     meta: 'Famosos nacidos el 20 de marzo: biografía del dramaturgo Henrik Ibsen junto al cineasta Spike Lee y el futbolista Fernando Torres.',
     resumenPortada: 'Padre noruego del drama moderno, director ganador del Óscar y delantero español campeón de Europa comparten fecha.',
     protagonista: {
@@ -1285,7 +1285,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '21-de-marzo',
     fechaCorta: '21 de marzo',
     seoTitle: 'Cumpleaños el 21 de marzo: Johann Sebastian Bach y Ayrton Senna',
-    h1: 'Cumpleaños el 21 de marzo: Bach, Ayrton Senna y Ronaldinho',
+    h1: '21 de marzo: es cumpleaños de Johann Sebastian Bach, Ayrton Senna y Ronaldinho',
     meta: 'Quiénes cumplen años el 21 de marzo: legado de Johann Sebastian Bach junto al piloto Ayrton Senna, Ronaldinho y Gary Oldman.',
     resumenPortada: 'Pilar alemán de la música occidental, tricampeón de Fórmula 1 y estrella brasileña del fútbol coinciden hoy.',
     protagonista: {
@@ -1350,7 +1350,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '22-de-marzo',
     fechaCorta: '22 de marzo',
     seoTitle: 'Cumpleaños el 22 de marzo: Marcel Marceau y Reese Witherspoon',
-    h1: 'Cumpleaños el 22 de marzo: Marcel Marceau y Reese Witherspoon',
+    h1: '22 de marzo: es cumpleaños de Marcel Marceau, Reese Witherspoon y Andrew Lloyd Webber',
     meta: 'Famosos nacidos el 22 de marzo: historia del mimo francés Marcel Marceau junto a Reese Witherspoon y Andrew Lloyd Webber.',
     resumenPortada: 'Maestro universal del arte del silencio, actriz ganadora del Óscar y compositor británico de musicales nacieron hoy.',
     protagonista: {
@@ -1414,7 +1414,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '23-de-marzo',
     fechaCorta: '23 de marzo',
     seoTitle: 'Cumpleaños el 23 de marzo: Akira Kurosawa y Emmy Noether',
-    h1: 'Cumpleaños el 23 de marzo: Akira Kurosawa y Emmy Noether',
+    h1: '23 de marzo: es cumpleaños de Akira Kurosawa, Emmy Noether y Mo Farah',
     meta: 'Quiénes cumplen años el 23 de marzo: biografía del director Akira Kurosawa junto a la matemática Emmy Noether y el fondista Mo Farah.',
     resumenPortada: 'Maestro japonés de \'Los siete samuráis\', creadora del teorema central de la física moderna y campeón olímpico coinciden hoy.',
     protagonista: {
@@ -1479,7 +1479,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '24-de-marzo',
     fechaCorta: '24 de marzo',
     seoTitle: 'Cumpleaños el 24 de marzo: Harry Houdini, Dario Fo y Chastain',
-    h1: 'Cumpleaños el 24 de marzo: Harry Houdini, Dario Fo y Chastain',
+    h1: '24 de marzo: es cumpleaños de Harry Houdini, Dario Fo y Jessica Chastain',
     meta: 'Famosos nacidos el 24 de marzo: biografía del ilusionista Harry Houdini junto al Nobel italiano Dario Fo y la actriz Jessica Chastain.',
     resumenPortada: 'Mítico escapista austrohúngaro, dramaturgo ganador del Nobel y actriz protagonista ganadora del Óscar nacieron hoy.',
     protagonista: {
@@ -1544,7 +1544,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '25-de-marzo',
     fechaCorta: '25 de marzo',
     seoTitle: 'Cumpleaños el 25 de marzo: Elton John y Aretha Franklin',
-    h1: 'Cumpleaños el 25 de marzo: Elton John y Aretha Franklin',
+    h1: '25 de marzo: es cumpleaños de Elton John, Aretha Franklin y Sarah Jessica Parker',
     meta: 'Quiénes cumplen años el 25 de marzo: biografía musical de Elton John y Aretha Franklin junto a Sarah Jessica Parker.',
     resumenPortada: 'Dos gigantes absolutos de la canción popular —el pianista británico y la reina del soul— nacieron un 25 de marzo.',
     protagonista: {
@@ -1608,7 +1608,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '26-de-marzo',
     fechaCorta: '26 de marzo',
     seoTitle: 'Cumpleaños el 26 de marzo: Viktor Frankl, Diana Ross y Nimoy',
-    h1: 'Cumpleaños el 26 de marzo: Viktor Frankl, Diana Ross y Nimoy',
+    h1: '26 de marzo: es cumpleaños de Viktor Frankl, Diana Ross, Leonard Nimoy y Keira Knightley',
     meta: 'Famosos nacidos el 26 de marzo: biografía del psiquiatra Viktor Frankl junto a Diana Ross, Leonard Nimoy y Keira Knightley.',
     resumenPortada: 'Autor de \'El hombre en busca de sentido\', voz emblemática de Motown e intérprete de Spock comparten fecha.',
     protagonista: {
@@ -1686,7 +1686,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '27-de-marzo',
     fechaCorta: '27 de marzo',
     seoTitle: 'Cumpleaños el 27 de marzo: Quentin Tarantino y Mariah Carey',
-    h1: 'Cumpleaños el 27 de marzo: Tarantino, Mariah Carey y Röntgen',
+    h1: '27 de marzo: es cumpleaños de Quentin Tarantino, Mariah Carey y Wilhelm Röntgen',
     meta: 'Quiénes cumplen años el 27 de marzo: biografía de Quentin Tarantino junto a la cantante Mariah Carey y el físico Wilhelm Röntgen.',
     resumenPortada: 'Guionista ganador de dos Óscar, vocalista récord de las listas Billboard y primer Nobel de Física nacieron hoy.',
     protagonista: {
@@ -1750,7 +1750,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '28-de-marzo',
     fechaCorta: '28 de marzo',
     seoTitle: 'Cumpleaños el 28 de marzo: Lady Gaga, Gorki y Stan Wawrinka',
-    h1: 'Cumpleaños el 28 de marzo: Lady Gaga, Gorki y Stan Wawrinka',
+    h1: '28 de marzo: es cumpleaños de Lady Gaga, Máximo Gorki y Stan Wawrinka',
     meta: 'Famosos nacidos el 28 de marzo: biografía artística de Lady Gaga junto al escritor ruso Máximo Gorki y el tenista Stan Wawrinka.',
     resumenPortada: 'Estrella polifacética del pop y el cine, narrador ruso de \'La madre\' y tricampeón de Grand Slam comparten nacimiento.',
     protagonista: {
@@ -1814,7 +1814,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '29-de-marzo',
     fechaCorta: '29 de marzo',
     seoTitle: 'Cumpleaños el 29 de marzo: Vangelis, N\'Golo Kanté y Lawless',
-    h1: 'Cumpleaños el 29 de marzo: Vangelis, N\'Golo Kanté y Lucy Lawless',
+    h1: '29 de marzo: es cumpleaños de Vangelis, N\'Golo Kanté y Lucy Lawless',
     meta: 'Quiénes cumplen años el 29 de marzo: historia musical de Vangelis junto al campeón del mundo N\'Golo Kanté y Lucy Lawless.',
     resumenPortada: 'Pionero griego de la banda sonora electrónica, mediocampista campeón mundial francés y actriz neozelandesa nacieron hoy.',
     protagonista: {
@@ -1878,7 +1878,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '30-de-marzo',
     fechaCorta: '30 de marzo',
     seoTitle: 'Cumpleaños el 30 de marzo: Vincent van Gogh, Goya y Celine Dion',
-    h1: 'Cumpleaños el 30 de marzo: Van Gogh, Goya y Celine Dion',
+    h1: '30 de marzo: es cumpleaños de Vincent van Gogh, Francisco de Goya, Celine Dion y Sergio Ramos',
     meta: 'Famosos nacidos el 30 de marzo: coincidencia pictórica de Vincent van Gogh y Francisco de Goya junto a Celine Dion y Sergio Ramos.',
     resumenPortada: 'Dos cumbres absolutas de la pintura europea junto a la diva canadiense y al capitán español campeón mundial nacieron hoy.',
     protagonista: {
@@ -1952,7 +1952,7 @@ export const FAMOSOS_MARZO: DiaFamosos[] = [
     slug: '31-de-marzo',
     fechaCorta: '31 de marzo',
     seoTitle: 'Cumpleaños el 31 de marzo: René Descartes y Octavio Paz',
-    h1: 'Cumpleaños el 31 de marzo: René Descartes, Octavio Paz y McGregor',
+    h1: '31 de marzo: es cumpleaños de René Descartes, Octavio Paz y Ewan McGregor',
     meta: 'Quiénes cumplen años el 31 de marzo: biografía del filósofo René Descartes junto al premio Nobel Octavio Paz y el actor Ewan McGregor.',
     resumenPortada: 'Padre de la geometría analítica y la filosofía moderna junto al Nobel mexicano de poesía nacieron hoy.',
     protagonista: {

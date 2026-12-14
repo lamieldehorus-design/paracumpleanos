@@ -7,7 +7,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '1-de-diciembre',
     fechaCorta: '1 de diciembre',
     seoTitle: 'Cumpleaños el 1 de diciembre: Woody Allen y Zoë Kravitz',
-    h1: 'Cumpleaños el 1 de diciembre: Woody Allen y Zoë Kravitz',
+    h1: '1 de diciembre: es cumpleaños de Woody Allen y Zoë Kravitz',
     meta: 'Famosos nacidos el 1 de diciembre: biografía de Woody Allen, guionista y cineasta neoyorquino, junto a la actriz Zoë Kravitz.',
     resumenPortada: 'Cineasta neoyorquino cuatro veces ganador del Óscar y la actriz protagonista de «The Batman» comparten fecha de cumpleaños.',
     protagonista: {
@@ -61,7 +61,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '2-de-diciembre',
     fechaCorta: '2 de diciembre',
     seoTitle: 'Cumpleaños el 2 de diciembre: Maria Callas y Britney Spears',
-    h1: 'Cumpleaños el 2 de diciembre: Maria Callas, Seurat y Britney Spears',
+    h1: '2 de diciembre: es cumpleaños de Maria Callas, Britney Spears y Georges Seurat',
     meta: 'Quiénes cumplen años el 2 de diciembre: la soprano Maria Callas junto al pintor Georges Seurat y la cantante pop Britney Spears.',
     resumenPortada: 'La soprano que transformó el canto dramático del siglo XX, el fundador del puntillismo y una figura del pop mundial nacieron este día.',
     protagonista: {
@@ -126,7 +126,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '3-de-diciembre',
     fechaCorta: '3 de diciembre',
     seoTitle: 'Cumpleaños el 3 de diciembre: Julianne Moore y Jean-Luc Godard',
-    h1: 'Cumpleaños el 3 de diciembre: Julianne Moore, Godard y Ozzy Osbourne',
+    h1: '3 de diciembre: es cumpleaños de Julianne Moore, Jean-Luc Godard y Ozzy Osbourne',
     meta: 'Famosos nacidos el 3 de diciembre: la actriz Julianne Moore, el cineasta francés Jean-Luc Godard y el músico británico Ozzy Osbourne.',
     resumenPortada: 'Actriz premiada en los cuatro grandes certámenes cinematográficos, el maestro de la Nouvelle Vague y Ozzy Osbourne nacieron este día.',
     protagonista: {
@@ -190,7 +190,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '4-de-diciembre',
     fechaCorta: '4 de diciembre',
     seoTitle: 'Cumpleaños el 4 de diciembre: Jay-Z y Rainer Maria Rilke',
-    h1: 'Cumpleaños el 4 de diciembre: Jay-Z y Rainer Maria Rilke',
+    h1: '4 de diciembre: es cumpleaños de Jay-Z y Rainer Maria Rilke',
     meta: 'Famosos que cumplen años el 4 de diciembre: el rapero y empresario Jay-Z junto al poeta en lengua alemana Rainer Maria Rilke.',
     resumenPortada: 'Figura central del hip hop con 25 premios Grammy y uno de los poetas europeos decisivos del siglo XX nacieron el 4 de diciembre.',
     protagonista: {
@@ -245,7 +245,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '5-de-diciembre',
     fechaCorta: '5 de diciembre',
     seoTitle: 'Cumpleaños el 5 de diciembre: Walt Disney y Little Richard',
-    h1: 'Cumpleaños el 5 de diciembre: Walt Disney, Little Richard y Heisenberg',
+    h1: '5 de diciembre: es cumpleaños de Walt Disney, Little Richard y Werner Heisenberg',
     meta: 'Quiénes cumplen años el 5 de diciembre: Walt Disney, pionero de la animación, junto al músico Little Richard y el físico Werner Heisenberg.',
     resumenPortada: 'Creador de Mickey Mouse con 22 premios Óscar competitivos, el pionero del rock Little Richard y Werner Heisenberg comparten fecha.',
     protagonista: {
@@ -311,7 +311,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '6-de-diciembre',
     fechaCorta: '6 de diciembre',
     seoTitle: 'Cumpleaños el 6 de diciembre: Dave Brubeck y Antetokounmpo',
-    h1: 'Cumpleaños el 6 de diciembre: Dave Brubeck y Giannis Antetokounmpo',
+    h1: '6 de diciembre: es cumpleaños de Dave Brubeck y Giannis Antetokounmpo',
     meta: 'Famosos nacidos el 6 de diciembre: el pianista de jazz Dave Brubeck junto al campeón y doble MVP de la NBA Giannis Antetokounmpo.',
     resumenPortada: 'Pianista que llevó compases irregulares al jazz superventas y la estrella griega campeona con Milwaukee Bucks nacieron este día.',
     protagonista: {
@@ -366,7 +366,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '7-de-diciembre',
     fechaCorta: '7 de diciembre',
     seoTitle: 'Cumpleaños el 7 de diciembre: Noam Chomsky y Larry Bird',
-    h1: 'Cumpleaños el 7 de diciembre: Noam Chomsky, Larry Bird y Tom Waits',
+    h1: '7 de diciembre: es cumpleaños de Noam Chomsky, Larry Bird y Tom Waits',
     meta: 'Famosos que cumplen años el 7 de diciembre: el lingüista Noam Chomsky junto al campeón de la NBA Larry Bird y el músico Tom Waits.',
     resumenPortada: 'Fundador de la lingüística generativa moderna, la leyenda de los Boston Celtics y el cantautor Tom Waits nacieron el 7 de diciembre.',
     protagonista: {
@@ -429,7 +429,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '8-de-diciembre',
     fechaCorta: '8 de diciembre',
     seoTitle: 'Cumpleaños el 8 de diciembre: Jim Morrison y Diego Rivera',
-    h1: 'Cumpleaños el 8 de diciembre: Jim Morrison, Diego Rivera y O\'Connor',
+    h1: '8 de diciembre: es cumpleaños de Diego Rivera, Jim Morrison y Sinéad O\'Connor',
     meta: 'Quiénes cumplen años el 8 de diciembre: Jim Morrison, vocalista de The Doors, junto al muralista Diego Rivera y Sinéad O\'Connor.',
     resumenPortada: 'Voz poética de The Doors, el gran muralista mexicano del siglo XX y la cantante irlandesa Sinéad O\'Connor nacieron un 8 de diciembre.',
     protagonista: {
@@ -495,7 +495,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '9-de-diciembre',
     fechaCorta: '9 de diciembre',
     seoTitle: 'Cumpleaños el 9 de diciembre: Judi Dench y Grace Hopper',
-    h1: 'Cumpleaños el 9 de diciembre: Judi Dench, Kirk Douglas y Hopper',
+    h1: '9 de diciembre: es cumpleaños de Grace Hopper, Judi Dench y Kirk Douglas',
     meta: 'Famosos nacidos el 9 de diciembre: la actriz británica Judi Dench, el actor clásico Kirk Douglas y la pionera informática Grace Hopper.',
     resumenPortada: 'Dama esencial del teatro y cine británico, el protagonista de «Espartaco» y la pionera de los compiladores informáticos comparten fecha.',
     protagonista: {
@@ -560,7 +560,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '10-de-diciembre',
     fechaCorta: '10 de diciembre',
     seoTitle: 'Cumpleaños el 10 de diciembre: Emily Dickinson y Ada Lovelace',
-    h1: 'Cumpleaños el 10 de diciembre: Emily Dickinson y Ada Lovelace',
+    h1: '10 de diciembre: es cumpleaños de Emily Dickinson y Ada Lovelace',
     meta: 'Famosos que cumplen años el 10 de diciembre: la poeta estadounidense Emily Dickinson y la matemática británica Ada Lovelace.',
     resumenPortada: 'Cumbre de la poesía estadounidense en Amherst y la primera programadora informática de la historia nacieron un 10 de diciembre.',
     protagonista: {
@@ -620,7 +620,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '11-de-diciembre',
     fechaCorta: '11 de diciembre',
     seoTitle: 'Cumpleaños el 11 de diciembre: Hector Berlioz y Rita Moreno',
-    h1: 'Cumpleaños el 11 de diciembre: Hector Berlioz, Rita Moreno y Max Born',
+    h1: '11 de diciembre: es cumpleaños de Hector Berlioz, Rita Moreno y Max Born',
     meta: 'Quiénes cumplen años el 11 de diciembre: el compositor francés Hector Berlioz junto a la actriz EGOT Rita Moreno y el físico Max Born.',
     resumenPortada: 'Autor de la «Sinfonía fantástica», la primera latina con los cuatro grandes premios de EE. UU. y el Nobel alemán de física nacieron este día.',
     protagonista: {
@@ -685,7 +685,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '12-de-diciembre',
     fechaCorta: '12 de diciembre',
     seoTitle: 'Cumpleaños el 12 de diciembre: Frank Sinatra y Gustave Flaubert',
-    h1: 'Cumpleaños el 12 de diciembre: Frank Sinatra, Flaubert y Munch',
+    h1: '12 de diciembre: es cumpleaños de Frank Sinatra, Gustave Flaubert y Edvard Munch',
     meta: 'Famosos nacidos el 12 de diciembre: Frank Sinatra, referente de la canción popular, el novelista Gustave Flaubert y el pintor Edvard Munch.',
     resumenPortada: 'La voz mayor de la canción estadounidense del siglo XX, el autor de «Madame Bovary» y el pintor de «El grito» comparten el 12 de diciembre.',
     protagonista: {
@@ -751,7 +751,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '13-de-diciembre',
     fechaCorta: '13 de diciembre',
     seoTitle: 'Cumpleaños el 13 de diciembre: Taylor Swift y Jamie Foxx',
-    h1: 'Cumpleaños el 13 de diciembre: Taylor Swift, Jamie Foxx y Plummer',
+    h1: '13 de diciembre: es cumpleaños de Taylor Swift, Jamie Foxx y Christopher Plummer',
     meta: 'Famosos que cumplen años el 13 de diciembre: la cantautora Taylor Swift junto a los ganadores del Óscar Jamie Foxx y Christopher Plummer.',
     resumenPortada: 'Única artista en ganar cuatro veces el Grammy a Álbum del Año junto a Jamie Foxx y Christopher Plummer nacieron un 13 de diciembre.',
     protagonista: {
@@ -815,7 +815,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '14-de-diciembre',
     fechaCorta: '14 de diciembre',
     seoTitle: 'Cumpleaños el 14 de diciembre: Tycho Brahe y Nostradamus',
-    h1: 'Cumpleaños el 14 de diciembre: Tycho Brahe, Nostradamus y Jane Birkin',
+    h1: '14 de diciembre: es cumpleaños de Tycho Brahe, Nostradamus y Jane Birkin',
     meta: 'Quiénes cumplen años el 14 de diciembre: el astrónomo danés Tycho Brahe junto a Nostradamus y la actriz y cantante Jane Birkin.',
     resumenPortada: 'El astrónomo que midió con precisión inédita los cielos antes del telescopio junto a Nostradamus y Jane Birkin comparten fecha.',
     protagonista: {
@@ -881,7 +881,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '15-de-diciembre',
     fechaCorta: '15 de diciembre',
     seoTitle: 'Cumpleaños el 15 de diciembre: Gustave Eiffel y Henri Becquerel',
-    h1: 'Cumpleaños el 15 de diciembre: Gustave Eiffel, Becquerel y Edna O\'Brien',
+    h1: '15 de diciembre: es cumpleaños de Gustave Eiffel, Henri Becquerel y Edna O\'Brien',
     meta: 'Famosos nacidos el 15 de diciembre: el ingeniero Gustave Eiffel, el físico premio Nobel Henri Becquerel y la escritora Edna O\'Brien.',
     resumenPortada: 'Constructor de la Torre Eiffel, el descubridor de la radiactividad natural y una voz esencial de la narrativa irlandesa comparten fecha.',
     protagonista: {
@@ -947,7 +947,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '16-de-diciembre',
     fechaCorta: '16 de diciembre',
     seoTitle: 'Cumpleaños el 16 de diciembre: Jane Austen y Arthur C. Clarke',
-    h1: 'Cumpleaños el 16 de diciembre: Jane Austen, Clarke y Rafael Alberti',
+    h1: '16 de diciembre: es cumpleaños de Jane Austen, Arthur C. Clarke y Rafael Alberti',
     meta: 'Famosos que cumplen años el 16 de diciembre: la novelista inglesa Jane Austen, el escritor Arthur C. Clarke y el poeta Rafael Alberti.',
     resumenPortada: 'Autora de «Orgullo y prejuicio», el co-creador de «2001: Odisea del espacio» y el poeta de la Generación del 27 nacieron este día.',
     protagonista: {
@@ -1017,7 +1017,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '17-de-diciembre',
     fechaCorta: '17 de diciembre',
     seoTitle: 'Cumpleaños el 17 de diciembre: Papa Francisco y Manny Pacquiao',
-    h1: 'Cumpleaños el 17 de diciembre: Papa Francisco, Du Châtelet y Pacquiao',
+    h1: '17 de diciembre: es cumpleaños de Papa Francisco, Émilie du Châtelet y Manny Pacquiao',
     meta: 'Quiénes cumplen años el 17 de diciembre: el papa Francisco, primer pontífice americano, la física Émilie du Châtelet y Manny Pacquiao.',
     resumenPortada: 'Primer papa latinoamericano y jesuita de la historia, la ilustrada francesa que tradujo a Newton y Manny Pacquiao nacieron este día.',
     protagonista: {
@@ -1080,7 +1080,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '18-de-diciembre',
     fechaCorta: '18 de diciembre',
     seoTitle: 'Cumpleaños el 18 de diciembre: Steven Spielberg y Brad Pitt',
-    h1: 'Cumpleaños el 18 de diciembre: Spielberg, Brad Pitt y Billie Eilish',
+    h1: '18 de diciembre: es cumpleaños de Steven Spielberg, Brad Pitt, Billie Eilish y Keith Richards',
     meta: 'Famosos nacidos el 18 de diciembre: el cineasta Steven Spielberg, el actor Brad Pitt, Keith Richards y la cantautora Billie Eilish.',
     resumenPortada: 'Cuatro referentes globales de cine y música —Spielberg, Brad Pitt, Keith Richards y Billie Eilish— nacieron el 18 de diciembre.',
     protagonista: {
@@ -1152,7 +1152,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '19-de-diciembre',
     fechaCorta: '19 de diciembre',
     seoTitle: 'Cumpleaños el 19 de diciembre: Édith Piaf y Karim Benzema',
-    h1: 'Cumpleaños el 19 de diciembre: Édith Piaf, Cicely Tyson y Benzema',
+    h1: '19 de diciembre: es cumpleaños de Édith Piaf, Cicely Tyson y Karim Benzema',
     meta: 'Famosos nacidos el 19 de diciembre: la cantante francesa Édith Piaf junto a la actriz Cicely Tyson y el futbolista Karim Benzema.',
     resumenPortada: 'Voz inmortal de «La Vie en Rose», la pionera actriz estadounidense Cicely Tyson y el Balón de Oro Karim Benzema comparten fecha.',
     protagonista: {
@@ -1217,7 +1217,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '20-de-diciembre',
     fechaCorta: '20 de diciembre',
     seoTitle: 'Cumpleaños el 20 de diciembre: Kylian Mbappé y Jonah Hill',
-    h1: 'Cumpleaños el 20 de diciembre: Kylian Mbappé y Jonah Hill',
+    h1: '20 de diciembre: es cumpleaños de Kylian Mbappé y Jonah Hill',
     meta: 'Famosos que cumplen años el 20 de diciembre: el campeón mundial francés Kylian Mbappé junto al actor y guionista Jonah Hill.',
     resumenPortada: 'Campeón del mundo con Francia y autor de un triplete histórico en final mundialista comparte cumpleaños con el actor Jonah Hill.',
     protagonista: {
@@ -1271,7 +1271,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '21-de-diciembre',
     fechaCorta: '21 de diciembre',
     seoTitle: 'Cumpleaños el 21 de diciembre: Jane Fonda y Samuel L. Jackson',
-    h1: 'Cumpleaños el 21 de diciembre: Jane Fonda, Samuel L. Jackson y Macron',
+    h1: '21 de diciembre: es cumpleaños de Jane Fonda, Samuel L. Jackson y Emmanuel Macron',
     meta: 'Quiénes cumplen años el 21 de diciembre: Jane Fonda, doble ganadora del Óscar y activista, junto a Samuel L. Jackson y Emmanuel Macron.',
     resumenPortada: 'Actriz doble ganadora del Óscar y activista climática junto a Samuel L. Jackson y el presidente francés Emmanuel Macron nacieron este día.',
     protagonista: {
@@ -1334,7 +1334,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '22-de-diciembre',
     fechaCorta: '22 de diciembre',
     seoTitle: 'Cumpleaños el 22 de diciembre: Giacomo Puccini y Ramanujan',
-    h1: 'Cumpleaños el 22 de diciembre: Giacomo Puccini, Ramanujan y Basquiat',
+    h1: '22 de diciembre: es cumpleaños de Giacomo Puccini, Srinivasa Ramanujan y Jean-Michel Basquiat',
     meta: 'Famosos nacidos el 22 de diciembre: el compositor Giacomo Puccini, el matemático indio Srinivasa Ramanujan y el pintor Jean-Michel Basquiat.',
     resumenPortada: 'Autor de «La bohème» y «Turandot», el genio matemático autodidacta de Tamil Nadu y el pintor neoyorquino Basquiat comparten fecha.',
     protagonista: {
@@ -1400,7 +1400,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '23-de-diciembre',
     fechaCorta: '23 de diciembre',
     seoTitle: 'Cumpleaños el 23 de diciembre: Chet Baker y Eddie Vedder',
-    h1: 'Cumpleaños el 23 de diciembre: Chet Baker, Akihito y Eddie Vedder',
+    h1: '23 de diciembre: es cumpleaños de Chet Baker, Akihito y Eddie Vedder',
     meta: 'Famosos que cumplen años el 23 de diciembre: el trompetista de jazz Chet Baker, el emperador emérito Akihito y Eddie Vedder de Pearl Jam.',
     resumenPortada: 'Referente lírico del cool jazz californiano, el emperador emérito japonés y la voz de Pearl Jam nacieron el 23 de diciembre.',
     protagonista: {
@@ -1464,7 +1464,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '24-de-diciembre',
     fechaCorta: '24 de diciembre',
     seoTitle: 'Cumpleaños el 24 de diciembre: Ava Gardner y Ricky Martin',
-    h1: 'Cumpleaños el 24 de diciembre: Ava Gardner, Ricky Martin y Hughes',
+    h1: '24 de diciembre: es cumpleaños de Ava Gardner, Ricky Martin y Howard Hughes',
     meta: 'Quiénes cumplen años el 24 de diciembre: la actriz clásica Ava Gardner junto al cantante Ricky Martin y el aviador Howard Hughes.',
     resumenPortada: 'Estrella clásica de «Mogambo» y «La condesa descalza», el pionero del pop latino global y Howard Hughes nacieron en Nochebuena.',
     protagonista: {
@@ -1528,7 +1528,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '25-de-diciembre',
     fechaCorta: '25 de diciembre',
     seoTitle: 'Cumpleaños el 25 de diciembre: Humphrey Bogart y Clara Barton',
-    h1: 'Cumpleaños el 25 de diciembre: Bogart, Clara Barton y Annie Lennox',
+    h1: '25 de diciembre: es cumpleaños de Humphrey Bogart, Clara Barton y Annie Lennox',
     meta: 'Famosos nacidos el 25 de diciembre: el actor Humphrey Bogart, Clara Barton fundadora de la Cruz Roja estadounidense, y Annie Lennox.',
     resumenPortada: 'Protagonista de «Casablanca», la enfermera fundadora de la Cruz Roja Estadounidense y la voz de Eurythmics nacieron el día de Navidad.',
     protagonista: {
@@ -1593,7 +1593,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '26-de-diciembre',
     fechaCorta: '26 de diciembre',
     seoTitle: 'Cumpleaños el 26 de diciembre: Charles Babbage y Henry Miller',
-    h1: 'Cumpleaños el 26 de diciembre: Charles Babbage, Henry Miller y Leto',
+    h1: '26 de diciembre: es cumpleaños de Charles Babbage, Henry Miller y Jared Leto',
     meta: 'Famosos que cumplen años el 26 de diciembre: Charles Babbage, precursor de la computadora programable, junto a Henry Miller y Jared Leto.',
     resumenPortada: 'Matemático británico que diseñó la primera computadora mecánica programable junto al novelista Henry Miller y Jared Leto comparten fecha.',
     protagonista: {
@@ -1658,7 +1658,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '27-de-diciembre',
     fechaCorta: '27 de diciembre',
     seoTitle: 'Cumpleaños el 27 de diciembre: Louis Pasteur y Johannes Kepler',
-    h1: 'Cumpleaños el 27 de diciembre: Pasteur, Kepler y Marlene Dietrich',
+    h1: '27 de diciembre: es cumpleaños de Louis Pasteur, Johannes Kepler y Marlene Dietrich',
     meta: 'Quiénes cumplen años el 27 de diciembre: el microbiólogo Louis Pasteur junto al astrónomo Johannes Kepler y la actriz Marlene Dietrich.',
     resumenPortada: 'Padre de la microbiología y las vacunas, el astrónomo que formuló las leyes planetarias y Marlene Dietrich nacieron un 27 de diciembre.',
     protagonista: {
@@ -1728,7 +1728,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '28-de-diciembre',
     fechaCorta: '28 de diciembre',
     seoTitle: 'Cumpleaños el 28 de diciembre: Stan Lee y Denzel Washington',
-    h1: 'Cumpleaños el 28 de diciembre: Stan Lee, Washington y Woodrow Wilson',
+    h1: '28 de diciembre: es cumpleaños de Stan Lee, Denzel Washington y Woodrow Wilson',
     meta: 'Famosos nacidos el 28 de diciembre: el editor de cómics Stan Lee, el actor Denzel Washington y el presidente Woodrow Wilson.',
     resumenPortada: 'Co-creador del universo Marvel, el doble ganador del Óscar Denzel Washington y el presidente Woodrow Wilson nacieron un 28 de diciembre.',
     protagonista: {
@@ -1793,7 +1793,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '29-de-diciembre',
     fechaCorta: '29 de diciembre',
     seoTitle: 'Cumpleaños el 29 de diciembre: Pablo Casals y Jude Law',
-    h1: 'Cumpleaños el 29 de diciembre: Pablo Casals, Jude Law y Jon Voight',
+    h1: '29 de diciembre: es cumpleaños de Pablo Casals, Jude Law y Jon Voight',
     meta: 'Famosos que cumplen años el 29 de diciembre: el violonchelista Pablo Casals junto a los actores Jude Law y Jon Voight.',
     resumenPortada: 'Maestro universal del violonchelo que rescató las Suites de Bach junto a los actores Jude Law y Jon Voight nacieron el 29 de diciembre.',
     protagonista: {
@@ -1857,7 +1857,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '30-de-diciembre',
     fechaCorta: '30 de diciembre',
     seoTitle: 'Cumpleaños el 30 de diciembre: Rudyard Kipling y LeBron James',
-    h1: 'Cumpleaños el 30 de diciembre: Rudyard Kipling, LeBron y Tiger Woods',
+    h1: '30 de diciembre: es cumpleaños de Rudyard Kipling, LeBron James y Tiger Woods',
     meta: 'Quiénes cumplen años el 30 de diciembre: el escritor Nobel Rudyard Kipling junto a los deportistas históricos LeBron James y Tiger Woods.',
     resumenPortada: 'El premio Nobel más joven de Literatura en 1907 junto a LeBron James y Tiger Woods comparten cumpleaños el 30 de diciembre.',
     protagonista: {
@@ -1921,7 +1921,7 @@ export const FAMOSOS_DICIEMBRE: DiaFamosos[] = [
     slug: '31-de-diciembre',
     fechaCorta: '31 de diciembre',
     seoTitle: 'Cumpleaños el 31 de diciembre: Henri Matisse y Anthony Hopkins',
-    h1: 'Cumpleaños el 31 de diciembre: Henri Matisse, Hopkins y Alex Ferguson',
+    h1: '31 de diciembre: es cumpleaños de Henri Matisse, Anthony Hopkins y Alex Ferguson',
     meta: 'Famosos nacidos el 31 de diciembre: el pintor francés Henri Matisse, el actor Anthony Hopkins y el entrenador británico Alex Ferguson.',
     resumenPortada: 'Maestro francés del color moderno, el actor doble ganador del Óscar y el histórico técnico Alex Ferguson cierran el año el 31 de diciembre.',
     protagonista: {

@@ -7,7 +7,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '1-de-septiembre',
     fechaCorta: '1 de septiembre',
     seoTitle: 'Cumpleaños el 1 de septiembre: Zendaya y Rocky Marciano',
-    h1: 'Cumpleaños el 1 de septiembre: Zendaya y Rocky Marciano',
+    h1: '1 de septiembre: es cumpleaños de Zendaya y Rocky Marciano',
     meta: 'Famosos nacidos el 1 de septiembre: trayectoria de Zendaya en cine y televisión junto al boxeador invicto Rocky Marciano.',
     resumenPortada: 'Actriz doblemente premiada con el Emmy por «Euphoria» y el único campeón pesado que se retiró invicto nacieron el 1 de septiembre.',
     protagonista: {
@@ -62,7 +62,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '2-de-septiembre',
     fechaCorta: '2 de septiembre',
     seoTitle: 'Cumpleaños el 2 de septiembre: Keanu Reeves y Salma Hayek',
-    h1: 'Cumpleaños el 2 de septiembre: Keanu Reeves y Salma Hayek',
+    h1: '2 de septiembre: es cumpleaños de Keanu Reeves y Salma Hayek',
     meta: 'Quiénes cumplen años el 2 de septiembre: Keanu Reeves, protagonista de Matrix y John Wick, junto a la actriz mexicana Salma Hayek.',
     resumenPortada: 'Protagonista de «Matrix» y la actriz y productora mexicana nominada al Óscar por «Frida» comparten fecha de cumpleaños.',
     protagonista: {
@@ -116,7 +116,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '3-de-septiembre',
     fechaCorta: '3 de septiembre',
     seoTitle: 'Cumpleaños el 3 de septiembre: Eduardo Galeano y Charlie Sheen',
-    h1: 'Cumpleaños el 3 de septiembre: Eduardo Galeano y Charlie Sheen',
+    h1: '3 de septiembre: es cumpleaños de Eduardo Galeano y Charlie Sheen',
     meta: 'Famosos nacidos el 3 de septiembre: Eduardo Galeano, autor de Las venas abiertas de América Latina, junto a Charlie Sheen.',
     resumenPortada: 'Cronista uruguayo fundamental de América Latina y el actor estadounidense de «Pelotón» comparten cumpleaños en septiembre.',
     protagonista: {
@@ -171,7 +171,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '4-de-septiembre',
     fechaCorta: '4 de septiembre',
     seoTitle: 'Cumpleaños el 4 de septiembre: Beyoncé y Anton Bruckner',
-    h1: 'Cumpleaños el 4 de septiembre: Beyoncé y Anton Bruckner',
+    h1: '4 de septiembre: es cumpleaños de Beyoncé y Anton Bruckner',
     meta: 'Famosos que cumplen años el 4 de septiembre: Beyoncé, artista más premiada en los Grammy, junto al sinfonista austriaco Anton Bruckner.',
     resumenPortada: 'La artista con mayor número de premios Grammy en la historia y un gran sinfonista austriaco nacieron el 4 de septiembre.',
     protagonista: {
@@ -226,7 +226,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '5-de-septiembre',
     fechaCorta: '5 de septiembre',
     seoTitle: 'Cumpleaños el 5 de septiembre: Freddie Mercury y Werner Herzog',
-    h1: 'Cumpleaños el 5 de septiembre: Freddie Mercury y Werner Herzog',
+    h1: '5 de septiembre: es cumpleaños de Freddie Mercury y Werner Herzog',
     meta: 'Quiénes cumplen años el 5 de septiembre: Freddie Mercury, vocalista de Queen, junto al director de cine alemán Werner Herzog.',
     resumenPortada: 'Vocalista incomparable de Queen y uno de los cineastas europeos más audaces del siglo XX nacieron el 5 de septiembre.',
     protagonista: {
@@ -281,7 +281,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '6-de-septiembre',
     fechaCorta: '6 de septiembre',
     seoTitle: 'Cumpleaños el 6 de septiembre: Roger Waters y Jane Addams',
-    h1: 'Cumpleaños el 6 de septiembre: Roger Waters y Jane Addams',
+    h1: '6 de septiembre: es cumpleaños de Roger Waters y Jane Addams',
     meta: 'Famosos nacidos el 6 de septiembre: Roger Waters, letrista y bajista de Pink Floyd, junto a la premio Nobel de la Paz Jane Addams.',
     resumenPortada: 'Arquitecto conceptual de «The Wall» en Pink Floyd y la primera mujer estadounidense ganadora del Nobel de la Paz comparten fecha.',
     protagonista: {
@@ -336,7 +336,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '7-de-septiembre',
     fechaCorta: '7 de septiembre',
     seoTitle: 'Cumpleaños el 7 de septiembre: Isabel I y Buddy Holly',
-    h1: 'Cumpleaños el 7 de septiembre: Isabel I de Inglaterra y Buddy Holly',
+    h1: '7 de septiembre: es cumpleaños de Isabel I de Inglaterra y Buddy Holly',
     meta: 'Famosos que cumplen años el 7 de septiembre: biografía de la reina Isabel I de Inglaterra y del pionero musical Buddy Holly.',
     resumenPortada: 'Monarca inglesa del Siglo de Oro isabelino y el compositor que definió la formación clásica del rock and roll nacieron el 7 de septiembre.',
     protagonista: {
@@ -392,7 +392,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '8-de-septiembre',
     fechaCorta: '8 de septiembre',
     seoTitle: 'Cumpleaños el 8 de septiembre: Antonín Dvořák y Pink',
-    h1: 'Cumpleaños el 8 de septiembre: Antonín Dvořák y Pink',
+    h1: '8 de septiembre: es cumpleaños de Antonín Dvořák y Pink',
     meta: 'Quiénes cumplen años el 8 de septiembre: perfil del compositor checo Antonín Dvořák junto a la cantante estadounidense Pink.',
     resumenPortada: 'Autor de la «Sinfonía del Nuevo Mundo» y una de las voces más atléticas y constantes del pop rock actual nacieron un 8 de septiembre.',
     protagonista: {
@@ -447,7 +447,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '9-de-septiembre',
     fechaCorta: '9 de septiembre',
     seoTitle: 'Cumpleaños el 9 de septiembre: León Tolstói y Otis Redding',
-    h1: 'Cumpleaños el 9 de septiembre: León Tolstói y Otis Redding',
+    h1: '9 de septiembre: es cumpleaños de León Tolstói, Otis Redding y Hugh Grant',
     meta: 'Famosos nacidos el 9 de septiembre: biografía de León Tolstói, autor de Guerra y paz, junto al cantante de soul Otis Redding.',
     resumenPortada: 'Maestro ruso de la novela realista decimonónica y una de las voces esenciales del soul de Memphis nacieron un 9 de septiembre.',
     protagonista: {
@@ -516,7 +516,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '10-de-septiembre',
     fechaCorta: '10 de septiembre',
     seoTitle: 'Cumpleaños el 10 de septiembre: Karl Lagerfeld y Colin Firth',
-    h1: 'Cumpleaños el 10 de septiembre: Karl Lagerfeld y Colin Firth',
+    h1: '10 de septiembre: es cumpleaños de Karl Lagerfeld y Colin Firth',
     meta: 'Famosos que cumplen años el 10 de septiembre: perfil de Karl Lagerfeld, director creativo de Chanel, y del actor británico Colin Firth.',
     resumenPortada: 'Diseñador alemán que revitalizó la casa Chanel durante 36 años y el ganador del Óscar por «El discurso del rey» nacieron este día.',
     protagonista: {
@@ -571,7 +571,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '11-de-septiembre',
     fechaCorta: '11 de septiembre',
     seoTitle: 'Cumpleaños el 11 de septiembre: Brian De Palma y Beckenbauer',
-    h1: 'Cumpleaños el 11 de septiembre: Brian De Palma y Franz Beckenbauer',
+    h1: '11 de septiembre: es cumpleaños de Brian De Palma y Franz Beckenbauer',
     meta: 'Quiénes cumplen años el 11 de septiembre: Brian De Palma, director de Scarface y Los intocables, junto a Franz Beckenbauer.',
     resumenPortada: 'Maestro del thriller cinematográfico estadounidense y el único alemán campeón del mundo como jugador y entrenador nacieron este día.',
     protagonista: {
@@ -626,7 +626,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '12-de-septiembre',
     fechaCorta: '12 de septiembre',
     seoTitle: 'Cumpleaños el 12 de septiembre: Jesse Owens y Hans Zimmer',
-    h1: 'Cumpleaños el 12 de septiembre: Jesse Owens y Hans Zimmer',
+    h1: '12 de septiembre: es cumpleaños de Jesse Owens y Hans Zimmer',
     meta: 'Famosos nacidos el 12 de septiembre: Jesse Owens, cuádruple campeón olímpico en Berlín 1936, junto al compositor Hans Zimmer.',
     resumenPortada: 'Atleta que ganó cuatro oros ante el régimen nazi en Berlín 1936 y el compositor alemán de «Gladiador» e «Interestelar» nacieron este día.',
     protagonista: {
@@ -681,7 +681,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '13-de-septiembre',
     fechaCorta: '13 de septiembre',
     seoTitle: 'Cumpleaños el 13 de septiembre: Roald Dahl y Clara Schumann',
-    h1: 'Cumpleaños el 13 de septiembre: Roald Dahl y Clara Schumann',
+    h1: '13 de septiembre: es cumpleaños de Roald Dahl y Clara Schumann',
     meta: 'Famosos que cumplen años el 13 de septiembre: Roald Dahl, autor de Matilda y Charlie, y la pianista y compositora Clara Schumann.',
     resumenPortada: 'Narrador británico clave de la literatura infantil moderna y una de las concertistas románticas más admiradas nacieron este día.',
     protagonista: {
@@ -737,7 +737,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '14-de-septiembre',
     fechaCorta: '14 de septiembre',
     seoTitle: 'Cumpleaños el 14 de septiembre: Amy Winehouse y Mario Benedetti',
-    h1: 'Cumpleaños el 14 de septiembre: Amy Winehouse y Mario Benedetti',
+    h1: '14 de septiembre: es cumpleaños de Amy Winehouse y Mario Benedetti',
     meta: 'Quiénes cumplen años el 14 de septiembre: biografía de Amy Winehouse, ganadora de cinco Grammy, y del poeta uruguayo Mario Benedetti.',
     resumenPortada: 'Voz británica que devolvió el soul clásico a las listas mundiales y el poeta uruguayo de «La tregua» comparten fecha de cumpleaños.',
     protagonista: {
@@ -793,7 +793,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '15-de-septiembre',
     fechaCorta: '15 de septiembre',
     seoTitle: 'Cumpleaños el 15 de septiembre: Christie y Tommy Lee Jones',
-    h1: 'Cumpleaños el 15 de septiembre: Agatha Christie y Tommy Lee Jones',
+    h1: '15 de septiembre: es cumpleaños de Agatha Christie y Tommy Lee Jones',
     meta: 'Famosos nacidos el 15 de septiembre: Agatha Christie, reina del misterio policial, junto al actor estadounidense Tommy Lee Jones.',
     resumenPortada: 'Novelista de ficción más vendida de todos los tiempos y el actor ganador del Óscar por «El fugitivo» nacieron un 15 de septiembre.',
     protagonista: {
@@ -848,7 +848,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '16-de-septiembre',
     fechaCorta: '16 de septiembre',
     seoTitle: 'Cumpleaños el 16 de septiembre: B. B. King y Nadia Boulanger',
-    h1: 'Cumpleaños el 16 de septiembre: B. B. King y Nadia Boulanger',
+    h1: '16 de septiembre: es cumpleaños de B. B. King y Nadia Boulanger',
     meta: 'Famosos que cumplen años el 16 de septiembre: perfil del guitarrista de blues B. B. King y la compositora y maestra francesa Nadia Boulanger.',
     resumenPortada: 'El maestro del blues eléctrico con su guitarra Lucille y la pedagoga musical más influyente del siglo XX comparten fecha.',
     protagonista: {
@@ -904,7 +904,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '17-de-septiembre',
     fechaCorta: '17 de septiembre',
     seoTitle: 'Cumpleaños el 17 de septiembre: Hank Williams y Anne Bancroft',
-    h1: 'Cumpleaños el 17 de septiembre: Hank Williams y Anne Bancroft',
+    h1: '17 de septiembre: es cumpleaños de Hank Williams, Anne Bancroft y Narendra Modi',
     meta: 'Quiénes cumplen años el 17 de septiembre: Hank Williams, referente fundacional del country, junto a la actriz Anne Bancroft y Narendra Modi.',
     resumenPortada: 'Compositor esencial de la música country estadounidense y la actriz ganadora del Óscar por «Ana de los milagros» nacieron el 17 de septiembre.',
     protagonista: {
@@ -969,7 +969,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '18-de-septiembre',
     fechaCorta: '18 de septiembre',
     seoTitle: 'Cumpleaños el 18 de septiembre: Greta Garbo y James Gandolfini',
-    h1: 'Cumpleaños el 18 de septiembre: Greta Garbo y James Gandolfini',
+    h1: '18 de septiembre: es cumpleaños de Greta Garbo y James Gandolfini',
     meta: 'Famosos nacidos el 18 de septiembre: Greta Garbo, leyenda sueca del cine clásico, junto al actor estadounidense James Gandolfini.',
     resumenPortada: 'Estrella enigmática del cine mudo y sonoro de Hollywood y el protagonista inolvidable de «Los Soprano» nacieron un 18 de septiembre.',
     protagonista: {
@@ -1025,7 +1025,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '19-de-septiembre',
     fechaCorta: '19 de septiembre',
     seoTitle: 'Cumpleaños el 19 de septiembre: William Golding y Jeremy Irons',
-    h1: 'Cumpleaños el 19 de septiembre: William Golding y Jeremy Irons',
+    h1: '19 de septiembre: es cumpleaños de William Golding y Jeremy Irons',
     meta: 'Famosos que cumplen años el 19 de septiembre: William Golding, Nobel de Literatura por El señor de las moscas, y Jeremy Irons.',
     resumenPortada: 'Premio Nobel británico autor de «El señor de las moscas» y el actor inglés ganador de la Triple Corona artística nacieron este día.',
     protagonista: {
@@ -1080,7 +1080,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '20-de-septiembre',
     fechaCorta: '20 de septiembre',
     seoTitle: 'Cumpleaños el 20 de septiembre: Sophia Loren y R. R. Martin',
-    h1: 'Cumpleaños el 20 de septiembre: Sophia Loren y George R. R. Martin',
+    h1: '20 de septiembre: es cumpleaños de Sophia Loren y George R. R. Martin',
     meta: 'Quiénes cumplen años el 20 de septiembre: Sophia Loren, primera ganadora del Óscar en habla no inglesa, y George R. R. Martin.',
     resumenPortada: 'Icono máximo del cine italiano de posguerra y el autor de «Canción de hielo y fuego» comparten cumpleaños el 20 de septiembre.',
     protagonista: {
@@ -1134,7 +1134,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '21-de-septiembre',
     fechaCorta: '21 de septiembre',
     seoTitle: 'Cumpleaños el 21 de septiembre: Stephen King y Leonard Cohen',
-    h1: 'Cumpleaños el 21 de septiembre: Stephen King, Leonard Cohen y Bill Murray',
+    h1: '21 de septiembre: es cumpleaños de Stephen King, Leonard Cohen y Bill Murray',
     meta: 'Famosos nacidos el 21 de septiembre: perfil de Stephen King, maestro del terror literario, junto al cantautor Leonard Cohen y Bill Murray.',
     resumenPortada: 'Autor superventas de Maine, el poeta canadiense de «Hallelujah» y el actor cómico de «Lost in Translation» nacieron el 21 de septiembre.',
     protagonista: {
@@ -1198,7 +1198,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '22-de-septiembre',
     fechaCorta: '22 de septiembre',
     seoTitle: 'Cumpleaños el 22 de septiembre: Michael Faraday y Andrea Bocelli',
-    h1: 'Cumpleaños el 22 de septiembre: Michael Faraday y Andrea Bocelli',
+    h1: '22 de septiembre: es cumpleaños de Michael Faraday y Andrea Bocelli',
     meta: 'Famosos que cumplen años el 22 de septiembre: Michael Faraday, pionero del electromagnetismo, y el tenor italiano Andrea Bocelli.',
     resumenPortada: 'Físico inglés autodidacta que descubrió la inducción electromagnética y el tenor toscano de proyección mundial comparten fecha.',
     protagonista: {
@@ -1253,7 +1253,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '23-de-septiembre',
     fechaCorta: '23 de septiembre',
     seoTitle: 'Cumpleaños el 23 de septiembre: Bruce Springsteen y Ray Charles',
-    h1: 'Cumpleaños el 23 de septiembre: Bruce Springsteen, Ray Charles y Julio Iglesias',
+    h1: '23 de septiembre: es cumpleaños de Bruce Springsteen, Ray Charles y Julio Iglesias',
     meta: 'Quiénes cumplen años el 23 de septiembre: Bruce Springsteen, pionero del soul Ray Charles y el cantautor español Julio Iglesias.',
     resumenPortada: 'Referente del rock estadounidense, el arquitecto del soul moderno y el artista latino más vendedor del siglo XX comparten el 23 de septiembre.',
     protagonista: {
@@ -1317,7 +1317,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '24-de-septiembre',
     fechaCorta: '24 de septiembre',
     seoTitle: 'Cumpleaños el 24 de septiembre: F. Scott Fitzgerald y Jim Henson',
-    h1: 'Cumpleaños el 24 de septiembre: F. Scott Fitzgerald y Jim Henson',
+    h1: '24 de septiembre: es cumpleaños de F. Scott Fitzgerald y Jim Henson',
     meta: 'Famosos nacidos el 24 de septiembre: biografía de F. Scott Fitzgerald, autor de El gran Gatsby, junto al creador televisivo Jim Henson.',
     resumenPortada: 'Cronista literario de la Era del Jazz con «El gran Gatsby» y el creador de los Muppets comparten cumpleaños el 24 de septiembre.',
     protagonista: {
@@ -1373,7 +1373,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '25-de-septiembre',
     fechaCorta: '25 de septiembre',
     seoTitle: 'Cumpleaños el 25 de septiembre: Pedro Almodóvar y Shostakóvich',
-    h1: 'Cumpleaños el 25 de septiembre: Pedro Almodóvar, Will Smith y Shostakóvich',
+    h1: '25 de septiembre: es cumpleaños de Pedro Almodóvar, Will Smith y Dmitri Shostakóvich',
     meta: 'Famosos que cumplen años el 25 de septiembre: Pedro Almodóvar, cineasta manchego, junto al actor Will Smith y Dmitri Shostakóvich.',
     resumenPortada: 'Director español doble ganador del Óscar, estrella de Hollywood y uno de los grandes sinfonistas rusos nacieron el 25 de septiembre.',
     protagonista: {
@@ -1437,7 +1437,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '26-de-septiembre',
     fechaCorta: '26 de septiembre',
     seoTitle: 'Cumpleaños el 26 de septiembre: Serena Williams y T. S. Eliot',
-    h1: 'Cumpleaños el 26 de septiembre: Serena Williams y T. S. Eliot',
+    h1: '26 de septiembre: es cumpleaños de Serena Williams y T. S. Eliot',
     meta: 'Quiénes cumplen años el 26 de septiembre: Serena Williams, ganadora de 23 Grand Slams individuales, y el poeta T. S. Eliot.',
     resumenPortada: 'Campeona de veintitrés Grand Slams individuales y el premio Nobel autor de «La tierra baldía» nacieron el 26 de septiembre.',
     protagonista: {
@@ -1492,7 +1492,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '27-de-septiembre',
     fechaCorta: '27 de septiembre',
     seoTitle: 'Cumpleaños el 27 de septiembre: Grazia Deledda y Avril Lavigne',
-    h1: 'Cumpleaños el 27 de septiembre: Grazia Deledda, Paltrow y Avril Lavigne',
+    h1: '27 de septiembre: es cumpleaños de Grazia Deledda, Gwyneth Paltrow y Avril Lavigne',
     meta: 'Famosos nacidos el 27 de septiembre: Grazia Deledda, primera mujer italiana en ganar el Nobel, junto a Gwyneth Paltrow y Avril Lavigne.',
     resumenPortada: 'Novelista sarda galardonada con el Premio Nobel, la actriz ganadora del Óscar y la cantante canadiense comparten el 27 de septiembre.',
     protagonista: {
@@ -1556,7 +1556,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '28-de-septiembre',
     fechaCorta: '28 de septiembre',
     seoTitle: 'Cumpleaños el 28 de septiembre: Mastroianni y Brigitte Bardot',
-    h1: 'Cumpleaños el 28 de septiembre: Marcello Mastroianni y Brigitte Bardot',
+    h1: '28 de septiembre: es cumpleaños de Marcello Mastroianni y Brigitte Bardot',
     meta: 'Famosos que cumplen años el 28 de septiembre: perfil del actor italiano Marcello Mastroianni y la actriz y activista francesa Brigitte Bardot.',
     resumenPortada: 'Dos rostros emblemáticos del cine europeo de mediados del siglo XX nacieron exactamente un 28 de septiembre.',
     protagonista: {
@@ -1611,7 +1611,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '29-de-septiembre',
     fechaCorta: '29 de septiembre',
     seoTitle: 'Cumpleaños el 29 de septiembre: Caravaggio y Lech Wałęsa',
-    h1: 'Cumpleaños el 29 de septiembre: Caravaggio, Wałęsa y Jerry Lee Lewis',
+    h1: '29 de septiembre: es cumpleaños de Caravaggio, Lech Wałęsa y Jerry Lee Lewis',
     meta: 'Quiénes cumplen años el 29 de septiembre: el pintor barroco Caravaggio junto al sindicalista polaco Lech Wałęsa y Jerry Lee Lewis.',
     resumenPortada: 'Maestro italiano del claroscuro barroco, el Premio Nobel polaco y un pionero del piano rock nacieron un 29 de septiembre.',
     protagonista: {
@@ -1676,7 +1676,7 @@ export const FAMOSOS_SEPTIEMBRE: DiaFamosos[] = [
     slug: '30-de-septiembre',
     fechaCorta: '30 de septiembre',
     seoTitle: 'Cumpleaños el 30 de septiembre: Truman Capote y Cotillard',
-    h1: 'Cumpleaños el 30 de septiembre: Truman Capote, Cotillard y Verstappen',
+    h1: '30 de septiembre: es cumpleaños de Truman Capote, Marion Cotillard y Max Verstappen',
     meta: 'Famosos nacidos el 30 de septiembre: Truman Capote, creador de A sangre fría, junto a Marion Cotillard y el piloto Max Verstappen.',
     resumenPortada: 'Autor estadounidense de la novela de no ficción, la actriz francesa ganadora del Óscar y el campeón de Fórmula 1 comparten fecha.',
     protagonista: {

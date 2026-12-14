@@ -7,7 +7,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '1-de-noviembre',
     fechaCorta: '1 de noviembre',
     seoTitle: 'Cumpleaños el 1 de noviembre: Toni Collette y Tim Cook',
-    h1: 'Cumpleaños el 1 de noviembre: Toni Collette, Tim Cook y Aishwarya Rai',
+    h1: '1 de noviembre: es cumpleaños de Toni Collette, Tim Cook y Aishwarya Rai',
     meta: 'Famosos nacidos el 1 de noviembre: trayectoria de Toni Collette junto al director ejecutivo de Apple Tim Cook y la actriz Aishwarya Rai.',
     resumenPortada: 'Actriz australiana ganadora del Emmy, el director ejecutivo de Apple y una estrella del cine indio comparten el 1 de noviembre.',
     protagonista: {
@@ -70,7 +70,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '2-de-noviembre',
     fechaCorta: '2 de noviembre',
     seoTitle: 'Cumpleaños el 2 de noviembre: María Antonieta y Burt Lancaster',
-    h1: 'Cumpleaños el 2 de noviembre: María Antonieta y Burt Lancaster',
+    h1: '2 de noviembre: es cumpleaños de María Antonieta y Burt Lancaster',
     meta: 'Quiénes cumplen años el 2 de noviembre: perfil histórico de María Antonieta de Austria junto al actor ganador del Óscar Burt Lancaster.',
     resumenPortada: 'Última reina del Antiguo Régimen francés y el actor atlético ganador del Óscar por «Elmer Gantry» nacieron el 2 de noviembre.',
     protagonista: {
@@ -126,7 +126,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '3-de-noviembre',
     fechaCorta: '3 de noviembre',
     seoTitle: 'Cumpleaños el 3 de noviembre: Anna Wintour y Amartya Sen',
-    h1: 'Cumpleaños el 3 de noviembre: Anna Wintour y Amartya Sen',
+    h1: '3 de noviembre: es cumpleaños de Anna Wintour y Amartya Sen',
     meta: 'Famosos nacidos el 3 de noviembre: Anna Wintour, histórica editora de Vogue, junto al economista indio premio Nobel Amartya Sen.',
     resumenPortada: 'Directora editorial que transformó la revista «Vogue» desde 1988 y el Nobel de Economía pionero en desarrollo humano comparten fecha.',
     protagonista: {
@@ -180,7 +180,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '4-de-noviembre',
     fechaCorta: '4 de noviembre',
     seoTitle: 'Cumpleaños el 4 de noviembre: Matthew McConaughey y Luís Figo',
-    h1: 'Cumpleaños el 4 de noviembre: Matthew McConaughey y Luís Figo',
+    h1: '4 de noviembre: es cumpleaños de Matthew McConaughey y Luís Figo',
     meta: 'Famosos que cumplen años el 4 de noviembre: perfil del actor Matthew McConaughey junto al exfutbolista portugués Luís Figo.',
     resumenPortada: 'Ganador del Óscar por «Dallas Buyers Club» y el portugués vencedor del Balón de Oro en el año 2000 comparten fecha de nacimiento.',
     protagonista: {
@@ -234,7 +234,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '5-de-noviembre',
     fechaCorta: '5 de noviembre',
     seoTitle: 'Cumpleaños el 5 de noviembre: Vivien Leigh y Tilda Swinton',
-    h1: 'Cumpleaños el 5 de noviembre: Vivien Leigh y Tilda Swinton',
+    h1: '5 de noviembre: es cumpleaños de Vivien Leigh y Tilda Swinton',
     meta: 'Quiénes cumplen años el 5 de noviembre: Vivien Leigh, doble ganadora del Óscar por Lo que el viento se llevó, junto a Tilda Swinton.',
     resumenPortada: 'Protagonista de «Lo que el viento se llevó» y «Un tranvía llamado Deseo» junto a la versátil actriz escocesa nacieron un 5 de noviembre.',
     protagonista: {
@@ -289,7 +289,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '6-de-noviembre',
     fechaCorta: '6 de noviembre',
     seoTitle: 'Cumpleaños el 6 de noviembre: Emma Stone y Adolphe Sax',
-    h1: 'Cumpleaños el 6 de noviembre: Emma Stone y Adolphe Sax',
+    h1: '6 de noviembre: es cumpleaños de Emma Stone y Adolphe Sax',
     meta: 'Famosos nacidos el 6 de noviembre: perfil de Emma Stone, doble ganadora del Óscar, junto al lutier belga Adolphe Sax, inventor del saxofón.',
     resumenPortada: 'Actriz galardonada con dos premios Óscar y el creador belga del saxofón comparten cumpleaños el 6 de noviembre.',
     protagonista: {
@@ -344,7 +344,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '7-de-noviembre',
     fechaCorta: '7 de noviembre',
     seoTitle: 'Cumpleaños el 7 de noviembre: Marie Curie y Albert Camus',
-    h1: 'Cumpleaños el 7 de noviembre: Marie Curie y Albert Camus',
+    h1: '7 de noviembre: es cumpleaños de Marie Curie y Albert Camus',
     meta: 'Famosos que cumplen años el 7 de noviembre: biografía de Marie Curie, doble premio Nobel, y del escritor francés Albert Camus.',
     resumenPortada: 'Pionera de la radiactividad con dos premios Nobel en ciencias distintas y el autor de «El extranjero» nacieron un 7 de noviembre.',
     protagonista: {
@@ -400,7 +400,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '8-de-noviembre',
     fechaCorta: '8 de noviembre',
     seoTitle: 'Cumpleaños el 8 de noviembre: Bram Stoker y Alain Delon',
-    h1: 'Cumpleaños el 8 de noviembre: Bram Stoker y Alain Delon',
+    h1: '8 de noviembre: es cumpleaños de Bram Stoker y Alain Delon',
     meta: 'Quiénes cumplen años el 8 de noviembre: Bram Stoker, creador de la novela Drácula, junto al actor francés Alain Delon.',
     resumenPortada: 'Autor irlandés de «Drácula» y el actor francés emblema de «El samurái» y «El gatopardo» comparten fecha de cumpleaños.',
     protagonista: {
@@ -456,7 +456,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '9-de-noviembre',
     fechaCorta: '9 de noviembre',
     seoTitle: 'Cumpleaños el 9 de noviembre: Carl Sagan y Hedy Lamarr',
-    h1: 'Cumpleaños el 9 de noviembre: Carl Sagan y Hedy Lamarr',
+    h1: '9 de noviembre: es cumpleaños de Carl Sagan y Hedy Lamarr',
     meta: 'Famosos nacidos el 9 de noviembre: Carl Sagan, astrofísico y divulgador de Cosmos, junto a la actriz e inventora Hedy Lamarr.',
     resumenPortada: 'Astrónomo que acercó el universo a millones en «Cosmos» y la actriz austriaca que co-inventó el salto de frecuencia nacieron este día.',
     protagonista: {
@@ -516,7 +516,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '10-de-noviembre',
     fechaCorta: '10 de noviembre',
     seoTitle: 'Cumpleaños el 10 de noviembre: Ennio Morricone y Martín Lutero',
-    h1: 'Cumpleaños el 10 de noviembre: Ennio Morricone y Martín Lutero',
+    h1: '10 de noviembre: es cumpleaños de Ennio Morricone y Martín Lutero',
     meta: 'Famosos que cumplen años el 10 de noviembre: Ennio Morricone, compositor de cine italiano, junto al teólogo alemán Martín Lutero.',
     resumenPortada: 'Autor de más de cuatrocientas bandas sonoras memorables y el reformador religioso alemán del siglo XVI nacieron un 10 de noviembre.',
     protagonista: {
@@ -572,7 +572,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '11-de-noviembre',
     fechaCorta: '11 de noviembre',
     seoTitle: 'Cumpleaños el 11 de noviembre: Leonardo DiCaprio y Dostoyevski',
-    h1: 'Cumpleaños el 11 de noviembre: Leonardo DiCaprio y Dostoyevski',
+    h1: '11 de noviembre: es cumpleaños de Leonardo DiCaprio y Fiódor Dostoyevski',
     meta: 'Quiénes cumplen años el 11 de noviembre: el actor y activista Leonardo DiCaprio junto al novelista ruso Fiódor Dostoyevski.',
     resumenPortada: 'Protagonista de «Titanic» y «El renacido» junto al autor ruso de «Crimen y castigo» nacieron exactamente un 11 de noviembre.',
     protagonista: {
@@ -627,7 +627,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '12-de-noviembre',
     fechaCorta: '12 de noviembre',
     seoTitle: 'Cumpleaños el 12 de noviembre: Grace Kelly y Nadia Comăneci',
-    h1: 'Cumpleaños el 12 de noviembre: Grace Kelly, Neil Young y Nadia Comăneci',
+    h1: '12 de noviembre: es cumpleaños de Grace Kelly, Neil Young y Nadia Comăneci',
     meta: 'Famosos nacidos el 12 de noviembre: la actriz Grace Kelly, el cantautor canadiense Neil Young y la gimnasta Nadia Comăneci.',
     resumenPortada: 'Estrella de Hitchcock ganadora del Óscar, el autor de «Heart of Gold» y la primera gimnasta del diez perfecto comparten fecha.',
     protagonista: {
@@ -691,7 +691,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '13-de-noviembre',
     fechaCorta: '13 de noviembre',
     seoTitle: 'Cumpleaños el 13 de noviembre: Whoopi Goldberg y Stevenson',
-    h1: 'Cumpleaños el 13 de noviembre: Whoopi Goldberg y Stevenson',
+    h1: '13 de noviembre: es cumpleaños de Whoopi Goldberg y Robert Louis Stevenson',
     meta: 'Famosos que cumplen años el 13 de noviembre: Whoopi Goldberg, ganadora de Óscar, Emmy, Grammy y Tony, y Robert Louis Stevenson.',
     resumenPortada: 'Artista estadounidense perteneciente al selecto grupo EGOT y el autor escocés de «La isla del tesoro» nacieron un 13 de noviembre.',
     protagonista: {
@@ -746,7 +746,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '14-de-noviembre',
     fechaCorta: '14 de noviembre',
     seoTitle: 'Cumpleaños el 14 de noviembre: Claude Monet y Astrid Lindgren',
-    h1: 'Cumpleaños el 14 de noviembre: Claude Monet y Astrid Lindgren',
+    h1: '14 de noviembre: es cumpleaños de Claude Monet y Astrid Lindgren',
     meta: 'Quiénes cumplen años el 14 de noviembre: Claude Monet, fundador del impresionismo francés, junto a la escritora sueca Astrid Lindgren.',
     resumenPortada: 'Pintor francés cuyo lienzo dio nombre al impresionismo y la autora sueca creadora de «Pippi Calzaslargas» nacieron este día.',
     protagonista: {
@@ -802,7 +802,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '15-de-noviembre',
     fechaCorta: '15 de noviembre',
     seoTitle: 'Cumpleaños el 15 de noviembre: Georgia O\'Keeffe y Barenboim',
-    h1: 'Cumpleaños el 15 de noviembre: Georgia O\'Keeffe y Daniel Barenboim',
+    h1: '15 de noviembre: es cumpleaños de Georgia O\'Keeffe y Daniel Barenboim',
     meta: 'Famosos nacidos el 15 de noviembre: Georgia O\'Keeffe, pionera del modernismo pictórico estadounidense, y el músico Daniel Barenboim.',
     resumenPortada: 'Pintora emblemática de flores ampliadas y desiertos de Nuevo México junto al pianista y director Daniel Barenboim comparten fecha.',
     protagonista: {
@@ -857,7 +857,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '16-de-noviembre',
     fechaCorta: '16 de noviembre',
     seoTitle: 'Cumpleaños el 16 de noviembre: José Saramago y Chinua Achebe',
-    h1: 'Cumpleaños el 16 de noviembre: José Saramago y Chinua Achebe',
+    h1: '16 de noviembre: es cumpleaños de José Saramago y Chinua Achebe',
     meta: 'Famosos que cumplen años el 16 de noviembre: José Saramago, único Premio Nobel en lengua portuguesa, y el escritor nigeriano Chinua Achebe.',
     resumenPortada: 'Novelista portugués premio Nobel autor de «Ensayo sobre la ceguera» y el padre de la novela africana moderna en inglés nacieron este día.',
     protagonista: {
@@ -913,7 +913,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '17-de-noviembre',
     fechaCorta: '17 de noviembre',
     seoTitle: 'Cumpleaños el 17 de noviembre: Martin Scorsese y Danny DeVito',
-    h1: 'Cumpleaños el 17 de noviembre: Martin Scorsese, DeVito y McAdams',
+    h1: '17 de noviembre: es cumpleaños de Martin Scorsese, Danny DeVito y Rachel McAdams',
     meta: 'Quiénes cumplen años el 17 de noviembre: el cineasta Martin Scorsese junto a los actores Danny DeVito y Rachel McAdams.',
     resumenPortada: 'Director de «Taxi Driver» y «Buenos muchachos» junto al actor Danny DeVito y Rachel McAdams nacieron un 17 de noviembre.',
     protagonista: {
@@ -976,7 +976,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '18-de-noviembre',
     fechaCorta: '18 de noviembre',
     seoTitle: 'Cumpleaños el 18 de noviembre: Margaret Atwood y Alan Shepard',
-    h1: 'Cumpleaños el 18 de noviembre: Margaret Atwood y Alan Shepard',
+    h1: '18 de noviembre: es cumpleaños de Margaret Atwood, Alan Shepard y Owen Wilson',
     meta: 'Famosos nacidos el 18 de noviembre: Margaret Atwood, autora de El cuento de la criada, junto al primer astronauta estadounidense Alan Shepard.',
     resumenPortada: 'Novelista canadiense doble ganadora del Premio Booker y el primer estadounidense en volar al espacio comparten el 18 de noviembre.',
     protagonista: {
@@ -1040,7 +1040,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '19-de-noviembre',
     fechaCorta: '19 de noviembre',
     seoTitle: 'Cumpleaños el 19 de noviembre: Indira Gandhi y Jodie Foster',
-    h1: 'Cumpleaños el 19 de noviembre: Indira Gandhi, Jodie Foster y Calvin Klein',
+    h1: '19 de noviembre: es cumpleaños de Indira Gandhi, Jodie Foster y Calvin Klein',
     meta: 'Famosos que cumplen años el 19 de noviembre: Indira Gandhi, primera mujer jefa de gobierno de la India, junto a Jodie Foster y Calvin Klein.',
     resumenPortada: 'Única mujer en encabezar el Gobierno de la India, la doble ganadora del Óscar Jodie Foster y el diseñador Calvin Klein nacieron este día.',
     protagonista: {
@@ -1104,7 +1104,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '20-de-noviembre',
     fechaCorta: '20 de noviembre',
     seoTitle: 'Cumpleaños el 20 de noviembre: Joe Biden y Edwin Hubble',
-    h1: 'Cumpleaños el 20 de noviembre: Joe Biden y Edwin Hubble',
+    h1: '20 de noviembre: es cumpleaños de Edwin Hubble y Joe Biden',
     meta: 'Quiénes cumplen años el 20 de noviembre: el presidente estadounidense Joe Biden y el astrónomo Edwin Hubble, descubridor de la expansión cósmica.',
     resumenPortada: 'Cuadragésimo sexto presidente de Estados Unidos y el astrónomo que probó la existencia de galaxias más allá de la Vía Láctea nacieron este día.',
     protagonista: {
@@ -1159,7 +1159,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '21-de-noviembre',
     fechaCorta: '21 de noviembre',
     seoTitle: 'Cumpleaños el 21 de noviembre: Voltaire, Magritte y Björk',
-    h1: 'Cumpleaños el 21 de noviembre: Voltaire, René Magritte y Björk',
+    h1: '21 de noviembre: es cumpleaños de Voltaire, René Magritte y Björk',
     meta: 'Famosos nacidos el 21 de noviembre: el pensador ilustrado Voltaire, el pintor surrealista René Magritte y la compositora islandesa Björk.',
     resumenPortada: 'Figura central de la Ilustración francesa, el maestro belga del surrealismo pictórico y la innovadora música islandesa comparten fecha.',
     protagonista: {
@@ -1227,7 +1227,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '22-de-noviembre',
     fechaCorta: '22 de noviembre',
     seoTitle: 'Cumpleaños el 22 de noviembre: De Gaulle y Billie Jean King',
-    h1: 'Cumpleaños el 22 de noviembre: De Gaulle, Johansson y Billie Jean King',
+    h1: '22 de noviembre: es cumpleaños de Charles de Gaulle, Scarlett Johansson y Billie Jean King',
     meta: 'Famosos que cumplen años el 22 de noviembre: el estadista Charles de Gaulle junto a Scarlett Johansson y la tenista Billie Jean King.',
     resumenPortada: 'Líder de la Francia Libre y fundador de la Quinta República junto a Scarlett Johansson y Billie Jean King nacieron el 22 de noviembre.',
     protagonista: {
@@ -1291,7 +1291,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '23-de-noviembre',
     fechaCorta: '23 de noviembre',
     seoTitle: 'Cumpleaños el 23 de noviembre: Boris Karloff y Miley Cyrus',
-    h1: 'Cumpleaños el 23 de noviembre: Boris Karloff y Miley Cyrus',
+    h1: '23 de noviembre: es cumpleaños de Boris Karloff y Miley Cyrus',
     meta: 'Quiénes cumplen años el 23 de noviembre: Boris Karloff, inolvidable en Frankenstein de 1931, junto a la cantante estadounidense Miley Cyrus.',
     resumenPortada: 'Actor inglés que dio humanidad al monstruo de Frankenstein en 1931 y la cantante ganadora del Grammy por «Flowers» comparten fecha.',
     protagonista: {
@@ -1346,7 +1346,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '24-de-noviembre',
     fechaCorta: '24 de noviembre',
     seoTitle: 'Cumpleaños el 24 de noviembre: Baruch Spinoza y Toulouse-Lautrec',
-    h1: 'Cumpleaños el 24 de noviembre: Baruch Spinoza y Toulouse-Lautrec',
+    h1: '24 de noviembre: es cumpleaños de Baruch Spinoza y Henri de Toulouse-Lautrec',
     meta: 'Famosos nacidos el 24 de noviembre: biografía del filósofo Baruch Spinoza junto al pintor y cartelista francés Henri de Toulouse-Lautrec.',
     resumenPortada: 'Filósofo neerlandés pionero de la libertad de pensamiento y el pintor que inmortalizó la noche parisina nacieron el 24 de noviembre.',
     protagonista: {
@@ -1402,7 +1402,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '25-de-noviembre',
     fechaCorta: '25 de noviembre',
     seoTitle: 'Cumpleaños el 25 de noviembre: Joe DiMaggio y Andrew Carnegie',
-    h1: 'Cumpleaños el 25 de noviembre: Joe DiMaggio y Andrew Carnegie',
+    h1: '25 de noviembre: es cumpleaños de Joe DiMaggio y Andrew Carnegie',
     meta: 'Famosos que cumplen años el 25 de noviembre: Joe DiMaggio, leyenda de los New York Yankees, y el filántropo Andrew Carnegie.',
     resumenPortada: 'Autor de la racha de 56 juegos seguidos bateando de hit en el béisbol y el industrial que financió 2500 bibliotecas públicas nacieron este día.',
     protagonista: {
@@ -1458,7 +1458,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '26-de-noviembre',
     fechaCorta: '26 de noviembre',
     seoTitle: 'Cumpleaños el 26 de noviembre: Tina Turner y Charles M. Schulz',
-    h1: 'Cumpleaños el 26 de noviembre: Tina Turner y Charles M. Schulz',
+    h1: '26 de noviembre: es cumpleaños de Tina Turner y Charles M. Schulz',
     meta: 'Quiénes cumplen años el 26 de noviembre: biografía de Tina Turner, estrella del rock y soul, junto al creador de Snoopy Charles M. Schulz.',
     resumenPortada: 'La «Reina del Rock and Roll» con doce premios Grammy y el historietista creador de Snoopy y Charlie Brown nacieron el 26 de noviembre.',
     protagonista: {
@@ -1514,7 +1514,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '27-de-noviembre',
     fechaCorta: '27 de noviembre',
     seoTitle: 'Cumpleaños el 27 de noviembre: Jimi Hendrix y Bruce Lee',
-    h1: 'Cumpleaños el 27 de noviembre: Jimi Hendrix, Bruce Lee y Celsius',
+    h1: '27 de noviembre: es cumpleaños de Jimi Hendrix, Bruce Lee y Anders Celsius',
     meta: 'Famosos nacidos el 27 de noviembre: el guitarrista Jimi Hendrix, el icono marcial Bruce Lee y el científico sueco Anders Celsius.',
     resumenPortada: 'El guitarrista que reinventó el sonido eléctrico, el referente universal de las artes marciales y el autor de la escala térmica comparten fecha.',
     protagonista: {
@@ -1580,7 +1580,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '28-de-noviembre',
     fechaCorta: '28 de noviembre',
     seoTitle: 'Cumpleaños el 28 de noviembre: Stefan Zweig y William Blake',
-    h1: 'Cumpleaños el 28 de noviembre: Stefan Zweig, William Blake y Ed Harris',
+    h1: '28 de noviembre: es cumpleaños de Stefan Zweig, William Blake y Ed Harris',
     meta: 'Famosos que cumplen años el 28 de noviembre: biografía del escritor austriaco Stefan Zweig junto al poeta William Blake y Ed Harris.',
     resumenPortada: 'Maestro vienés de las biografías históricas y «Novela de ajedrez», el poeta inglés William Blake y el actor Ed Harris comparten fecha.',
     protagonista: {
@@ -1645,7 +1645,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '29-de-noviembre',
     fechaCorta: '29 de noviembre',
     seoTitle: 'Cumpleaños el 29 de noviembre: C. S. Lewis y Chadwick Boseman',
-    h1: 'Cumpleaños el 29 de noviembre: C. S. Lewis y Chadwick Boseman',
+    h1: '29 de noviembre: es cumpleaños de C. S. Lewis y Chadwick Boseman',
     meta: 'Quiénes cumplen años el 29 de noviembre: C. S. Lewis, creador de Las crónicas de Narnia, junto al actor estadounidense Chadwick Boseman.',
     resumenPortada: 'Autor británico de «Las crónicas de Narnia» y el actor que dio rostro histórico a Jackie Robinson y Pantera Negra nacieron este día.',
     protagonista: {
@@ -1701,7 +1701,7 @@ export const FAMOSOS_NOVIEMBRE: DiaFamosos[] = [
     slug: '30-de-noviembre',
     fechaCorta: '30 de noviembre',
     seoTitle: 'Cumpleaños el 30 de noviembre: Winston Churchill y Mark Twain',
-    h1: 'Cumpleaños el 30 de noviembre: Winston Churchill, Twain y Scott',
+    h1: '30 de noviembre: es cumpleaños de Winston Churchill, Mark Twain y Ridley Scott',
     meta: 'Famosos nacidos el 30 de noviembre: Winston Churchill, primer ministro y Nobel de Literatura, junto a Mark Twain y el director Ridley Scott.',
     resumenPortada: 'Estadista británico premio Nobel de Literatura, el autor de «Huckleberry Finn» y el cineasta de «Blade Runner» nacieron el 30 de noviembre.',
     protagonista: {

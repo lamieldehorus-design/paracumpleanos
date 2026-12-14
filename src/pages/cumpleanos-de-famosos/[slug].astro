@@ -8,6 +8,7 @@ import {
   ACTUALIZADO_FAMOSOS,
   MAPA_AMBITOS_FAMOSOS,
   URL_BLOG_FAMOSOS,
+  figurasDelDia,
   formatearVidaFamoso,
   interlinksParaDiaFamosos,
   urlDiaFamosos,
@@ -31,6 +32,7 @@ interface Props {
 const { item } = Astro.props;
 const urlRel = urlDiaFamosos(item.mes, item.dia);
 const urlPagina = `${SITIO}${urlRel}`;
+const figuras = figurasDelDia(item);
 const ambitoInfo = MAPA_AMBITOS_FAMOSOS[item.protagonista.ambito];
 const mesObj = MESES_FAMOSOS[item.mes - 1];
 const signo = resolverSignoPorDiaMes(item.mes, item.dia);
@@ -39,7 +41,7 @@ const relPrev = urlDiaFamosos(vecinos.anterior.mes, vecinos.anterior.dia);
 const relNext = urlDiaFamosos(vecinos.siguiente.mes, vecinos.siguiente.dia);
 const interlinks = interlinksParaDiaFamosos(item, hubsPorSlug);
 const diasMismoMes = obtenerFamososPorMes(item.mes);
-const totalFiguras = 1 + item.acompanantes.length;
+const totalFiguras = figuras.length;
 
 const idxActual = Math.max(
   0,
@@ -51,15 +53,18 @@ const entradasCercanas = [-2, -1, 0, 1, 2, 3].map(
 );
 
 const pad2 = (n: number) => String(n).padStart(2, '0');
-const birthDateIso = `${item.protagonista.anioNacimiento}-${pad2(item.mes)}-${pad2(item.dia)}`;
 
 const textoPalabras = [
   item.h1,
-  ...item.protagonista.lead,
-  ...item.protagonista.secciones.flatMap((s) => [s.intertitulo, ...s.parrafos]),
-  ...item.protagonista.hitosClave.map((h) => `${h.negrita} ${h.detalle}`),
-  item.protagonista.fraseCelebre ? `${item.protagonista.fraseCelebre.texto} ${item.protagonista.fraseCelebre.contexto}` : '',
-  ...item.acompanantes.map((a) => `${a.nombre} ${a.ocupacion} ${a.resena}`)
+  ...figuras.flatMap((f) => [
+    f.nombre,
+    f.ocupacion,
+    f.resena ?? '',
+    ...(f.lead ?? []),
+    ...(f.secciones ? f.secciones.flatMap((s) => [s.intertitulo, ...s.parrafos]) : []),
+    ...(f.hitosClave ? f.hitosClave.map((h) => `${h.negrita} ${h.detalle}`) : []),
+    f.fraseCelebre ? `${f.fraseCelebre.texto} ${f.fraseCelebre.contexto}` : ''
+  ])
 ]
   .join(' ')
   .trim()
@@ -87,14 +92,14 @@ const jsonld = [
     datePublished: ACTUALIZADO_FAMOSOS,
     dateModified: ACTUALIZADO_FAMOSOS,
     mainEntityOfPage: { '@type': 'WebPage', '@id': urlPagina },
-    about: {
+    about: figuras.map((f) => ({
       '@type': 'Person',
-      name: item.protagonista.nombre,
-      jobTitle: item.protagonista.ocupacion,
-      nationality: item.protagonista.pais,
-      birthDate: birthDateIso,
-      ...(item.protagonista.anioFallecimiento ? { deathDate: String(item.protagonista.anioFallecimiento) } : {})
-    },
+      name: f.nombre,
+      jobTitle: f.ocupacion,
+      nationality: f.pais,
+      birthDate: `${f.anioNacimiento}-${pad2(item.mes)}-${pad2(item.dia)}`,
+      ...(f.anioFallecimiento ? { deathDate: String(f.anioFallecimiento) } : {})
+    })),
     author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/` },
     publisher: {
       '@type': 'Organization',
@@ -137,7 +142,7 @@ const jsonld = [
 
       <p class="meta-linea-editorial dic-meta-p">
         <span>Blog de Cumpleaños · {item.fechaCorta}</span> ·{' '}
-        <span>{ambitoInfo.nombre}</span>
+        <span>{totalFiguras} fichas biográficas</span>
         {signo ? (
           <>
             {' '}· <span>{signo.simbolo} {signo.nombre}</span>
@@ -174,134 +179,136 @@ const jsonld = [
       </div>
 
       <details class="fm-toc-box" open>
-        <summary>En esta crónica del {item.fechaCorta} vas a encontrar:</summary>
+        <summary>Fichas y biografías del {item.fechaCorta} ({totalFiguras} famosos):</summary>
         <ol class="fm-toc-list">
-          <li><a href="#fm-lead">Introducción: {item.protagonista.nombre}</a></li>
-          <li><a href="#fm-ficha">Ficha biográfica rápida</a></li>
-          {item.protagonista.secciones.map((sec, idx) => (
-            <li><a href={`#sec-${idx}`}>{sec.intertitulo}</a></li>
+          {figuras.map((fig) => (
+            <li>
+              <a href={`#figura-${fig.slugPersona}`}>
+                {fig.nombre} ({formatearVidaFamoso(fig.anioNacimiento, fig.anioFallecimiento)}) — {MAPA_AMBITOS_FAMOSOS[fig.ambito].nombreCorto}
+              </a>
+            </li>
           ))}
-          <li><a href="#fam-hitos-tit">Hitos clave en la trayectoria de {item.protagonista.nombre}</a></li>
-          <li><a href="#fam-acomp-tit">Otros famosos que cumplen años el {item.fechaCorta}</a></li>
           <li><a href="#fam-interlinks-tit">Seguí explorando el {item.fechaCorta}</a></li>
         </ol>
       </details>
 
-      <div class="fam-lead-bloque" id="fm-lead">
-        {item.protagonista.lead.map((p) => (
-          <p>{p}</p>
-        ))}
-      </div>
+      {figuras.map((fig, idx) => {
+        const figAmb = MAPA_AMBITOS_FAMOSOS[fig.ambito];
+        const figVida = formatearVidaFamoso(fig.anioNacimiento, fig.anioFallecimiento);
+        const ordLabel = String(fig.orden).padStart(2, '0');
+        return (
+          <section
+            class={`fm-persona-bloque${idx === 0 ? ' fm-persona-bloque--primera' : ''}`}
+            id={`figura-${fig.slugPersona}`}
+            aria-labelledby={`titulo-figura-${fig.slugPersona}`}
+          >
+            <div class="fm-persona-head">
+              <span class="fm-persona-badge">
+                Ficha {ordLabel} de {String(totalFiguras).padStart(2, '0')} · {figAmb.nombreCorto}
+              </span>
+              <h2 id={`titulo-figura-${fig.slugPersona}`}>
+                {fig.nombre} ({figVida})
+              </h2>
+            </div>
 
-      <dl class="horoscopo-ficha-dl fam-ficha-dl" id="fm-ficha">
-        <div>
-          <dt>Figura principal</dt>
-          <dd>{item.protagonista.nombre}</dd>
-        </div>
-        <div>
-          <dt>Años de vida</dt>
-          <dd>
-            {formatearVidaFamoso(
-              item.protagonista.anioNacimiento,
-              item.protagonista.anioFallecimiento
-            )}
-          </dd>
-        </div>
-        <div>
-          <dt>País</dt>
-          <dd>
-            {item.protagonista.paisSlug ? (
-              <a href={`/hitos-historicos/${item.protagonista.paisSlug}/`}>{item.protagonista.pais}</a>
+            <dl class="horoscopo-ficha-dl fam-ficha-dl">
+              <div>
+                <dt>Nombre completo</dt>
+                <dd>{fig.nombre}</dd>
+              </div>
+              <div>
+                <dt>Fecha de nacimiento</dt>
+                <dd>
+                  {item.dia} de {mesObj.nombre} de {fig.anioNacimiento}
+                </dd>
+              </div>
+              <div>
+                <dt>Años de vida</dt>
+                <dd>{figVida}</dd>
+              </div>
+              <div>
+                <dt>País</dt>
+                <dd>
+                  {fig.paisSlug ? (
+                    <a href={`/hitos-historicos/${fig.paisSlug}/`}>{fig.pais}</a>
+                  ) : (
+                    fig.pais
+                  )}
+                </dd>
+              </div>
+              <div>
+                <dt>Disciplina</dt>
+                <dd>
+                  <a href={`${URL_BLOG_FAMOSOS}?ambito=${fig.ambito}#archivo-blog`}>
+                    {figAmb.nombre}
+                  </a>
+                </dd>
+              </div>
+              <div>
+                <dt>Ocupación</dt>
+                <dd>{fig.ocupacion}</dd>
+              </div>
+              {signo ? (
+                <div>
+                  <dt>Signo zodiacal</dt>
+                  <dd>
+                    <a href={`/horoscopo/${signo.slug}/`}>
+                      {signo.simbolo} {signo.nombre}
+                    </a>
+                  </dd>
+                </div>
+              ) : null}
+            </dl>
+
+            {fig.tieneBlogCompleto && fig.lead && fig.secciones && fig.hitosClave ? (
+              <>
+                <div class="fam-lead-bloque">
+                  {fig.lead.map((p) => (
+                    <p>{p}</p>
+                  ))}
+                </div>
+
+                {fig.secciones.map((sec) => (
+                  <div>
+                    <h3 class="fm-persona-sub">{sec.intertitulo}</h3>
+                    {sec.parrafos.map((p) => (
+                      <p>{p}</p>
+                    ))}
+                  </div>
+                ))}
+
+                {fig.fraseCelebre ? (
+                  <blockquote class="fam-cita-editorial">
+                    <p>«{fig.fraseCelebre.texto}»</p>
+                    <footer>
+                      — {fig.nombre} · {fig.fraseCelebre.contexto}
+                    </footer>
+                  </blockquote>
+                ) : null}
+
+                <h3 class="fm-persona-sub">Hitos clave en la trayectoria de {fig.nombre}</h3>
+                <ul class="lista-editorial">
+                  {fig.hitosClave.map((hito) => (
+                    <li>
+                      <strong>{hito.negrita}</strong> {hito.detalle}
+                    </li>
+                  ))}
+                </ul>
+
+                <div class="fm-persona-acciones">
+                  <a class="fm-persona-cta" href={fig.urlPersona}>
+                    Leer artículo y ficha individual de {fig.nombre} →
+                  </a>
+                </div>
+              </>
             ) : (
-              item.protagonista.pais
+              <div class="fm-persona-resena">
+                <p>{fig.resena}</p>
+              </div>
             )}
-          </dd>
-        </div>
-        <div>
-          <dt>Disciplina</dt>
-          <dd>
-            <a href={`${URL_BLOG_FAMOSOS}?ambito=${item.protagonista.ambito}#archivo-blog`}>
-              {ambitoInfo.nombre}
-            </a>
-          </dd>
-        </div>
-        <div>
-          <dt>Ocupación</dt>
-          <dd>{item.protagonista.ocupacion}</dd>
-        </div>
-        {signo ? (
-          <div>
-            <dt>Signo zodiacal</dt>
-            <dd>
-              <a href={`/horoscopo/${signo.slug}/`}>
-                {signo.simbolo} {signo.nombre}
-              </a>
-            </dd>
-          </div>
-        ) : null}
-        <div>
-          <dt>Celebridades del día</dt>
-          <dd>{totalFiguras} figuras documentadas</dd>
-        </div>
-      </dl>
-
-      {item.protagonista.secciones.map((sec, idx) => (
-        <section class="fam-articulo-bloque" id={`sec-${idx}`}>
-          <h2>{sec.intertitulo}</h2>
-          {sec.parrafos.map((p) => (
-            <p>{p}</p>
-          ))}
-        </section>
-      ))}
-
-      {item.protagonista.fraseCelebre ? (
-        <blockquote class="fam-cita-editorial">
-          <p>«{item.protagonista.fraseCelebre.texto}»</p>
-          <footer>
-            — {item.protagonista.nombre} · {item.protagonista.fraseCelebre.contexto}
-          </footer>
-        </blockquote>
-      ) : null}
-
-      <section class="fam-articulo-bloque" aria-labelledby="fam-hitos-tit">
-        <h2 id="fam-hitos-tit">Hitos clave en la trayectoria de {item.protagonista.nombre}</h2>
-        <ul class="lista-editorial">
-          {item.protagonista.hitosClave.map((hito) => (
-            <li>
-              <strong>{hito.negrita}</strong> {hito.detalle}
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section class="fam-articulo-bloque" aria-labelledby="fam-acomp-tit">
-        <h2 id="fam-acomp-tit">Otros famosos que cumplen años el {item.fechaCorta}</h2>
-        <div class="fam-acompanantes-grid">
-          {item.acompanantes.map((ac) => {
-            const acAmb = MAPA_AMBITOS_FAMOSOS[ac.ambito];
-            return (
-              <article class="fam-acomp-card">
-                <p class="fam-card-meta">
-                  <span class="fam-card-fecha">{acAmb.nombreCorto}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{formatearVidaFamoso(ac.anioNacimiento, ac.anioFallecimiento)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>
-                    {ac.paisSlug ? (
-                      <a href={`/hitos-historicos/${ac.paisSlug}/`}>{ac.pais}</a>
-                    ) : (
-                      ac.pais
-                    )}
-                  </span>
-                </p>
-                <h3>{ac.nombre}</h3>
-                <p class="fam-acomp-ocupacion">{ac.ocupacion}</p>
-                <p class="fam-acomp-resena">{ac.resena}</p>
-              </article>
-            );
-          })}
-        </div>
-      </section>
+          </section>
+        );
+      })}
 
       <section class="fam-articulo-bloque" aria-labelledby="fam-interlinks-tit">
         <h2 id="fam-interlinks-tit">Seguí explorando el {item.fechaCorta} en ParaCumpleanos</h2>
@@ -321,7 +328,7 @@ const jsonld = [
           <span class="autor-bio-rol">· Blog de Cumpleaños de famosos</span>
         </div>
         <p class="autor-bio-texto">
-          Crónica biográfica y efemérides documentadas para el {item.fechaCorta}, revisadas conforme a nuestros criterios de redacción clara para la web.
+          Fichas biográficas y crónicas documentadas para el {item.fechaCorta} con datos verificados de nacimiento, trayectoria e hitos clave por cada personalidad.
         </p>
         <p class="fechas-meta">
           Actualizado el <time datetime={ACTUALIZADO_FAMOSOS}>{ACTUALIZADO_FAMOSOS}</time> ·{' '}
@@ -384,7 +391,11 @@ const jsonld = [
       </section>
     </article>
 
-    <FamosoBlogSidebar entradasRecientes={entradasCercanas} slugActual={item.slug} />
+    <FamosoBlogSidebar
+      entradasRecientes={entradasCercanas}
+      slugActual={item.slug}
+      figurasMismoDia={{ dia: item, figuras }}
+    />
   </div>
 
   <script is:inline>

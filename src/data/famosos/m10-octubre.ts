@@ -7,7 +7,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '1-de-octubre',
     fechaCorta: '1 de octubre',
     seoTitle: 'Cumpleaños el 1 de octubre: Jimmy Carter y Julie Andrews',
-    h1: 'Cumpleaños el 1 de octubre: Jimmy Carter y Julie Andrews',
+    h1: '1 de octubre: es cumpleaños de Jimmy Carter y Julie Andrews',
     meta: 'Famosos nacidos el 1 de octubre: biografía de Jimmy Carter, expresidente y premio Nobel de la Paz, junto a la actriz Julie Andrews.',
     resumenPortada: 'Expresidente estadounidense premio Nobel de la Paz y la protagonista de «Mary Poppins» nacieron el primer día de octubre.',
     protagonista: {
@@ -62,7 +62,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '2-de-octubre',
     fechaCorta: '2 de octubre',
     seoTitle: 'Cumpleaños el 2 de octubre: Mahatma Gandhi y Sting',
-    h1: 'Cumpleaños el 2 de octubre: Mahatma Gandhi y Sting',
+    h1: '2 de octubre: es cumpleaños de Mahatma Gandhi y Sting',
     meta: 'Quiénes cumplen años el 2 de octubre: Mahatma Gandhi, líder de la independencia india y no violencia, junto al músico británico Sting.',
     resumenPortada: 'Referente universal de la resistencia pacífica y el compositor de The Police nacieron un 2 de octubre.',
     protagonista: {
@@ -121,7 +121,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '3-de-octubre',
     fechaCorta: '3 de octubre',
     seoTitle: 'Cumpleaños el 3 de octubre: Gwen Stefani y Zlatan Ibrahimović',
-    h1: 'Cumpleaños el 3 de octubre: Gwen Stefani y Zlatan Ibrahimović',
+    h1: '3 de octubre: es cumpleaños de Gwen Stefani y Zlatan Ibrahimović',
     meta: 'Famosos nacidos el 3 de octubre: perfil musical de la cantante Gwen Stefani junto al delantero sueco Zlatan Ibrahimović.',
     resumenPortada: 'Vocalista californiana de No Doubt y el goleador sueco campeón en cuatro grandes ligas europeas cumplen años el 3 de octubre.',
     protagonista: {
@@ -175,7 +175,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '4-de-octubre',
     fechaCorta: '4 de octubre',
     seoTitle: 'Cumpleaños el 4 de octubre: Susan Sarandon y Buster Keaton',
-    h1: 'Cumpleaños el 4 de octubre: Susan Sarandon y Buster Keaton',
+    h1: '4 de octubre: es cumpleaños de Susan Sarandon y Buster Keaton',
     meta: 'Famosos que cumplen años el 4 de octubre: Susan Sarandon, ganadora del Óscar, y Buster Keaton, genio del cine mudo.',
     resumenPortada: 'Actriz estadounidense ganadora del Óscar y activista social junto al maestro acrobático del cine mudo nacieron el 4 de octubre.',
     protagonista: {
@@ -230,7 +230,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '5-de-octubre',
     fechaCorta: '5 de octubre',
     seoTitle: 'Cumpleaños el 5 de octubre: Kate Winslet y Václav Havel',
-    h1: 'Cumpleaños el 5 de octubre: Kate Winslet y Václav Havel',
+    h1: '5 de octubre: es cumpleaños de Kate Winslet y Václav Havel',
     meta: 'Quiénes cumplen años el 5 de octubre: Kate Winslet, ganadora del Óscar y Emmy, junto al dramaturgo y expresidente checo Václav Havel.',
     resumenPortada: 'Actriz británica galardonada con Óscar, Emmy y Grammy y el dramaturgo que presidió la Revolución de Terciopelo comparten fecha.',
     protagonista: {
@@ -285,7 +285,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '6-de-octubre',
     fechaCorta: '6 de octubre',
     seoTitle: 'Cumpleaños el 6 de octubre: Le Corbusier y Jenny Lind',
-    h1: 'Cumpleaños el 6 de octubre: Le Corbusier y Jenny Lind',
+    h1: '6 de octubre: es cumpleaños de Le Corbusier y Jenny Lind',
     meta: 'Famosos nacidos el 6 de octubre: biografía del arquitecto suizo-francés Le Corbusier y de la celebrada soprano sueca Jenny Lind.',
     resumenPortada: 'Pionero decisivo de la arquitectura moderna del siglo XX y la soprano llamada «El ruiseñor sueco» nacieron un 6 de octubre.',
     protagonista: {
@@ -341,7 +341,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '7-de-octubre',
     fechaCorta: '7 de octubre',
     seoTitle: 'Cumpleaños el 7 de octubre: Desmond Tutu, Niels Bohr y Yo-Yo Ma',
-    h1: 'Cumpleaños el 7 de octubre: Desmond Tutu, Niels Bohr y Yo-Yo Ma',
+    h1: '7 de octubre: es cumpleaños de Desmond Tutu, Niels Bohr y Yo-Yo Ma',
     meta: 'Famosos que cumplen años el 7 de octubre: el premio Nobel de la Paz Desmond Tutu, el físico Niels Bohr y el violonchelista Yo-Yo Ma.',
     resumenPortada: 'Líder sudafricano contra el apartheid, uno de los padres de la física cuántica y el violonchelista más premiado nacieron el 7 de octubre.',
     protagonista: {
@@ -406,7 +406,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '8-de-octubre',
     fechaCorta: '8 de octubre',
     seoTitle: 'Cumpleaños el 8 de octubre: Matt Damon y Sigourney Weaver',
-    h1: 'Cumpleaños el 8 de octubre: Matt Damon y Sigourney Weaver',
+    h1: '8 de octubre: es cumpleaños de Matt Damon y Sigourney Weaver',
     meta: 'Quiénes cumplen años el 8 de octubre: Matt Damon, actor y guionista ganador del Óscar, y Sigourney Weaver, heroína de Alien.',
     resumenPortada: 'Guionista y protagonista de «En busca del destino» junto a la icónica actriz de «Alien» comparten cumpleaños el 8 de octubre.',
     protagonista: {
@@ -460,7 +460,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '9-de-octubre',
     fechaCorta: '9 de octubre',
     seoTitle: 'Cumpleaños el 9 de octubre: John Lennon y Guillermo del Toro',
-    h1: 'Cumpleaños el 9 de octubre: John Lennon y Guillermo del Toro',
+    h1: '9 de octubre: es cumpleaños de John Lennon y Guillermo del Toro',
     meta: 'Famosos nacidos el 9 de octubre: John Lennon, compositor de The Beatles e Imagine, junto al cineasta mexicano Guillermo del Toro.',
     resumenPortada: 'Coautor de las canciones más influyentes del siglo XX y el director mexicano ganador de tres premios Óscar nacieron un 9 de octubre.',
     protagonista: {
@@ -519,7 +519,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '10-de-octubre',
     fechaCorta: '10 de octubre',
     seoTitle: 'Cumpleaños el 10 de octubre: Giuseppe Verdi y Harold Pinter',
-    h1: 'Cumpleaños el 10 de octubre: Giuseppe Verdi y Harold Pinter',
+    h1: '10 de octubre: es cumpleaños de Giuseppe Verdi y Harold Pinter',
     meta: 'Famosos que cumplen años el 10 de octubre: Giuseppe Verdi, maestro de la ópera italiana, junto al dramaturgo Nobel Harold Pinter.',
     resumenPortada: 'Cumbre absoluta del melodrama operístico italiano y el dramaturgo británico ganador del Nobel de Literatura nacieron este día.',
     protagonista: {
@@ -575,7 +575,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '11-de-octubre',
     fechaCorta: '11 de octubre',
     seoTitle: 'Cumpleaños el 11 de octubre: Eleanor Roosevelt y Bobby Charlton',
-    h1: 'Cumpleaños el 11 de octubre: Eleanor Roosevelt y Bobby Charlton',
+    h1: '11 de octubre: es cumpleaños de Eleanor Roosevelt y Bobby Charlton',
     meta: 'Quiénes cumplen años el 11 de octubre: Eleanor Roosevelt, arquitecta de la Declaración Universal de Derechos Humanos, y Bobby Charlton.',
     resumenPortada: 'Impulsora de la Declaración Universal de Derechos Humanos en la ONU y el campeón mundial inglés con Manchester United comparten fecha.',
     protagonista: {
@@ -631,7 +631,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '12-de-octubre',
     fechaCorta: '12 de octubre',
     seoTitle: 'Cumpleaños el 12 de octubre: Luciano Pavarotti y Hugh Jackman',
-    h1: 'Cumpleaños el 12 de octubre: Luciano Pavarotti y Hugh Jackman',
+    h1: '12 de octubre: es cumpleaños de Luciano Pavarotti y Hugh Jackman',
     meta: 'Famosos nacidos el 12 de octubre: Luciano Pavarotti, tenor italiano inolvidable, junto al actor y cantante australiano Hugh Jackman.',
     resumenPortada: 'El tenor italiano que llevó la ópera a millones de hogares y el intérprete australiano de teatro y cine nacieron el 12 de octubre.',
     protagonista: {
@@ -686,7 +686,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '13-de-octubre',
     fechaCorta: '13 de octubre',
     seoTitle: 'Cumpleaños el 13 de octubre: Margaret Thatcher y Paul Simon',
-    h1: 'Cumpleaños el 13 de octubre: Margaret Thatcher y Paul Simon',
+    h1: '13 de octubre: es cumpleaños de Margaret Thatcher y Paul Simon',
     meta: 'Famosos que cumplen años el 13 de octubre: Margaret Thatcher, primera mujer jefa de gobierno británico, y el cantautor Paul Simon.',
     resumenPortada: 'Primera mujer en ocupar el cargo de primera ministra en el Reino Unido y el autor de «Bridge Over Troubled Water» comparten fecha.',
     protagonista: {
@@ -741,7 +741,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '14-de-octubre',
     fechaCorta: '14 de octubre',
     seoTitle: 'Cumpleaños el 14 de octubre: Eisenhower y Hannah Arendt',
-    h1: 'Cumpleaños el 14 de octubre: Dwight D. Eisenhower y Hannah Arendt',
+    h1: '14 de octubre: es cumpleaños de Dwight D. Eisenhower y Hannah Arendt',
     meta: 'Quiénes cumplen años el 14 de octubre: Dwight D. Eisenhower, presidente estadounidense y general aliado, junto a Hannah Arendt.',
     resumenPortada: 'Comandante aliado del Desembarco de Normandía y presidente estadounidense junto a la filósofa política de «Los orígenes del totalitarismo» nacieron este día.',
     protagonista: {
@@ -797,7 +797,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '15-de-octubre',
     fechaCorta: '15 de octubre',
     seoTitle: 'Cumpleaños el 15 de octubre: Friedrich Nietzsche e Italo Calvino',
-    h1: 'Cumpleaños el 15 de octubre: Friedrich Nietzsche e Italo Calvino',
+    h1: '15 de octubre: es cumpleaños de Friedrich Nietzsche e Italo Calvino',
     meta: 'Famosos nacidos el 15 de octubre: biografía del filósofo alemán Friedrich Nietzsche junto al escritor italiano Italo Calvino.',
     resumenPortada: 'Filósofo alemán que cuestionó la moral tradicional occidental y el autor italiano de «Las ciudades invisibles» comparten cumpleaños.',
     protagonista: {
@@ -853,7 +853,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '16-de-octubre',
     fechaCorta: '16 de octubre',
     seoTitle: 'Cumpleaños el 16 de octubre: Oscar Wilde y Eugene O\'Neill',
-    h1: 'Cumpleaños el 16 de octubre: Oscar Wilde y Eugene O\'Neill',
+    h1: '16 de octubre: es cumpleaños de Oscar Wilde y Eugene O\'Neill',
     meta: 'Famosos que cumplen años el 16 de octubre: Oscar Wilde, autor de El retrato de Dorian Gray, junto al dramaturgo Nobel Eugene O\'Neill.',
     resumenPortada: 'Dos cumbres del teatro en lengua inglesa —el ingenioso dramaturgo irlandés y el cuatro veces ganador del Pulitzer— nacieron este día.',
     protagonista: {
@@ -913,7 +913,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '17-de-octubre',
     fechaCorta: '17 de octubre',
     seoTitle: 'Cumpleaños el 17 de octubre: Eminem y Arthur Miller',
-    h1: 'Cumpleaños el 17 de octubre: Eminem, Arthur Miller y Rita Hayworth',
+    h1: '17 de octubre: es cumpleaños de Eminem, Arthur Miller y Rita Hayworth',
     meta: 'Quiénes cumplen años el 17 de octubre: el rapero Eminem, el dramaturgo Arthur Miller y la actriz clásica Rita Hayworth.',
     resumenPortada: 'Artista de rap más vendedor del siglo XXI, el autor de «La muerte de un viajante» y la estrella de «Gilda» comparten el 17 de octubre.',
     protagonista: {
@@ -978,7 +978,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '18-de-octubre',
     fechaCorta: '18 de octubre',
     seoTitle: 'Cumpleaños el 18 de octubre: Chuck Berry y Martina Navratilova',
-    h1: 'Cumpleaños el 18 de octubre: Chuck Berry y Martina Navratilova',
+    h1: '18 de octubre: es cumpleaños de Chuck Berry y Martina Navratilova',
     meta: 'Famosos nacidos el 18 de octubre: Chuck Berry, arquitecto fundacional del rock and roll, junto a la tenista Martina Navratilova.',
     resumenPortada: 'Pionero que puso la guitarra eléctrica en el corazón del rock y la tenista ganadora de 59 Grand Slams totales comparten el 18 de octubre.',
     protagonista: {
@@ -1033,7 +1033,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '19-de-octubre',
     fechaCorta: '19 de octubre',
     seoTitle: 'Cumpleaños el 19 de octubre: Le Carré y Miguel Ángel Asturias',
-    h1: 'Cumpleaños el 19 de octubre: John le Carré y Miguel Ángel Asturias',
+    h1: '19 de octubre: es cumpleaños de John le Carré y Miguel Ángel Asturias',
     meta: 'Famosos que cumplen años el 19 de octubre: John le Carré, maestro de la novela de espías, y el Premio Nobel Miguel Ángel Asturias.',
     resumenPortada: 'Novelista británico de espionaje realista y el narrador guatemalteco ganador del Premio Nobel de Literatura nacieron este día.',
     protagonista: {
@@ -1088,7 +1088,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '20-de-octubre',
     fechaCorta: '20 de octubre',
     seoTitle: 'Cumpleaños el 20 de octubre: Tom Petty y Viggo Mortensen',
-    h1: 'Cumpleaños el 20 de octubre: Tom Petty, Viggo Mortensen y Harris',
+    h1: '20 de octubre: es cumpleaños de Tom Petty, Viggo Mortensen y Kamala Harris',
     meta: 'Quiénes cumplen años el 20 de octubre: el músico estadounidense Tom Petty, el actor Viggo Mortensen y la política Kamala Harris.',
     resumenPortada: 'Autor de himnos del rock estadounidense, el protagonista de «El señor de los anillos» y la primera vicepresidenta de EE. UU. nacieron este día.',
     protagonista: {
@@ -1152,7 +1152,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '21-de-octubre',
     fechaCorta: '21 de octubre',
     seoTitle: 'Cumpleaños el 21 de octubre: Alfred Nobel y Celia Cruz',
-    h1: 'Cumpleaños el 21 de octubre: Alfred Nobel, Dizzy Gillespie y Celia Cruz',
+    h1: '21 de octubre: es cumpleaños de Alfred Nobel, Celia Cruz y Dizzy Gillespie',
     meta: 'Famosos nacidos el 21 de octubre: Alfred Nobel, fundador de los premios Nobel, junto al trompetista Dizzy Gillespie y Celia Cruz.',
     resumenPortada: 'Inventor sueco que instituyó los premios más prestigiosos del planeta, el pionero del bebop y la «Reina de la Salsa» nacieron el 21 de octubre.',
     protagonista: {
@@ -1218,7 +1218,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '22-de-octubre',
     fechaCorta: '22 de octubre',
     seoTitle: 'Cumpleaños el 22 de octubre: Franz Liszt y Catherine Deneuve',
-    h1: 'Cumpleaños el 22 de octubre: Franz Liszt y Catherine Deneuve',
+    h1: '22 de octubre: es cumpleaños de Franz Liszt y Catherine Deneuve',
     meta: 'Famosos que cumplen años el 22 de octubre: el pianista y compositor húngaro Franz Liszt junto a la actriz francesa Catherine Deneuve.',
     resumenPortada: 'Virtuoso húngaro que inventó el recital moderno de piano y la gran dama del cine francés comparten fecha el 22 de octubre.',
     protagonista: {
@@ -1273,7 +1273,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '23-de-octubre',
     fechaCorta: '23 de octubre',
     seoTitle: 'Cumpleaños el 23 de octubre: Pelé y Ang Lee',
-    h1: 'Cumpleaños el 23 de octubre: Pelé, Ang Lee y Michael Crichton',
+    h1: '23 de octubre: es cumpleaños de Pelé, Ang Lee y Michael Crichton',
     meta: 'Quiénes cumplen años el 23 de octubre: biografía de Pelé, único futbolista con tres Copas del Mundo, junto a Ang Lee y Michael Crichton.',
     resumenPortada: 'Único jugador tricampeón mundial de fútbol y el director taiwanés ganador de dos Óscar de dirección nacieron el 23 de octubre.',
     protagonista: {
@@ -1337,7 +1337,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '24-de-octubre',
     fechaCorta: '24 de octubre',
     seoTitle: 'Cumpleaños el 24 de octubre: Anton van Leeuwenhoek y Drake',
-    h1: 'Cumpleaños el 24 de octubre: Anton van Leeuwenhoek y Drake',
+    h1: '24 de octubre: es cumpleaños de Anton van Leeuwenhoek y Drake',
     meta: 'Famosos nacidos el 24 de octubre: Anton van Leeuwenhoek, descubridor de los microorganismos, junto al músico canadiense Drake.',
     resumenPortada: 'Comerciante neerlandés que reveló bacterias y protozoos al microscopio y el artista canadiense líder de streaming nacieron el 24 de octubre.',
     protagonista: {
@@ -1392,7 +1392,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '25-de-octubre',
     fechaCorta: '25 de octubre',
     seoTitle: 'Cumpleaños el 25 de octubre: Pablo Picasso y Katy Perry',
-    h1: 'Cumpleaños el 25 de octubre: Pablo Picasso, Bizet y Katy Perry',
+    h1: '25 de octubre: es cumpleaños de Pablo Picasso, Georges Bizet y Katy Perry',
     meta: 'Famosos que cumplen años el 25 de octubre: biografía de Pablo Picasso, maestro del arte moderno, junto a Georges Bizet y Katy Perry.',
     resumenPortada: 'Creador del cubismo y autor de «Guernica», el compositor de «Carmen» y la estrella pop estadounidense comparten el 25 de octubre.',
     protagonista: {
@@ -1457,7 +1457,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '26-de-octubre',
     fechaCorta: '26 de octubre',
     seoTitle: 'Cumpleaños el 26 de octubre: Hillary Clinton y Mahalia Jackson',
-    h1: 'Cumpleaños el 26 de octubre: Hillary Clinton y Mahalia Jackson',
+    h1: '26 de octubre: es cumpleaños de Hillary Clinton y Mahalia Jackson',
     meta: 'Quiénes cumplen años el 26 de octubre: Hillary Clinton, exsecretaria de Estado estadounidense, y la cantante de góspel Mahalia Jackson.',
     resumenPortada: 'Primera mujer candidata presidencial de un partido mayoritario en EE. UU. y la voz fundamental del góspel nacieron el 26 de octubre.',
     protagonista: {
@@ -1512,7 +1512,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '27-de-octubre',
     fechaCorta: '27 de octubre',
     seoTitle: 'Cumpleaños el 27 de octubre: Theodore Roosevelt y Benigni',
-    h1: 'Cumpleaños el 27 de octubre: Theodore Roosevelt, Benigni y Plath',
+    h1: '27 de octubre: es cumpleaños de Theodore Roosevelt, Roberto Benigni y Sylvia Plath',
     meta: 'Famosos nacidos el 27 de octubre: Theodore Roosevelt, Premio Nobel y conservacionista, junto a Roberto Benigni y la poeta Sylvia Plath.',
     resumenPortada: 'Presidente estadounidense pionero de los parques nacionales, el director de «La vida es bella» y la poeta Sylvia Plath comparten fecha.',
     protagonista: {
@@ -1577,7 +1577,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '28-de-octubre',
     fechaCorta: '28 de octubre',
     seoTitle: 'Cumpleaños el 28 de octubre: Bill Gates, Julia Roberts y Salk',
-    h1: 'Cumpleaños el 28 de octubre: Bill Gates, Julia Roberts y Jonas Salk',
+    h1: '28 de octubre: es cumpleaños de Bill Gates, Julia Roberts y Jonas Salk',
     meta: 'Famosos que cumplen años el 28 de octubre: Bill Gates, cofundador de Microsoft, junto a la actriz Julia Roberts y el médico Jonas Salk.',
     resumenPortada: 'Impulsor del ordenador personal doméstico, la ganadora del Óscar por «Erin Brockovich» y el creador de la vacuna contra la polio comparten fecha.',
     protagonista: {
@@ -1641,7 +1641,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '29-de-octubre',
     fechaCorta: '29 de octubre',
     seoTitle: 'Cumpleaños el 29 de octubre: Johnson Sirleaf y Winona Ryder',
-    h1: 'Cumpleaños el 29 de octubre: Johnson Sirleaf, Winona Ryder y Bob Ross',
+    h1: '29 de octubre: es cumpleaños de Ellen Johnson Sirleaf, Winona Ryder y Bob Ross',
     meta: 'Quiénes cumplen años el 29 de octubre: Ellen Johnson Sirleaf, primera presidenta electa de África, junto a Winona Ryder y Bob Ross.',
     resumenPortada: 'Primera jefa de Estado elegida democráticamente en África, la actriz de «Stranger Things» y el pintor televisivo Bob Ross nacieron este día.',
     protagonista: {
@@ -1704,7 +1704,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '30-de-octubre',
     fechaCorta: '30 de octubre',
     seoTitle: 'Cumpleaños el 30 de octubre: Diego Maradona y Ezra Pound',
-    h1: 'Cumpleaños el 30 de octubre: Diego Armando Maradona y Ezra Pound',
+    h1: '30 de octubre: es cumpleaños de Diego Armando Maradona y Ezra Pound',
     meta: 'Famosos nacidos el 30 de octubre: perfil de Diego Armando Maradona, campeón mundial en México 1986, junto al poeta Ezra Pound.',
     resumenPortada: 'Figura legendaria del fútbol argentino campeón en 1986 y el poeta estadounidense decisivo para el modernismo literario nacieron este día.',
     protagonista: {
@@ -1760,7 +1760,7 @@ export const FAMOSOS_OCTUBRE: DiaFamosos[] = [
     slug: '31-de-octubre',
     fechaCorta: '31 de octubre',
     seoTitle: 'Cumpleaños el 31 de octubre: John Keats, Zaha Hadid y Jackson',
-    h1: 'Cumpleaños el 31 de octubre: John Keats, Zaha Hadid y Peter Jackson',
+    h1: '31 de octubre: es cumpleaños de John Keats, Zaha Hadid y Peter Jackson',
     meta: 'Famosos que cumplen años el 31 de octubre: el poeta inglés John Keats, la arquitecta Zaha Hadid y el cineasta neozelandés Peter Jackson.',
     resumenPortada: 'Poeta cumbre del romanticismo inglés, la primera arquitecta en ganar el Premio Pritzker y el director de «El señor de los anillos» comparten fecha.',
     protagonista: {

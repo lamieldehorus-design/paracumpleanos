@@ -5,14 +5,22 @@ import { MAPA_AMBITOS_FAMOSOS, formatearVidaFamoso } from '../lib/famosos.ts';
 interface Props {
   dia: DiaFamosos;
   esHero?: boolean;
+  persona?: {
+    nombre: string;
+    anioNacimiento: number;
+    anioFallecimiento?: number;
+    pais: string;
+    ambito: AmbitoFamoso;
+  };
 }
 
-const { dia, esHero = false } = Astro.props;
-const ambito = dia.protagonista.ambito;
+const { dia, esHero = false, persona } = Astro.props;
+const target = persona ?? dia.protagonista;
+const ambito = target.ambito;
 const ambitoLabel = MAPA_AMBITOS_FAMOSOS[ambito].nombreCorto;
 const vida = formatearVidaFamoso(
-  dia.protagonista.anioNacimiento,
-  dia.protagonista.anioFallecimiento
+  target.anioNacimiento,
+  target.anioFallecimiento
 );
 
 const pathsPorAmbito: Record<AmbitoFamoso, string> = {
@@ -30,7 +38,7 @@ const pathsPorAmbito: Record<AmbitoFamoso, string> = {
   class={`fm-thumb-cover${esHero ? ' fm-thumb-cover--hero' : ''}`}
   data-ambito={ambito}
   role="img"
-  aria-label={`${dia.fechaCorta}: ${dia.protagonista.nombre} (${ambitoLabel}, ${dia.protagonista.pais})`}
+  aria-label={`${dia.fechaCorta}: ${target.nombre} (${ambitoLabel}, ${target.pais})`}
 >
   <svg class="fm-thumb-svg" viewBox="0 0 80 80" aria-hidden="true" set:html={pathsPorAmbito[ambito]} />
   <div class="fm-thumb-top">
@@ -38,7 +46,7 @@ const pathsPorAmbito: Record<AmbitoFamoso, string> = {
     <span>{ambitoLabel}</span>
   </div>
   <div class="fm-thumb-bottom">
-    <span class="fm-thumb-nombre">{dia.protagonista.nombre}</span>
-    <span class="fm-thumb-sub">{vida} · {dia.protagonista.pais}</span>
+    <span class="fm-thumb-nombre">{target.nombre}</span>
+    <span class="fm-thumb-sub">{vida} · {target.pais}</span>
   </div>
 </div>

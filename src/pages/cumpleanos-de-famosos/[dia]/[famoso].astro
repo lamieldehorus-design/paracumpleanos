@@ -1,0 +1,478 @@
+---
+import Base from '../../../layouts/Base.astro';
+import OpinionesModeradas from '../../../components/OpinionesModeradas.astro';
+import FamosoPortadaThumb from '../../../components/FamosoPortadaThumb.astro';
+import FamosoBlogSidebar from '../../../components/FamosoBlogSidebar.astro';
+import {
+  FAMOSOS_366,
+  FAMOSOS_INDIVIDUALES,
+  MESES_FAMOSOS,
+  URL_BLOG_FAMOSOS,
+  obtenerFamososPorMes
+} from '../../../data/famosos/index.ts';
+import {
+  ACTUALIZADO_FAMOSOS,
+  MAPA_AMBITOS_FAMOSOS,
+  figurasDelDia,
+  formatearVidaFamoso,
+  interlinksParaDiaFamosos,
+  urlDiaFamosos,
+  vecinosDiaFamosos,
+  type DiaFamosos,
+  type FiguraFamosoDia
+} from '../../../lib/famosos.ts';
+import { resolverSignoPorDiaMes } from '../../../lib/horoscopo.ts';
+import { MARCA, SITIO, hubsPorSlug, migasLd } from '../../../lib/contenido.ts';
+
+export function getStaticPaths() {
+  return FAMOSOS_INDIVIDUALES.map((entry) => ({
+    params: {
+      dia: entry.dia.slug,
+      famoso: entry.figura.slugPersona
+    },
+    props: {
+      dia: entry.dia,
+      figura: entry.figura
+    }
+  }));
+}
+
+interface Props {
+  dia: DiaFamosos;
+  figura: FiguraFamosoDia;
+}
+
+const { dia, figura } = Astro.props;
+const mesObj = MESES_FAMOSOS[dia.mes - 1];
+const ambitoInfo = MAPA_AMBITOS_FAMOSOS[figura.ambito];
+const signo = resolverSignoPorDiaMes(dia.mes, dia.dia);
+const urlDiaRel = urlDiaFamosos(dia.mes, dia.dia);
+const urlPaginaRel = figura.urlPersona;
+const urlPagina = `${SITIO}${urlPaginaRel}`;
+const vidaStr = formatearVidaFamoso(figura.anioNacimiento, figura.anioFallecimiento);
+
+const todasFigurasDia = figurasDelDia(dia);
+const otrasFigurasDia = todasFigurasDia.filter((f) => f.slugPersona !== figura.slugPersona);
+
+const vecinos = vecinosDiaFamosos(FAMOSOS_366, dia.mes, dia.dia);
+const interlinks = interlinksParaDiaFamosos(dia, hubsPorSlug);
+const diasMismoMes = obtenerFamososPorMes(dia.mes);
+
+const idxActual = Math.max(
+  0,
+  FAMOSOS_366.findIndex((d) => d.slug === dia.slug)
+);
+const totalDias = FAMOSOS_366.length;
+const entradasCercanas = [-2, -1, 0, 1, 2, 3].map(
+  (offset) => FAMOSOS_366[(idxActual + offset + totalDias) % totalDias]
+);
+
+const h1Persona = `Cumpleaños de ${figura.nombre} (${dia.fechaCorta}): ficha biográfica y trayectoria`;
+const seoBase = `${figura.nombre} (${dia.fechaCorta}): ficha y biografía`;
+const seoTitle = seoBase.length <= 50 ? `${seoBase} | Cumpleaños` : seoBase;
+const metaDesc = `Ficha y biografía de ${figura.nombre} (${vidaStr}), nacido el ${dia.fechaCorta} en ${figura.pais}. Trayectoria en ${ambitoInfo.nombre.toLowerCase()} e hitos clave.`;
+
+const pad2 = (n: number) => String(n).padStart(2, '0');
+const birthDateIso = `${figura.anioNacimiento}-${pad2(dia.mes)}-${pad2(dia.dia)}`;
+
+const textoPalabras = [
+  h1Persona,
+  ...(figura.lead ?? []),
+  ...(figura.secciones ? figura.secciones.flatMap((s) => [s.intertitulo, ...s.parrafos]) : []),
+  ...(figura.hitosClave ? figura.hitosClave.map((h) => `${h.negrita} ${h.detalle}`) : []),
+  figura.fraseCelebre ? `${figura.fraseCelebre.texto} ${figura.fraseCelebre.contexto}` : ''
+]
+  .join(' ')
+  .trim()
+  .split(/\s+/).length;
+
+const shareFbHref = `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(urlPagina)}`;
+const shareWaHref = `https://wa.me/?text=${encodeURIComponent(`${h1Persona} — ${urlPagina}`)}`;
+
+const jsonld = [
+  migasLd([
+    { name: 'Inicio', url: `${SITIO}/` },
+    { name: 'Blog de Cumpleaños de famosos', url: `${SITIO}${URL_BLOG_FAMOSOS}` },
+    { name: mesObj.nombreCap, url: `${SITIO}${URL_BLOG_FAMOSOS}#mes-${dia.mes}` },
+    { name: dia.fechaCorta, url: `${SITIO}${urlDiaRel}` },
+    { name: figura.nombre, url: urlPagina }
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    headline: h1Persona,
+    description: metaDesc,
+    url: urlPagina,
+    inLanguage: 'es-AR',
+    articleSection: `Blog de Cumpleaños de famosos · ${ambitoInfo.nombre}`,
+    wordCount: textoPalabras,
+    datePublished: ACTUALIZADO_FAMOSOS,
+    dateModified: ACTUALIZADO_FAMOSOS,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': urlPagina },
+    about: {
+      '@type': 'Person',
+      name: figura.nombre,
+      jobTitle: figura.ocupacion,
+      nationality: figura.pais,
+      birthDate: birthDateIso,
+      ...(figura.anioFallecimiento ? { deathDate: String(figura.anioFallecimiento) } : {})
+    },
+    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/` },
+    publisher: {
+      '@type': 'Organization',
+      name: MARCA,
+      url: `${SITIO}/`,
+      logo: { '@type': 'ImageObject', url: `${SITIO}/logopc.png` }
+    }
+  }
+];
+---
+
+<Base
+  titulo={seoTitle}
+  descripcion={metaDesc}
+  jsonld={jsonld}
+  grupoActual="famosos"
+  slugActual={`famoso:${dia.slug}:${figura.slugPersona}`}
+  ogType="article"
+  relPrev={urlDiaRel}
+  sidebarCompacto={true}
+>
+  <div class="fm-blog-shell">
+    <article class="fm-main-col fm-single-prose">
+      <nav class="fm-migas" aria-label="Migas de pan">
+        <a href="/">Inicio</a>
+        <span class="fm-miga-sep" aria-hidden="true">▸</span>
+        <a href={URL_BLOG_FAMOSOS}>Blog de Cumpleaños de famosos</a>
+        <span class="fm-miga-sep" aria-hidden="true">▸</span>
+        <a href={`${URL_BLOG_FAMOSOS}#mes-${dia.mes}`}>{mesObj.nombreCap}</a>
+        <span class="fm-miga-sep" aria-hidden="true">▸</span>
+        <a href={urlDiaRel}>{dia.fechaCorta}</a>
+        <span class="fm-miga-sep" aria-hidden="true">▸</span>
+        <span>{figura.nombre}</span>
+      </nav>
+
+      <figure class="fm-single-hero-wrap">
+        <FamosoPortadaThumb
+          dia={dia}
+          esHero={true}
+          persona={{
+            nombre: figura.nombre,
+            anioNacimiento: figura.anioNacimiento,
+            anioFallecimiento: figura.anioFallecimiento,
+            pais: figura.pais,
+            ambito: figura.ambito
+          }}
+        />
+      </figure>
+
+      <h1 class="fm-single-h1">{h1Persona}</h1>
+
+      <p class="meta-linea-editorial dic-meta-p">
+        <span>Blog de Cumpleaños · {dia.fechaCorta}</span> ·{' '}
+        <span>{ambitoInfo.nombre}</span>
+        {signo ? (
+          <>
+            {' '}· <span>{signo.simbolo} {signo.nombre}</span>
+          </>
+        ) : null}
+        {' '}· <span>Actualizado el <time datetime={ACTUALIZADO_FAMOSOS}>{ACTUALIZADO_FAMOSOS}</time></span>
+      </p>
+
+      <div class="fm-share-row" aria-label="Compartir esta biografía">
+        <a
+          class="fm-share-btn fm-share-btn--fb"
+          href={shareFbHref}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+        >
+          Compartir en Facebook
+        </a>
+        <a
+          class="fm-share-btn fm-share-btn--wa"
+          href={shareWaHref}
+          target="_blank"
+          rel="noopener noreferrer nofollow"
+        >
+          Enviar por WhatsApp
+        </a>
+        <button
+          type="button"
+          class="fm-share-btn fm-share-btn--copy"
+          id="fm-copy-url"
+          data-copy-url={urlPagina}
+        >
+          Copiar enlace
+        </button>
+      </div>
+
+      <details class="fm-toc-box" open>
+        <summary>Contenido de la ficha de {figura.nombre}:</summary>
+        <ol class="fm-toc-list">
+          <li><a href="#fm-lead">Introducción: {figura.nombre}</a></li>
+          <li><a href="#fm-ficha">Ficha biográfica completa</a></li>
+          {(figura.secciones ?? []).map((sec, idx) => (
+            <li><a href={`#sec-${idx}`}>{sec.intertitulo}</a></li>
+          ))}
+          <li><a href="#fam-hitos-tit">Hitos clave de {figura.nombre}</a></li>
+          <li><a href="#fam-otros-dia-tit">Otros famosos que cumplen años el {dia.fechaCorta}</a></li>
+          <li><a href="#fam-interlinks-tit">Seguí explorando el {dia.fechaCorta}</a></li>
+        </ol>
+      </details>
+
+      {figura.lead ? (
+        <div class="fam-lead-bloque" id="fm-lead">
+          {figura.lead.map((p) => (
+            <p>{p}</p>
+          ))}
+        </div>
+      ) : null}
+
+      <dl class="horoscopo-ficha-dl fam-ficha-dl" id="fm-ficha">
+        <div>
+          <dt>Nombre completo</dt>
+          <dd>{figura.nombre}</dd>
+        </div>
+        <div>
+          <dt>Fecha de nacimiento</dt>
+          <dd>
+            <a href={urlDiaRel}>
+              {dia.dia} de {mesObj.nombre} de {figura.anioNacimiento}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Años de vida</dt>
+          <dd>{vidaStr}</dd>
+        </div>
+        <div>
+          <dt>País</dt>
+          <dd>
+            {figura.paisSlug ? (
+              <a href={`/hitos-historicos/${figura.paisSlug}/`}>{figura.pais}</a>
+            ) : (
+              figura.pais
+            )}
+          </dd>
+        </div>
+        <div>
+          <dt>Disciplina</dt>
+          <dd>
+            <a href={`${URL_BLOG_FAMOSOS}?ambito=${figura.ambito}#archivo-blog`}>
+              {ambitoInfo.nombre}
+            </a>
+          </dd>
+        </div>
+        <div>
+          <dt>Ocupación</dt>
+          <dd>{figura.ocupacion}</dd>
+        </div>
+        {signo ? (
+          <div>
+            <dt>Signo zodiacal</dt>
+            <dd>
+              <a href={`/horoscopo/${signo.slug}/`}>
+                {signo.simbolo} {signo.nombre}
+              </a>
+            </dd>
+          </div>
+        ) : null}
+        <div>
+          <dt>Crónica del día</dt>
+          <dd>
+            <a href={urlDiaRel}>
+              Ver los {todasFigurasDia.length} nacidos el {dia.fechaCorta}
+            </a>
+          </dd>
+        </div>
+      </dl>
+
+      {(figura.secciones ?? []).map((sec, idx) => (
+        <section class="fam-articulo-bloque" id={`sec-${idx}`}>
+          <h2>{sec.intertitulo}</h2>
+          {sec.parrafos.map((p) => (
+            <p>{p}</p>
+          ))}
+        </section>
+      ))}
+
+      {figura.fraseCelebre ? (
+        <blockquote class="fam-cita-editorial">
+          <p>«{figura.fraseCelebre.texto}»</p>
+          <footer>
+            — {figura.nombre} · {figura.fraseCelebre.contexto}
+          </footer>
+        </blockquote>
+      ) : null}
+
+      {figura.hitosClave ? (
+        <section class="fam-articulo-bloque" aria-labelledby="fam-hitos-tit">
+          <h2 id="fam-hitos-tit">Hitos clave en la trayectoria de {figura.nombre}</h2>
+          <ul class="lista-editorial">
+            {figura.hitosClave.map((hito) => (
+              <li>
+                <strong>{hito.negrita}</strong> {hito.detalle}
+              </li>
+            ))}
+          </ul>
+        </section>
+      ) : null}
+
+      {otrasFigurasDia.length > 0 ? (
+        <section class="fam-articulo-bloque" aria-labelledby="fam-otros-dia-tit">
+          <h2 id="fam-otros-dia-tit">Otros famosos que cumplen años el {dia.fechaCorta}</h2>
+          <div class="fam-acompanantes-grid">
+            {otrasFigurasDia.map((sib) => {
+              const sibAmb = MAPA_AMBITOS_FAMOSOS[sib.ambito];
+              const sibHref = sib.tieneBlogCompleto
+                ? sib.urlPersona
+                : `${urlDiaRel}#figura-${sib.slugPersona}`;
+              const sibTexto = sib.resena ?? sib.lead?.[0] ?? '';
+              return (
+                <article class="fam-acomp-card">
+                  <p class="fam-card-meta">
+                    <span class="fam-card-fecha">{sibAmb.nombreCorto}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>{formatearVidaFamoso(sib.anioNacimiento, sib.anioFallecimiento)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>
+                      {sib.paisSlug ? (
+                        <a href={`/hitos-historicos/${sib.paisSlug}/`}>{sib.pais}</a>
+                      ) : (
+                        sib.pais
+                      )}
+                    </span>
+                  </p>
+                  <h3>
+                    <a href={sibHref}>{sib.nombre}</a>
+                  </h3>
+                  <p class="fam-acomp-ocupacion">{sib.ocupacion}</p>
+                  <p class="fam-acomp-resena">{sibTexto}</p>
+                  <p class="fm-read-more">
+                    <a href={sibHref}>
+                      {sib.tieneBlogCompleto
+                        ? `[Leer ficha y biografía de ${sib.nombre} →]`
+                        : `[Ver ficha en el ${dia.fechaCorta} →]`}
+                    </a>
+                  </p>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      ) : null}
+
+      <section class="fam-articulo-bloque" aria-labelledby="fam-interlinks-tit">
+        <h2 id="fam-interlinks-tit">Seguí explorando el {dia.fechaCorta} en ParaCumpleanos</h2>
+        <div class="fam-interlinks-grid">
+          {interlinks.map((link) => (
+            <a class="fam-interlink-card" href={link.href}>
+              <span class="fam-interlink-ctx">{link.contexto}</span>
+              <span class="fam-interlink-lbl">{link.label} →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <aside class="autor-bio-box" aria-label="Criterio editorial">
+        <div class="autor-bio-cabecera">
+          <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+          <span class="autor-bio-rol">· Blog de Cumpleaños de famosos</span>
+        </div>
+        <p class="autor-bio-texto">
+          Biografía individual de {figura.nombre} documentada para el {dia.fechaCorta} con ficha de nacimiento, fechas verificadas e hitos históricos.
+        </p>
+        <p class="fechas-meta">
+          Actualizado el <time datetime={ACTUALIZADO_FAMOSOS}>{ACTUALIZADO_FAMOSOS}</time> ·{' '}
+          <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> ·{' '}
+          <a href="/contacto/">Reportar corrección</a>
+        </p>
+      </aside>
+
+      <OpinionesModeradas
+        idPagina={`famoso:${dia.slug}:${figura.slugPersona}`}
+        tituloPagina={h1Persona}
+        rutaPagina={urlPaginaRel}
+        tipoLabel="artículo"
+      />
+
+      <nav class="tarot-nav-seq" aria-label="Navegación entre fechas de famosos">
+        <a
+          class="tarot-nav-seq-card"
+          href={urlDiaFamosos(vecinos.anterior.mes, vecinos.anterior.dia)}
+        >
+          <span class="tarot-nav-dir">‹ Día anterior</span>
+          <strong>
+            {vecinos.anterior.fechaCorta} · {vecinos.anterior.protagonista.nombre}
+          </strong>
+        </a>
+        <a class="tarot-nav-seq-card tarot-nav-seq-card--centro" href={urlDiaRel}>
+          <span class="tarot-nav-dir">Fecha completa</span>
+          <strong>Todos los nacidos el {dia.fechaCorta}</strong>
+        </a>
+        <a
+          class="tarot-nav-seq-card tarot-nav-seq-card--der"
+          href={urlDiaFamosos(vecinos.siguiente.mes, vecinos.siguiente.dia)}
+        >
+          <span class="tarot-nav-dir">Día siguiente ›</span>
+          <strong>
+            {vecinos.siguiente.fechaCorta} · {vecinos.siguiente.protagonista.nombre}
+          </strong>
+        </a>
+      </nav>
+
+      <section class="dic-mini-calendario" aria-labelledby="fam-mini-cal-tit">
+        <h2 id="fam-mini-cal-tit">Más cumpleaños de famosos en {mesObj.nombre}</h2>
+        <div class="dic-mini-grid">
+          {diasMismoMes.map((d) =>
+            d.dia === dia.dia ? (
+              <a
+                class="dic-mini-chip dic-mini-chip--activo"
+                href={urlDiaRel}
+                title={`Crónica completa del ${d.fechaCorta}`}
+              >
+                {d.dia}
+              </a>
+            ) : (
+              <a
+                class="dic-mini-chip"
+                href={urlDiaFamosos(d.mes, d.dia)}
+                title={`${d.fechaCorta}: ${d.protagonista.nombre}`}
+              >
+                {d.dia}
+              </a>
+            )
+          )}
+        </div>
+      </section>
+    </article>
+
+    <FamosoBlogSidebar
+      entradasRecientes={entradasCercanas}
+      slugActual={dia.slug}
+      figurasMismoDia={{
+        dia,
+        figuras: todasFigurasDia,
+        slugPersonaActual: figura.slugPersona
+      }}
+    />
+  </div>
+
+  <script is:inline>
+    (function () {
+      var btn = document.getElementById('fm-copy-url');
+      if (!btn) return;
+      btn.addEventListener('click', function () {
+        var u = btn.getAttribute('data-copy-url') || window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(u).then(function () {
+            btn.textContent = 'Enlace copiado';
+            setTimeout(function () {
+              btn.textContent = 'Copiar enlace';
+            }, 2200);
+          }).catch(function () {});
+        }
+      });
+    })();
+  </script>
+</Base>

@@ -4,12 +4,15 @@ import { DIAS_POR_MES_EVERGREEN } from '../lib/calendario.ts';
 import {
   AMBITOS_FAMOSOS,
   auditarRedaccionFrancoDia,
+  figurasDelDia,
   filtrarDiasFamosos,
   interlinksParaDiaFamosos,
+  normalizarTextoBusqueda,
   vecinosDiaFamosos
 } from '../lib/famosos.ts';
 import {
   FAMOSOS_366,
+  FAMOSOS_INDIVIDUALES,
   FAMOSOS_POR_MES,
   FAMOSOS_POR_MES_DIA,
   FAMOSOS_POR_SLUG,
@@ -38,10 +41,11 @@ test('FAMOSOS_366 cubre los 366 días del año sin saltos ni duplicados', () => 
 
   assert.equal(FAMOSOS_POR_SLUG.size, 366);
   assert.equal(FAMOSOS_POR_MES_DIA.size, 366);
-  assert.equal(URLS_FAMOSOS_BLOG.length, 367);
+  assert.equal(URLS_FAMOSOS_BLOG.length, 1 + 366 + FAMOSOS_INDIVIDUALES.length);
+  assert.equal(new Set(URLS_FAMOSOS_BLOG).size, URLS_FAMOSOS_BLOG.length);
 });
 
-test('Todos los títulos SEO, H1, metadescripciones y resúmenes son únicos', () => {
+test('Todos los títulos SEO, H1, metadescripciones y resúmenes son únicos y nombran a cada figura del día', () => {
   const titulos = new Set<string>();
   const h1s = new Set<string>();
   const metas = new Set<string>();
@@ -56,6 +60,37 @@ test('Todos los títulos SEO, H1, metadescripciones y resúmenes son únicos', (
     h1s.add(d.h1);
     metas.add(d.meta);
     resumenes.add(d.resumenPortada);
+
+    const h1Norm = normalizarTextoBusqueda(d.h1);
+    for (const fig of figurasDelDia(d)) {
+      assert.ok(
+        h1Norm.includes(normalizarTextoBusqueda(fig.nombre)),
+        `El H1 de ${d.slug} debe incluir a "${fig.nombre}": ${d.h1}`
+      );
+    }
+  }
+});
+
+test('El 30 de enero incluye a todas sus figuras con ficha completa y blog individual verificado', () => {
+  const ene30 = obtenerDiaFamosos(1, 30);
+  assert.ok(ene30);
+  const figuras = figurasDelDia(ene30);
+  assert.equal(figuras.length, 7);
+  const nombres = figuras.map((f) => f.nombre);
+  for (const esperado of [
+    'Franklin D. Roosevelt',
+    'Christian Bale',
+    'Phil Collins',
+    'Gene Hackman',
+    'Vanessa Redgrave',
+    'Olivia Colman',
+    'Boris Spassky'
+  ]) {
+    assert.ok(nombres.includes(esperado), `Falta ${esperado} en el 30 de enero`);
+  }
+  for (const fig of figuras) {
+    assert.equal(fig.tieneBlogCompleto, true, `${fig.nombre} debe tener blog completo y ficha`);
+    assert.ok(URLS_FAMOSOS_BLOG.includes(fig.urlPersona), `Falta ${fig.urlPersona} en URLS_FAMOSOS_BLOG`);
   }
 });
 
@@ -96,6 +131,9 @@ test('Filtrado por mes, ámbito, búsqueda textual, vecinos e interlinks funcion
   const borges = filtrarDiasFamosos(FAMOSOS_366, { query: 'borges' });
   assert.ok(borges.some((d) => d.slug === '24-de-agosto'));
 
+  const phil = filtrarDiasFamosos(FAMOSOS_366, { query: 'phil collins' });
+  assert.ok(phil.some((d) => d.slug === '30-de-enero'));
+
   const musica = filtrarDiasFamosos(FAMOSOS_366, { ambito: 'musica' });
   assert.ok(musica.length >= 60);
 
@@ -111,6 +149,7 @@ test('Filtrado por mes, ámbito, búsqueda textual, vecinos e interlinks funcion
   assert.ok(URLS_FAMOSOS_BLOG[0] === '/cumpleanos-de-famosos/');
   assert.ok(URLS_FAMOSOS_BLOG.includes('/cumpleanos-de-famosos/29-de-febrero/'));
   assert.ok(URLS_FAMOSOS_BLOG.includes('/cumpleanos-de-famosos/24-de-diciembre/'));
+  assert.ok(URLS_FAMOSOS_BLOG.includes('/cumpleanos-de-famosos/30-de-enero/phil-collins/'));
 });
 
 test('Integración de RSS incluye la portada del blog de famosos y entradas diarias', async () => {

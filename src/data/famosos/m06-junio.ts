@@ -7,7 +7,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '1-de-junio',
     fechaCorta: '1 de junio',
     seoTitle: 'Cumpleaños el 1 de junio: Marilyn Monroe y Morgan Freeman',
-    h1: 'Cumpleaños el 1 de junio: Marilyn Monroe, Freeman y Morissette',
+    h1: '1 de junio: es cumpleaños de Marilyn Monroe, Morgan Freeman, Alanis Morissette y Tom Holland',
     meta: 'Quiénes cumplen años el 1 de junio: biografía de Marilyn Monroe junto a Morgan Freeman, Alanis Morissette y Tom Holland.',
     resumenPortada: 'Icono cinematográfico de Hollywood, actor ganador del Óscar, cantautora canadiense y actor británico coinciden hoy.',
     protagonista: {
@@ -80,7 +80,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '2-de-junio',
     fechaCorta: '2 de junio',
     seoTitle: 'Cumpleaños el 2 de junio: Charlie Watts, Agüero y Thomas Hardy',
-    h1: 'Cumpleaños el 2 de junio: Charlie Watts, Agüero y Thomas Hardy',
+    h1: '2 de junio: es cumpleaños de Charlie Watts, Sergio Agüero y Thomas Hardy',
     meta: 'Famosos nacidos el 2 de junio: biografía de Charlie Watts de The Rolling Stones junto al futbolista Sergio Agüero y Thomas Hardy.',
     resumenPortada: 'Baterista elegante de The Rolling Stones, goleador histórico del Manchester City y novelista inglés nacieron hoy.',
     protagonista: {
@@ -145,7 +145,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '3-de-junio',
     fechaCorta: '3 de junio',
     seoTitle: 'Cumpleaños el 3 de junio: Rafael Nadal, Josephine Baker y Curtis',
-    h1: 'Cumpleaños el 3 de junio: Rafael Nadal y Josephine Baker',
+    h1: '3 de junio: es cumpleaños de Rafael Nadal, Josephine Baker y Tony Curtis',
     meta: 'Quiénes cumplen años el 3 de junio: trayectoria de Rafael Nadal junto a Josephine Baker, estrella de escena y heroína de la Resistencia.',
     resumenPortada: 'Leyenda española de catorce coronas en Roland Garros y artista afroestadounidense condecorada en Francia comparten fecha.',
     protagonista: {
@@ -210,7 +210,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '4-de-junio',
     fechaCorta: '4 de junio',
     seoTitle: 'Cumpleaños el 4 de junio: Angelina Jolie, Bartoli y Podolski',
-    h1: 'Cumpleaños el 4 de junio: Angelina Jolie y referentes globales',
+    h1: '4 de junio: es cumpleaños de Angelina Jolie, Cecilia Bartoli y Lukas Podolski',
     meta: 'Famosos nacidos el 4 de junio: biografía de Angelina Jolie junto a la mezzosoprano Cecilia Bartoli y Lukas Podolski.',
     resumenPortada: 'Actriz y directora ganadora del Óscar y enviada humanitaria coincide con gran voz lírica italiana y campeón mundial alemán.',
     protagonista: {
@@ -273,7 +273,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '5-de-junio',
     fechaCorta: '5 de junio',
     seoTitle: 'Cumpleaños el 5 de junio: Federico García Lorca y Keynes',
-    h1: 'Cumpleaños el 5 de junio: Federico García Lorca y Keynes',
+    h1: '5 de junio: es cumpleaños de Federico García Lorca, John Maynard Keynes y Mark Wahlberg',
     meta: 'Quiénes cumplen años el 5 de junio: biografía de Federico García Lorca junto al economista John Maynard Keynes y Mark Wahlberg.',
     resumenPortada: 'Poeta y dramaturgo español de la Generación del 27 y economista británico más influyente del siglo XX nacieron hoy.',
     protagonista: {
@@ -338,7 +338,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '6-de-junio',
     fechaCorta: '6 de junio',
     seoTitle: 'Cumpleaños el 6 de junio: Björn Borg, Thomas Mann y Velázquez',
-    h1: 'Cumpleaños el 6 de junio: Björn Borg, Thomas Mann y Pushkin',
+    h1: '6 de junio: es cumpleaños de Björn Borg, Thomas Mann, Aleksandr Pushkin y Diego Velázquez',
     meta: 'Famosos nacidos el 6 de junio: biografía de Björn Borg junto al Nobel Thomas Mann, Aleksandr Pushkin y Diego Velázquez.',
     resumenPortada: 'Leyenda sueca del tenis, Nobel alemán de \'La montaña mágica\', poeta ruso y maestro del Barroco español coinciden hoy.',
     protagonista: {
@@ -413,7 +413,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '7-de-junio',
     fechaCorta: '7 de junio',
     seoTitle: 'Cumpleaños el 7 de junio: Prince, Liam Neeson y Orhan Pamuk',
-    h1: 'Cumpleaños el 7 de junio: Prince, Liam Neeson y Orhan Pamuk',
+    h1: '7 de junio: es cumpleaños de Prince, Liam Neeson, Orhan Pamuk y Cafú',
     meta: 'Quiénes cumplen años el 7 de junio: biografía musical de Prince junto al actor Liam Neeson, el Nobel Orhan Pamuk y el futbolista Cafú.',
     resumenPortada: 'Multiinstrumentista de \'Purple Rain\', actor irlandés, Nobel turco de literatura y capitán bicampeón de Brasil nacieron hoy.',
     protagonista: {
@@ -486,7 +486,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '8-de-junio',
     fechaCorta: '8 de junio',
     seoTitle: 'Cumpleaños el 8 de junio: Tim Berners-Lee y Frank Lloyd Wright',
-    h1: 'Cumpleaños el 8 de junio: Tim Berners-Lee, Wright y Schumann',
+    h1: '8 de junio: es cumpleaños de Tim Berners-Lee, Frank Lloyd Wright, Robert Schumann y Javier Mascherano',
     meta: 'Famosos nacidos el 8 de junio: biografía de Tim Berners-Lee, inventor de la World Wide Web, junto a Frank Lloyd Wright y Robert Schumann.',
     resumenPortada: 'Creador británico de la Web abierta, maestro de la arquitectura orgánica estadounidense y compositor romántico nacieron hoy.',
     protagonista: {
@@ -560,7 +560,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '9-de-junio',
     fechaCorta: '9 de junio',
     seoTitle: 'Cumpleaños el 9 de junio: Natalie Portman, Michael J. Fox y Depp',
-    h1: 'Cumpleaños el 9 de junio: Natalie Portman, Michael J. Fox y Depp',
+    h1: '9 de junio: es cumpleaños de Natalie Portman, Michael J. Fox, Johnny Depp y Miroslav Klose',
     meta: 'Quiénes cumplen años el 9 de junio: biografía de Natalie Portman junto a Michael J. Fox, Johnny Depp y el goleador Miroslav Klose.',
     resumenPortada: 'Actriz ganadora del Óscar, protagonista de \'Volver al futuro\' impulsor médico y máximo artillero alemán nacieron hoy.',
     protagonista: {
@@ -632,7 +632,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '10-de-junio',
     fechaCorta: '10 de junio',
     seoTitle: 'Cumpleaños el 10 de junio: Judy Garland, Ancelotti y Gilberto',
-    h1: 'Cumpleaños el 10 de junio: Judy Garland, Ancelotti y João Gilberto',
+    h1: '10 de junio: es cumpleaños de Judy Garland, Carlo Ancelotti y João Gilberto',
     meta: 'Famosos nacidos el 10 de junio: historia de Judy Garland junto al técnico Carlo Ancelotti y el creador de la bossa nova João Gilberto.',
     resumenPortada: 'Protagonista eterna de \'El mago de Oz\', entrenador récord de Champions League y padre de la bossa nova nacieron hoy.',
     protagonista: {
@@ -697,7 +697,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '11-de-junio',
     fechaCorta: '11 de junio',
     seoTitle: 'Cumpleaños el 11 de junio: Jacques Cousteau y Richard Strauss',
-    h1: 'Cumpleaños el 11 de junio: Jacques Cousteau, Strauss y Hugh Laurie',
+    h1: '11 de junio: es cumpleaños de Jacques Cousteau, Richard Strauss y Hugh Laurie',
     meta: 'Quiénes cumplen años el 11 de junio: biografía del oceanógrafo Jacques Cousteau junto a Richard Strauss y el actor Hugh Laurie.',
     resumenPortada: 'Explorador submarino coinventor del equipo autónomo de buceo, compositor alemán y protagonista de \'House\' nacieron hoy.',
     protagonista: {
@@ -762,7 +762,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '12-de-junio',
     fechaCorta: '12 de junio',
     seoTitle: 'Cumpleaños el 12 de junio: Ana Frank y George H. W. Bush',
-    h1: 'Cumpleaños el 12 de junio: Ana Frank, Bush y Philippe Coutinho',
+    h1: '12 de junio: es cumpleaños de Ana Frank, George H. W. Bush y Philippe Coutinho',
     meta: 'Famosos nacidos el 12 de junio: biografía y legado del diario de Ana Frank junto a George H. W. Bush y Philippe Coutinho.',
     resumenPortada: 'Autora del testimonio juvenil más leído del Holocausto, expresidente estadounidense y futbolista brasileño nacieron este día.',
     protagonista: {
@@ -831,7 +831,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '13-de-junio',
     fechaCorta: '13 de junio',
     seoTitle: 'Cumpleaños el 13 de junio: W. B. Yeats, Pessoa y Ban Ki-moon',
-    h1: 'Cumpleaños el 13 de junio: W. B. Yeats, Fernando Pessoa y Chris Evans',
+    h1: '13 de junio: es cumpleaños de William Butler Yeats, Fernando Pessoa, Ban Ki-moon y Chris Evans',
     meta: 'Quiénes cumplen años el 13 de junio: biografía de los poetas W. B. Yeats y Fernando Pessoa junto a Ban Ki-moon y el actor Chris Evans.',
     resumenPortada: 'Premio Nobel irlandés, autor portugués de los heterónimos, exsecretario general de la ONU y estrella de Marvel nacieron hoy.',
     protagonista: {
@@ -905,7 +905,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '14-de-junio',
     fechaCorta: '14 de junio',
     seoTitle: 'Cumpleaños el 14 de junio: Steffi Graf, Che Guevara y Stowe',
-    h1: 'Cumpleaños el 14 de junio: Steffi Graf, Beecher Stowe y Guevara',
+    h1: '14 de junio: es cumpleaños de Steffi Graf, Harriet Beecher Stowe y Ernesto Che Guevara',
     meta: 'Famosos nacidos el 14 de junio: biografía de Steffi Graf junto a la escritora Harriet Beecher Stowe y Ernesto Che Guevara.',
     resumenPortada: 'Única tenista ganadora del Golden Slam anual, autora abolicionista estadounidense y médico revolucionario nacieron hoy.',
     protagonista: {
@@ -970,7 +970,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '15-de-junio',
     fechaCorta: '15 de junio',
     seoTitle: 'Cumpleaños el 15 de junio: Edvard Grieg, Mohamed Salah y Cox',
-    h1: 'Cumpleaños el 15 de junio: Edvard Grieg, Mohamed Salah y Cox',
+    h1: '15 de junio: es cumpleaños de Edvard Grieg, Mohamed Salah, Courteney Cox e Ice Cube',
     meta: 'Quiénes cumplen años el 15 de junio: biografía del compositor Edvard Grieg junto al futbolista Mohamed Salah, Courteney Cox e Ice Cube.',
     resumenPortada: 'Creador noruego de la música de \'Peer Gynt\', referente egipcio del fútbol europeo y protagonista de \'Friends\' nacieron hoy.',
     protagonista: {
@@ -1043,7 +1043,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '16-de-junio',
     fechaCorta: '16 de junio',
     seoTitle: 'Cumpleaños el 16 de junio: Barbara McClintock, Tupac y Klopp',
-    h1: 'Cumpleaños el 16 de junio: Barbara McClintock, Tupac y Klopp',
+    h1: '16 de junio: es cumpleaños de Barbara McClintock, Tupac Shakur, Jürgen Klopp y Stan Laurel',
     meta: 'Famosos nacidos el 16 de junio: biografía de la Premio Nobel Barbara McClintock junto al rapero Tupac Shakur y Jürgen Klopp.',
     resumenPortada: 'Genetista descubridora de los genes saltarines, figura central del hip hop y entrenador campeón europeo nacieron hoy.',
     protagonista: {
@@ -1118,7 +1118,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '17-de-junio',
     fechaCorta: '17 de junio',
     seoTitle: 'Cumpleaños el 17 de junio: Igor Stravinsky y Kendrick Lamar',
-    h1: 'Cumpleaños el 17 de junio: Stravinsky, Kendrick Lamar y Venus',
+    h1: '17 de junio: es cumpleaños de Igor Stravinsky, Kendrick Lamar, Venus Williams y Eddy Merckx',
     meta: 'Quiénes cumplen años el 17 de junio: historia de Igor Stravinsky junto a Kendrick Lamar, la tenista Venus Williams y Eddy Merckx.',
     resumenPortada: 'Innovador ruso de \'La consagración de la primavera\', rapero ganador del Pulitzer y campeona de siete Grand Slam nacieron hoy.',
     protagonista: {
@@ -1191,7 +1191,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '18-de-junio',
     fechaCorta: '18 de junio',
     seoTitle: 'Cumpleaños el 18 de junio: Paul McCartney y Jürgen Habermas',
-    h1: 'Cumpleaños el 18 de junio: Paul McCartney, Habermas y Rossellini',
+    h1: '18 de junio: es cumpleaños de Paul McCartney, Jürgen Habermas e Isabella Rossellini',
     meta: 'Famosos nacidos el 18 de junio: biografía de Paul McCartney junto al filósofo alemán Jürgen Habermas y la actriz Isabella Rossellini.',
     resumenPortada: 'Cofundador de The Beatles autor de \'Yesterday\', pensador alemán de la esfera pública y actriz italiana nacieron hoy.',
     protagonista: {
@@ -1254,7 +1254,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '19-de-junio',
     fechaCorta: '19 de junio',
     seoTitle: 'Cumpleaños el 19 de junio: Blaise Pascal y Zoe Saldaña',
-    h1: 'Cumpleaños el 19 de junio: Blaise Pascal, Zoe Saldaña y Rushdie',
+    h1: '19 de junio: es cumpleaños de Blaise Pascal, Zoe Saldaña, Salman Rushdie y Aung San Suu Kyi',
     meta: 'Quiénes cumplen años el 19 de junio: biografía científica de Blaise Pascal junto a Zoe Saldaña, Aung San Suu Kyi y Salman Rushdie.',
     resumenPortada: 'Matemático francés inventor de la calculadora mecánica, actriz ganadora del Óscar y novelista británico coinciden hoy.',
     protagonista: {
@@ -1327,7 +1327,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '20-de-junio',
     fechaCorta: '20 de junio',
     seoTitle: 'Cumpleaños el 20 de junio: Nicole Kidman, Richie y Jean Moulin',
-    h1: 'Cumpleaños el 20 de junio: Nicole Kidman, Richie y Jean Moulin',
+    h1: '20 de junio: es cumpleaños de Nicole Kidman, Lionel Richie, Jean Moulin y Frank Lampard',
     meta: 'Famosos nacidos el 20 de junio: biografía de Nicole Kidman junto al músico Lionel Richie, Frank Lampard y el héroe francés Jean Moulin.',
     resumenPortada: 'Actriz australiana ganadora del Óscar, cantautor de soul pop y mártir de la Resistencia francesa nacieron hoy.',
     protagonista: {
@@ -1400,7 +1400,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '21-de-junio',
     fechaCorta: '21 de junio',
     seoTitle: 'Cumpleaños el 21 de junio: Sartre, Platini y Lana Del Rey',
-    h1: 'Cumpleaños el 21 de junio: Jean-Paul Sartre, Platini y Lana Del Rey',
+    h1: '21 de junio: es cumpleaños de Jean-Paul Sartre, Michel Platini, Lana Del Rey y Benazir Bhutto',
     meta: 'Quiénes cumplen años el 21 de junio: biografía del filósofo Jean-Paul Sartre junto a Michel Platini, Benazir Bhutto y Lana Del Rey.',
     resumenPortada: 'Figura central del existencialismo francés, estrella del fútbol europeo y cantautora estadounidense coinciden hoy.',
     protagonista: {
@@ -1474,7 +1474,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '22-de-junio',
     fechaCorta: '22 de junio',
     seoTitle: 'Cumpleaños el 22 de junio: Meryl Streep y Billy Wilder',
-    h1: 'Cumpleaños el 22 de junio: Meryl Streep, Billy Wilder y Dan Brown',
+    h1: '22 de junio: es cumpleaños de Meryl Streep, Billy Wilder y Dan Brown',
     meta: 'Famosos nacidos el 22 de junio: biografía de Meryl Streep junto al cineasta Billy Wilder y el novelista estadounidense Dan Brown.',
     resumenPortada: 'Actriz con mayor número de nominaciones al Óscar, maestro de la comedia clásica y autor de \'El código Da Vinci\' nacieron hoy.',
     protagonista: {
@@ -1538,7 +1538,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '23-de-junio',
     fechaCorta: '23 de junio',
     seoTitle: 'Cumpleaños el 23 de junio: Alan Turing, Zidane y McDormand',
-    h1: 'Cumpleaños el 23 de junio: Alan Turing, Zinedine Zidane y McDormand',
+    h1: '23 de junio: es cumpleaños de Alan Turing, Zinedine Zidane, Frances McDormand y Anna Ajmátova',
     meta: 'Quiénes cumplen años el 23 de junio: legado de Alan Turing junto al campeón Zinedine Zidane, Frances McDormand y Anna Ajmátova.',
     resumenPortada: 'Padre de la informática teórica, estrella francesa del fútbol y actriz ganadora de cuatro premios Óscar nacieron hoy.',
     protagonista: {
@@ -1612,7 +1612,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '24-de-junio',
     fechaCorta: '24 de junio',
     seoTitle: 'Cumpleaños el 24 de junio: Lionel Messi, Fangio y Sabato',
-    h1: 'Cumpleaños el 24 de junio: Lionel Messi, Fangio y Sabato',
+    h1: '24 de junio: es cumpleaños de Lionel Messi, Juan Manuel Fangio, Ernesto Sabato y Jeff Beck',
     meta: 'Famosos nacidos el 24 de junio: notable coincidencia argentina de Lionel Messi, Juan Manuel Fangio, Ernesto Sabato y Juan Román Riquelme.',
     resumenPortada: 'Fecha extraordinaria compartida por el futbolista más laureado, el pentacampeón de Fórmula 1 y el autor de \'El túnel\'.',
     protagonista: {
@@ -1687,7 +1687,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '25-de-junio',
     fechaCorta: '25 de junio',
     seoTitle: 'Cumpleaños el 25 de junio: George Orwell y Antoni Gaudí',
-    h1: 'Cumpleaños el 25 de junio: George Orwell, Antoni Gaudí y George Michael',
+    h1: '25 de junio: es cumpleaños de George Orwell, Antoni Gaudí, George Michael y Ricky Gervais',
     meta: 'Quiénes cumplen años el 25 de junio: biografía de George Orwell junto al arquitecto Antoni Gaudí, George Michael y Ricky Gervais.',
     resumenPortada: 'Autor inglés de \'1984\', arquitecto catalán de la Sagrada Familia y cantante británico de pop coinciden hoy.',
     protagonista: {
@@ -1762,7 +1762,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '26-de-junio',
     fechaCorta: '26 de junio',
     seoTitle: 'Cumpleaños el 26 de junio: Pearl S. Buck y Ariana Grande',
-    h1: 'Cumpleaños el 26 de junio: Pearl S. Buck, Ariana Grande y Maldini',
+    h1: '26 de junio: es cumpleaños de Pearl S. Buck, Ariana Grande, Paolo Maldini y Claudio Abbado',
     meta: 'Famosos nacidos el 26 de junio: biografía de la Premio Nobel Pearl S. Buck junto a Ariana Grande, Paolo Maldini y Claudio Abbado.',
     resumenPortada: 'Primera mujer estadounidense Nobel de Literatura, estrella del pop y leyenda defensiva del AC Milan comparten nacimiento.',
     protagonista: {
@@ -1836,7 +1836,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '27-de-junio',
     fechaCorta: '27 de junio',
     seoTitle: 'Cumpleaños el 27 de junio: Helen Keller, Kieślowski y Raúl',
-    h1: 'Cumpleaños el 27 de junio: Helen Keller, Kieślowski y Raúl',
+    h1: '27 de junio: es cumpleaños de Helen Keller, Krzysztof Kieślowski y Raúl González Blanco',
     meta: 'Quiénes cumplen años el 27 de junio: biografía de Helen Keller junto al cineasta polaco Krzysztof Kieślowski y Raúl González.',
     resumenPortada: 'Primera persona sordociega graduada universitaria en EE. UU., director de \'Tres colores\' y goleador español nacieron hoy.',
     protagonista: {
@@ -1905,7 +1905,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '28-de-junio',
     fechaCorta: '28 de junio',
     seoTitle: 'Cumpleaños el 28 de junio: Jean-Jacques Rousseau, Rubens y Musk',
-    h1: 'Cumpleaños el 28 de junio: Rousseau, Rubens y Kevin De Bruyne',
+    h1: '28 de junio: es cumpleaños de Jean-Jacques Rousseau, Pedro Pablo Rubens, Elon Musk y Kevin De Bruyne',
     meta: 'Famosos nacidos el 28 de junio: biografía de Jean-Jacques Rousseau junto al pintor Pedro Pablo Rubens, Elon Musk y Kevin De Bruyne.',
     resumenPortada: 'Filósofo ginebrino de \'El contrato social\', maestro del barroco flamenco, empresario espacial y futbolista belga nacieron hoy.',
     protagonista: {
@@ -1979,7 +1979,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '29-de-junio',
     fechaCorta: '29 de junio',
     seoTitle: 'Cumpleaños el 29 de junio: Saint-Exupéry, Leopardi y Leonard',
-    h1: 'Cumpleaños el 29 de junio: Saint-Exupéry, Leopardi y Leonard',
+    h1: '29 de junio: es cumpleaños de Antoine de Saint-Exupéry, Giacomo Leopardi y Kawhi Leonard',
     meta: 'Quiénes cumplen años el 29 de junio: biografía de Antoine de Saint-Exupéry junto al poeta Giacomo Leopardi y Kawhi Leonard.',
     resumenPortada: 'Aviador francés autor de \'El principito\', poeta romántico italiano y bicampeón de finales NBA nacieron este día.',
     protagonista: {
@@ -2048,7 +2048,7 @@ export const FAMOSOS_JUNIO: DiaFamosos[] = [
     slug: '30-de-junio',
     fechaCorta: '30 de junio',
     seoTitle: 'Cumpleaños el 30 de junio: Michael Phelps, Mike Tyson y Miłosz',
-    h1: 'Cumpleaños el 30 de junio: Michael Phelps, Mike Tyson y Miłosz',
+    h1: '30 de junio: es cumpleaños de Michael Phelps, Mike Tyson y Czesław Miłosz',
     meta: 'Famosos nacidos el 30 de junio: historia olímpica de Michael Phelps junto al boxeador Mike Tyson y el Nobel polaco Czesław Miłosz.',
     resumenPortada: 'Deportista con mayor cosecha de medallas olímpicas, campeón más joven de los pesos pesados y Nobel polaco nacieron hoy.',
     protagonista: {

@@ -7,7 +7,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '1-de-abril',
     fechaCorta: '1 de abril',
     seoTitle: 'Cumpleaños el 1 de abril: Wangari Maathai y Rachmaninoff',
-    h1: 'Cumpleaños el 1 de abril: Wangari Maathai y Serguéi Rajmáninov',
+    h1: '1 de abril: es cumpleaños de Wangari Maathai, Serguéi Rajmáninov, Toshiro Mifune y Milan Kundera',
     meta: 'Quiénes cumplen años el 1 de abril: biografía de la Premio Nobel Wangari Maathai junto a Serguéi Rajmáninov, Milan Kundera y Toshiro Mifune.',
     resumenPortada: 'Primera mujer africana Premio Nobel de la Paz, compositor ruso y maestro japonés del cine nacieron el mismo día.',
     protagonista: {
@@ -87,7 +87,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '2-de-abril',
     fechaCorta: '2 de abril',
     seoTitle: 'Cumpleaños el 2 de abril: Hans Christian Andersen y Pedro Pascal',
-    h1: 'Cumpleaños el 2 de abril: Andersen, Marvin Gaye y Pedro Pascal',
+    h1: '2 de abril: es cumpleaños de Hans Christian Andersen, Marvin Gaye, Pedro Pascal y Émile Zola',
     meta: 'Famosos nacidos el 2 de abril: historia del cuentista Hans Christian Andersen junto a Marvin Gaye, Émile Zola y Pedro Pascal.',
     resumenPortada: 'Creador danés de cuentos infantiles universales, leyenda del soul y actor chileno protagonista de series globales comparten fecha.',
     protagonista: {
@@ -162,7 +162,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '3-de-abril',
     fechaCorta: '3 de abril',
     seoTitle: 'Cumpleaños el 3 de abril: Marlon Brando y Eddie Murphy',
-    h1: 'Cumpleaños el 3 de abril: Marlon Brando y estrellas de Hollywood',
+    h1: '3 de abril: es cumpleaños de Marlon Brando, Eddie Murphy y Doris Day',
     meta: 'Quiénes cumplen años el 3 de abril: biografía actoral de Marlon Brando junto al comediante Eddie Murphy y Doris Day.',
     resumenPortada: 'Renovador del estilo interpretativo en Hollywood, icono de la comedia ochenta y voz clásica del cine nacieron hoy.',
     protagonista: {
@@ -227,7 +227,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '4-de-abril',
     fechaCorta: '4 de abril',
     seoTitle: 'Cumpleaños el 4 de abril: Maya Angelou y Robert Downey Jr.',
-    h1: 'Cumpleaños el 4 de abril: Maya Angelou y Robert Downey Jr.',
+    h1: '4 de abril: es cumpleaños de Maya Angelou, Robert Downey Jr., Muddy Waters y Heath Ledger',
     meta: 'Famosos nacidos el 4 de abril: biografía de Maya Angelou junto a Robert Downey Jr., Heath Ledger y el músico Muddy Waters.',
     resumenPortada: 'Poeta y memorialista estadounidense, ganador del Óscar por \'Oppenheimer\' y padre del blues de Chicago nacieron este día.',
     protagonista: {
@@ -306,7 +306,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '5-de-abril',
     fechaCorta: '5 de abril',
     seoTitle: 'Cumpleaños el 5 de abril: Bette Davis, Gregory Peck y Pharrell',
-    h1: 'Cumpleaños el 5 de abril: Bette Davis, Gregory Peck y Pharrell',
+    h1: '5 de abril: es cumpleaños de Bette Davis, Gregory Peck, Pharrell Williams y Agnetha Fältskog',
     meta: 'Quiénes cumplen años el 5 de abril: biografía de Bette Davis y Gregory Peck junto a Pharrell Williams y Agnetha Fältskog.',
     resumenPortada: 'Dos leyendas ganadoras del Óscar del cine clásico de Hollywood coinciden con el productor Pharrell y la voz de ABBA.',
     protagonista: {
@@ -380,7 +380,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '6-de-abril',
     fechaCorta: '6 de abril',
     seoTitle: 'Cumpleaños el 6 de abril: Rafael Sanzio y Leonora Carrington',
-    h1: 'Cumpleaños el 6 de abril: Rafael Sanzio, Carrington y Paul Rudd',
+    h1: '6 de abril: es cumpleaños de Rafael Sanzio, Leonora Carrington y Paul Rudd',
     meta: 'Famosos nacidos el 6 de abril: biografía del pintor Rafael Sanzio junto a la surrealista Leonora Carrington y el actor Paul Rudd.',
     resumenPortada: 'Maestro italiano del Alto Renacimiento, pintora anglo-mexicana del surrealismo y actor de comedia coinciden hoy.',
     protagonista: {
@@ -445,7 +445,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '7-de-abril',
     fechaCorta: '7 de abril',
     seoTitle: 'Cumpleaños el 7 de abril: Gabriela Mistral y Jackie Chan',
-    h1: 'Cumpleaños el 7 de abril: Gabriela Mistral, Jackie Chan y Holiday',
+    h1: '7 de abril: es cumpleaños de Gabriela Mistral, Billie Holiday, Jackie Chan y Francis Ford Coppola',
     meta: 'Quiénes cumplen años el 7 de abril: historia de Gabriela Mistral, primera Nobel latinoamericana, junto a Jackie Chan, Billie Holiday y Coppola.',
     resumenPortada: 'Poeta chilena Premio Nobel, leyenda de artes marciales en el cine, diva del jazz y director de \'El padrino\' nacieron hoy.',
     protagonista: {
@@ -519,7 +519,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '8-de-abril',
     fechaCorta: '8 de abril',
     seoTitle: 'Cumpleaños el 8 de abril: Kofi Annan, María Félix y Westwood',
-    h1: 'Cumpleaños el 8 de abril: Kofi Annan, María Félix y Westwood',
+    h1: '8 de abril: es cumpleaños de Kofi Annan, María Félix y Vivienne Westwood',
     meta: 'Famosos nacidos el 8 de abril: biografía del Nobel Kofi Annan junto a la actriz María Félix y la diseñadora Vivienne Westwood.',
     resumenPortada: 'Exsecretario general de la ONU, icono mexicano del cine de oro y diseñadora británica pionera coinciden hoy.',
     protagonista: {
@@ -585,7 +585,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '9-de-abril',
     fechaCorta: '9 de abril',
     seoTitle: 'Cumpleaños el 9 de abril: Charles Baudelaire y Kristen Stewart',
-    h1: 'Cumpleaños el 9 de abril: Charles Baudelaire y Kristen Stewart',
+    h1: '9 de abril: es cumpleaños de Charles Baudelaire, Kristen Stewart y Elle Fanning',
     meta: 'Quiénes cumplen años el 9 de abril: biografía del poeta Charles Baudelaire junto a las actrices Kristen Stewart y Elle Fanning.',
     resumenPortada: 'Autor francés de \'Las flores del mal\' y dos protagonistas destacadas del cine contemporáneo nacieron este día.',
     protagonista: {
@@ -649,7 +649,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '10-de-abril',
     fechaCorta: '10 de abril',
     seoTitle: 'Cumpleaños el 10 de abril: Dolores Huerta, Omar Sharif y Mané',
-    h1: 'Cumpleaños el 10 de abril: Dolores Huerta, Omar Sharif y Mané',
+    h1: '10 de abril: es cumpleaños de Dolores Huerta, Omar Sharif y Sadio Mané',
     meta: 'Famosos nacidos el 10 de abril: historia de la activista Dolores Huerta junto al actor Omar Sharif y el futbolista Sadio Mané.',
     resumenPortada: 'Líder sindical de la frase «Sí se puede», estrella egipcia de \'Doctor Zhivago\' y campeón africano nacieron hoy.',
     protagonista: {
@@ -713,7 +713,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '11-de-abril',
     fechaCorta: '11 de abril',
     seoTitle: 'Cumpleaños el 11 de abril: James Parkinson y Joss Stone',
-    h1: 'Cumpleaños el 11 de abril: James Parkinson, Joss Stone y Thiago',
+    h1: '11 de abril: es cumpleaños de James Parkinson, Joss Stone y Thiago Alcántara',
     meta: 'Quiénes cumplen años el 11 de abril: historia médica de James Parkinson junto a la cantante Joss Stone y el futbolista Thiago Alcántara.',
     resumenPortada: 'Médico londinense que describió la enfermedad neurológica que lleva su nombre comparte fecha con voces del soul y del fútbol.',
     protagonista: {
@@ -777,7 +777,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '12-de-abril',
     fechaCorta: '12 de abril',
     seoTitle: 'Cumpleaños el 12 de abril: Montserrat Caballé y Herbie Hancock',
-    h1: 'Cumpleaños el 12 de abril: Montserrat Caballé y Herbie Hancock',
+    h1: '12 de abril: es cumpleaños de Montserrat Caballé, Herbie Hancock, Saoirse Ronan y Carlos Sainz',
     meta: 'Famosos nacidos el 12 de abril: biografía de la soprano Montserrat Caballé junto al pianista Herbie Hancock, Saoirse Ronan y Carlos Sainz.',
     resumenPortada: 'Gran soprano española del bel canto, maestro del jazz moderno, joven actriz irlandesa y bicampeón de rally nacieron hoy.',
     protagonista: {
@@ -850,7 +850,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '13-de-abril',
     fechaCorta: '13 de abril',
     seoTitle: 'Cumpleaños el 13 de abril: Garry Kasparov, Jefferson y Beckett',
-    h1: 'Cumpleaños el 13 de abril: Kasparov, Thomas Jefferson y Beckett',
+    h1: '13 de abril: es cumpleaños de Garry Kasparov, Thomas Jefferson, Samuel Beckett y Carles Puyol',
     meta: 'Quiénes cumplen años el 13 de abril: biografía del ajedrecista Garry Kasparov junto a Thomas Jefferson, Samuel Beckett y Carles Puyol.',
     resumenPortada: 'Campeón mundial de ajedrez, autor de la Declaración de Independencia estadounidense y Nobel irlandés coinciden hoy.',
     protagonista: {
@@ -924,7 +924,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '14-de-abril',
     fechaCorta: '14 de abril',
     seoTitle: 'Cumpleaños el 14 de abril: Christiaan Huygens y Adrien Brody',
-    h1: 'Cumpleaños el 14 de abril: Christiaan Huygens y Adrien Brody',
+    h1: '14 de abril: es cumpleaños de Christiaan Huygens, Adrien Brody y Sarah Michelle Gellar',
     meta: 'Famosos nacidos el 14 de abril: historia científica de Christiaan Huygens junto a los actores Adrien Brody y Sarah Michelle Gellar.',
     resumenPortada: 'Astrónomo holandés que descubrió Titán e inventó el reloj de péndulo comparte nacimiento con ganadores de Óscar y Emmy.',
     protagonista: {
@@ -988,7 +988,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '15-de-abril',
     fechaCorta: '15 de abril',
     seoTitle: 'Cumpleaños el 15 de abril: Leonardo da Vinci y Emma Watson',
-    h1: 'Cumpleaños el 15 de abril: Leonardo da Vinci, Euler y Emma Watson',
+    h1: '15 de abril: es cumpleaños de Leonardo da Vinci, Leonhard Euler, Emma Watson y Emma Thompson',
     meta: 'Quiénes cumplen años el 15 de abril: legado de Leonardo da Vinci junto al matemático Leonhard Euler, Emma Watson y Emma Thompson.',
     resumenPortada: 'Arquetipo universal del Renacimiento y gran matemático suizo coinciden con dos destacadas actrices británicas.',
     protagonista: {
@@ -1066,7 +1066,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '16-de-abril',
     fechaCorta: '16 de abril',
     seoTitle: 'Cumpleaños el 16 de abril: Charlie Chaplin, Selena y Kareem',
-    h1: 'Cumpleaños el 16 de abril: Chaplin, Selena y Kareem Abdul-Jabbar',
+    h1: '16 de abril: es cumpleaños de Charlie Chaplin, Selena Quintanilla y Kareem Abdul-Jabbar',
     meta: 'Famosos nacidos el 16 de abril: biografía de Charlie Chaplin junto a la cantante texmex Selena Quintanilla y Kareem Abdul-Jabbar.',
     resumenPortada: 'Creador de Charlot en el cine mudo, reina del tex-mex y leyenda de los ganchos en la NBA comparten aniversario.',
     protagonista: {
@@ -1131,7 +1131,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '17-de-abril',
     fechaCorta: '17 de abril',
     seoTitle: 'Cumpleaños el 17 de abril: Chavela Vargas y Victoria Beckham',
-    h1: 'Cumpleaños el 17 de abril: Chavela Vargas, Beckham y Garner',
+    h1: '17 de abril: es cumpleaños de Chavela Vargas, Victoria Beckham y Jennifer Garner',
     meta: 'Quiénes cumplen años el 17 de abril: biografía de la intérprete Chavela Vargas junto a Victoria Beckham y Jennifer Garner.',
     resumenPortada: 'Voz desgarradora de la ranchera mexicana nacida en Costa Rica, diseñadora británica y actriz estadounidense coinciden hoy.',
     protagonista: {
@@ -1199,7 +1199,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '18-de-abril',
     fechaCorta: '18 de abril',
     seoTitle: 'Cumpleaños el 18 de abril: Haile Gebrselassie y David Tennant',
-    h1: 'Cumpleaños el 18 de abril: Haile Gebrselassie y David Tennant',
+    h1: '18 de abril: es cumpleaños de Haile Gebrselassie, David Tennant y Leopold Stokowski',
     meta: 'Famosos nacidos el 18 de abril: perfil atlético de Haile Gebrselassie junto al actor británico David Tennant y Leopold Stokowski.',
     resumenPortada: 'Fondista etíope dueño de veintisiete récords mundiales, actor escocés y célebre director sinfónico nacieron este día.',
     protagonista: {
@@ -1263,7 +1263,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '19-de-abril',
     fechaCorta: '19 de abril',
     seoTitle: 'Cumpleaños el 19 de abril: Luis Miguel y Maria Sharapova',
-    h1: 'Cumpleaños el 19 de abril: Luis Miguel, Sharapova y Roberto Carlos',
+    h1: '19 de abril: es cumpleaños de Luis Miguel, Maria Sharapova y Roberto Carlos',
     meta: 'Quiénes cumplen años el 19 de abril: biografía del cantante Luis Miguel junto a la tenista Maria Sharapova y el cantautor Roberto Carlos.',
     resumenPortada: 'Estrella mexicana del bolero y pop latino, campeona de todos los Grand Slam y mito brasileño de la canción nacieron hoy.',
     protagonista: {
@@ -1326,7 +1326,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '20-de-abril',
     fechaCorta: '20 de abril',
     seoTitle: 'Cumpleaños el 20 de abril: Joan Miró, Jessica Lange y Vandross',
-    h1: 'Cumpleaños el 20 de abril: Joan Miró, Jessica Lange y Vandross',
+    h1: '20 de abril: es cumpleaños de Joan Miró, Jessica Lange y Luther Vandross',
     meta: 'Famosos nacidos el 20 de abril: biografía del artista Joan Miró junto a la actriz Jessica Lange y el cantante Luther Vandross.',
     resumenPortada: 'Maestro catalán del surrealismo poético, doble ganadora del Óscar y voz dorada del R&B celebran su nacimiento hoy.',
     protagonista: {
@@ -1391,7 +1391,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '21-de-abril',
     fechaCorta: '21 de abril',
     seoTitle: 'Cumpleaños el 21 de abril: Isabel II y Charlotte Brontë',
-    h1: 'Cumpleaños el 21 de abril: Isabel II, Brontë e Iggy Pop',
+    h1: '21 de abril: es cumpleaños de Isabel II del Reino Unido, Charlotte Brontë e Iggy Pop',
     meta: 'Quiénes cumplen años el 21 de abril: perfil histórico de Isabel II del Reino Unido junto a Charlotte Brontë, Iggy Pop y James McAvoy.',
     resumenPortada: 'Monarca británica del reinado más longevo, autora de \'Jane Eyre\' y pionero del punk comparten nacimiento.',
     protagonista: {
@@ -1456,7 +1456,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '22-de-abril',
     fechaCorta: '22 de abril',
     seoTitle: 'Cumpleaños el 22 de abril: Immanuel Kant y Jack Nicholson',
-    h1: 'Cumpleaños el 22 de abril: Kant, Nicholson y Rita Levi-Montalcini',
+    h1: '22 de abril: es cumpleaños de Immanuel Kant, Rita Levi-Montalcini, Jack Nicholson y Kaká',
     meta: 'Famosos nacidos el 22 de abril: biografía del filósofo Immanuel Kant junto a Rita Levi-Montalcini, Jack Nicholson y Kaká.',
     resumenPortada: 'Pensador central de la Ilustración alemana, neurobióloga Nobel italiana y tricampeón del Óscar coinciden hoy.',
     protagonista: {
@@ -1534,7 +1534,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '23-de-abril',
     fechaCorta: '23 de abril',
     seoTitle: 'Cumpleaños el 23 de abril: Max Planck, Prokófiev y Shakespeare',
-    h1: 'Cumpleaños el 23 de abril: Max Planck, Prokófiev y Shakespeare',
+    h1: '23 de abril: es cumpleaños de Max Planck, Serguéi Prokófiev y William Shakespeare',
     meta: 'Quiénes cumplen años el 23 de abril: biografía del físico cuántico Max Planck junto a Serguéi Prokófiev y William Shakespeare.',
     resumenPortada: 'Iniciador alemán de la física cuántica, compositor de \'Pedro y el lobo\' y fecha tradicional del bardo inglés nacieron hoy.',
     protagonista: {
@@ -1600,7 +1600,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '24-de-abril',
     fechaCorta: '24 de abril',
     seoTitle: 'Cumpleaños el 24 de abril: Barbra Streisand y Jean Paul Gaultier',
-    h1: 'Cumpleaños el 24 de abril: Barbra Streisand y Jean Paul Gaultier',
+    h1: '24 de abril: es cumpleaños de Barbra Streisand, Jean Paul Gaultier y Shirley MacLaine',
     meta: 'Famosos nacidos el 24 de abril: trayectoria de Barbra Streisand junto al diseñador Jean Paul Gaultier y Shirley MacLaine.',
     resumenPortada: 'Artista EGOT récord en la música y el cine junto al diseñador francés y a una veterana ganadora del Óscar nacieron hoy.',
     protagonista: {
@@ -1663,7 +1663,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '25-de-abril',
     fechaCorta: '25 de abril',
     seoTitle: 'Cumpleaños el 25 de abril: Ella Fitzgerald, Al Pacino y Cruyff',
-    h1: 'Cumpleaños el 25 de abril: Ella Fitzgerald, Al Pacino y Cruyff',
+    h1: '25 de abril: es cumpleaños de Ella Fitzgerald, Al Pacino, Johan Cruyff y Guglielmo Marconi',
     meta: 'Quiénes cumplen años el 25 de abril: biografía de Ella Fitzgerald junto a Al Pacino, Johan Cruyff y Guglielmo Marconi.',
     resumenPortada: 'Primera dama del jazz, actor de \'El padrino\', arquitecto del fútbol total e inventor de la radio coinciden hoy.',
     protagonista: {
@@ -1738,7 +1738,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '26-de-abril',
     fechaCorta: '26 de abril',
     seoTitle: 'Cumpleaños el 26 de abril: Eugène Delacroix y Jet Li',
-    h1: 'Cumpleaños el 26 de abril: Delacroix, Jet Li y Channing Tatum',
+    h1: '26 de abril: es cumpleaños de Eugène Delacroix, Jet Li y Channing Tatum',
     meta: 'Famosos nacidos el 26 de abril: biografía del pintor Eugène Delacroix junto al actor de artes marciales Jet Li y Channing Tatum.',
     resumenPortada: 'Maestro francés de \'La libertad guiando al pueblo\', campeón chino de wushu y estrella de Hollywood coinciden hoy.',
     protagonista: {
@@ -1802,7 +1802,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '27-de-abril',
     fechaCorta: '27 de abril',
     seoTitle: 'Cumpleaños el 27 de abril: Mary Wollstonecraft y Samuel Morse',
-    h1: 'Cumpleaños el 27 de abril: Wollstonecraft, Morse y Lizzo',
+    h1: '27 de abril: es cumpleaños de Mary Wollstonecraft, Samuel Morse y Lizzo',
     meta: 'Quiénes cumplen años el 27 de abril: biografía de Mary Wollstonecraft junto al inventor Samuel Morse y la cantante Lizzo.',
     resumenPortada: 'Pensadora fundacional de los derechos de la mujer, creador del telégrafo y flautista ganadora del Grammy nacieron hoy.',
     protagonista: {
@@ -1867,7 +1867,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '28-de-abril',
     fechaCorta: '28 de abril',
     seoTitle: 'Cumpleaños el 28 de abril: Penélope Cruz, Harper Lee y Simeone',
-    h1: 'Cumpleaños el 28 de abril: Penélope Cruz, Harper Lee y Simeone',
+    h1: '28 de abril: es cumpleaños de Penélope Cruz, Harper Lee y Diego Simeone',
     meta: 'Famosos nacidos el 28 de abril: biografía de Penélope Cruz junto a la novelista Harper Lee, Diego Simeone y Jessica Alba.',
     resumenPortada: 'Actriz española ganadora del Óscar, autora de \'Matar a un ruiseñor\' y técnico argentino campeón coinciden en esta fecha.',
     protagonista: {
@@ -1931,7 +1931,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '29-de-abril',
     fechaCorta: '29 de abril',
     seoTitle: 'Cumpleaños el 29 de abril: Duke Ellington, Agassi y Pfeiffer',
-    h1: 'Cumpleaños el 29 de abril: Duke Ellington, Agassi y Uma Thurman',
+    h1: '29 de abril: es cumpleaños de Duke Ellington, Andre Agassi, Michelle Pfeiffer y Uma Thurman',
     meta: 'Quiénes cumplen años el 29 de abril: legado del jazz de Duke Ellington junto al tenista Andre Agassi, Michelle Pfeiffer y Uma Thurman.',
     resumenPortada: 'Gran compositor estadounidense de orquesta de jazz, ex número uno del tenis mundial y dos estrellas del cine nacieron hoy.',
     protagonista: {
@@ -2004,7 +2004,7 @@ export const FAMOSOS_ABRIL: DiaFamosos[] = [
     slug: '30-de-abril',
     fechaCorta: '30 de abril',
     seoTitle: 'Cumpleaños el 30 de abril: Carl Friedrich Gauss y Gal Gadot',
-    h1: 'Cumpleaños el 30 de abril: Carl Friedrich Gauss y Gal Gadot',
+    h1: '30 de abril: es cumpleaños de Carl Friedrich Gauss, Gal Gadot, Kirsten Dunst y Willie Nelson',
     meta: 'Famosos nacidos el 30 de abril: biografía del matemático Carl Friedrich Gauss junto a Gal Gadot, Kirsten Dunst y Willie Nelson.',
     resumenPortada: 'Príncipe de las matemáticas alemán, protagonista de \'Mujer Maravilla\', actriz estadounidense y leyenda del country coinciden hoy.',
     protagonista: {

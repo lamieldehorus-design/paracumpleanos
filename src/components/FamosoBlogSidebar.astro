@@ -1,28 +1,66 @@
 ---
 import { MESES_FAMOSOS, URL_BLOG_FAMOSOS, resumenConteoPorAmbito } from '../data/famosos/index.ts';
-import { AMBITOS_FAMOSOS, urlDiaFamosos, type DiaFamosos } from '../lib/famosos.ts';
+import {
+  AMBITOS_FAMOSOS,
+  urlDiaFamosos,
+  type DiaFamosos,
+  type FiguraFamosoDia
+} from '../lib/famosos.ts';
 
 interface Props {
   entradasRecientes: DiaFamosos[];
   slugActual?: string;
   esArchivo?: boolean;
+  figurasMismoDia?: {
+    dia: DiaFamosos;
+    figuras: FiguraFamosoDia[];
+    slugPersonaActual?: string;
+  };
 }
 
-const { entradasRecientes, slugActual = '', esArchivo = false } = Astro.props;
+const { entradasRecientes, slugActual = '', esArchivo = false, figurasMismoDia } = Astro.props;
 const conteoAmbitos = resumenConteoPorAmbito();
 ---
 
 <aside class="fm-blog-sidebar" aria-label="Navegación del blog de cumpleaños de famosos">
+  {figurasMismoDia ? (
+    <section class="fm-widget" aria-labelledby="fm-w-mismo-dia">
+      <h2 id="fm-w-mismo-dia" class="fm-widget-title">
+        Nacidos el {figurasMismoDia.dia.fechaCorta}
+      </h2>
+      <ul class="fm-widget-list">
+        {figurasMismoDia.figuras.map((fig) => {
+          const href = fig.tieneBlogCompleto
+            ? fig.urlPersona
+            : `${urlDiaFamosos(figurasMismoDia.dia.mes, figurasMismoDia.dia.dia)}#figura-${fig.slugPersona}`;
+          const esActual = fig.slugPersona === figurasMismoDia.slugPersonaActual;
+          return (
+            <li>
+              <a href={href} aria-current={esActual ? 'page' : undefined}>
+                {fig.nombre} ({fig.anioNacimiento})
+              </a>
+            </li>
+          );
+        })}
+        <li>
+          <a href={urlDiaFamosos(figurasMismoDia.dia.mes, figurasMismoDia.dia.dia)}>
+            Ver crónica completa del {figurasMismoDia.dia.fechaCorta} →
+          </a>
+        </li>
+      </ul>
+    </section>
+  ) : null}
+
   <section class="fm-widget" aria-labelledby="fm-w-recientes">
     <h2 id="fm-w-recientes" class="fm-widget-title">Entradas recientes</h2>
     <ul class="fm-widget-list">
       {entradasRecientes.map((d) => {
         const href = urlDiaFamosos(d.mes, d.dia);
-        const esActual = d.slug === slugActual;
+        const esActual = d.slug === slugActual && !figurasMismoDia;
         return (
           <li>
             <a href={href} aria-current={esActual ? 'page' : undefined}>
-              {d.fechaCorta}: {d.protagonista.nombre} y más famosos
+              {d.h1}
             </a>
           </li>
         );

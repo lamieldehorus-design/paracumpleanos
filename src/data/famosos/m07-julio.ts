@@ -7,7 +7,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '1-de-julio',
     fechaCorta: '1 de julio',
     seoTitle: 'Cumpleaños el 1 de julio: Diana de Gales, Carl Lewis y Leibniz',
-    h1: 'Cumpleaños el 1 de julio: Diana de Gales, Carl Lewis y Leibniz',
+    h1: '1 de julio: es cumpleaños de Diana de Gales, Carl Lewis, Gottfried Wilhelm Leibniz y Missy Elliott',
     meta: 'Quiénes cumplen años el 1 de julio: biografía de Diana de Gales junto al atleta olímpico Carl Lewis, Gottfried Leibniz y Missy Elliott.',
     resumenPortada: 'Princesa británica referente humanitario y leyenda olímpica del atletismo nacieron exactamente el mismo día de 1961.',
     protagonista: {
@@ -81,7 +81,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '2-de-julio',
     fechaCorta: '2 de julio',
     seoTitle: 'Cumpleaños el 2 de julio: Hermann Hesse, Szymborska y Robbie',
-    h1: 'Cumpleaños el 2 de julio: Hermann Hesse, Szymborska y Robbie',
+    h1: '2 de julio: es cumpleaños de Hermann Hesse, Wisława Szymborska y Margot Robbie',
     meta: 'Famosos nacidos el 2 de julio: biografía de los Nobel Hermann Hesse y Wisława Szymborska junto a la actriz australiana Margot Robbie.',
     resumenPortada: 'Dos Premios Nobel de Literatura —autor de \'Siddhartha\' y poeta polaca— coinciden con la protagonista de \'Barbie\'.',
     protagonista: {
@@ -146,7 +146,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '3-de-julio',
     fechaCorta: '3 de julio',
     seoTitle: 'Cumpleaños el 3 de julio: Franz Kafka, Tom Cruise y Vettel',
-    h1: 'Cumpleaños el 3 de julio: Franz Kafka, Tom Cruise y Vettel',
+    h1: '3 de julio: es cumpleaños de Franz Kafka, Tom Cruise y Sebastian Vettel',
     meta: 'Quiénes cumplen años el 3 de julio: biografía literaria de Franz Kafka junto al actor Tom Cruise y el campeón Sebastian Vettel.',
     resumenPortada: 'Autor praguense de \'La metamorfosis\', estrella estadounidense de acción y tetracampeón de Fórmula 1 nacieron hoy.',
     protagonista: {
@@ -210,7 +210,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '4-de-julio',
     fechaCorta: '4 de julio',
     seoTitle: 'Cumpleaños el 4 de julio: Alfredo Di Stéfano y Garibaldi',
-    h1: 'Cumpleaños el 4 de julio: Alfredo Di Stéfano, Garibaldi y Post Malone',
+    h1: '4 de julio: es cumpleaños de Alfredo Di Stéfano, Giuseppe Garibaldi, Gina Lollobrigida y Post Malone',
     meta: 'Famosos nacidos el 4 de julio: biografía deportiva de Alfredo Di Stéfano junto a Giuseppe Garibaldi, Gina Lollobrigida y Post Malone.',
     resumenPortada: 'Icono futbolístico argentino-español de cinco Copas de Europa, artífice de la unidad italiana y músico contemporáneo nacieron hoy.',
     protagonista: {
@@ -285,7 +285,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '5-de-julio',
     fechaCorta: '5 de julio',
     seoTitle: 'Cumpleaños el 5 de julio: Shohei Ohtani, Rapinoe y Jean Cocteau',
-    h1: 'Cumpleaños el 5 de julio: Shohei Ohtani, Rapinoe y Cocteau',
+    h1: '5 de julio: es cumpleaños de Shohei Ohtani, Megan Rapinoe, Jean Cocteau y Clara Zetkin',
     meta: 'Quiénes cumplen años el 5 de julio: trayectoria deportiva de Shohei Ohtani junto a Megan Rapinoe, Jean Cocteau y Clara Zetkin.',
     resumenPortada: 'Fenómeno japonés de dos vías en el béisbol, bicampeona mundial estadounidense, poeta francés y pionera alemana coinciden hoy.',
     protagonista: {
@@ -359,7 +359,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '6-de-julio',
     fechaCorta: '6 de julio',
     seoTitle: 'Cumpleaños el 6 de julio: Frida Kahlo, Dalái Lama y Stallone',
-    h1: 'Cumpleaños el 6 de julio: Frida Kahlo, Dalái Lama y Stallone',
+    h1: '6 de julio: es cumpleaños de Frida Kahlo, Tenzin Gyatso (XIV Dalái Lama), Sylvester Stallone y Eva Green',
     meta: 'Famosos nacidos el 6 de julio: biografía de la pintora Frida Kahlo junto al XIV Dalái Lama, Sylvester Stallone y Eva Green.',
     resumenPortada: 'Pintora mexicana universal, líder espiritual Nobel de la Paz y creador cinematográfico de \'Rocky\' nacieron este día.',
     protagonista: {
@@ -436,7 +436,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '7-de-julio',
     fechaCorta: '7 de julio',
     seoTitle: 'Cumpleaños el 7 de julio: Ringo Starr, Mahler y Marc Chagall',
-    h1: 'Cumpleaños el 7 de julio: Ringo Starr, Mahler y Marc Chagall',
+    h1: '7 de julio: es cumpleaños de Ringo Starr, Gustav Mahler, Marc Chagall y Vittorio De Sica',
     meta: 'Quiénes cumplen años el 7 de julio: biografía de Ringo Starr junto al compositor Gustav Mahler, Marc Chagall y Vittorio De Sica.',
     resumenPortada: 'Baterista de The Beatles, sinfonista vienés, pintor vanguardista del color y maestro del neorrealismo italiano nacieron hoy.',
     protagonista: {
@@ -511,7 +511,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '8-de-julio',
     fechaCorta: '8 de julio',
     seoTitle: 'Cumpleaños el 8 de julio: John D. Rockefeller, Van Dijk y Bacon',
-    h1: 'Cumpleaños el 8 de julio: Rockefeller, Virgil van Dijk y Bacon',
+    h1: '8 de julio: es cumpleaños de John D. Rockefeller, Virgil van Dijk y Kevin Bacon',
     meta: 'Famosos nacidos el 8 de julio: historia de John D. Rockefeller junto al futbolista Virgil van Dijk y el actor Kevin Bacon.',
     resumenPortada: 'Magnate petrolero y filántropo científico, defensor neerlandés del Liverpool y veterano actor estadounidense nacieron hoy.',
     protagonista: {
@@ -575,7 +575,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '9-de-julio',
     fechaCorta: '9 de julio',
     seoTitle: 'Cumpleaños el 9 de julio: Tom Hanks y Mercedes Sosa',
-    h1: 'Cumpleaños el 9 de julio: Tom Hanks, Mercedes Sosa y Sacks',
+    h1: '9 de julio: es cumpleaños de Tom Hanks, Mercedes Sosa y Oliver Sacks',
     meta: 'Quiénes cumplen años el 9 de julio: biografía de Tom Hanks junto a la cantante argentina Mercedes Sosa y el neurólogo Oliver Sacks.',
     resumenPortada: 'Doble ganador consecutivo del Óscar, voz emblemática del folclore latinoamericano y médico escritor británico coinciden hoy.',
     protagonista: {
@@ -640,7 +640,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '10-de-julio',
     fechaCorta: '10 de julio',
     seoTitle: 'Cumpleaños el 10 de julio: Nikola Tesla, Alice Munro y Vergara',
-    h1: 'Cumpleaños el 10 de julio: Nikola Tesla, Alice Munro y Vergara',
+    h1: '10 de julio: es cumpleaños de Nikola Tesla, Alice Munro, Sofía Vergara y Camille Pissarro',
     meta: 'Famosos nacidos el 10 de julio: biografía de Nikola Tesla junto a la Nobel Alice Munro, Sofía Vergara y Camille Pissarro.',
     resumenPortada: 'Pionero de la corriente alterna, maestra canadiense del cuento breve y actriz colombiana coinciden en esta fecha.',
     protagonista: {
@@ -715,7 +715,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '11-de-julio',
     fechaCorta: '11 de julio',
     seoTitle: 'Cumpleaños el 11 de julio: Hugo Sánchez, Lahiri y Wozniacki',
-    h1: 'Cumpleaños el 11 de julio: Hugo Sánchez, Jhumpa Lahiri y Wozniacki',
+    h1: '11 de julio: es cumpleaños de Hugo Sánchez, Jhumpa Lahiri, Caroline Wozniacki y Yul Brynner',
     meta: 'Quiénes cumplen años el 11 de julio: trayectoria de Hugo Sánchez junto a la Premio Pulitzer Jhumpa Lahiri, Yul Brynner y Wozniacki.',
     resumenPortada: 'Goleador mexicano cinco veces Pichichi en España, novelista ganadora del Pulitzer y extenista número uno nacieron hoy.',
     protagonista: {
@@ -788,7 +788,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '12-de-julio',
     fechaCorta: '12 de julio',
     seoTitle: 'Cumpleaños el 12 de julio: Pablo Neruda y Malala Yousafzai',
-    h1: 'Cumpleaños el 12 de julio: Pablo Neruda, Malala y Vinicius Jr.',
+    h1: '12 de julio: es cumpleaños de Malala Yousafzai, Pablo Neruda, Amedeo Modigliani y Vinicius Jr.',
     meta: 'Famosos nacidos el 12 de julio: biografía de los Nobel Pablo Neruda y Malala Yousafzai junto a Modigliani y el futbolista Vinicius Jr.',
     resumenPortada: 'Poeta chileno Premio Nobel, Premio Nobel de la Paz más joven de la historia y astro brasileño del fútbol nacieron hoy.',
     protagonista: {
@@ -866,7 +866,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '13-de-julio',
     fechaCorta: '13 de julio',
     seoTitle: 'Cumpleaños el 13 de julio: Harrison Ford y Wole Soyinka',
-    h1: 'Cumpleaños el 13 de julio: Harrison Ford, Wole Soyinka y Stewart',
+    h1: '13 de julio: es cumpleaños de Wole Soyinka, Harrison Ford, Patrick Stewart y Lamine Yamal',
     meta: 'Quiénes cumplen años el 13 de julio: biografía de Harrison Ford junto al Nobel Wole Soyinka, Patrick Stewart y Lamine Yamal.',
     resumenPortada: 'Intérprete de Han Solo e Indiana Jones, primer Nobel africano de Literatura, actor shakespeariano y prodigio futbolístico nacieron hoy.',
     protagonista: {
@@ -938,7 +938,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '14-de-julio',
     fechaCorta: '14 de julio',
     seoTitle: 'Cumpleaños el 14 de julio: Ingmar Bergman, Klimt y Gerald Ford',
-    h1: 'Cumpleaños el 14 de julio: Ingmar Bergman y Gustav Klimt',
+    h1: '14 de julio: es cumpleaños de Ingmar Bergman, Gustav Klimt y Gerald Ford',
     meta: 'Famosos nacidos el 14 de julio: biografía del cineasta Ingmar Bergman junto al pintor vienés Gustav Klimt, Gerald Ford y Conor McGregor.',
     resumenPortada: 'Maestro sueco del cine introspectivo y figura cumbre del modernismo vienés de \'El beso\' nacieron un 14 de julio.',
     protagonista: {
@@ -1004,7 +1004,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '15-de-julio',
     fechaCorta: '15 de julio',
     seoTitle: 'Cumpleaños el 15 de julio: Rembrandt, Forest Whitaker y Derrida',
-    h1: 'Cumpleaños el 15 de julio: Rembrandt, Forest Whitaker y Derrida',
+    h1: '15 de julio: es cumpleaños de Rembrandt van Rijn, Forest Whitaker, Jacques Derrida y Diane Kruger',
     meta: 'Quiénes cumplen años el 15 de julio: biografía del pintor Rembrandt van Rijn junto al actor Forest Whitaker, Diane Kruger y Jacques Derrida.',
     resumenPortada: 'Maestro holandés del claroscuro y \'La ronda de noche\', ganador del Óscar y filósofo francés nacieron hoy.',
     protagonista: {
@@ -1078,7 +1078,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '16-de-julio',
     fechaCorta: '16 de julio',
     seoTitle: 'Cumpleaños el 16 de julio: Roald Amundsen y Gareth Bale',
-    h1: 'Cumpleaños el 16 de julio: Roald Amundsen, Gareth Bale y Busquets',
+    h1: '16 de julio: es cumpleaños de Roald Amundsen, Sergio Busquets, Gareth Bale y Will Ferrell',
     meta: 'Famosos nacidos el 16 de julio: biografía del explorador Roald Amundsen junto a Sergio Busquets, Gareth Bale y el actor Will Ferrell.',
     resumenPortada: 'Primer expedicionario en alcanzar el Polo Sur y dos campeones de Europa con España y Gales coinciden hoy.',
     protagonista: {
@@ -1151,7 +1151,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '17-de-julio',
     fechaCorta: '17 de julio',
     seoTitle: 'Cumpleaños el 17 de julio: Angela Merkel, Quino y Sutherland',
-    h1: 'Cumpleaños el 17 de julio: Angela Merkel, Quino y Donald Sutherland',
+    h1: '17 de julio: es cumpleaños de Angela Merkel, Quino y Donald Sutherland',
     meta: 'Quiénes cumplen años el 17 de julio: trayectoria de Angela Merkel junto al historietista argentino Quino y el actor Donald Sutherland.',
     resumenPortada: 'Excanciller alemana doctora en física cuántica, creador de Mafalda y veterano actor canadiense nacieron hoy.',
     protagonista: {
@@ -1216,7 +1216,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '18-de-julio',
     fechaCorta: '18 de julio',
     seoTitle: 'Cumpleaños el 18 de julio: Nelson Mandela, Lorentz y Chopra',
-    h1: 'Cumpleaños el 18 de julio: Nelson Mandela, Lorentz y Chopra',
+    h1: '18 de julio: es cumpleaños de Nelson Mandela, Hendrik Lorentz, Priyanka Chopra y Vin Diesel',
     meta: 'Famosos nacidos el 18 de julio: biografía de Nelson Mandela junto al Nobel Hendrik Lorentz, Priyanka Chopra y Vin Diesel.',
     resumenPortada: 'Líder sudafricano contra el apartheid, físico neerlandés Premio Nobel y actriz india de cine internacional nacieron hoy.',
     protagonista: {
@@ -1294,7 +1294,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '19-de-julio',
     fechaCorta: '19 de julio',
     seoTitle: 'Cumpleaños el 19 de julio: Edgar Degas, Brian May y Cumberbatch',
-    h1: 'Cumpleaños el 19 de julio: Edgar Degas, Brian May y Cumberbatch',
+    h1: '19 de julio: es cumpleaños de Edgar Degas, Brian May y Benedict Cumberbatch',
     meta: 'Quiénes cumplen años el 19 de julio: biografía del pintor Edgar Degas junto al guitarrista y astrofísico Brian May y Benedict Cumberbatch.',
     resumenPortada: 'Pintor francés de bailarinas e hipódromos, guitarrista de Queen doctor en astrofísica y protagonista de \'Sherlock\' nacieron hoy.',
     protagonista: {
@@ -1358,7 +1358,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '20-de-julio',
     fechaCorta: '20 de julio',
     seoTitle: 'Cumpleaños el 20 de julio: Edmund Hillary, Santana y Bündchen',
-    h1: 'Cumpleaños el 20 de julio: Edmund Hillary, Santana y Bündchen',
+    h1: '20 de julio: es cumpleaños de Edmund Hillary, Carlos Santana, Gisele Bündchen y Sandra Oh',
     meta: 'Famosos nacidos el 20 de julio: biografía del alpinista Edmund Hillary junto al guitarrista Carlos Santana, Gisele Bündchen y Sandra Oh.',
     resumenPortada: 'Primer conquistador del Monte Everest junto a Tenzing Norgay, guitarrista ganador de diez Grammy y estrella del diseño nacieron hoy.',
     protagonista: {
@@ -1431,7 +1431,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '21-de-julio',
     fechaCorta: '21 de julio',
     seoTitle: 'Cumpleaños el 21 de julio: Ernest Hemingway y Robin Williams',
-    h1: 'Cumpleaños el 21 de julio: Hemingway, Robin Williams y Haaland',
+    h1: '21 de julio: es cumpleaños de Ernest Hemingway, Robin Williams, Erling Haaland y Marcelo Bielsa',
     meta: 'Quiénes cumplen años el 21 de julio: biografía de Ernest Hemingway junto al actor Robin Williams, Erling Haaland y Marcelo Bielsa.',
     resumenPortada: 'Novelista premio Nobel estadounidense, comediante ganador del Óscar y goleador noruego comparten aniversario natal.',
     protagonista: {
@@ -1505,7 +1505,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '22-de-julio',
     fechaCorta: '22 de julio',
     seoTitle: 'Cumpleaños el 22 de julio: Selena Gomez y Willem Dafoe',
-    h1: 'Cumpleaños el 22 de julio: Selena Gomez, Dafoe y Oscar de la Renta',
+    h1: '22 de julio: es cumpleaños de Selena Gomez, Willem Dafoe, Oscar de la Renta y Federico Valverde',
     meta: 'Famosos nacidos el 22 de julio: trayectoria de Selena Gomez junto al actor Willem Dafoe, el diseñador Oscar de la Renta y Federico Valverde.',
     resumenPortada: 'Artista multipremiada y productora estadounidense coincide con actor de prestigio internacional, diseñador dominicano y futbolista uruguayo.',
     protagonista: {
@@ -1578,7 +1578,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '23-de-julio',
     fechaCorta: '23 de julio',
     seoTitle: 'Cumpleaños el 23 de julio: Philip Seymour Hoffman y Radcliffe',
-    h1: 'Cumpleaños el 23 de julio: Seymour Hoffman, Radcliffe y Selassie',
+    h1: '23 de julio: es cumpleaños de Philip Seymour Hoffman, Daniel Radcliffe, Haile Selassie I y Woody Harrelson',
     meta: 'Quiénes cumplen años el 23 de julio: biografía de Philip Seymour Hoffman junto a Daniel Radcliffe, Woody Harrelson y Haile Selassie.',
     resumenPortada: 'Actor ganador del Óscar por \'Capote\', protagonista británico de \'Harry Potter\' y emperador etíope nacieron hoy.',
     protagonista: {
@@ -1652,7 +1652,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '24-de-julio',
     fechaCorta: '24 de julio',
     seoTitle: 'Cumpleaños el 24 de julio: Simón Bolívar, Jennifer Lopez y Dumas',
-    h1: 'Cumpleaños el 24 de julio: Simón Bolívar, Dumas y Jennifer Lopez',
+    h1: '24 de julio: es cumpleaños de Simón Bolívar, Alejandro Dumas y Jennifer Lopez',
     meta: 'Famosos nacidos el 24 de julio: biografía de Simón Bolívar junto al novelista Alejandro Dumas y la artista Jennifer Lopez.',
     resumenPortada: 'Libertador sudamericano, autor francés de \'Los tres mosqueteros\' y estrella neoyorquina de raíces boricuas nacieron hoy.',
     protagonista: {
@@ -1717,7 +1717,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '25-de-julio',
     fechaCorta: '25 de julio',
     seoTitle: 'Cumpleaños el 25 de julio: Rosalind Franklin, Canetti y LeBlanc',
-    h1: 'Cumpleaños el 25 de julio: Rosalind Franklin, Canetti y LeBlanc',
+    h1: '25 de julio: es cumpleaños de Rosalind Franklin, Elias Canetti y Matt LeBlanc',
     meta: 'Quiénes cumplen años el 25 de julio: biografía científica de Rosalind Franklin junto al Nobel Elias Canetti y el actor Matt LeBlanc.',
     resumenPortada: 'Química británica cuya Fotografía 51 reveló la doble hélice del ADN comparte día con el Nobel de Literatura de 1981.',
     protagonista: {
@@ -1782,7 +1782,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '26-de-julio',
     fechaCorta: '26 de julio',
     seoTitle: 'Cumpleaños el 26 de julio: Mick Jagger y Stanley Kubrick',
-    h1: 'Cumpleaños el 26 de julio: Mick Jagger, Kubrick y Sandra Bullock',
+    h1: '26 de julio: es cumpleaños de Mick Jagger, Stanley Kubrick, Sandra Bullock y Carl Jung',
     meta: 'Famosos nacidos el 26 de julio: biografía de Mick Jagger junto al cineasta Stanley Kubrick, Sandra Bullock y el psiquiatra Carl Jung.',
     resumenPortada: 'Vocalista de The Rolling Stones, director de \'2001: Odisea del espacio\', ganadora del Óscar y creador de arquetipos coinciden hoy.',
     protagonista: {
@@ -1856,7 +1856,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '27-de-julio',
     fechaCorta: '27 de julio',
     seoTitle: 'Cumpleaños el 27 de julio: Alejandro Dumas hijo y Hans Fischer',
-    h1: 'Cumpleaños el 27 de julio: Alejandro Dumas hijo y Hans Fischer',
+    h1: '27 de julio: es cumpleaños de Alejandro Dumas hijo, Hans Fischer y Jordan Spieth',
     meta: 'Quiénes cumplen años el 27 de julio: biografía de Alejandro Dumas hijo junto al químico Nobel Hans Fischer y el golfista Jordan Spieth.',
     resumenPortada: 'Autor francés de \'La dama de las camelias\', premio Nobel de Química por la hemoglobina y campeón de golf nacieron hoy.',
     protagonista: {
@@ -1921,7 +1921,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '28-de-julio',
     fechaCorta: '28 de julio',
     seoTitle: 'Cumpleaños el 28 de julio: Beatrix Potter, Duchamp y Ginóbili',
-    h1: 'Cumpleaños el 28 de julio: Beatrix Potter, Duchamp y Ginóbili',
+    h1: '28 de julio: es cumpleaños de Beatrix Potter, Marcel Duchamp, Manu Ginóbili y Harry Kane',
     meta: 'Famosos nacidos el 28 de julio: biografía de Beatrix Potter junto al artista Marcel Duchamp, Manu Ginóbili y el goleador Harry Kane.',
     resumenPortada: 'Autora británica de Peter Rabbit y conservacionista, innovador dadaísta francés y campeón olímpico argentino nacieron hoy.',
     protagonista: {
@@ -1995,7 +1995,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '29-de-julio',
     fechaCorta: '29 de julio',
     seoTitle: 'Cumpleaños el 29 de julio: Fernando Alonso, Tocqueville y Rabi',
-    h1: 'Cumpleaños el 29 de julio: Fernando Alonso, Tocqueville y Rabi',
+    h1: '29 de julio: es cumpleaños de Fernando Alonso, Alexis de Tocqueville, Mikis Theodorakis e Isidor Isaac Rabi',
     meta: 'Quiénes cumplen años el 29 de julio: trayectoria de Fernando Alonso junto al pensador Alexis de Tocqueville y Mikis Theodorakis.',
     resumenPortada: 'Bicampeón español de Fórmula 1 y de Le Mans, autor de \'La democracia en América\' y compositor griego nacieron hoy.',
     protagonista: {
@@ -2070,7 +2070,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '30-de-julio',
     fechaCorta: '30 de julio',
     seoTitle: 'Cumpleaños el 30 de julio: Christopher Nolan y Henry Ford',
-    h1: 'Cumpleaños el 30 de julio: Christopher Nolan, Henry Ford y Brontë',
+    h1: '30 de julio: es cumpleaños de Christopher Nolan, Henry Ford, Emily Brontë y Arnold Schwarzenegger',
     meta: 'Famosos nacidos el 30 de julio: biografía de Christopher Nolan junto a Henry Ford, Emily Brontë y Arnold Schwarzenegger.',
     resumenPortada: 'Director de \'Oppenheimer\', industrial creador de la cadena de montaje, autora de \'Cumbres borrascosas\' y actor austriaco nacieron hoy.',
     protagonista: {
@@ -2144,7 +2144,7 @@ export const FAMOSOS_JULIO: DiaFamosos[] = [
     slug: '31-de-julio',
     fechaCorta: '31 de julio',
     seoTitle: 'Cumpleaños el 31 de julio: Primo Levi, J. K. Rowling y Goolagong',
-    h1: 'Cumpleaños el 31 de julio: Primo Levi, J. K. Rowling y Goolagong',
+    h1: '31 de julio: es cumpleaños de Primo Levi, J. K. Rowling, Evonne Goolagong y Milton Friedman',
     meta: 'Quiénes cumplen años el 31 de julio: biografía del escritor Primo Levi junto a J. K. Rowling, Evonne Goolagong y Milton Friedman.',
     resumenPortada: 'Químico italiano superviviente y cronista de Auschwitz, autora de \'Harry Potter\' y campeona australiana nacieron hoy.',
     protagonista: {

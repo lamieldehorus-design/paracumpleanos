@@ -7,7 +7,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '1-de-enero',
     fechaCorta: '1 de enero',
     seoTitle: 'Cumpleaños el 1 de enero: J. D. Salinger y referentes',
-    h1: 'Cumpleaños el 1 de enero: J. D. Salinger y figuras del mundo',
+    h1: '1 de enero: es cumpleaños de J. D. Salinger y Grandmaster Flash',
     meta: 'Quiénes cumplen años el 1 de enero: biografía de J. D. Salinger, Grandmaster Flash y otros referentes de la literatura y música mundial.',
     resumenPortada: 'Autor de «El guardián entre el centeno» y uno de los pioneros del hip hop neoyorquino comparten fecha de nacimiento.',
     protagonista: {
@@ -66,7 +66,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '2-de-enero',
     fechaCorta: '2 de enero',
     seoTitle: 'Cumpleaños el 2 de enero: Isaac Asimov y Cuba Gooding Jr.',
-    h1: 'Cumpleaños el 2 de enero: Isaac Asimov y referentes culturales',
+    h1: '2 de enero: es cumpleaños de Isaac Asimov y Cuba Gooding Jr.',
     meta: 'Famosos nacidos el 2 de enero: perfil completo de Isaac Asimov, maestro de la ciencia ficción y divulgación, junto a Cuba Gooding Jr.',
     resumenPortada: 'Creador de las tres leyes de la robótica y ganador del premio Óscar de reparto figuran entre los nacidos del día.',
     protagonista: {
@@ -121,7 +121,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '3-de-enero',
     fechaCorta: '3 de enero',
     seoTitle: 'Cumpleaños el 3 de enero: Michael Schumacher y Greta Thunberg',
-    h1: 'Cumpleaños el 3 de enero: Michael Schumacher y Greta Thunberg',
+    h1: '3 de enero: es cumpleaños de Michael Schumacher y Greta Thunberg',
     meta: 'Famosos que cumplen años el 3 de enero: Michael Schumacher, siete veces campeón de Fórmula 1, y la activista sueca Greta Thunberg.',
     resumenPortada: 'Siete campeonatos de Fórmula 1 y una de las voces más visibles del activismo climático nacieron un 3 de enero.',
     protagonista: {
@@ -175,7 +175,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '4-de-enero',
     fechaCorta: '4 de enero',
     seoTitle: 'Cumpleaños el 4 de enero: Isaac Newton y Louis Braille',
-    h1: 'Cumpleaños el 4 de enero: Isaac Newton y Louis Braille',
+    h1: '4 de enero: es cumpleaños de Isaac Newton y Louis Braille',
     meta: 'Quiénes nacieron el 4 de enero: Isaac Newton, autor de las leyes del movimiento y gravitación, y Louis Braille, inventor del sistema táctil.',
     resumenPortada: 'Física clásica, cálculo infinitesimal y lectura táctil universal convergen en las biografías de este día.',
     protagonista: {
@@ -231,7 +231,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '5-de-enero',
     fechaCorta: '5 de enero',
     seoTitle: 'Cumpleaños el 5 de enero: Hayao Miyazaki y Diane Keaton',
-    h1: 'Cumpleaños el 5 de enero: Hayao Miyazaki y referentes del cine',
+    h1: '5 de enero: es cumpleaños de Hayao Miyazaki, Diane Keaton y Bradley Cooper',
     meta: 'Famosos que cumplen años el 5 de enero: biografía de Hayao Miyazaki, cofundador de Studio Ghibli, junto a Diane Keaton y Bradley Cooper.',
     resumenPortada: 'Maestro de la animación japonesa y dos intérpretes ganadores y nominados al Óscar comparten aniversario.',
     protagonista: {
@@ -294,7 +294,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '6-de-enero',
     fechaCorta: '6 de enero',
     seoTitle: 'Cumpleaños el 6 de enero: Rowan Atkinson y Eddie Redmayne',
-    h1: 'Cumpleaños el 6 de enero: Rowan Atkinson y Eddie Redmayne',
+    h1: '6 de enero: es cumpleaños de Rowan Atkinson y Eddie Redmayne',
     meta: 'Famosos nacidos el 6 de enero: Rowan Atkinson, creador de Mr. Bean, y Eddie Redmayne, actor británico ganador del Óscar.',
     resumenPortada: 'Dos generaciones de actuación británica, del humor físico universal al drama biográfico premiado, celebran su día.',
     protagonista: {
@@ -348,7 +348,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '7-de-enero',
     fechaCorta: '7 de enero',
     seoTitle: 'Cumpleaños el 7 de enero: Lewis Hamilton y Nicolas Cage',
-    h1: 'Cumpleaños el 7 de enero: Lewis Hamilton y Nicolas Cage',
+    h1: '7 de enero: es cumpleaños de Lewis Hamilton y Nicolas Cage',
     meta: 'Quiénes cumplen años el 7 de enero: biografía de Lewis Hamilton, campeón histórico de Fórmula 1, junto al actor Nicolas Cage.',
     resumenPortada: 'El piloto con más triunfos en la historia de la Fórmula 1 y un camaleónico ganador del Óscar nacieron esta fecha.',
     protagonista: {
@@ -402,7 +402,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '8-de-enero',
     fechaCorta: '8 de enero',
     seoTitle: 'Cumpleaños el 8 de enero: Bowie, Elvis Presley y Hawking',
-    h1: 'Cumpleaños el 8 de enero: David Bowie, Elvis y Stephen Hawking',
+    h1: '8 de enero: es cumpleaños de David Bowie, Elvis Presley y Stephen Hawking',
     meta: 'Trío histórico del 8 de enero: David Bowie, Elvis Presley y Stephen Hawking nacieron el mismo día. Conocé sus obras y aportes reales.',
     resumenPortada: 'Cosmología moderna, el nacimiento del rock and roll y la reinvención pop coinciden en una fecha excepcional.',
     protagonista: {
@@ -468,7 +468,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '9-de-enero',
     fechaCorta: '9 de enero',
     seoTitle: 'Cumpleaños el 9 de enero: Simone de Beauvoir y Jimmy Page',
-    h1: 'Cumpleaños el 9 de enero: Simone de Beauvoir y Jimmy Page',
+    h1: '9 de enero: es cumpleaños de Simone de Beauvoir y Jimmy Page',
     meta: 'Quiénes cumplen el 9 de enero: Simone de Beauvoir, autora de El segundo sexo, y Jimmy Page, guitarrista fundador de Led Zeppelin.',
     resumenPortada: 'Filosofía existencialista, pensamiento feminista moderno y riffs fundacionales del hard rock nacieron un 9 de enero.',
     protagonista: {
@@ -523,7 +523,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '10-de-enero',
     fechaCorta: '10 de enero',
     seoTitle: 'Cumpleaños el 10 de enero: Rod Stewart y George Foreman',
-    h1: 'Cumpleaños el 10 de enero: Rod Stewart y George Foreman',
+    h1: '10 de enero: es cumpleaños de Rod Stewart y George Foreman',
     meta: 'Famosos nacidos el 10 de enero: Rod Stewart, voz inconfundible del rock y pop británico, y el bicampeón pesado George Foreman.',
     resumenPortada: 'Medio siglo de escenarios con voz rasposa y el campeón mundial de peso pesado de mayor edad comparten fecha.',
     protagonista: {
@@ -578,7 +578,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '11-de-enero',
     fechaCorta: '11 de enero',
     seoTitle: 'Cumpleaños el 11 de enero: Alexander Hamilton y Mary J. Blige',
-    h1: 'Cumpleaños el 11 de enero: Alexander Hamilton y Mary J. Blige',
+    h1: '11 de enero: es cumpleaños de Mary J. Blige y Alexander Hamilton',
     meta: 'Nacidos el 11 de enero: Alexander Hamilton, primer secretario del Tesoro de EE. UU., y Mary J. Blige, figura central del R&B.',
     resumenPortada: 'Arquitectura financiera fundacional y una voz ganadora de nueve premios Grammy figuran en este día.',
     protagonista: {
@@ -633,7 +633,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '12-de-enero',
     fechaCorta: '12 de enero',
     seoTitle: 'Cumpleaños el 12 de enero: Haruki Murakami y Jeff Bezos',
-    h1: 'Cumpleaños el 12 de enero: Haruki Murakami y Jeff Bezos',
+    h1: '12 de enero: es cumpleaños de Haruki Murakami y Jeff Bezos',
     meta: 'Famosos nacidos el 12 de enero: el novelista japonés Haruki Murakami y el fundador de Amazon y Blue Origin, Jeff Bezos.',
     resumenPortada: 'Literatura contemporánea japonesa con alcance global y el impulso del comercio electrónico nacieron el 12 de enero.',
     protagonista: {
@@ -687,7 +687,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '13-de-enero',
     fechaCorta: '13 de enero',
     seoTitle: 'Cumpleaños el 13 de enero: Julia Louis-Dreyfus y Hemsworth',
-    h1: 'Cumpleaños el 13 de enero: Julia Louis-Dreyfus y Liam Hemsworth',
+    h1: '13 de enero: es cumpleaños de Julia Louis-Dreyfus y Liam Hemsworth',
     meta: 'Quiénes cumplen años el 13 de enero: Julia Louis-Dreyfus, récord de premios Emmy en actuación, y el actor australiano Liam Hemsworth.',
     resumenPortada: 'Récord histórico de premios Emmy en comedia televisiva y cine de aventuras juvenil coinciden en esta fecha.',
     protagonista: {
@@ -741,7 +741,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '14-de-enero',
     fechaCorta: '14 de enero',
     seoTitle: 'Cumpleaños el 14 de enero: Dave Grohl y Jason Bateman',
-    h1: 'Cumpleaños el 14 de enero: Dave Grohl y Jason Bateman',
+    h1: '14 de enero: es cumpleaños de Dave Grohl y Jason Bateman',
     meta: 'Famosos que cumplen el 14 de enero: Dave Grohl, baterista de Nirvana y líder de Foo Fighters, y el actor y director Jason Bateman.',
     resumenPortada: 'Figura central del rock de los 90 y 2000 junto a un protagonista premiado en comedia y drama celebran su día.',
     protagonista: {
@@ -795,7 +795,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '15-de-enero',
     fechaCorta: '15 de enero',
     seoTitle: 'Cumpleaños el 15 de enero: Martin Luther King Jr. y Molière',
-    h1: 'Cumpleaños el 15 de enero: Martin Luther King Jr. y Molière',
+    h1: '15 de enero: es cumpleaños de Martin Luther King Jr. y Molière',
     meta: 'Quiénes nacieron el 15 de enero: biografía de Martin Luther King Jr., premio Nobel de la Paz, y del dramaturgo francés Molière.',
     resumenPortada: 'Liderazgo noviolento por los derechos civiles y la sátira teatral clásica francesa coinciden el 15 de enero.',
     protagonista: {
@@ -855,7 +855,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '16-de-enero',
     fechaCorta: '16 de enero',
     seoTitle: 'Cumpleaños el 16 de enero: Ricardo Darín y Lin-Manuel Miranda',
-    h1: 'Cumpleaños el 16 de enero: Ricardo Darín y Lin-Manuel Miranda',
+    h1: '16 de enero: es cumpleaños de Ricardo Darín y Lin-Manuel Miranda',
     meta: 'Famosos que cumplen años el 16 de enero: el actor argentino Ricardo Darín y el compositor estadounidense Lin-Manuel Miranda.',
     resumenPortada: 'Referente mayor del cine argentino contemporáneo y el creador de \'Hamilton\' celebran su cumpleaños.',
     protagonista: {
@@ -909,7 +909,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '17-de-enero',
     fechaCorta: '17 de enero',
     seoTitle: 'Cumpleaños el 17 de enero: Muhammad Ali y Michelle Obama',
-    h1: 'Cumpleaños el 17 de enero: Muhammad Ali y Michelle Obama',
+    h1: '17 de enero: es cumpleaños de Muhammad Ali, Michelle Obama y Jim Carrey',
     meta: 'Quiénes cumplen años el 17 de enero: Muhammad Ali, tricampeón mundial pesado y símbolo civil, y la abogada y autora Michelle Obama.',
     resumenPortada: 'Tres coronas mundiales de peso pesado, postura pacifista y una voz influyente de la vida pública comparten fecha.',
     protagonista: {
@@ -973,7 +973,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '18-de-enero',
     fechaCorta: '18 de enero',
     seoTitle: 'Cumpleaños el 18 de enero: Pep Guardiola y Kevin Costner',
-    h1: 'Cumpleaños el 18 de enero: Pep Guardiola y Kevin Costner',
+    h1: '18 de enero: es cumpleaños de Pep Guardiola y Kevin Costner',
     meta: 'Famosos nacidos el 18 de enero: el entrenador de fútbol Pep Guardiola y el actor y director ganador del Óscar Kevin Costner.',
     resumenPortada: 'Revolución táctica del fútbol moderno y un referente del cine épico norteamericano comparten aniversario.',
     protagonista: {
@@ -1027,7 +1027,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '19-de-enero',
     fechaCorta: '19 de enero',
     seoTitle: 'Cumpleaños el 19 de enero: Edgar Allan Poe y Dolly Parton',
-    h1: 'Cumpleaños el 19 de enero: Edgar Allan Poe y Dolly Parton',
+    h1: '19 de enero: es cumpleaños de Edgar Allan Poe y Dolly Parton',
     meta: 'Quiénes nacieron el 19 de enero: Edgar Allan Poe, padre del cuento policial moderno, y Dolly Parton, ícono de la música country.',
     resumenPortada: 'Relatos góticos, origen de la novela detectivesca y más de tres mil canciones escritas en Nashville.',
     protagonista: {
@@ -1082,7 +1082,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '20-de-enero',
     fechaCorta: '20 de enero',
     seoTitle: 'Cumpleaños el 20 de enero: David Lynch y Buzz Aldrin',
-    h1: 'Cumpleaños el 20 de enero: David Lynch y Buzz Aldrin',
+    h1: '20 de enero: es cumpleaños de Buzz Aldrin y David Lynch',
     meta: 'Quiénes cumplen años el 20 de enero: perfil biográfico del director David Lynch y del astronauta lunar del Apolo 11 Buzz Aldrin.',
     resumenPortada: 'El segundo ser humano en caminar sobre la Luna y un cineasta que renovó las series televisivas coinciden hoy.',
     protagonista: {
@@ -1137,7 +1137,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '21-de-enero',
     fechaCorta: '21 de enero',
     seoTitle: 'Cumpleaños el 21 de enero: Plácido Domingo y Geena Davis',
-    h1: 'Cumpleaños el 21 de enero: Plácido Domingo y Geena Davis',
+    h1: '21 de enero: es cumpleaños de Geena Davis y Plácido Domingo',
     meta: 'Famosos nacidos el 21 de enero: el tenor y director lírico Plácido Domingo y la actriz ganadora del Óscar Geena Davis.',
     resumenPortada: 'Más de ciento cincuenta roles operísticos y una actriz premiada por impulsar la equidad audiovisual nacieron este día.',
     protagonista: {
@@ -1191,7 +1191,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '22-de-enero',
     fechaCorta: '22 de enero',
     seoTitle: 'Cumpleaños el 22 de enero: Sam Cooke y Diane Lane',
-    h1: 'Cumpleaños el 22 de enero: Sam Cooke y Diane Lane',
+    h1: '22 de enero: es cumpleaños de Sam Cooke y Diane Lane',
     meta: 'Quiénes cumplen años el 22 de enero: Sam Cooke, arquitecto de la música soul, y la actriz estadounidense Diane Lane.',
     resumenPortada: 'Uno de los himnos musicales por los derechos civiles y una actriz nominada al Óscar comparten aniversario.',
     protagonista: {
@@ -1246,7 +1246,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '23-de-enero',
     fechaCorta: '23 de enero',
     seoTitle: 'Cumpleaños el 23 de enero: Édouard Manet y Mariska Hargitay',
-    h1: 'Cumpleaños el 23 de enero: Édouard Manet y Mariska Hargitay',
+    h1: '23 de enero: es cumpleaños de Édouard Manet y Mariska Hargitay',
     meta: 'Famosos nacidos el 23 de enero: el pintor francés Édouard Manet, precursor del impresionismo, y la actriz Mariska Hargitay.',
     resumenPortada: 'Pintura moderna parisina y un récord televisivo de permanencia en el drama policial nacieron el 23 de enero.',
     protagonista: {
@@ -1301,7 +1301,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '24-de-enero',
     fechaCorta: '24 de enero',
     seoTitle: 'Cumpleaños el 24 de enero: Luis Suárez y Neil Diamond',
-    h1: 'Cumpleaños el 24 de enero: Luis Suárez y Neil Diamond',
+    h1: '24 de enero: es cumpleaños de Luis Suárez y Neil Diamond',
     meta: 'Famosos que cumplen años el 24 de enero: el goleador uruguayo Luis Suárez y el cantautor estadounidense Neil Diamond.',
     resumenPortada: 'Máximo artillero histórico de la selección de Uruguay y el creador de «Sweet Caroline» nacieron esta fecha.',
     protagonista: {
@@ -1355,7 +1355,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '25-de-enero',
     fechaCorta: '25 de enero',
     seoTitle: 'Cumpleaños el 25 de enero: Virginia Woolf y Alicia Keys',
-    h1: 'Cumpleaños el 25 de enero: Virginia Woolf y Alicia Keys',
+    h1: '25 de enero: es cumpleaños de Virginia Woolf y Alicia Keys',
     meta: 'Quiénes cumplen años el 25 de enero: Virginia Woolf, figura clave del modernismo literario, y la pianista y cantante Alicia Keys.',
     resumenPortada: 'Innovación narrativa del siglo XX y diecisiete premios Grammy al piano coinciden en los nacimientos de este día.',
     protagonista: {
@@ -1410,7 +1410,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '26-de-enero',
     fechaCorta: '26 de enero',
     seoTitle: 'Cumpleaños el 26 de enero: Paul Newman y José Mourinho',
-    h1: 'Cumpleaños el 26 de enero: Paul Newman y José Mourinho',
+    h1: '26 de enero: es cumpleaños de Paul Newman y José Mourinho',
     meta: 'Quiénes cumplen años el 26 de enero: el actor y filántropo Paul Newman y el director técnico portugués José Mourinho.',
     resumenPortada: 'Leyenda de Hollywood con marca filantrópica millonaria y bicampeón de Champions League celebran su fecha.',
     protagonista: {
@@ -1465,7 +1465,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '27-de-enero',
     fechaCorta: '27 de enero',
     seoTitle: 'Cumpleaños el 27 de enero: Mozart y Lewis Carroll',
-    h1: 'Cumpleaños el 27 de enero: Wolfgang Amadeus Mozart y Lewis Carroll',
+    h1: '27 de enero: es cumpleaños de Wolfgang Amadeus Mozart y Lewis Carroll',
     meta: 'Quiénes nacieron el 27 de enero: Wolfgang Amadeus Mozart, genio del clasicismo musical, y Lewis Carroll, autor de Alicia.',
     resumenPortada: 'Más de seiscientas composiciones musicales y el universo lógico de «Alicia en el país de las maravillas» coinciden hoy.',
     protagonista: {
@@ -1521,7 +1521,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '28-de-enero',
     fechaCorta: '28 de enero',
     seoTitle: 'Cumpleaños el 28 de enero: Gianluigi Buffon y Elijah Wood',
-    h1: 'Cumpleaños el 28 de enero: Gianluigi Buffon y Elijah Wood',
+    h1: '28 de enero: es cumpleaños de Gianluigi Buffon y Elijah Wood',
     meta: 'Quiénes cumplen años el 28 de enero: biografía del arquero campeón mundial Gianluigi Buffon junto al actor Elijah Wood.',
     resumenPortada: 'Campeón del mundo con Italia en 2006 y el intérprete de Frodo Bolsón en la Tierra Media celebran su cumpleaños.',
     protagonista: {
@@ -1575,7 +1575,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '29-de-enero',
     fechaCorta: '29 de enero',
     seoTitle: 'Cumpleaños el 29 de enero: Oprah Winfrey y Antón Chéjov',
-    h1: 'Cumpleaños el 29 de enero: Oprah Winfrey y Antón Chéjov',
+    h1: '29 de enero: es cumpleaños de Oprah Winfrey y Antón Chéjov',
     meta: 'Famosos nacidos el 29 de enero: la comunicadora y filántropa Oprah Winfrey y el dramaturgo y cuentista ruso Antón Chéjov.',
     resumenPortada: 'Influencia mediática contemporánea y maestría absoluta del cuento breve y el teatro ruso nacieron este día.',
     protagonista: {
@@ -1629,10 +1629,10 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     dia: 30,
     slug: '30-de-enero',
     fechaCorta: '30 de enero',
-    seoTitle: 'Cumpleaños el 30 de enero: Christian Bale y F. D. Roosevelt',
-    h1: 'Cumpleaños el 30 de enero: Christian Bale y Franklin D. Roosevelt',
-    meta: 'Quiénes cumplen años el 30 de enero: el actor ganador del Óscar Christian Bale y el presidente estadounidense Franklin D. Roosevelt.',
-    resumenPortada: 'Cuatro mandatos presidenciales en plena crisis del siglo XX y uno de los actores más versátiles del cine actual.',
+    seoTitle: '30 de enero: cumpleaños de Roosevelt, Bale, Phil Collins y más',
+    h1: '30 de enero: es cumpleaños de Franklin D. Roosevelt, Christian Bale, Phil Collins, Gene Hackman, Vanessa Redgrave, Olivia Colman y Boris Spassky',
+    meta: '30 de enero: fichas y biografías de Franklin D. Roosevelt, Christian Bale, Phil Collins, Gene Hackman, Vanessa Redgrave, Olivia Colman y Boris Spassky.',
+    resumenPortada: 'Política del siglo XX, batería y voz de Genesis, cuatro estrellas ganadoras del Óscar y un campeón mundial de ajedrez comparten el 30 de enero.',
     protagonista: {
       nombre: 'Franklin D. Roosevelt',
       anioNacimiento: 1882,
@@ -1665,7 +1665,11 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
         { negrita: 'Ley de Seguridad Social (1935):', detalle: 'estableció pensiones federales de retiro y seguros de desempleo.' },
         { negrita: 'Cuatro victorias electorales:', detalle: 'triunfó en 1932, 1936, 1940 y 1944 antes de modificarse la Constitución con la Enmienda 22.' },
         { negrita: 'Discurso de las Cuatro Libertades (1941):', detalle: 'fijó el marco de derechos humanos que inspiró luego la declaración universal de 1948.' }
-      ]
+      ],
+      fraseCelebre: {
+        texto: 'A lo único que debemos temer es al temor mismo.',
+        contexto: 'Primer discurso inaugural ante el Capitolio de Washington, 4 de marzo de 1933.'
+      }
     },
     acompanantes: [
       {
@@ -1675,7 +1679,204 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
         paisSlug: 'reino-unido',
         ambito: 'cine',
         ocupacion: 'Actor',
-        resena: 'Intérprete británico revelado por Steven Spielberg en \'El imperio del sol\' (1987). Encarnó a Bruce Wayne en la trilogía \'El caballero de la noche\' de Christopher Nolan y ganó el Óscar al mejor actor de reparto en 2011 por \'El peleador\'.'
+        resena: 'Intérprete británico revelado por Steven Spielberg en \'El imperio del sol\' (1987). Encarnó a Bruce Wayne en la trilogía \'El caballero de la noche\' de Christopher Nolan y ganó el Óscar al mejor actor de reparto en 2011 por \'El peleador\'.',
+        lead: [
+          'Christian Charles Philip Bale debutó en cine con trece años bajo dirección de Steven Spielberg en \'El imperio del sol\' (1987) y consolidó una carrera definida por transformaciones físicas extremas y rigor dramático.',
+          'Ganador del premio Óscar y de dos Globos de Oro, alternó superproducciones como Batman con retratos políticos y biográficos de alta exigencia psicológica.'
+        ],
+        secciones: [
+          {
+            intertitulo: 'Del cine independiente de culto a protagonista de la trilogía de Nolan',
+            parrafos: [
+              'Tras su papel como Patrick Bateman en \'Psicópata americano\' (2000), redujo cerca de veintiocho kilos para encarnar al protagonista insomne de \'El maquinista\' (2004).',
+              'Desde 2005 recuperó masa muscular para interpretar a Bruce Wayne en \'Batman inicia\', \'El caballero de la noche\' (2008) y \'El caballero de la noche asciende\' (2012).'
+            ]
+          },
+          {
+            intertitulo: 'Consagración en los premios Óscar y versatilidad biográfica reciente',
+            parrafos: [
+              'Por su composición del exboxeador Dicky Eklund en \'El peleador\' (2010), obtuvo el premio Óscar al mejor actor de reparto y el aplauso unánime de la crítica.',
+              'Posteriormente acumuló nuevas nominaciones por \'Escándalo americano\' (2013), \'La gran apuesta\' (2015) y su caracterización de Dick Cheney en \'El vicepresidente\' (2018).'
+            ]
+          }
+        ],
+        hitosClave: [
+          { negrita: 'Debut con Steven Spielberg (1987):', detalle: 'encarnó a Jim Graham en \'El imperio del sol\' tras audicionar entre cuatro mil postulantes.' },
+          { negrita: 'Trilogía de Batman (2005–2012):', detalle: 'redefinió al personaje junto a Christopher Nolan con más de dos mil millones de recaudación global.' },
+          { negrita: 'Óscar al mejor actor de reparto (2011):', detalle: 'premiado por \'El peleador\', además de dos Globos de Oro como actor principal y secundario.' }
+        ]
+      },
+      {
+        nombre: 'Phil Collins',
+        anioNacimiento: 1951,
+        pais: 'Reino Unido',
+        paisSlug: 'reino-unido',
+        ambito: 'musica',
+        ocupacion: 'Baterista, cantante y compositor',
+        resena: 'Músico británico que saltó de baterista a vocalista principal de Genesis en 1975 antes de triunfar como solista con \'In the Air Tonight\' y \'Another Day in Paradise\'. Ganó ocho premios Grammy y un Óscar por \'Tarzán\' (1999).',
+        lead: [
+          'Philip David Charles Collins ingresó como baterista de la banda de rock progresivo Genesis en 1970 y asumió también la voz solista en 1975 tras la partida de Peter Gabriel.',
+          'Durante las décadas de 1980 y 1990 se convirtió en uno de los pocos artistas en superar los cien millones de álbumes vendidos tanto junto a su banda como en solitario.'
+        ],
+        secciones: [
+          {
+            intertitulo: 'Sonido de batería resonante y transición al liderazgo de Genesis',
+            parrafos: [
+              'Aportó precisión rítmica y arreglos de compresión inversa («gated reverb») junto al productor Hugh Padgham que definieron el pulso sonoro del pop rock de los ochenta.',
+              'Álbumes como \'Duke\' (1980) e \'Invisible Touch\' (1986) llevaron a Genesis desde circuitos de culto hasta giras por estadios en América, Europa y Oceanía.'
+            ]
+          },
+          {
+            intertitulo: 'Éxitos como solista, banda sonora de Disney y recitales de despedida',
+            parrafos: [
+              'Debutó en solitario con \'Face Value\' (1981), impulsado por el sencillo \'In the Air Tonight\', y encadenó siete números uno en la lista Billboard Hot 100 estadounidense.',
+              'Conquistó ocho premios Grammy y ganó el Óscar a la mejor canción original por \'You\'ll Be in My Heart\', compuesta para \'Tarzán\' en 1999.'
+            ]
+          }
+        ],
+        hitosClave: [
+          { negrita: 'Ingreso al Rock and Roll Hall of Fame (2010):', detalle: 'distinguido como miembro fundamental de Genesis tras más de cuatro décadas de trayectoria.' },
+          { negrita: 'Doble actuación en Live Aid (1985):', detalle: 'tocó el mismo día en Londres y en Filadelfia viajando en el avión supersónico Concorde.' },
+          { negrita: 'Premio Óscar y Globo de Oro (2000):', detalle: 'reconocido por la canción original \'You\'ll Be in My Heart\' interpretada en cinco idiomas.' }
+        ]
+      },
+      {
+        nombre: 'Gene Hackman',
+        anioNacimiento: 1930,
+        anioFallecimiento: 2025,
+        pais: 'Estados Unidos',
+        paisSlug: 'estados-unidos',
+        ambito: 'cine',
+        ocupacion: 'Actor y novelista',
+        resena: 'Actor estadounidense ganador de dos premios Óscar por \'Contacto en Francia\' (1971) y \'Los imperdonables\' (1992). Protagonizó clásicos como \'La conversación\', \'Mississippi en llamas\' y \'Los excéntricos Tenenbaum\' antes de retirarse en 2004.',
+        lead: [
+          'Eugene Allen Hackman encarnó durante cuatro décadas el perfil del antihéroe creíble, tenso y meticuloso en el llamado Nuevo Hollywood de los años setenta y el cine posterior.',
+          'Alcanzó el reconocimiento tardío a los treinta y siete años en \'Bonnie y Clyde\' (1967) tras alistarse de joven en los Marines y cursar teatro en Pasadena.'
+        ],
+        secciones: [
+          {
+            intertitulo: 'Consagración con \'Contacto en Francia\' y el cine de autor setentista',
+            parrafos: [
+              'Por su retrato implacable del detective Jimmy «Popeye» Doyle en \'Contacto en Francia\' (1971), recibió su primer premio Óscar al mejor actor y el Globo de Oro.',
+              'Protagonizó luego \'La aventura del Poseidón\' (1972), \'La conversación\' (1974) de Francis Ford Coppola y \'Superman\' (1978) como el villano Lex Luthor.'
+            ]
+          },
+          {
+            intertitulo: 'Segundo premio Óscar en \'Los imperdonables\' y retiro como escritor',
+            parrafos: [
+              'Clint Eastwood lo dirigió como el implacable sheriff Little Bill Daggett en \'Los imperdonables\' (1992), papel que le valió su segundo premio Óscar.',
+              'Tras recibir un Globo de Oro por \'Los excéntricos Tenenbaum\' (2001) y el premio Cecil B. DeMille, dejó la actuación en 2004 y publicó cinco novelas históricas.'
+            ]
+          }
+        ],
+        hitosClave: [
+          { negrita: 'Doble ganador del premio Óscar:', detalle: 'mejor actor principal por \'Contacto en Francia\' (1971) y de reparto por \'Los imperdonables\' (1992).' },
+          { negrita: 'Palma de Oro con Coppola (1974):', detalle: 'encarnó al especialista en vigilancia Harry Caul en \'La conversación\', referente del suspenso psicológico.' },
+          { negrita: 'Trayectoria literaria en Santa Fe:', detalle: 'coescribió novelas de aventuras marítimas y publicó ficciones policiales en solitario tras su retiro.' }
+        ]
+      },
+      {
+        nombre: 'Vanessa Redgrave',
+        anioNacimiento: 1937,
+        pais: 'Reino Unido',
+        paisSlug: 'reino-unido',
+        ambito: 'cine',
+        ocupacion: 'Actriz y activista de derechos humanos',
+        resena: 'Intérprete británica laureada con la Triple Corona de la Actuación (Óscar, Emmy y Tony) a lo largo de más de sesenta años en teatro y cine. Destacó en \'Julia\' (1977), \'Blow-Up\' y \'Regreso a Howards End\'.',
+        lead: [
+          'Vanessa Redgrave proviene de una dinastía teatral británica y debutó en el West End en 1958 antes de convertirse en una de las voces más respetadas de la escena internacional.',
+          'Seis veces nominada por la Academia de Hollywood y ganadora en 1978, sostuvo además una presencia constante como embajadora de buena voluntad de UNICEF.'
+        ],
+        secciones: [
+          {
+            intertitulo: 'Irrupción en el cine europeo y premio Óscar por \'Julia\'',
+            parrafos: [
+              'Durante la década de 1960 protagonizó \'Morgan, un caso clínico\' (1966), por la que ganó el premio a mejor actriz en Cannes, e \'Isadora\' (1968), también galardonada allí.',
+              'Por su interpretación de una luchadora antifascista en \'Julia\' (1977), dirigida por Fred Zinnemann, obtuvo el premio Óscar y el Globo de Oro.'
+            ]
+          },
+          {
+            intertitulo: 'Triple Corona escénica y reconocimiento en Venecia al conjunto de su carrera',
+            parrafos: [
+              'Logró premios Tony en Broadway por \'Largo viaje hacia la noche\' (2003) y dos premios Emmy televisivos, completando así la Triple Corona de la Actuación estadounidense.',
+              'En 2018 recibió el León de Oro honorífico del Festival de Venecia por más de ciento cuarenta trabajos en cine, teatro y televisión.'
+            ]
+          }
+        ],
+        hitosClave: [
+          { negrita: 'Triple Corona de la Actuación:', detalle: 'reunió Óscar (\'Julia\', 1977), Emmy (\'Playing for Time\', 1981) y Tony (2003).' },
+          { negrita: 'Doble premio en Cannes:', detalle: 'elegida mejor actriz en el festival francés por \'Morgan\' (1966) e \'Isadora\' (1968).' },
+          { negrita: 'Compromiso humanitario con UNICEF:', detalle: 'nombrada embajadora de buena voluntad en 1995 en apoyo a la infancia desplazada.' }
+        ]
+      },
+      {
+        nombre: 'Olivia Colman',
+        anioNacimiento: 1974,
+        pais: 'Reino Unido',
+        paisSlug: 'reino-unido',
+        ambito: 'cine',
+        ocupacion: 'Actriz de cine, televisión y teatro',
+        resena: 'Actriz británica formada en la comedia televisiva con \'Peep Show\' antes de consagrarse en el drama con \'Broadchurch\', \'The Crown\' y \'La favorita\' (2018), obra que le valió el premio Óscar y cuatro premios BAFTA en total.',
+        lead: [
+          'Sarah Caroline Sinclair, conocida profesionalmente como Olivia Colman, inició su trayectoria en grupos universitarios de Cambridge junto a David Mitchell y Robert Webb.',
+          'Transitó desde la comedia de situación hasta los papeles dramáticos más exigentes de su generación, sumando un Óscar, tres Globos de Oro, un Emmy y cuatro BAFTA.'
+        ],
+        secciones: [
+          {
+            intertitulo: 'Salto de la comedia británica al drama policial de \'Broadchurch\'',
+            parrafos: [
+              'Tras ganar reconocimiento popular en \'Peep Show\' y \'Rev.\', encabezó la serie dramática \'Broadchurch\' (2013–2017) interpretando a la sargento Ellie Miller.',
+              'Con \'Tyrannosaur\' (2011) y \'El infiltrado\' (2016) mostró una intensidad emocional sobria que la abrió de par en par al cine de estudio internacional.'
+            ]
+          },
+          {
+            intertitulo: 'Óscar por \'La favorita\' y reinado en la serie \'The Crown\'',
+            parrafos: [
+              'Su retrato de la reina Ana de Gran Bretaña en \'La favorita\' (2018), dirigida por Yorgos Lanthimos, le otorgó el premio Óscar, el BAFTA y la Copa Volpi en Venecia.',
+              'Durante las temporadas tercera y cuarta de \'The Crown\' encarnó a la reina Isabel II, ganando el Emmy y el Globo de Oro a mejor actriz dramática.'
+            ]
+          }
+        ],
+        hitosClave: [
+          { negrita: 'Óscar a la mejor actriz (2019):', detalle: 'premiada por \'La favorita\' tras haber obtenido la Copa Volpi en Venecia.' },
+          { negrita: 'Reinado en \'The Crown\' (2019–2020):', detalle: 'interpretó a Isabel II y cosechó el Globo de Oro y el Primetime Emmy.' },
+          { negrita: 'Cuatro premios BAFTA acumulados:', detalle: 'galardonada en categorías de comedia, drama televisivo y cine entre 2013 y 2019.' }
+        ]
+      },
+      {
+        nombre: 'Boris Spassky',
+        anioNacimiento: 1937,
+        anioFallecimiento: 2025,
+        pais: 'Rusia',
+        paisSlug: 'rusia',
+        ambito: 'deporte',
+        ocupacion: 'Gran Maestro y décimo campeón mundial de ajedrez',
+        resena: 'Ajedrecista nacido en Leningrado que fue décimo campeón mundial entre 1969 y 1972 tras vencer a Tigran Petrosián. Su duelo de Reykjavík en 1972 contra Bobby Fischer convirtió al tablero en foco geopolítico mundial.',
+        lead: [
+          'Boris Vasílievich Spassky aprendió a jugar ajedrez durante la evacuación infantil de Leningrado en la Segunda Guerra Mundial y alcanzó el título de Gran Maestro Internacional a los dieciocho años.',
+          'Considerado un jugador universal capaz de brillar tanto en ataques tácticos románticos como en finales estratégicos, ocupó el trono mundial entre 1969 y 1972.'
+        ],
+        secciones: [
+          {
+            intertitulo: 'Conquista del título mundial ante Tigran Petrosián en Moscú',
+            parrafos: [
+              'Tras ganar el campeonato juvenil de la Unión Soviética y el Mundial Juvenil de Amberes en 1955, superó dos ciclos completos de Candidatos en la década de 1960.',
+              'Derrotó a su compatriota Tigran Petrosián en 1969 por 12,5 a 10,5 puntos en Moscú para consagrarse décimo campeón mundial indiscutido.'
+            ]
+          },
+          {
+            intertitulo: 'Match del Siglo de Reykjavík y legado de juego limpio',
+            parrafos: [
+              'En 1972 defendió la corona frente a Bobby Fischer en Islandia, accediendo a disputar partidas en condiciones insólitas por respeto deportivo hacia el desafiante estadounidense.',
+              'Radicado en Francia desde 1976 y nacionalizado francés, mantuvo la amistad personal con Fischer y reeditó un duelo simbólico en Yugoslavia veinte años después.'
+            ]
+          }
+        ],
+        hitosClave: [
+          { negrita: 'Campeón mundial juvenil (1955):', detalle: 'se coronó en Amberes y obtuvo ese mismo año el rango de Gran Maestro Internacional.' },
+          { negrita: 'Corona mundial en Moscú (1969):', detalle: 'superó a Tigran Petrosián en veintitrés partidas tras haber perdido la revancha de 1966.' },
+          { negrita: 'Protagonista de Reykjavík 1972:', detalle: 'su duelo frente a Bobby Fischer impulsó el interés televisivo global por el ajedrez moderno.' }
+        ]
       }
     ]
   },
@@ -1685,7 +1886,7 @@ export const FAMOSOS_ENERO: DiaFamosos[] = [
     slug: '31-de-enero',
     fechaCorta: '31 de enero',
     seoTitle: 'Cumpleaños el 31 de enero: Jackie Robinson y Justin Timberlake',
-    h1: 'Cumpleaños el 31 de enero: Jackie Robinson y Justin Timberlake',
+    h1: '31 de enero: es cumpleaños de Jackie Robinson y Justin Timberlake',
     meta: 'Famosos que cumplen años el 31 de enero: Jackie Robinson, quien rompió la barrera racial del béisbol, y Justin Timberlake.',
     resumenPortada: 'El dorsal 42 retirado de todo el béisbol profesional y diez premios Grammy en pop y R&B cierran enero.',
     protagonista: {

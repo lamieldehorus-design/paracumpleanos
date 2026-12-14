@@ -105,6 +105,30 @@ export interface FamosoSecundario {
   ambito: AmbitoFamoso;
   ocupacion: string;
   resena: string;
+  lead?: [string, string];
+  secciones?: [SeccionArticuloFamoso, SeccionArticuloFamoso];
+  hitosClave?: [HitoFamosoItem, HitoFamosoItem, HitoFamosoItem];
+  fraseCelebre?: FraseCelebreFamoso;
+}
+
+export interface FiguraFamosoDia {
+  orden: number;
+  esProtagonista: boolean;
+  slugPersona: string;
+  urlPersona: string;
+  tieneBlogCompleto: boolean;
+  nombre: string;
+  anioNacimiento: number;
+  anioFallecimiento?: number;
+  pais: string;
+  paisSlug?: string;
+  ambito: AmbitoFamoso;
+  ocupacion: string;
+  resena?: string;
+  lead?: [string, string];
+  secciones?: [SeccionArticuloFamoso, SeccionArticuloFamoso];
+  hitosClave?: [HitoFamosoItem, HitoFamosoItem, HitoFamosoItem];
+  fraseCelebre?: FraseCelebreFamoso;
 }
 
 export interface DiaFamosos {
@@ -127,7 +151,7 @@ export interface InterlinkFamosos {
 }
 
 export const URL_BLOG_FAMOSOS = '/cumpleanos-de-famosos/';
-export const ACTUALIZADO_FAMOSOS = '2026-12-13';
+export const ACTUALIZADO_FAMOSOS = '2026-12-14';
 
 export const MESES_FAMOSOS = MESES_NOMBRES_HITOS.map((nombre, idx) => ({
   mes: idx + 1,
@@ -149,6 +173,63 @@ export function slugFechaFamosos(mes: number, dia: number): string {
 
 export function urlDiaFamosos(mes: number, dia: number): string {
   return `${URL_BLOG_FAMOSOS}${slugFechaFamosos(mes, dia)}/`;
+}
+
+export function slugPersonaFamoso(nombre: string): string {
+  return String(nombre || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+export function urlPersonaFamoso(mes: number, dia: number, nombre: string): string {
+  return `${urlDiaFamosos(mes, dia)}${slugPersonaFamoso(nombre)}/`;
+}
+
+export function unirNombresEnEspanol(nombres: readonly string[]): string {
+  const lista = nombres.map((n) => n.trim()).filter(Boolean);
+  if (lista.length === 0) return '';
+  if (lista.length === 1) return lista[0];
+  const ultimo = lista[lista.length - 1];
+  const normUlt = ultimo
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLowerCase();
+  const conj = /^h?i(?![ae])/.test(normUlt) ? 'e' : 'y';
+  if (lista.length === 2) {
+    return `${lista[0]} ${conj} ${ultimo}`;
+  }
+  return `${lista.slice(0, -1).join(', ')} ${conj} ${ultimo}`;
+}
+
+export function tienePerfilCompleto(p: PerfilFamoso | FamosoSecundario): boolean {
+  const cand = p as Partial<PerfilFamoso>;
+  return Boolean(cand.lead && cand.secciones && cand.hitosClave);
+}
+
+export function figurasDelDia(d: DiaFamosos): FiguraFamosoDia[] {
+  const todos: (PerfilFamoso | FamosoSecundario)[] = [d.protagonista, ...d.acompanantes];
+  return todos.map((p, idx) => ({
+    orden: idx + 1,
+    esProtagonista: idx === 0,
+    slugPersona: slugPersonaFamoso(p.nombre),
+    urlPersona: urlPersonaFamoso(d.mes, d.dia, p.nombre),
+    tieneBlogCompleto: tienePerfilCompleto(p),
+    nombre: p.nombre,
+    anioNacimiento: p.anioNacimiento,
+    anioFallecimiento: p.anioFallecimiento,
+    pais: p.pais,
+    paisSlug: p.paisSlug,
+    ambito: p.ambito,
+    ocupacion: p.ocupacion,
+    resena: 'resena' in p ? p.resena : undefined,
+    lead: p.lead,
+    secciones: p.secciones,
+    hitosClave: p.hitosClave,
+    fraseCelebre: p.fraseCelebre
+  }));
 }
 
 export function formatearVidaFamoso(anioNac: number, anioFall?: number): string {
@@ -305,6 +386,63 @@ const RX_PLACEHOLDER = /\{[a-zA-Z0-9_]+\}/;
 const RX_SLOP =
   /(sin lugar a dudas|marcó un antes y un después|dejó una huella imborrable|brilló con luz propia|vuelta al sol|proyectos lindos|en este sentido)/i;
 
+function auditarBloqueBiografico(
+  ctx: string,
+  perfil: Pick<PerfilFamoso, 'nombre' | 'lead' | 'secciones' | 'hitosClave'>
+): string[] {
+  const errores: string[] = [];
+
+  for (const [label, txt] of [
+    ['lead0', perfil.lead[0]],
+    ['lead1', perfil.lead[1]]
+  ] as const) {
+    if (RX_ANIO_CON_PUNTO.test(txt)) errores.push(`[${ctx}] ${label} usa año con punto`);
+    if (RX_PLACEHOLDER.test(txt)) errores.push(`[${ctx}] ${label} contiene placeholder`);
+    if (RX_SLOP.test(txt)) errores.push(`[${ctx}] ${label} contiene cliché vacío`);
+    if (RX_INICIO_DEBIL.test(txt.trim())) {
+      errores.push(`[${ctx}] ${label} inicia con artículo o muletilla débil: ${txt.slice(0, 45)}`);
+    }
+  }
+
+  perfil.secciones.forEach((sec, idx) => {
+    const palInter = sec.intertitulo.trim().split(/\s+/).filter(Boolean).length;
+    if (palInter < 4 || sec.intertitulo.trim().length < 22) {
+      errores.push(`[${ctx}] sección ${idx} intertitulo demasiado breve (debe ser frase explicativa): "${sec.intertitulo}"`);
+    }
+    if (RX_INICIO_DEBIL.test(sec.intertitulo.trim())) {
+      errores.push(`[${ctx}] sección ${idx} intertitulo inicia con palabra débil: "${sec.intertitulo}"`);
+    }
+    sec.parrafos.forEach((p, pIdx) => {
+      const words = p.trim().split(/\s+/).filter(Boolean).length;
+      if (words < 18 || words > 85) {
+        errores.push(`[${ctx}] sección ${idx} p${pIdx} extensión ${words} palabras fuera de 18–85`);
+      }
+      if (RX_INICIO_DEBIL.test(p.trim())) {
+        errores.push(`[${ctx}] sección ${idx} p${pIdx} inicia con muletilla/artículo débil: "${p.slice(0, 45)}"`);
+      }
+      if (RX_ANIO_CON_PUNTO.test(p) || RX_SLOP.test(p) || RX_PLACEHOLDER.test(p)) {
+        errores.push(`[${ctx}] sección ${idx} p${pIdx} falla validación de estilo`);
+      }
+    });
+  });
+
+  const iniciosHitos = new Set<string>();
+  perfil.hitosClave.forEach((h, idx) => {
+    if (RX_INICIO_DEBIL.test(h.negrita.trim())) {
+      errores.push(`[${ctx}] hito ${idx} inicia con palabra débil: "${h.negrita}"`);
+    }
+    iniciosHitos.add(h.negrita.trim().split(/\s+/)[0].toLowerCase());
+    if (RX_ANIO_CON_PUNTO.test(h.detalle) || RX_SLOP.test(h.detalle)) {
+      errores.push(`[${ctx}] hito ${idx} detalle falla estilo`);
+    }
+  });
+  if (iniciosHitos.size < 3) {
+    errores.push(`[${ctx}] hitosClave repiten la misma palabra inicial`);
+  }
+
+  return errores;
+}
+
 export function auditarRedaccionFrancoDia(d: DiaFamosos): string[] {
   const errores: string[] = [];
   const ctx = `${d.mes}-${d.dia}`;
@@ -335,66 +473,59 @@ export function auditarRedaccionFrancoDia(d: DiaFamosos): string[] {
     ['seoTitle', d.seoTitle],
     ['h1', d.h1],
     ['meta', d.meta],
-    ['resumenPortada', d.resumenPortada],
-    ['lead0', d.protagonista.lead[0]],
-    ['lead1', d.protagonista.lead[1]]
+    ['resumenPortada', d.resumenPortada]
   ] as const) {
     if (RX_ANIO_CON_PUNTO.test(txt)) errores.push(`[${ctx}] ${label} usa año con punto`);
     if (RX_PLACEHOLDER.test(txt)) errores.push(`[${ctx}] ${label} contiene placeholder`);
     if (RX_SLOP.test(txt)) errores.push(`[${ctx}] ${label} contiene cliché vacío`);
-    if (label.startsWith('lead') && RX_INICIO_DEBIL.test(txt.trim())) {
-      errores.push(`[${ctx}] ${label} inicia con artículo o muletilla débil: ${txt.slice(0, 45)}`);
-    }
   }
 
-  d.protagonista.secciones.forEach((sec, idx) => {
-    const palInter = sec.intertitulo.trim().split(/\s+/).filter(Boolean).length;
-    if (palInter < 4 || sec.intertitulo.trim().length < 22) {
-      errores.push(`[${ctx}] sección ${idx} intertitulo demasiado breve (debe ser frase explicativa): "${sec.intertitulo}"`);
-    }
-    if (RX_INICIO_DEBIL.test(sec.intertitulo.trim())) {
-      errores.push(`[${ctx}] sección ${idx} intertitulo inicia con palabra débil: "${sec.intertitulo}"`);
-    }
-    sec.parrafos.forEach((p, pIdx) => {
-      const words = p.trim().split(/\s+/).filter(Boolean).length;
-      if (words < 18 || words > 85) {
-        errores.push(`[${ctx}] sección ${idx} p${pIdx} extensión ${words} palabras fuera de 18–85`);
-      }
-      if (RX_INICIO_DEBIL.test(p.trim())) {
-        errores.push(`[${ctx}] sección ${idx} p${pIdx} inicia con muletilla/artículo débil: "${p.slice(0, 45)}"`);
-      }
-      if (RX_ANIO_CON_PUNTO.test(p) || RX_SLOP.test(p) || RX_PLACEHOLDER.test(p)) {
-        errores.push(`[${ctx}] sección ${idx} p${pIdx} falla validación de estilo`);
-      }
-    });
-  });
-
-  const iniciosHitos = new Set<string>();
-  d.protagonista.hitosClave.forEach((h, idx) => {
-    if (RX_INICIO_DEBIL.test(h.negrita.trim())) {
-      errores.push(`[${ctx}] hito ${idx} inicia con palabra débil: "${h.negrita}"`);
-    }
-    iniciosHitos.add(h.negrita.trim().split(/\s+/)[0].toLowerCase());
-    if (RX_ANIO_CON_PUNTO.test(h.detalle) || RX_SLOP.test(h.detalle)) {
-      errores.push(`[${ctx}] hito ${idx} detalle falla estilo`);
-    }
-  });
-  if (iniciosHitos.size < 3) {
-    errores.push(`[${ctx}] hitosClave repiten la misma palabra inicial`);
-  }
+  errores.push(...auditarBloqueBiografico(ctx, d.protagonista));
 
   if (d.acompanantes.length < 1) {
     errores.push(`[${ctx}] Debe tener al menos 1 acompañante verificado`);
   }
+
+  const slugsDia = new Set<string>([slugPersonaFamoso(d.protagonista.nombre)]);
+  const h1Norm = normalizarTextoBusqueda(d.h1);
+  if (!h1Norm.includes(normalizarTextoBusqueda(d.protagonista.nombre))) {
+    errores.push(`[${ctx}] h1 omite al protagonista "${d.protagonista.nombre}": ${d.h1}`);
+  }
+
   d.acompanantes.forEach((ac, idx) => {
     if (ac.nombre.trim().toLowerCase() === d.protagonista.nombre.trim().toLowerCase()) {
       errores.push(`[${ctx}] Acompañante ${idx} duplica al protagonista`);
     }
+    const sl = slugPersonaFamoso(ac.nombre);
+    if (slugsDia.has(sl)) {
+      errores.push(`[${ctx}] Slug de persona duplicado en el día: ${sl}`);
+    }
+    slugsDia.add(sl);
+
+    if (!h1Norm.includes(normalizarTextoBusqueda(ac.nombre))) {
+      errores.push(`[${ctx}] h1 omite a "${ac.nombre}": ${d.h1}`);
+    }
+
     if (ac.resena.trim().split(/\s+/).filter(Boolean).length < 22) {
       errores.push(`[${ctx}] Acompañante ${idx} reseña muy corta`);
     }
     if (RX_ANIO_CON_PUNTO.test(ac.resena) || RX_SLOP.test(ac.resena) || RX_INICIO_DEBIL.test(ac.resena.trim())) {
       errores.push(`[${ctx}] Acompañante ${idx} falla reglas de estilo/inicio`);
+    }
+
+    if (ac.lead || ac.secciones || ac.hitosClave) {
+      if (!ac.lead || !ac.secciones || !ac.hitosClave) {
+        errores.push(`[${ctx}] Acompañante ${idx} (${ac.nombre}) tiene perfil completo parcial; requiere lead, secciones e hitosClave`);
+      } else {
+        errores.push(
+          ...auditarBloqueBiografico(`${ctx}:${ac.nombre}`, {
+            nombre: ac.nombre,
+            lead: ac.lead,
+            secciones: ac.secciones,
+            hitosClave: ac.hitosClave
+          })
+        );
+      }
     }
   });
 

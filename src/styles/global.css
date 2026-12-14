@@ -5953,5 +5953,82 @@ input, textarea, select { font-size: 16px; }
   color: var(--fm-azul);
 }
 
-
-
+/* Secciones numeradas con ficha y biografía individual por cada famoso del día */
+.fm-persona-bloque {
+  margin-top: 30px;
+  padding-top: 26px;
+  border-top: 2px solid var(--fm-borde);
+  scroll-margin-top: 84px;
+}
+.fm-persona-bloque--primera {
+  margin-top: 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--fm-borde);
+}
+.fm-persona-head {
+  margin: 0 0 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fm-persona-badge {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fm-magenta);
+  font-variant-numeric: tabular-nums;
+}
+.fm-persona-head h2 {
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-size: clamp(1.32rem, 2.2vw, 1.68rem);
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--fm-azul);
+}
+.fm-persona-sub {
+  margin: 18px 0 8px;
+  font-family: var(--fuente-display);
+  font-size: clamp(1.1rem, 1.8vw, 1.28rem);
+  font-weight: 500;
+  color: var(--fm-titulo);
+}
+.fm-persona-resena p {
+  margin: 0 0 12px;
+  max-width: 72ch;
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--fm-texto);
+}
+.fm-persona-acciones {
+  margin: 14px 0 4px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.fm-persona-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.94rem;
+  font-weight: 600;
+  color: var(--fm-magenta);
+  text-decoration: none;
+}
+.fm-persona-cta:hover {
+  color: var(--fm-magenta-oscuro);
+  text-decoration: underline;
+}
+.fm-single-prose .fam-acomp-card h3 a {
+  color: var(--fm-azul);
+  text-decoration: none;
+  font-weight: 600;
+}
+.fm-single-prose .fam-acomp-card h3 a:hover {
+  color: var(--fm-magenta);
+  text-decoration: underline;
+}

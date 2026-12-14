@@ -7,7 +7,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '1-de-agosto',
     fechaCorta: '1 de agosto',
     seoTitle: 'Cumpleaños el 1 de agosto: Herman Melville y Saint Laurent',
-    h1: 'Cumpleaños el 1 de agosto: Herman Melville y Yves Saint Laurent',
+    h1: '1 de agosto: es cumpleaños de Herman Melville, Yves Saint Laurent y Jason Momoa',
     meta: 'Famosos nacidos el 1 de agosto: biografía de Herman Melville, autor de Moby-Dick, junto al diseñador Yves Saint Laurent y Jason Momoa.',
     resumenPortada: 'Autor de la gran novela marítima estadounidense y el modisto que revolucionó la sastrería femenina nacieron un 1 de agosto.',
     protagonista: {
@@ -72,7 +72,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '2-de-agosto',
     fechaCorta: '2 de agosto',
     seoTitle: 'Cumpleaños el 2 de agosto: Isabel Allende y James Baldwin',
-    h1: 'Cumpleaños el 2 de agosto: Isabel Allende y James Baldwin',
+    h1: '2 de agosto: es cumpleaños de Isabel Allende y James Baldwin',
     meta: 'Famosos que cumplen años el 2 de agosto: Isabel Allende, referente de la narrativa en español, y el ensayista James Baldwin.',
     resumenPortada: 'Dos voces decisivas de la narrativa americana del siglo XX y XXI comparten cumpleaños en el segundo día de agosto.',
     protagonista: {
@@ -131,7 +131,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '3-de-agosto',
     fechaCorta: '3 de agosto',
     seoTitle: 'Cumpleaños el 3 de agosto: Tony Bennett y Tom Brady',
-    h1: 'Cumpleaños el 3 de agosto: Tony Bennett y Tom Brady',
+    h1: '3 de agosto: es cumpleaños de Tony Bennett y Tom Brady',
     meta: 'Quiénes cumplen años el 3 de agosto: Tony Bennett, leyenda vocal estadounidense, junto al mariscal de campo Tom Brady.',
     resumenPortada: 'Siete décadas de música popular estadounidense y siete anillos de Super Bowl coinciden en los nacimientos del 3 de agosto.',
     protagonista: {
@@ -186,7 +186,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '4-de-agosto',
     fechaCorta: '4 de agosto',
     seoTitle: 'Cumpleaños el 4 de agosto: Barack Obama y Louis Armstrong',
-    h1: 'Cumpleaños el 4 de agosto: Barack Obama y Louis Armstrong',
+    h1: '4 de agosto: es cumpleaños de Barack Obama y Louis Armstrong',
     meta: 'Famosos nacidos el 4 de agosto: biografía de Barack Obama, 44.º presidente estadounidense, y del trompetista de jazz Louis Armstrong.',
     resumenPortada: 'Primer presidente afroamericano de Estados Unidos y uno de los arquitectos fundamentales del jazz nacieron un 4 de agosto.',
     protagonista: {
@@ -241,7 +241,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '5-de-agosto',
     fechaCorta: '5 de agosto',
     seoTitle: 'Cumpleaños el 5 de agosto: Neil Armstrong y John Huston',
-    h1: 'Cumpleaños el 5 de agosto: Neil Armstrong y John Huston',
+    h1: '5 de agosto: es cumpleaños de Neil Armstrong y John Huston',
     meta: 'Famosos que cumplen años el 5 de agosto: perfil de Neil Armstrong, primer hombre en la Luna, y del cineasta John Huston.',
     resumenPortada: 'Primer ser humano en caminar sobre la superficie lunar y un maestro del cine clásico estadounidense nacieron el 5 de agosto.',
     protagonista: {
@@ -301,7 +301,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '6-de-agosto',
     fechaCorta: '6 de agosto',
     seoTitle: 'Cumpleaños el 6 de agosto: Andy Warhol y Alexander Fleming',
-    h1: 'Cumpleaños el 6 de agosto: Andy Warhol y Alexander Fleming',
+    h1: '6 de agosto: es cumpleaños de Andy Warhol y Alexander Fleming',
     meta: 'Famosos nacidos el 6 de agosto: Andy Warhol, icono del arte pop, y Alexander Fleming, descubridor de la penicilina.',
     resumenPortada: 'Figura central del arte pop neoyorquino y el investigador escocés que halló el primer antibiótico nacieron un 6 de agosto.',
     protagonista: {
@@ -357,7 +357,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '7-de-agosto',
     fechaCorta: '7 de agosto',
     seoTitle: 'Cumpleaños el 7 de agosto: Charlize Theron y Carlos Vives',
-    h1: 'Cumpleaños el 7 de agosto: Charlize Theron y Carlos Vives',
+    h1: '7 de agosto: es cumpleaños de Charlize Theron y Carlos Vives',
     meta: 'Quiénes cumplen años el 7 de agosto: Charlize Theron, actriz ganadora del Óscar, junto al músico colombiano Carlos Vives.',
     resumenPortada: 'Actriz sudafricana ganadora del premio Óscar y el cantautor que renovó el vallenato colombiano nacieron un 7 de agosto.',
     protagonista: {
@@ -411,7 +411,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '8-de-agosto',
     fechaCorta: '8 de agosto',
     seoTitle: 'Cumpleaños el 8 de agosto: Roger Federer y Dustin Hoffman',
-    h1: 'Cumpleaños el 8 de agosto: Roger Federer y Dustin Hoffman',
+    h1: '8 de agosto: es cumpleaños de Roger Federer y Dustin Hoffman',
     meta: 'Famosos nacidos el 8 de agosto: perfil de Roger Federer, campeón de veinte Grand Slams, y del actor Dustin Hoffman.',
     resumenPortada: 'Maestro suizo del tenis mundial y el actor ganador de dos premios Óscar comparten nacimiento en el octavo día de agosto.',
     protagonista: {
@@ -465,7 +465,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '9-de-agosto',
     fechaCorta: '9 de agosto',
     seoTitle: 'Cumpleaños el 9 de agosto: Whitney Houston y Jean Piaget',
-    h1: 'Cumpleaños el 9 de agosto: Whitney Houston y Jean Piaget',
+    h1: '9 de agosto: es cumpleaños de Whitney Houston y Jean Piaget',
     meta: 'Famosos nacidos el 9 de agosto: Whitney Houston, una de las voces más premiadas del pop y soul, junto al psicólogo Jean Piaget.',
     resumenPortada: 'Voz prodigiosa del pop contemporáneo y el investigador suizo que transformó la psicología infantil nacieron el 9 de agosto.',
     protagonista: {
@@ -521,7 +521,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '10-de-agosto',
     fechaCorta: '10 de agosto',
     seoTitle: 'Cumpleaños el 10 de agosto: Antonio Banderas y Herbert Hoover',
-    h1: 'Cumpleaños el 10 de agosto: Antonio Banderas y Herbert Hoover',
+    h1: '10 de agosto: es cumpleaños de Antonio Banderas y Herbert Hoover',
     meta: 'Quiénes cumplen años el 10 de agosto: Antonio Banderas, actor y director malagueño, junto al expresidente Herbert Hoover.',
     resumenPortada: 'Actor español de proyección internacional y el trigésimo primer presidente estadounidense comparten fecha de nacimiento.',
     protagonista: {
@@ -576,7 +576,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '11-de-agosto',
     fechaCorta: '11 de agosto',
     seoTitle: 'Cumpleaños el 11 de agosto: Steve Wozniak y Chris Hemsworth',
-    h1: 'Cumpleaños el 11 de agosto: Steve Wozniak y Chris Hemsworth',
+    h1: '11 de agosto: es cumpleaños de Steve Wozniak y Chris Hemsworth',
     meta: 'Famosos nacidos el 11 de agosto: perfil de Steve Wozniak, cofundador de Apple, y del actor australiano Chris Hemsworth.',
     resumenPortada: 'Ingeniero que diseñó los primeros ordenadores personales de Apple y el actor que encarna a Thor nacieron un 11 de agosto.',
     protagonista: {
@@ -630,7 +630,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '12-de-agosto',
     fechaCorta: '12 de agosto',
     seoTitle: 'Cumpleaños el 12 de agosto: Erwin Schrödinger y DeMille',
-    h1: 'Cumpleaños el 12 de agosto: Erwin Schrödinger y Cecil B. DeMille',
+    h1: '12 de agosto: es cumpleaños de Erwin Schrödinger y Cecil B. DeMille',
     meta: 'Famosos que cumplen años el 12 de agosto: biografía de Erwin Schrödinger, padre de la mecánica cuántica, y Cecil B. DeMille.',
     resumenPortada: 'Físico austriaco premio Nobel por su ecuación ondulatoria y el pionero de las epopeyas de Hollywood nacieron el 12 de agosto.',
     protagonista: {
@@ -686,7 +686,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '13-de-agosto',
     fechaCorta: '13 de agosto',
     seoTitle: 'Cumpleaños el 13 de agosto: Alfred Hitchcock y Fidel Castro',
-    h1: 'Cumpleaños el 13 de agosto: Alfred Hitchcock y Fidel Castro',
+    h1: '13 de agosto: es cumpleaños de Alfred Hitchcock y Fidel Castro',
     meta: 'Quiénes cumplen años el 13 de agosto: Alfred Hitchcock, maestro del suspenso cinematográfico, junto al dirigente cubano Fidel Castro.',
     resumenPortada: 'Maestro británico del suspenso en el cine y el líder político que gobernó Cuba durante medio siglo comparten el 13 de agosto.',
     protagonista: {
@@ -742,7 +742,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '14-de-agosto',
     fechaCorta: '14 de agosto',
     seoTitle: 'Cumpleaños el 14 de agosto: Magic Johnson y Wim Wenders',
-    h1: 'Cumpleaños el 14 de agosto: Magic Johnson y Wim Wenders',
+    h1: '14 de agosto: es cumpleaños de Magic Johnson y Wim Wenders',
     meta: 'Famosos nacidos el 14 de agosto: perfil de Earvin Magic Johnson, leyenda de la NBA, y del cineasta alemán Wim Wenders.',
     resumenPortada: 'Cinco anillos de campeón en Los Angeles Lakers y el director de «París, Texas» comparten fecha de cumpleaños.',
     protagonista: {
@@ -796,7 +796,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '15-de-agosto',
     fechaCorta: '15 de agosto',
     seoTitle: 'Cumpleaños el 15 de agosto: Napoleón y González Iñárritu',
-    h1: 'Cumpleaños el 15 de agosto: Napoleón Bonaparte e Iñárritu',
+    h1: '15 de agosto: es cumpleaños de Napoleón Bonaparte y Alejandro González Iñárritu',
     meta: 'Famosos que cumplen años el 15 de agosto: Napoleón Bonaparte, estadista francés, y el cineasta mexicano Alejandro González Iñárritu.',
     resumenPortada: 'Figura decisiva de la Europa moderna y el director mexicano ganador de cuatro premios Óscar nacieron un 15 de agosto.',
     protagonista: {
@@ -851,7 +851,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '16-de-agosto',
     fechaCorta: '16 de agosto',
     seoTitle: 'Cumpleaños el 16 de agosto: Madonna y James Cameron',
-    h1: 'Cumpleaños el 16 de agosto: Madonna y James Cameron',
+    h1: '16 de agosto: es cumpleaños de Madonna y James Cameron',
     meta: 'Quiénes cumplen años el 16 de agosto: Madonna, referente global del pop contemporáneo, junto al cineasta canadiense James Cameron.',
     resumenPortada: 'Solista femenina más vendedora en la historia del pop y el director de «Titanic» y «Avatar» cumplen años el mismo día.',
     protagonista: {
@@ -905,7 +905,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '17-de-agosto',
     fechaCorta: '17 de agosto',
     seoTitle: 'Cumpleaños el 17 de agosto: Robert De Niro y Thierry Henry',
-    h1: 'Cumpleaños el 17 de agosto: Robert De Niro y Thierry Henry',
+    h1: '17 de agosto: es cumpleaños de Robert De Niro y Thierry Henry',
     meta: 'Famosos nacidos el 17 de agosto: biografía de Robert De Niro, doble ganador del Óscar, y del futbolista francés Thierry Henry.',
     resumenPortada: 'Protagonista de «Toro salvaje» y «Taxi Driver» y uno de los delanteros franceses más brillantes nacieron un 17 de agosto.',
     protagonista: {
@@ -959,7 +959,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '18-de-agosto',
     fechaCorta: '18 de agosto',
     seoTitle: 'Cumpleaños el 18 de agosto: Robert Redford y Roman Polanski',
-    h1: 'Cumpleaños el 18 de agosto: Robert Redford y Roman Polanski',
+    h1: '18 de agosto: es cumpleaños de Robert Redford y Roman Polanski',
     meta: 'Famosos que cumplen años el 18 de agosto: perfil de Robert Redford, actor y fundador de Sundance, junto a Roman Polanski.',
     resumenPortada: 'Estrella clásica del cine estadounidense que creó el Festival de Sundance comparte fecha con el director de «El pianista».',
     protagonista: {
@@ -1013,7 +1013,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '19-de-agosto',
     fechaCorta: '19 de agosto',
     seoTitle: 'Cumpleaños el 19 de agosto: Coco Chanel y Bill Clinton',
-    h1: 'Cumpleaños el 19 de agosto: Coco Chanel y Bill Clinton',
+    h1: '19 de agosto: es cumpleaños de Coco Chanel y Bill Clinton',
     meta: 'Quiénes cumplen años el 19 de agosto: Coco Chanel, revolucionaria de la moda francesa, junto al expresidente estadounidense Bill Clinton.',
     resumenPortada: 'Creadora del vestuario femenino moderno sin corsé y el 42.º presidente de Estados Unidos nacieron el 19 de agosto.',
     protagonista: {
@@ -1068,7 +1068,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '20-de-agosto',
     fechaCorta: '20 de agosto',
     seoTitle: 'Cumpleaños el 20 de agosto: Robert Plant y Amy Adams',
-    h1: 'Cumpleaños el 20 de agosto: Robert Plant, Amy Adams y Demi Lovato',
+    h1: '20 de agosto: es cumpleaños de Robert Plant, Amy Adams y Demi Lovato',
     meta: 'Famosos nacidos el 20 de agosto: Robert Plant, voz legendaria de Led Zeppelin, junto a las artistas estadounidenses Amy Adams y Demi Lovato.',
     resumenPortada: 'Vocalista británico del hard rock de los años setenta y una de las actrices más nominadas al Óscar nacieron un 20 de agosto.',
     protagonista: {
@@ -1131,7 +1131,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '21-de-agosto',
     fechaCorta: '21 de agosto',
     seoTitle: 'Cumpleaños el 21 de agosto: Usain Bolt y Wilt Chamberlain',
-    h1: 'Cumpleaños el 21 de agosto: Usain Bolt y Wilt Chamberlain',
+    h1: '21 de agosto: es cumpleaños de Usain Bolt y Wilt Chamberlain',
     meta: 'Famosos que cumplen años el 21 de agosto: Usain Bolt, plusmarquista mundial de velocidad, junto al histórico pívot Wilt Chamberlain.',
     resumenPortada: 'El atleta más veloz jamás cronometrado y el único jugador de la NBA en anotar cien puntos en un partido nacieron el 21 de agosto.',
     protagonista: {
@@ -1186,7 +1186,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '22-de-agosto',
     fechaCorta: '22 de agosto',
     seoTitle: 'Cumpleaños el 22 de agosto: Claude Debussy y Ray Bradbury',
-    h1: 'Cumpleaños el 22 de agosto: Claude Debussy y Ray Bradbury',
+    h1: '22 de agosto: es cumpleaños de Claude Debussy y Ray Bradbury',
     meta: 'Quiénes cumplen años el 22 de agosto: biografía de Claude Debussy, compositor francés, y del escritor Ray Bradbury.',
     resumenPortada: 'Innovador armónico de la música francesa y el autor de «Fahrenheit 451» comparten cumpleaños en agosto.',
     protagonista: {
@@ -1242,7 +1242,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '23-de-agosto',
     fechaCorta: '23 de agosto',
     seoTitle: 'Cumpleaños el 23 de agosto: Kobe Bryant y Gene Kelly',
-    h1: 'Cumpleaños el 23 de agosto: Kobe Bryant y Gene Kelly',
+    h1: '23 de agosto: es cumpleaños de Kobe Bryant y Gene Kelly',
     meta: 'Famosos nacidos el 23 de agosto: perfil de Kobe Bryant, icono de Los Angeles Lakers, y del bailarín y actor Gene Kelly.',
     resumenPortada: 'Cinco anillos de NBA con la ética Mamba y el coreógrafo inmortal de «Cantando bajo la lluvia» nacieron un 23 de agosto.',
     protagonista: {
@@ -1298,7 +1298,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '24-de-agosto',
     fechaCorta: '24 de agosto',
     seoTitle: 'Cumpleaños el 24 de agosto: Jorge Luis Borges y Paulo Coelho',
-    h1: 'Cumpleaños el 24 de agosto: Jorge Luis Borges y Paulo Coelho',
+    h1: '24 de agosto: es cumpleaños de Jorge Luis Borges y Paulo Coelho',
     meta: 'Famosos que cumplen años el 24 de agosto: Jorge Luis Borges, maestro del cuento argentino, y el novelista brasileño Paulo Coelho.',
     resumenPortada: 'Dos gigantes de la literatura sudamericana, uno maestro del cuento breve filosófico y otro fenómeno global de ventas, comparten fecha.',
     protagonista: {
@@ -1357,7 +1357,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '25-de-agosto',
     fechaCorta: '25 de agosto',
     seoTitle: 'Cumpleaños el 25 de agosto: Leonard Bernstein y Sean Connery',
-    h1: 'Cumpleaños el 25 de agosto: Leonard Bernstein y Sean Connery',
+    h1: '25 de agosto: es cumpleaños de Leonard Bernstein y Sean Connery',
     meta: 'Quiénes cumplen años el 25 de agosto: Leonard Bernstein, compositor de West Side Story, y el actor escocés Sean Connery.',
     resumenPortada: 'Director de la Filarmónica de Nueva York y el primer actor cinematográfico en encarnar a James Bond nacieron un 25 de agosto.',
     protagonista: {
@@ -1413,7 +1413,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '26-de-agosto',
     fechaCorta: '26 de agosto',
     seoTitle: 'Cumpleaños el 26 de agosto: Teresa de Calcuta y Lavoisier',
-    h1: 'Cumpleaños el 26 de agosto: Madre Teresa de Calcuta y Lavoisier',
+    h1: '26 de agosto: es cumpleaños de Madre Teresa de Calcuta y Antoine Lavoisier',
     meta: 'Famosos nacidos el 26 de agosto: biografía de Madre Teresa de Calcuta, Nobel de la Paz, y del químico francés Antoine Lavoisier.',
     resumenPortada: 'Fundadora de las Misioneras de la Caridad en la India y el padre de la química moderna nacieron un 26 de agosto.',
     protagonista: {
@@ -1469,7 +1469,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '27-de-agosto',
     fechaCorta: '27 de agosto',
     seoTitle: 'Cumpleaños el 27 de agosto: Lyndon B. Johnson y Man Ray',
-    h1: 'Cumpleaños el 27 de agosto: Lyndon B. Johnson y Man Ray',
+    h1: '27 de agosto: es cumpleaños de Lyndon B. Johnson y Man Ray',
     meta: 'Famosos que cumplen años el 27 de agosto: Lyndon B. Johnson, impulsor de leyes de derechos civiles, y el artista visual Man Ray.',
     resumenPortada: 'Presidente estadounidense que firmó las leyes históricas de derechos civiles y un pionero del surrealismo fotográfico nacieron este día.',
     protagonista: {
@@ -1525,7 +1525,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '28-de-agosto',
     fechaCorta: '28 de agosto',
     seoTitle: 'Cumpleaños el 28 de agosto: Goethe y Jack Kirby',
-    h1: 'Cumpleaños el 28 de agosto: Johann W. von Goethe y Jack Kirby',
+    h1: '28 de agosto: es cumpleaños de Johann Wolfgang von Goethe y Jack Kirby',
     meta: 'Quiénes cumplen años el 28 de agosto: Johann Wolfgang von Goethe, cumbre literaria alemana, y el historietista Jack Kirby.',
     resumenPortada: 'Figura central del idioma alemán con «Fausto» y el dibujante que co-creó el universo moderno del cómic comparten el 28 de agosto.',
     protagonista: {
@@ -1581,7 +1581,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '29-de-agosto',
     fechaCorta: '29 de agosto',
     seoTitle: 'Cumpleaños el 29 de agosto: Michael Jackson e Ingrid Bergman',
-    h1: 'Cumpleaños el 29 de agosto: Michael Jackson e Ingrid Bergman',
+    h1: '29 de agosto: es cumpleaños de Michael Jackson e Ingrid Bergman',
     meta: 'Famosos nacidos el 29 de agosto: Michael Jackson, autor de Thriller, junto a la actriz sueca tres veces ganadora del Óscar Ingrid Bergman.',
     resumenPortada: 'El álbum más vendido de la historia de la música y una de las actrices más premiadas del cine mundial nacieron el 29 de agosto.',
     protagonista: {
@@ -1637,7 +1637,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '30-de-agosto',
     fechaCorta: '30 de agosto',
     seoTitle: 'Cumpleaños el 30 de agosto: Mary Shelley y Warren Buffett',
-    h1: 'Cumpleaños el 30 de agosto: Mary Shelley y Warren Buffett',
+    h1: '30 de agosto: es cumpleaños de Mary Shelley y Warren Buffett',
     meta: 'Famosos que cumplen años el 30 de agosto: biografía de Mary Shelley, autora de Frankenstein, y del inversor Warren Buffett.',
     resumenPortada: 'Pionera británica de la ciencia ficción moderna y uno de los inversores y filántropos más célebres nacieron el 30 de agosto.',
     protagonista: {
@@ -1692,7 +1692,7 @@ export const FAMOSOS_AGOSTO: DiaFamosos[] = [
     slug: '31-de-agosto',
     fechaCorta: '31 de agosto',
     seoTitle: 'Cumpleaños el 31 de agosto: Maria Montessori y Richard Gere',
-    h1: 'Cumpleaños el 31 de agosto: Maria Montessori y Richard Gere',
+    h1: '31 de agosto: es cumpleaños de Maria Montessori y Richard Gere',
     meta: 'Quiénes cumplen años el 31 de agosto: Maria Montessori, pionera de la pedagogía mundial, junto al actor estadounidense Richard Gere.',
     resumenPortada: 'Médica italiana que transformó la educación infantil en cinco continentes y el actor de «Mujer bonita» nacieron el 31 de agosto.',
     protagonista: {

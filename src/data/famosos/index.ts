@@ -14,8 +14,10 @@ import {
   AMBITOS_FAMOSOS,
   MESES_FAMOSOS,
   URL_BLOG_FAMOSOS,
+  figurasDelDia,
   urlDiaFamosos,
-  type DiaFamosos
+  type DiaFamosos,
+  type FiguraFamosoDia
 } from '../../lib/famosos.ts';
 
 export const FAMOSOS_POR_MES: readonly (readonly DiaFamosos[])[] = [
@@ -41,6 +43,17 @@ export const FAMOSOS_POR_SLUG = new Map<string, DiaFamosos>(
 
 export const FAMOSOS_POR_MES_DIA = new Map<string, DiaFamosos>(
   FAMOSOS_366.map((d) => [`${d.mes}-${d.dia}`, d])
+);
+
+export interface FamosoIndividualEntry {
+  dia: DiaFamosos;
+  figura: FiguraFamosoDia;
+}
+
+export const FAMOSOS_INDIVIDUALES: FamosoIndividualEntry[] = FAMOSOS_366.flatMap((dia) =>
+  figurasDelDia(dia)
+    .filter((figura) => figura.tieneBlogCompleto)
+    .map((figura) => ({ dia, figura }))
 );
 
 export function obtenerDiaFamosos(mes: number, dia: number): DiaFamosos | undefined {
@@ -74,7 +87,8 @@ export function totalPersonalidadesFamosas(): number {
 
 export const URLS_FAMOSOS_BLOG: string[] = [
   URL_BLOG_FAMOSOS,
-  ...FAMOSOS_366.map((d) => urlDiaFamosos(d.mes, d.dia))
+  ...FAMOSOS_366.map((d) => urlDiaFamosos(d.mes, d.dia)),
+  ...FAMOSOS_INDIVIDUALES.map((e) => e.figura.urlPersona)
 ];
 
 export { MESES_FAMOSOS, URL_BLOG_FAMOSOS };

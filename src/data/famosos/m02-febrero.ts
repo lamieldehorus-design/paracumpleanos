@@ -7,7 +7,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '1-de-febrero',
     fechaCorta: '1 de febrero',
     seoTitle: 'Cumpleaños el 1 de febrero: Gabriel Batistuta y Harry Styles',
-    h1: 'Cumpleaños el 1 de febrero: Gabriel Batistuta y referentes globales',
+    h1: '1 de febrero: es cumpleaños de Gabriel Batistuta, Harry Styles y Clark Gable',
     meta: 'Quiénes cumplen años el 1 de febrero: biografía de Gabriel Batistuta, Harry Styles y Clark Gable en deporte, música y cine internacional.',
     resumenPortada: 'Goleador histórico de la selección argentina, estrella británica del pop y mito del cine clásico comparten este día.',
     protagonista: {
@@ -75,7 +75,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '2-de-febrero',
     fechaCorta: '2 de febrero',
     seoTitle: 'Cumpleaños el 2 de febrero: Shakira, James Joyce y Piqué',
-    h1: 'Cumpleaños el 2 de febrero: Shakira y figuras literarias',
+    h1: '2 de febrero: es cumpleaños de Shakira, James Joyce y Gerard Piqué',
     meta: 'Famosos que cumplen años el 2 de febrero: biografía de Shakira, James Joyce y Gerard Piqué en la música, narrativa y deporte mundial.',
     resumenPortada: 'Icono colombiano del pop latino y renovador irlandés de la novela moderna nacieron en esta fecha.',
     protagonista: {
@@ -143,7 +143,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '3-de-febrero',
     fechaCorta: '3 de febrero',
     seoTitle: 'Cumpleaños el 3 de febrero: Felix Mendelssohn y Simone Weil',
-    h1: 'Cumpleaños el 3 de febrero: Felix Mendelssohn y referentes culturales',
+    h1: '3 de febrero: es cumpleaños de Felix Mendelssohn, Simone Weil y Amal Clooney',
     meta: 'Quiénes nacieron el 3 de febrero: historia de Felix Mendelssohn, Simone Weil y Amal Clooney en música clásica, filosofía y derechos humanos.',
     resumenPortada: 'Prodigio alemán del romanticismo musical y pensadora francesa de la justicia social coinciden en el calendario.',
     protagonista: {
@@ -208,7 +208,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '4-de-febrero',
     fechaCorta: '4 de febrero',
     seoTitle: 'Cumpleaños el 4 de febrero: Rosa Parks y Charles Lindbergh',
-    h1: 'Cumpleaños el 4 de febrero: Rosa Parks y figuras históricas',
+    h1: '4 de febrero: es cumpleaños de Rosa Parks, Charles Lindbergh y Alice Cooper',
     meta: 'Famosos nacidos el 4 de febrero: perfil de Rosa Parks, símbolo de los derechos civiles, junto a Charles Lindbergh y Alice Cooper.',
     resumenPortada: 'Pionera de la igualdad racial en Estados Unidos y aviador del primer cruce solitario del Atlántico nacieron este día.',
     protagonista: {
@@ -277,7 +277,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '5-de-febrero',
     fechaCorta: '5 de febrero',
     seoTitle: 'Cumpleaños el 5 de febrero: Cristiano Ronaldo y Neymar Jr.',
-    h1: 'Cumpleaños el 5 de febrero: Cristiano Ronaldo y cracks del fútbol',
+    h1: '5 de febrero: es cumpleaños de Cristiano Ronaldo, Neymar Jr. y Gheorghe Hagi',
     meta: 'Quiénes cumplen años el 5 de febrero: trayectoria de Cristiano Ronaldo, Neymar Jr. y Gheorghe Hagi en la élite del fútbol mundial.',
     resumenPortada: 'Dos máximos referentes ofensivos del fútbol moderno nacieron exactamente con siete años de diferencia.',
     protagonista: {
@@ -344,7 +344,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '6-de-febrero',
     fechaCorta: '6 de febrero',
     seoTitle: 'Cumpleaños el 6 de febrero: Bob Marley, Reagan y Truffaut',
-    h1: 'Cumpleaños el 6 de febrero: Bob Marley y referentes culturales',
+    h1: '6 de febrero: es cumpleaños de Bob Marley, François Truffaut y Ronald Reagan',
     meta: 'Famosos nacidos el 6 de febrero: biografía de Bob Marley, rey del reggae, junto al cineasta François Truffaut y Ronald Reagan.',
     resumenPortada: 'Voz universal del reggae jamaicano, cineasta de la Nouvelle Vague y expresidente estadounidense comparten efeméride.',
     protagonista: {
@@ -414,7 +414,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '7-de-febrero',
     fechaCorta: '7 de febrero',
     seoTitle: 'Cumpleaños el 7 de febrero: Charles Dickens y Chris Rock',
-    h1: 'Cumpleaños el 7 de febrero: Charles Dickens y voces del humor',
+    h1: '7 de febrero: es cumpleaños de Charles Dickens y Chris Rock',
     meta: 'Quiénes cumplen años el 7 de febrero: biografía literaria de Charles Dickens y trayectoria del comediante y actor Chris Rock.',
     resumenPortada: 'Gran cronista victoriano de Londres y comediante estadounidense ganador de premios Emmy nacieron este día.',
     protagonista: {
@@ -469,7 +469,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '8-de-febrero',
     fechaCorta: '8 de febrero',
     seoTitle: 'Cumpleaños el 8 de febrero: Julio Verne, Mendeléyev y Dean',
-    h1: 'Cumpleaños el 8 de febrero: Julio Verne y pioneros del saber',
+    h1: '8 de febrero: es cumpleaños de Julio Verne, Dmitri Mendeléyev, John Williams y James Dean',
     meta: 'Famosos nacidos el 8 de febrero: biografía de Julio Verne, Dmitri Mendeléyev, James Dean y el compositor John Williams.',
     resumenPortada: 'Cuatro figuras de alcance universal en literatura, química, cine y música orquestal coinciden en esta fecha.',
     protagonista: {
@@ -544,7 +544,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '9-de-febrero',
     fechaCorta: '9 de febrero',
     seoTitle: 'Cumpleaños el 9 de febrero: Carole King, Joe Pesci y Hiddleston',
-    h1: 'Cumpleaños el 9 de febrero: Carole King y referentes musicales',
+    h1: '9 de febrero: es cumpleaños de Carole King, Joe Pesci y Tom Hiddleston',
     meta: 'Quiénes cumplen años el 9 de febrero: historia de la cantautora Carole King junto a los actores Joe Pesci, Mia Farrow y Tom Hiddleston.',
     resumenPortada: 'Autora del histórico álbum \'Tapestry\' y galardonado actor del cine de Martin Scorsese nacieron este día.',
     protagonista: {
@@ -607,7 +607,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '10-de-febrero',
     fechaCorta: '10 de febrero',
     seoTitle: 'Cumpleaños el 10 de febrero: Bertolt Brecht y Mark Spitz',
-    h1: 'Cumpleaños el 10 de febrero: Bertolt Brecht y figuras del siglo XX',
+    h1: '10 de febrero: es cumpleaños de Bertolt Brecht, Mark Spitz y Laura Dern',
     meta: 'Famosos nacidos el 10 de febrero: biografía del dramaturgo Bertolt Brecht, el nadador Mark Spitz y la actriz Laura Dern.',
     resumenPortada: 'Innovador alemán del teatro épico y nadador de los siete oros olímpicos en Múnich nacieron esta jornada.',
     protagonista: {
@@ -671,7 +671,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '11-de-febrero',
     fechaCorta: '11 de febrero',
     seoTitle: 'Cumpleaños el 11 de febrero: Thomas Edison y Jennifer Aniston',
-    h1: 'Cumpleaños el 11 de febrero: Thomas Edison y creadores clave',
+    h1: '11 de febrero: es cumpleaños de Thomas Edison, Jennifer Aniston y Kelly Rowland',
     meta: 'Quiénes cumplen años el 11 de febrero: biografía del inventor Thomas Alva Edison junto a Jennifer Aniston y Kelly Rowland.',
     resumenPortada: 'Inventor con más de mil patentes estadounidenses y protagonista televisiva de \'Friends\' comparten fecha de nacimiento.',
     protagonista: {
@@ -735,7 +735,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '12-de-febrero',
     fechaCorta: '12 de febrero',
     seoTitle: 'Cumpleaños el 12 de febrero: Charles Darwin y Abraham Lincoln',
-    h1: 'Cumpleaños el 12 de febrero: Charles Darwin y Abraham Lincoln',
+    h1: '12 de febrero: es cumpleaños de Charles Darwin, Abraham Lincoln y Christina Ricci',
     meta: 'Famosos nacidos el 12 de febrero: coincidencia exacta en 1809 de Charles Darwin y Abraham Lincoln, más la actriz Christina Ricci.',
     resumenPortada: 'Naturalista británico de la evolución y decimosexto presidente estadounidense nacieron exactamente el mismo día de 1809.',
     protagonista: {
@@ -800,7 +800,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '13-de-febrero',
     fechaCorta: '13 de febrero',
     seoTitle: 'Cumpleaños el 13 de febrero: Robbie Williams y Peter Gabriel',
-    h1: 'Cumpleaños el 13 de febrero: Robbie Williams y voces británicas',
+    h1: '13 de febrero: es cumpleaños de Peter Gabriel, Robbie Williams y Kim Novak',
     meta: 'Quiénes cumplen años el 13 de febrero: trayectoria de Robbie Williams, Peter Gabriel y la actriz clásica Kim Novak.',
     resumenPortada: 'Dos nombres centrales del pop y rock británico junto a la protagonista de \'Vértigo\' figuran en esta fecha.',
     protagonista: {
@@ -863,7 +863,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '14-de-febrero',
     fechaCorta: '14 de febrero',
     seoTitle: 'Cumpleaños el 14 de febrero: Ángel Di María y Edinson Cavani',
-    h1: 'Cumpleaños el 14 de febrero: Ángel Di María y figuras del deporte',
+    h1: '14 de febrero: es cumpleaños de Ángel Di María, Edinson Cavani y Freddie Highmore',
     meta: 'Famosos que cumplen años el 14 de febrero: biografía de Ángel Di María, Edinson Cavani y el actor británico Freddie Highmore.',
     resumenPortada: 'Campeón del mundo argentino y máximo goleador uruguayo contemporáneo nacieron exactamente el Día de San Valentín.',
     protagonista: {
@@ -926,7 +926,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '15-de-febrero',
     fechaCorta: '15 de febrero',
     seoTitle: 'Cumpleaños el 15 de febrero: Galileo Galilei y Matt Groening',
-    h1: 'Cumpleaños el 15 de febrero: Galileo Galilei y referentes clave',
+    h1: '15 de febrero: es cumpleaños de Galileo Galilei, Matt Groening y Susan B. Anthony',
     meta: 'Quiénes cumplen años el 15 de febrero: perfil de Galileo Galilei, padre de la física moderna, junto a Matt Groening y Susan B. Anthony.',
     resumenPortada: 'Astrónomo renacentista, sufragista estadounidense y creador de \'Los Simpson\' nacieron un 15 de febrero.',
     protagonista: {
@@ -995,7 +995,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '16-de-febrero',
     fechaCorta: '16 de febrero',
     seoTitle: 'Cumpleaños el 16 de febrero: The Weeknd y Valentino Rossi',
-    h1: 'Cumpleaños el 16 de febrero: The Weeknd y Valentino Rossi',
+    h1: '16 de febrero: es cumpleaños de The Weeknd, Valentino Rossi y John McEnroe',
     meta: 'Famosos nacidos el 16 de febrero: biografía del cantante The Weeknd junto al nueve veces campeón Valentino Rossi y John McEnroe.',
     resumenPortada: 'Estrella canadiense del pop contemporáneo y leyenda italiana del motociclismo nacieron este día.',
     protagonista: {
@@ -1058,7 +1058,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '17-de-febrero',
     fechaCorta: '17 de febrero',
     seoTitle: 'Cumpleaños el 17 de febrero: Michael Jordan y Ed Sheeran',
-    h1: 'Cumpleaños el 17 de febrero: Michael Jordan y referentes globales',
+    h1: '17 de febrero: es cumpleaños de Michael Jordan, Ed Sheeran y René Laennec',
     meta: 'Quiénes cumplen años el 17 de febrero: historia deportiva de Michael Jordan junto al cantautor británico Ed Sheeran y René Laennec.',
     resumenPortada: 'Hexacampeón invicto en finales de la NBA e intérprete británico de estadios masivos coinciden en esta efeméride.',
     protagonista: {
@@ -1126,7 +1126,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '18-de-febrero',
     fechaCorta: '18 de febrero',
     seoTitle: 'Cumpleaños el 18 de febrero: Toni Morrison y Enzo Ferrari',
-    h1: 'Cumpleaños el 18 de febrero: Toni Morrison y grandes referentes',
+    h1: '18 de febrero: es cumpleaños de Toni Morrison, Enzo Ferrari, Yoko Ono y John Travolta',
     meta: 'Famosos que cumplen años el 18 de febrero: biografía de la premio Nobel Toni Morrison, Enzo Ferrari, Yoko Ono y John Travolta.',
     resumenPortada: 'Primera mujer negra galardonada con el Nobel de Literatura y fundador de la escudería Ferrari nacieron este día.',
     protagonista: {
@@ -1204,7 +1204,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '19-de-febrero',
     fechaCorta: '19 de febrero',
     seoTitle: 'Cumpleaños el 19 de febrero: Copérnico y Benicio del Toro',
-    h1: 'Cumpleaños el 19 de febrero: Nicolás Copérnico y referentes globales',
+    h1: '19 de febrero: es cumpleaños de Nicolás Copérnico, Benicio del Toro y Millie Bobby Brown',
     meta: 'Quiénes cumplen años el 19 de febrero: biografía de Nicolás Copérnico junto a Benicio del Toro, Seal y Millie Bobby Brown.',
     resumenPortada: 'Autor del modelo heliocéntrico que transformó la astronomía coincide con figuras del cine y la música actual.',
     protagonista: {
@@ -1268,7 +1268,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '20-de-febrero',
     fechaCorta: '20 de febrero',
     seoTitle: 'Cumpleaños el 20 de febrero: Rihanna, Kurt Cobain y Poitier',
-    h1: 'Cumpleaños el 20 de febrero: Rihanna, Kurt Cobain y Sidney Poitier',
+    h1: '20 de febrero: es cumpleaños de Rihanna, Kurt Cobain y Sidney Poitier',
     meta: 'Famosos nacidos el 20 de febrero: biografía de Rihanna, Kurt Cobain, Sidney Poitier y Trevor Noah en música, cine y comedia.',
     resumenPortada: 'Estrella caribeña de alcance global, voz generacional del grunge y primer ganador negro del Óscar principal comparten fecha.',
     protagonista: {
@@ -1333,7 +1333,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '21-de-febrero',
     fechaCorta: '21 de febrero',
     seoTitle: 'Cumpleaños el 21 de febrero: Nina Simone y Alan Rickman',
-    h1: 'Cumpleaños el 21 de febrero: Nina Simone, Alan Rickman y Chespirito',
+    h1: '21 de febrero: es cumpleaños de Nina Simone, Alan Rickman y Roberto Gómez Bolaños',
     meta: 'Quiénes cumplen años el 21 de febrero: biografía de Nina Simone junto a Alan Rickman, Elliot Page y Roberto Gómez Bolaños.',
     resumenPortada: 'Pianista y voz por los derechos civiles coincide con íconos del teatro británico y de la televisión latinoamericana.',
     protagonista: {
@@ -1399,7 +1399,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '22-de-febrero',
     fechaCorta: '22 de febrero',
     seoTitle: 'Cumpleaños el 22 de febrero: George Washington y Niki Lauda',
-    h1: 'Cumpleaños el 22 de febrero: George Washington y Niki Lauda',
+    h1: '22 de febrero: es cumpleaños de George Washington, Niki Lauda y Drew Barrymore',
     meta: 'Famosos nacidos el 22 de febrero: biografía del estadista George Washington junto al tricampeón Niki Lauda, Drew Barrymore y Steve Irwin.',
     resumenPortada: 'Primer presidente estadounidense y leyenda austriaca de la Fórmula 1 nacieron en esta jornada.',
     protagonista: {
@@ -1464,7 +1464,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '23-de-febrero',
     fechaCorta: '23 de febrero',
     seoTitle: 'Cumpleaños el 23 de febrero: Händel y Emily Blunt',
-    h1: 'Cumpleaños el 23 de febrero: Georg Friedrich Händel y Emily Blunt',
+    h1: '23 de febrero: es cumpleaños de Georg Friedrich Händel, W. E. B. Du Bois y Emily Blunt',
     meta: 'Quiénes cumplen años el 23 de febrero: perfil de Georg Friedrich Händel, autor de \'El Mesías\', junto a W. E. B. Du Bois y Emily Blunt.',
     resumenPortada: 'Maestro alemán-británico del barroco musical y sociólogo pionero de los derechos civiles comparten nacimiento.',
     protagonista: {
@@ -1529,7 +1529,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '24-de-febrero',
     fechaCorta: '24 de febrero',
     seoTitle: 'Cumpleaños el 24 de febrero: Steve Jobs, Prost y Mayweather',
-    h1: 'Cumpleaños el 24 de febrero: Steve Jobs y referentes de élite',
+    h1: '24 de febrero: es cumpleaños de Steve Jobs, Alain Prost y Floyd Mayweather Jr.',
     meta: 'Famosos nacidos el 24 de febrero: biografía de Steve Jobs, cofundador de Apple, junto a Alain Prost y Floyd Mayweather Jr.',
     resumenPortada: 'Visionario de la computación personal, tetracampeón de Fórmula 1 y boxeador invicto nacieron el mismo día.',
     protagonista: {
@@ -1597,7 +1597,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '25-de-febrero',
     fechaCorta: '25 de febrero',
     seoTitle: 'Cumpleaños el 25 de febrero: George Harrison y San Martín',
-    h1: 'Cumpleaños el 25 de febrero: George Harrison, Renoir y San Martín',
+    h1: '25 de febrero: es cumpleaños de George Harrison, José de San Martín y Pierre-Auguste Renoir',
     meta: 'Quiénes cumplen años el 25 de febrero: biografía de George Harrison junto al pintor Pierre-Auguste Renoir y José de San Martín.',
     resumenPortada: 'Guitarrista de The Beatles, maestro del impresionismo francés y libertador sudamericano nacieron en esta fecha.',
     protagonista: {
@@ -1663,7 +1663,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '26-de-febrero',
     fechaCorta: '26 de febrero',
     seoTitle: 'Cumpleaños el 26 de febrero: Johnny Cash y Victor Hugo',
-    h1: 'Cumpleaños el 26 de febrero: Johnny Cash y Victor Hugo',
+    h1: '26 de febrero: es cumpleaños de Johnny Cash y Victor Hugo',
     meta: 'Famosos nacidos el 26 de febrero: biografía del músico Johnny Cash y del escritor francés Victor Hugo, autor de \'Los miserables\'.',
     resumenPortada: 'Voz inconfundible del country estadounidense y gigante romántico de la novela francesa nacieron este día.',
     protagonista: {
@@ -1719,7 +1719,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '27-de-febrero',
     fechaCorta: '27 de febrero',
     seoTitle: 'Cumpleaños el 27 de febrero: Elizabeth Taylor y John Steinbeck',
-    h1: 'Cumpleaños el 27 de febrero: Elizabeth Taylor, Steinbeck y Sorolla',
+    h1: '27 de febrero: es cumpleaños de Elizabeth Taylor, John Steinbeck y Joaquín Sorolla',
     meta: 'Quiénes cumplen años el 27 de febrero: biografía de Elizabeth Taylor junto al Nobel John Steinbeck y el pintor Joaquín Sorolla.',
     resumenPortada: 'Doble ganadora del Óscar, novelista de \'Las uvas de la ira\' y maestro español de la luz mediterránea coinciden hoy.',
     protagonista: {
@@ -1785,7 +1785,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '28-de-febrero',
     fechaCorta: '28 de febrero',
     seoTitle: 'Cumpleaños el 28 de febrero: Linus Pauling y Luka Dončić',
-    h1: 'Cumpleaños el 28 de febrero: Linus Pauling, Gehry y Luka Dončić',
+    h1: '28 de febrero: es cumpleaños de Linus Pauling, Frank Gehry y Luka Dončić',
     meta: 'Famosos nacidos el 28 de febrero: historia del doble premio Nobel Linus Pauling, el arquitecto Frank Gehry y el basquetbolista Luka Dončić.',
     resumenPortada: 'Único ganador de dos premios Nobel individuales sin compartir, arquitecto del Guggenheim y estrella de la NBA coinciden hoy.',
     protagonista: {
@@ -1849,7 +1849,7 @@ export const FAMOSOS_FEBRERO: DiaFamosos[] = [
     slug: '29-de-febrero',
     fechaCorta: '29 de febrero',
     seoTitle: 'Cumpleaños el 29 de febrero: Gioachino Rossini y Pedro Sánchez',
-    h1: 'Cumpleaños el 29 de febrero: Gioachino Rossini en año bisiesto',
+    h1: '29 de febrero: es cumpleaños de Gioachino Rossini y Pedro Sánchez',
     meta: 'Famosos nacidos el 29 de febrero en año bisiesto: biografía de Gioachino Rossini, autor de \'El barbero de Sevilla\', y Pedro Sánchez.',
     resumenPortada: 'El día bisiesto del calendario reúne al maestro italiano de la ópera bufa y al presidente del Gobierno español.',
     protagonista: {
