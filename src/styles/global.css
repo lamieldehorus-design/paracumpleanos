@@ -5329,4 +5329,629 @@ input, textarea, select { font-size: 16px; }
   }
 }
 
+/* Diseño estilo blog editorial (inspirado en FiestasMix) exclusivo de Cumpleaños de famosos */
+.fm-blog-shell {
+  --fm-azul: #0274be;
+  --fm-magenta: #c6005b;
+  --fm-magenta-oscuro: #9e0048;
+  --fm-titulo: #222222;
+  --fm-texto: #444444;
+  --fm-suave: #666666;
+  --fm-borde: #ebebeb;
+  --fm-toc-bg: #f1f5f9;
+  --fm-toc-borde: #cbd5e1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+@media (min-width: 1100px) {
+  .fm-blog-shell {
+    grid-template-columns: minmax(0, 1fr) 270px;
+    gap: 26px;
+  }
+}
+
+.fm-main-col {
+  background: #ffffff;
+  border: 1px solid var(--fm-borde);
+  padding: 24px 26px 32px;
+  min-width: 0;
+}
+@media (max-width: 640px) {
+  .fm-main-col {
+    padding: 18px 16px 24px;
+  }
+}
+
+.fm-migas {
+  margin: 0 0 18px;
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--fm-suave);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.fm-migas a {
+  color: var(--fm-magenta);
+  text-decoration: none;
+  font-weight: 500;
+}
+.fm-migas a:hover {
+  text-decoration: underline;
+}
+.fm-miga-sep {
+  color: var(--fm-titulo);
+  font-size: 0.72rem;
+}
+
+.fm-archive-header {
+  margin: 0 0 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--fm-borde);
+}
+.fm-archive-h1 {
+  margin: 0 0 6px;
+  font-family: var(--fuente-display);
+  font-size: clamp(1.5rem, 2.3vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.24;
+  color: var(--fm-titulo);
+}
+.fm-archive-lead {
+  margin: 0;
+  font-size: 0.93rem;
+  line-height: 1.56;
+  color: var(--fm-texto);
+  max-width: 68ch;
+}
+
+.fm-hoy-strip {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  background: #fafafa;
+  border: 1px solid var(--fm-borde);
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+@media (min-width: 720px) {
+  .fm-hoy-strip {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+  }
+}
+.fm-hoy-strip-kicker {
+  margin: 0 0 2px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--fm-magenta);
+  font-variant-numeric: tabular-nums;
+}
+.fm-hoy-strip h2 {
+  margin: 0 0 3px;
+  font-family: var(--fuente-display);
+  font-size: 1.14rem;
+  font-weight: 600;
+  color: var(--fm-azul);
+}
+.fm-hoy-strip p {
+  margin: 0;
+  font-size: 0.87rem;
+  line-height: 1.45;
+  color: var(--fm-texto);
+}
+.fm-hoy-strip-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+@media (min-width: 720px) {
+  .fm-hoy-strip-actions {
+    align-items: flex-end;
+  }
+}
+.fm-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 8px 16px;
+  background: var(--fm-magenta);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+  border: none;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+.fm-btn-primary:hover {
+  background: var(--fm-magenta-oscuro);
+  color: #ffffff;
+}
+.fm-link-sec {
+  color: var(--fm-azul);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.fm-link-sec:hover {
+  color: var(--fm-magenta);
+  text-decoration: underline;
+}
+
+.fm-controles {
+  margin: 0 0 12px;
+  padding: 12px 14px;
+  background: #fafafa;
+  border: 1px solid var(--fm-borde);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fm-controles .fam-input,
+.fm-controles .fam-select {
+  background: #ffffff;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+}
+.fm-controles .fam-filtro-btn {
+  border-radius: 4px;
+  border-color: #d9d9d9;
+  color: var(--fm-texto);
+}
+.fm-controles .fam-filtro-btn:hover {
+  border-color: var(--fm-magenta);
+  color: var(--fm-magenta);
+}
+.fm-controles .fam-filtro-btn.activo {
+  background: var(--fm-magenta);
+  border-color: var(--fm-magenta);
+  color: #ffffff;
+}
+
+.fm-feed-list {
+  display: flex;
+  flex-direction: column;
+}
+.fm-post-row,
+.fm-post-row.fam-feed-card {
+  padding: 22px 0;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--fm-borde);
+  border-radius: 0;
+  box-shadow: none;
+  gap: 0;
+}
+.fm-post-row:hover,
+.fm-post-row.fam-feed-card:hover {
+  border-color: transparent;
+  border-bottom-color: var(--fm-borde);
+}
+.fm-post-row:first-child,
+.fm-post-row.fam-feed-card:first-child {
+  padding-top: 8px;
+}
+.fm-post-row[hidden] {
+  display: none !important;
+}
+.fm-post-title {
+  margin: 0 0 12px;
+  font-family: var(--fuente-display);
+  font-size: clamp(1.28rem, 2.1vw, 1.52rem);
+  font-weight: 400;
+  line-height: 1.28;
+}
+.fm-post-title a {
+  color: var(--fm-azul);
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+.fm-post-title a:hover {
+  color: var(--fm-magenta);
+}
+.fm-post-body {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+  align-items: start;
+}
+@media (min-width: 620px) {
+  .fm-post-body {
+    grid-template-columns: 205px minmax(0, 1fr);
+    gap: 18px;
+  }
+}
+.fm-thumb-link {
+  display: block;
+  text-decoration: none;
+  overflow: hidden;
+  border: 1px solid #e5e7eb;
+}
+.fm-thumb-link:hover .fm-thumb-cover {
+  transform: scale(1.02);
+}
+
+.fm-thumb-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  color: #ffffff;
+  overflow: hidden;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.fm-thumb-cover--hero {
+  aspect-ratio: 2 / 1;
+  min-height: 220px;
+  padding: 24px 28px;
+}
+.fm-thumb-cover[data-ambito="cine"] {
+  background: linear-gradient(135deg, #1b2838 0%, #2b4560 100%);
+}
+.fm-thumb-cover[data-ambito="musica"] {
+  background: linear-gradient(135deg, #3a1946 0%, #6d2158 100%);
+}
+.fm-thumb-cover[data-ambito="deporte"] {
+  background: linear-gradient(135deg, #143d2b 0%, #1e6246 100%);
+}
+.fm-thumb-cover[data-ambito="politica"] {
+  background: linear-gradient(135deg, #273244 0%, #44536a 100%);
+}
+.fm-thumb-cover[data-ambito="activismo"] {
+  background: linear-gradient(135deg, #7c1c36 0%, #b02850 100%);
+}
+.fm-thumb-cover[data-ambito="ciencia"] {
+  background: linear-gradient(135deg, #0d3b4c 0%, #155f75 100%);
+}
+.fm-thumb-cover[data-ambito="literatura"] {
+  background: linear-gradient(135deg, #4b2323 0%, #7c3832 100%);
+}
+.fm-thumb-svg {
+  position: absolute;
+  right: -8px;
+  bottom: -10px;
+  width: 120px;
+  height: 120px;
+  opacity: 0.16;
+  pointer-events: none;
+}
+.fm-thumb-cover--hero .fm-thumb-svg {
+  width: 210px;
+  height: 210px;
+  right: 12px;
+  bottom: -12px;
+  opacity: 0.18;
+}
+.fm-thumb-top {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.88);
+  font-variant-numeric: tabular-nums;
+}
+.fm-thumb-bottom {
+  position: relative;
+  z-index: 1;
+}
+.fm-thumb-nombre {
+  display: block;
+  font-family: var(--fuente-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 3px;
+}
+.fm-thumb-cover--hero .fm-thumb-nombre {
+  font-size: clamp(1.35rem, 2.5vw, 1.85rem);
+  margin-bottom: 6px;
+}
+.fm-thumb-sub {
+  display: block;
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.86);
+  font-variant-numeric: tabular-nums;
+}
+.fm-thumb-cover--hero .fm-thumb-sub {
+  font-size: 0.92rem;
+}
+
+.fm-post-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fm-post-meta {
+  margin: 0;
+  font-size: 0.82rem;
+  color: var(--fm-suave);
+  font-variant-numeric: tabular-nums;
+}
+.fm-post-excerpt {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.62;
+  color: var(--fm-texto);
+}
+.fm-post-acomp {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--fm-suave);
+}
+.fm-read-more {
+  margin: 4px 0 0;
+  font-size: 0.94rem;
+}
+.fm-read-more a {
+  color: var(--fm-magenta);
+  font-weight: 500;
+  text-decoration: none;
+}
+.fm-read-more a:hover {
+  color: var(--fm-magenta-oscuro);
+  text-decoration: underline;
+}
+
+.fm-cal-bloque {
+  margin-top: 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--fm-borde);
+  scroll-margin-top: 84px;
+}
+.fm-cal-bloque h2 {
+  margin: 0 0 6px;
+  font-family: var(--fuente-display);
+  font-size: 1.38rem;
+  font-weight: 500;
+  color: var(--fm-titulo);
+}
+.fm-cal-bloque .fam-mes-card {
+  border-radius: 4px;
+  box-shadow: none;
+  border-color: var(--fm-borde);
+}
+.fm-cal-bloque .fam-cal-dia {
+  border-radius: 3px;
+  background: #fafafa;
+}
+.fm-cal-bloque .fam-cal-dia:hover {
+  background: var(--fm-azul);
+  border-color: var(--fm-azul);
+  color: #ffffff;
+}
+.fm-cal-bloque .fam-mes-filtro-btn {
+  color: var(--fm-magenta);
+}
+.fm-cal-bloque .fam-mes-pie a {
+  color: var(--fm-azul);
+}
+
+/* Sidebar derecha estilo FiestasMix */
+.fm-blog-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.fm-widget {
+  background: #ffffff;
+  border: 1px solid var(--fm-borde);
+  padding: 18px 20px;
+}
+.fm-widget-title {
+  margin: 0 0 14px;
+  font-family: var(--fuente-display);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--fm-titulo);
+}
+.fm-widget-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.fm-widget-list li {
+  position: relative;
+  padding-left: 14px;
+  font-size: 0.9rem;
+  line-height: 1.44;
+}
+.fm-widget-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 5px;
+  height: 5px;
+  background: #555555;
+}
+.fm-widget-list a,
+.fm-widget-btn {
+  color: var(--fm-magenta);
+  text-decoration: none;
+  font-weight: 400;
+}
+.fm-widget-list a:hover,
+.fm-widget-btn:hover {
+  text-decoration: underline;
+  color: var(--fm-magenta-oscuro);
+}
+.fm-widget-list a[aria-current="page"] {
+  font-weight: 700;
+  color: var(--fm-azul);
+}
+.fm-widget-btn {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.fm-widget-sublist {
+  list-style: none;
+  margin: 6px 0 2px;
+  padding-left: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fm-widget-meses {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px 10px;
+}
+
+/* Vista de artículo individual estilo FiestasMix */
+.fm-single-hero-wrap {
+  margin: 0 0 20px;
+  border: 1px solid #e5e7eb;
+}
+.fm-single-h1 {
+  margin: 0 0 12px;
+  font-family: var(--fuente-display);
+  font-size: clamp(1.65rem, 2.7vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.24;
+  color: var(--fm-titulo);
+}
+.fm-share-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;
+}
+.fm-share-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 5px 12px;
+  border-radius: 3px;
+  border: none;
+  font-family: inherit;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  color: #ffffff;
+}
+.fm-share-btn--fb {
+  background: #1877f2;
+}
+.fm-share-btn--wa {
+  background: #15803d;
+}
+.fm-share-btn--copy {
+  background: #334155;
+}
+.fm-share-btn:hover {
+  opacity: 0.92;
+  color: #ffffff;
+}
+.fm-toc-box {
+  margin: 0 0 22px;
+  padding: 14px 18px;
+  background: var(--fm-toc-bg);
+  border: 1px solid var(--fm-toc-borde);
+  border-radius: 4px;
+}
+.fm-toc-box summary {
+  cursor: pointer;
+  font-size: 0.98rem;
+  font-weight: 600;
+  color: var(--fm-titulo);
+}
+.fm-toc-list {
+  margin: 10px 0 2px;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.9rem;
+}
+.fm-toc-list a {
+  color: var(--fm-azul);
+  text-decoration: none;
+}
+.fm-toc-list a:hover {
+  color: var(--fm-magenta);
+  text-decoration: underline;
+}
+.fm-single-prose a {
+  color: var(--fm-magenta);
+  font-weight: 600;
+}
+.fm-single-prose .fm-migas a {
+  font-weight: 500;
+}
+.fm-single-prose .fm-share-btn {
+  color: #ffffff;
+  font-weight: 700;
+}
+.fm-single-prose .fm-share-btn:hover {
+  color: #ffffff;
+}
+.fm-single-prose .fm-toc-list a {
+  color: var(--fm-azul);
+  font-weight: 500;
+}
+.fm-single-prose .fm-toc-list a:hover {
+  color: var(--fm-magenta);
+}
+.fm-single-prose .tarot-nav-seq-card {
+  color: var(--fm-titulo);
+  font-weight: 500;
+}
+.fm-single-prose h2 {
+  font-family: var(--fuente-display);
+  font-weight: 500;
+  color: var(--fm-titulo);
+}
+.fm-single-prose .fam-acomp-card {
+  border-radius: 4px;
+  box-shadow: none;
+  border-color: var(--fm-borde);
+}
+.fm-single-prose .fam-interlink-card {
+  border-radius: 4px;
+  background: #fafafa;
+  border-color: var(--fm-borde);
+}
+.fm-single-prose .fam-interlink-card:hover {
+  border-color: var(--fm-magenta);
+  background: #fff5f8;
+}
+.fm-single-prose .fam-interlink-lbl {
+  color: var(--fm-azul);
+}
+
+
 

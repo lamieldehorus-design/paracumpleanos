@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
+import FamosoPortadaThumb from '../../components/FamosoPortadaThumb.astro';
+import FamosoBlogSidebar from '../../components/FamosoBlogSidebar.astro';
 import {
   FAMOSOS_366,
   MESES_FAMOSOS,
   URL_BLOG_FAMOSOS,
-  resumenConteoPorAmbito,
   totalPersonalidadesFamosas
 } from '../../data/famosos/index.ts';
 import {
@@ -20,14 +21,26 @@ import { MARCA, SITIO, migasLd } from '../../lib/contenido.ts';
 
 const totalDias = FAMOSOS_366.length;
 const totalPersonalidades = totalPersonalidadesFamosas();
-const conteoAmbitos = resumenConteoPorAmbito();
 
 // Entrada inicial de respaldo (se actualiza en el navegador con la fecha local del visitante)
-const diaInicial = FAMOSOS_366.find((d) => d.mes === 12 && d.dia === 13) ?? FAMOSOS_366[0];
+const idxInicial = Math.max(
+  0,
+  FAMOSOS_366.findIndex((d) => d.mes === 12 && d.dia === 14)
+);
+const diaInicial = FAMOSOS_366[idxInicial] ?? FAMOSOS_366[0];
 const vidaInicial = formatearVidaFamoso(
   diaInicial.protagonista.anioNacimiento,
   diaInicial.protagonista.anioFallecimiento
 );
+
+const entradasRecientes = [
+  FAMOSOS_366[(idxInicial - 1 + totalDias) % totalDias],
+  diaInicial,
+  FAMOSOS_366[(idxInicial + 1) % totalDias],
+  FAMOSOS_366[(idxInicial + 2) % totalDias],
+  FAMOSOS_366[(idxInicial + 3) % totalDias],
+  FAMOSOS_366[(idxInicial + 4) % totalDias]
+];
 
 const hoyIndice = Object.fromEntries(
   FAMOSOS_366.map((d) => [
@@ -63,13 +76,13 @@ const urlCanonica = `${SITIO}${URL_BLOG_FAMOSOS}`;
 const jsonld = [
   migasLd([
     { name: 'Inicio', url: `${SITIO}/` },
-    { name: 'Cumpleaños de famosos', url: urlCanonica }
+    { name: 'Blog de Cumpleaños de famosos', url: urlCanonica }
   ]),
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: 'Cumpleaños de famosos: calendario anual y biografías día por día',
-    description: `Calendario completo de 366 días y crónicas biográficas únicas sobre ${totalPersonalidades} famosos mundiales del cine, la música, el deporte, la política, el activismo, la ciencia y la literatura.`,
+    name: 'Categoría: Blog de Cumpleaños de Famosos (calendario 366 días)',
+    description: `Blog de Cumpleaños y archivo biográfico de 366 días con ${totalPersonalidades} famosos mundiales del cine, la música, el deporte, la política, el activismo, la ciencia y la literatura.`,
     url: urlCanonica,
     inLanguage: 'es-AR',
     dateModified: ACTUALIZADO_FAMOSOS,
@@ -95,261 +108,238 @@ const jsonld = [
 ---
 
 <Base
-  titulo="Cumpleaños de famosos: calendario anual y biografías | ParaCumpleanos"
-  descripcion={`Explorá qué famosos mundiales cumplen años cada día del año (366 días, ${totalPersonalidades} figuras del cine, música, deporte, política, ciencia, activismo y literatura).`}
+  titulo="Blog de Cumpleaños de famosos: calendario 366 días | ParaCumpleanos"
+  descripcion={`Blog de Cumpleaños de famosos: explorá qué celebridades mundiales cumplen años cada día del año (366 días y ${totalPersonalidades} biografías únicas).`}
   jsonld={jsonld}
   grupoActual="famosos"
   slugActual="cumpleanos-de-famosos"
   sidebarCompacto={true}
 >
-  <nav class="migas" aria-label="Migas de pan">
-    <a href="/">Inicio</a> › <span>Cumpleaños de famosos</span>
-  </nav>
+  <div class="fm-blog-shell">
+    <div class="fm-main-col">
+      <nav class="fm-migas" aria-label="Migas de pan">
+        <a href="/">Inicio</a>
+        <span class="fm-miga-sep" aria-hidden="true">▸</span>
+        <span>Blog de Cumpleaños de famosos</span>
+      </nav>
 
-  <header class="fam-hero">
-    <p class="fam-hero-meta">
-      Blog editorial · {totalDias} días del año · {totalPersonalidades} personalidades mundiales · 7 ámbitos
-    </p>
-    <h1>Cumpleaños de famosos: calendario de todo el año y biografías diarias</h1>
-    <p class="lead">
-      Cada día del calendario reúne a figuras mundiales del cine, la música, el deporte, la política, el activismo, la ciencia y la literatura que comparten fecha de nacimiento. Elegí cualquier día en los doce meses del año o filtrá por disciplina para leer crónicas biográficas escritas con rigor histórico.
-    </p>
-  </header>
+      <header class="fm-archive-header">
+        <h1 class="fm-archive-h1">Categoría: Blog de Cumpleaños de Famosos</h1>
+        <p class="fm-archive-lead">
+          Crónicas biográficas día por día sobre {totalPersonalidades.toLocaleString('es-AR')} figuras mundiales del cine, la música, el deporte, la política, el activismo, la ciencia y la literatura que cumplen años en cada una de las {totalDias} fechas del calendario.
+        </p>
+      </header>
 
-  <section class="fam-hoy-banner" id="fam-hoy-banner" aria-labelledby="fam-hoy-titulo">
-    <div>
-      <p class="fam-hoy-kicker" id="fam-hoy-kicker">
-        Cumpleaños de hoy · {diaInicial.fechaCorta} · {MAPA_AMBITOS_FAMOSOS[diaInicial.protagonista.ambito].nombreCorto}
-      </p>
-      <h2 id="fam-hoy-titulo">
-        {diaInicial.protagonista.nombre} ({vidaInicial})
-      </h2>
-      <p id="fam-hoy-resumen">{diaInicial.resumenPortada}</p>
-    </div>
-    <div class="fam-hoy-aside">
-      <p class="fam-hoy-acomp" id="fam-hoy-acomp">
-        <strong>También cumplen el {diaInicial.fechaCorta}:</strong>{' '}
-        {diaInicial.acompanantes
-          .map((a) => `${a.nombre} (${formatearVidaFamoso(a.anioNacimiento, a.anioFallecimiento)})`)
-          .join(' · ')}
-      </p>
-      <div class="fam-hoy-acciones">
-        <a
-          class="btn btn-copiar"
-          id="fam-hoy-link"
-          href={urlDiaFamosos(diaInicial.mes, diaInicial.dia)}
-        >
-          Leer biografía del {diaInicial.fechaCorta} →
-        </a>
-        <a class="card-cta-tarjeta" href="#calendario-anual">
-          Ver calendario anual ↓
-        </a>
-      </div>
-    </div>
-  </section>
+      <section class="fm-hoy-strip" id="fam-hoy-banner" aria-labelledby="fam-hoy-titulo">
+        <div>
+          <p class="fm-hoy-strip-kicker" id="fam-hoy-kicker">
+            Cumpleaños de hoy · {diaInicial.fechaCorta} · {MAPA_AMBITOS_FAMOSOS[diaInicial.protagonista.ambito].nombreCorto}
+          </p>
+          <h2 id="fam-hoy-titulo">
+            {diaInicial.protagonista.nombre} ({vidaInicial})
+          </h2>
+          <p id="fam-hoy-resumen">{diaInicial.resumenPortada}</p>
+          <p class="fam-hoy-acomp" id="fam-hoy-acomp">
+            <strong>También cumplen el {diaInicial.fechaCorta}:</strong>{' '}
+            {diaInicial.acompanantes
+              .map((a) => `${a.nombre} (${formatearVidaFamoso(a.anioNacimiento, a.anioFallecimiento)})`)
+              .join(' · ')}
+          </p>
+        </div>
+        <div class="fm-hoy-strip-actions">
+          <a
+            class="fm-btn-primary"
+            id="fam-hoy-link"
+            href={urlDiaFamosos(diaInicial.mes, diaInicial.dia)}
+          >
+            Leer biografía del {diaInicial.fechaCorta}
+          </a>
+          <a class="fm-link-sec" href="#calendario-anual">
+            Ir al calendario anual ↓
+          </a>
+        </div>
+      </section>
 
-  <section class="fam-ambitos-banda" aria-labelledby="fam-ambitos-titulo">
-    <h2 id="fam-ambitos-titulo">Explorar por disciplina</h2>
-    <p class="texto-ayuda">
-      Tocá cualquier ámbito para filtrar el archivo del blog con las fechas correspondientes.
-    </p>
-    <div class="fam-ambitos-grid">
-      {AMBITOS_FAMOSOS.map((amb) => (
-        <button
-          type="button"
-          class="fam-ambito-card"
-          data-fam-ambito-card={amb.id}
-          aria-pressed="false"
-        >
-          <strong>{amb.nombre}</strong>
-          <span>{amb.descripcion}</span>
-          <span class="fam-ambito-count">
-            {conteoAmbitos[amb.id] ?? 0} personalidades registradas
-          </span>
-        </button>
-      ))}
-    </div>
-  </section>
-
-  <section class="fam-calendario-sec" id="calendario-anual" aria-labelledby="fam-cal-titulo">
-    <h2 id="fam-cal-titulo">Calendario completo de cumpleaños de famosos (366 días)</h2>
-    <p class="texto-ayuda">
-      Hacé clic en cualquier número para abrir la crónica biográfica de ese día (incluye el 29 de febrero).
-    </p>
-    <div class="fam-meses-grid">
-      {MESES_FAMOSOS.map((m) => {
-        const diasMes = diasPorMesMap.get(m.mes) ?? [];
-        return (
-          <article class="fam-mes-card" id={`mes-${m.mes}`}>
-            <div class="fam-mes-cab">
-              <h3>{m.nombreCap}</h3>
-              <span class="fam-mes-cab-meta">{diasMes.length} días</span>
+      <section id="archivo-blog" aria-label="Entradas y filtros del blog de cumpleaños de famosos">
+        <div class="fm-controles">
+          <div class="fam-controles-fila">
+            <div class="fam-campo-wrap">
+              <label for="fam-buscar">Buscar famoso, país, profesión o fecha:</label>
+              <input
+                id="fam-buscar"
+                class="fam-input"
+                type="search"
+                placeholder="Ej.: Messi, Frida Kahlo, Argentina, premio Nobel, 15 de enero…"
+                autocomplete="off"
+              />
             </div>
-            <div class="fam-mes-dias" role="list" aria-label={`Días de ${m.nombre}`}>
-              {diasMes.map((d) => {
-                const ambCorto = MAPA_AMBITOS_FAMOSOS[d.protagonista.ambito].nombreCorto;
-                return (
-                  <a
-                    role="listitem"
-                    class="fam-cal-dia"
-                    href={urlDiaFamosos(d.mes, d.dia)}
-                    title={`${d.fechaCorta}: ${d.protagonista.nombre} (${ambCorto})`}
-                    aria-label={`${d.fechaCorta}: ${d.protagonista.nombre}`}
-                  >
-                    {d.dia}
-                  </a>
-                );
-              })}
+            <div class="fam-campo-wrap">
+              <label for="fam-select-mes">Mes del año:</label>
+              <select id="fam-select-mes" class="fam-select">
+                <option value="todos">Todos los meses (366 días)</option>
+                {MESES_FAMOSOS.map((m) => (
+                  <option value={String(m.mes)}>
+                    {m.nombreCap} ({m.dias} días)
+                  </option>
+                ))}
+              </select>
             </div>
-            <div class="fam-mes-pie">
+          </div>
+
+          <div class="fam-filtros-ambito" role="toolbar" aria-label="Filtrar crónicas por ámbito">
+            <button
+              type="button"
+              class="fam-filtro-btn activo"
+              data-fam-ambito-btn="todos"
+              aria-pressed="true"
+            >
+              Todos ({totalDias})
+            </button>
+            {AMBITOS_FAMOSOS.map((amb) => (
               <button
                 type="button"
-                class="fam-mes-filtro-btn"
-                data-fam-ir-mes={m.mes}
+                class="fam-filtro-btn"
+                data-fam-ambito-btn={amb.id}
+                aria-pressed="false"
               >
-                Filtrar crónicas de {m.nombre} ↓
+                {amb.nombreCorto}
               </button>
-              <a href={`/${m.slugHubMes}/`}>Mensajes del mes →</a>
-            </div>
-          </article>
-        );
-      })}
-    </div>
-  </section>
-
-  <section class="fam-archivo-sec" id="archivo-blog" aria-labelledby="fam-archivo-titulo">
-    <h2 id="fam-archivo-titulo">Crónicas y efemérides biográficas del blog</h2>
-    <p class="texto-ayuda">
-      Buscá por nombre de celebridad, país, ocupación o fecha exacta, o combiná mes y ámbito.
-    </p>
-
-    <div class="fam-controles">
-      <div class="fam-controles-fila">
-        <div class="fam-campo-wrap">
-          <label for="fam-buscar">Buscar famoso, país, profesión o fecha:</label>
-          <input
-            id="fam-buscar"
-            class="fam-input"
-            type="search"
-            placeholder="Ej.: Messi, Frida Kahlo, Argentina, premio Nobel, 15 de enero…"
-            autocomplete="off"
-          />
-        </div>
-        <div class="fam-campo-wrap">
-          <label for="fam-select-mes">Mes del año:</label>
-          <select id="fam-select-mes" class="fam-select">
-            <option value="todos">Todos los meses (366 días)</option>
-            {MESES_FAMOSOS.map((m) => (
-              <option value={String(m.mes)}>
-                {m.nombreCap} ({m.dias} días)
-              </option>
             ))}
-          </select>
+          </div>
         </div>
-      </div>
 
-      <div class="fam-filtros-ambito" role="toolbar" aria-label="Filtrar crónicas por ámbito">
-        <button
-          type="button"
-          class="fam-filtro-btn activo"
-          data-fam-ambito-btn="todos"
-          aria-pressed="true"
-        >
-          Todos ({totalDias})
-        </button>
-        {AMBITOS_FAMOSOS.map((amb) => (
-          <button
-            type="button"
-            class="fam-filtro-btn"
-            data-fam-ambito-btn={amb.id}
-            aria-pressed="false"
-          >
-            {amb.nombreCorto}
+        <div class="fam-contador-bar">
+          <span id="fam-contador" role="status" aria-live="polite">
+            Mostrando {limiteInicialFeed} de {totalDias} crónicas diarias
+          </span>
+          <button type="button" id="fam-limpiar" class="btn-leer-mas" hidden>
+            Limpiar filtros
           </button>
-        ))}
-      </div>
+        </div>
+
+        <div id="fam-vacio" class="cats-vacio" hidden>
+          <h3>No encontramos fechas con ese filtro</h3>
+          <p>
+            Probá con otro apellido, disciplina o país, o restablecé los filtros para volver a ver las 366 fechas del año.
+          </p>
+          <button type="button" id="fam-vacio-reset" class="fm-btn-primary">
+            Ver todos los cumpleaños de famosos
+          </button>
+        </div>
+
+        <div class="fm-feed-list" id="fam-feed-grid">
+          {FAMOSOS_366.map((d, idx) => {
+            const ambitos = ambitosEnDia(d);
+            const vida = formatearVidaFamoso(
+              d.protagonista.anioNacimiento,
+              d.protagonista.anioFallecimiento
+            );
+            const ambCorto = MAPA_AMBITOS_FAMOSOS[d.protagonista.ambito].nombreCorto;
+            const searchBlob = normalizarTextoBusqueda(
+              [
+                d.fechaCorta,
+                d.h1,
+                d.protagonista.nombre,
+                d.protagonista.pais,
+                d.protagonista.ocupacion,
+                ...d.acompanantes.flatMap((a) => [a.nombre, a.pais, a.ocupacion])
+              ].join(' ')
+            );
+            const url = urlDiaFamosos(d.mes, d.dia);
+            return (
+              <article
+                class="fm-post-row fam-feed-card"
+                data-mes={String(d.mes)}
+                data-ambitos={ambitos.join(',')}
+                data-q={searchBlob}
+                hidden={idx >= limiteInicialFeed}
+              >
+                <header>
+                  <h2 class="fm-post-title">
+                    <a href={url}>{d.h1}</a>
+                  </h2>
+                </header>
+                <div class="fm-post-body">
+                  <a class="fm-thumb-link" href={url} aria-label={d.h1}>
+                    <FamosoPortadaThumb dia={d} />
+                  </a>
+                  <div class="fm-post-copy">
+                    <p class="fm-post-meta">
+                      {d.fechaCorta} · {ambCorto} · {vida} · {d.protagonista.pais}
+                    </p>
+                    <p class="fm-post-excerpt">{d.resumenPortada}</p>
+                    <p class="fm-post-acomp">
+                      <strong>También nacieron este día:</strong>{' '}
+                      {d.acompanantes
+                        .map((a) => `${a.nombre} (${formatearVidaFamoso(a.anioNacimiento, a.anioFallecimiento)})`)
+                        .join(' · ')}
+                    </p>
+                    <p class="fm-read-more">
+                      <a href={url}>[Continuar leyendo...]</a>
+                    </p>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        <div class="fam-ver-todas-wrap" id="fam-ver-todas-wrap">
+          <button type="button" class="fm-btn-primary" id="fam-ver-todas">
+            Ver las {totalDias} crónicas completas del año ({totalDias - limiteInicialFeed} más)
+          </button>
+        </div>
+      </section>
+
+      <section class="fm-cal-bloque" id="calendario-anual" aria-labelledby="fam-cal-titulo">
+        <h2 id="fam-cal-titulo">Calendario completo del año (366 días)</h2>
+        <p class="texto-ayuda">
+          Elegí cualquier día de los doce meses para abrir su crónica biográfica o filtrá las entradas del blog por mes.
+        </p>
+        <div class="fam-meses-grid">
+          {MESES_FAMOSOS.map((m) => {
+            const diasMes = diasPorMesMap.get(m.mes) ?? [];
+            return (
+              <article class="fam-mes-card" id={`mes-${m.mes}`}>
+                <div class="fam-mes-cab">
+                  <h3>{m.nombreCap}</h3>
+                  <span class="fam-mes-cab-meta">{diasMes.length} días</span>
+                </div>
+                <div class="fam-mes-dias" role="list" aria-label={`Días de ${m.nombre}`}>
+                  {diasMes.map((d) => {
+                    const ambCorto = MAPA_AMBITOS_FAMOSOS[d.protagonista.ambito].nombreCorto;
+                    return (
+                      <a
+                        role="listitem"
+                        class="fam-cal-dia"
+                        href={urlDiaFamosos(d.mes, d.dia)}
+                        title={`${d.fechaCorta}: ${d.protagonista.nombre} (${ambCorto})`}
+                        aria-label={`${d.fechaCorta}: ${d.protagonista.nombre}`}
+                      >
+                        {d.dia}
+                      </a>
+                    );
+                  })}
+                </div>
+                <div class="fam-mes-pie">
+                  <button
+                    type="button"
+                    class="fam-mes-filtro-btn"
+                    data-fam-ir-mes={m.mes}
+                  >
+                    Filtrar crónicas de {m.nombre} ↓
+                  </button>
+                  <a href={`/${m.slugHubMes}/`}>Mensajes del mes →</a>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
     </div>
 
-    <div class="fam-contador-bar">
-      <span id="fam-contador" role="status" aria-live="polite">
-        Mostrando {limiteInicialFeed} de {totalDias} crónicas diarias
-      </span>
-      <button type="button" id="fam-limpiar" class="btn-leer-mas" hidden>
-        Limpiar filtros
-      </button>
-    </div>
-
-    <div id="fam-vacio" class="cats-vacio" hidden>
-      <h3>No encontramos fechas con ese filtro</h3>
-      <p>
-        Probá con otro apellido, disciplina o país, o restablecé los filtros para volver a ver las 366 fechas del año.
-      </p>
-      <button type="button" id="fam-vacio-reset" class="btn btn-copiar btn-sm">
-        Ver todos los cumpleaños de famosos
-      </button>
-    </div>
-
-    <div class="fam-feed-grid" id="fam-feed-grid">
-      {FAMOSOS_366.map((d, idx) => {
-        const ambitos = ambitosEnDia(d);
-        const vida = formatearVidaFamoso(
-          d.protagonista.anioNacimiento,
-          d.protagonista.anioFallecimiento
-        );
-        const ambCorto = MAPA_AMBITOS_FAMOSOS[d.protagonista.ambito].nombreCorto;
-        const searchBlob = normalizarTextoBusqueda(
-          [
-            d.fechaCorta,
-            d.h1,
-            d.protagonista.nombre,
-            d.protagonista.pais,
-            d.protagonista.ocupacion,
-            ...d.acompanantes.flatMap((a) => [a.nombre, a.pais, a.ocupacion])
-          ].join(' ')
-        );
-        const url = urlDiaFamosos(d.mes, d.dia);
-        return (
-          <article
-            class="fam-feed-card"
-            data-mes={String(d.mes)}
-            data-ambitos={ambitos.join(',')}
-            data-q={searchBlob}
-            hidden={idx >= limiteInicialFeed}
-          >
-            <p class="fam-card-meta">
-              <span class="fam-card-fecha">{d.fechaCorta}</span>
-              <span aria-hidden="true">·</span>
-              <span>{ambCorto}</span>
-              <span aria-hidden="true">·</span>
-              <span>{vida}</span>
-              <span aria-hidden="true">·</span>
-              <span>{d.protagonista.pais}</span>
-            </p>
-            <h3>
-              <a href={url}>{d.h1}</a>
-            </h3>
-            <p class="fam-card-prota">{d.protagonista.ocupacion}</p>
-            <p class="fam-card-resumen">{d.resumenPortada}</p>
-            <p class="fam-card-acomp">
-              <strong>También nacieron este día:</strong>{' '}
-              {d.acompanantes
-                .map((a) => `${a.nombre} (${formatearVidaFamoso(a.anioNacimiento, a.anioFallecimiento)})`)
-                .join(' · ')}
-            </p>
-            <p class="fam-card-pie">
-              <a href={url}>Leer biografía completa →</a>
-            </p>
-          </article>
-        );
-      })}
-    </div>
-
-    <div class="fam-ver-todas-wrap" id="fam-ver-todas-wrap">
-      <button type="button" class="btn btn-copiar" id="fam-ver-todas">
-        Ver las {totalDias} crónicas completas del año ({totalDias - limiteInicialFeed} más)
-      </button>
-    </div>
-  </section>
+    <FamosoBlogSidebar entradasRecientes={entradasRecientes} esArchivo={true} />
+  </div>
 
   <script id="fam-hoy-json" type="application/json" set:html={JSON.stringify(hoyIndice)} />
   <script is:inline define:vars={{ limiteInicialFeed, totalDias }}>
@@ -381,7 +371,7 @@ const jsonld = [
           }
           if (elLk) {
             elLk.setAttribute('href', entry.url);
-            elLk.textContent = 'Leer biografía del ' + entry.fechaCorta + ' →';
+            elLk.textContent = 'Leer biografía del ' + entry.fechaCorta;
           }
         }
       } catch (_) {}
@@ -390,7 +380,7 @@ const jsonld = [
       var inputBuscar = document.getElementById('fam-buscar');
       var selectMes = document.getElementById('fam-select-mes');
       var btnsAmbito = Array.prototype.slice.call(document.querySelectorAll('[data-fam-ambito-btn]'));
-      var cardsAmbito = Array.prototype.slice.call(document.querySelectorAll('[data-fam-ambito-card]'));
+      var btnsSidebarAmbito = Array.prototype.slice.call(document.querySelectorAll('[data-fam-sidebar-ambito]'));
       var btnsIrMes = Array.prototype.slice.call(document.querySelectorAll('[data-fam-ir-mes]'));
       var grid = document.getElementById('fam-feed-grid');
       var cards = grid ? Array.prototype.slice.call(grid.querySelectorAll('.fam-feed-card')) : [];
@@ -476,10 +466,6 @@ const jsonld = [
           btn.classList.toggle('activo', act);
           btn.setAttribute('aria-pressed', act ? 'true' : 'false');
         });
-        cardsAmbito.forEach(function (cardBtn) {
-          var act = cardBtn.getAttribute('data-fam-ambito-card') === estado.ambito;
-          cardBtn.setAttribute('aria-pressed', act ? 'true' : 'false');
-        });
         if (selectMes && selectMes.value !== estado.mes) {
           selectMes.value = estado.mes;
         }
@@ -513,10 +499,10 @@ const jsonld = [
         });
       });
 
-      cardsAmbito.forEach(function (cardBtn) {
-        cardBtn.addEventListener('click', function () {
-          var amb = cardBtn.getAttribute('data-fam-ambito-card') || 'todos';
-          estado.ambito = estado.ambito === amb ? 'todos' : amb;
+      btnsSidebarAmbito.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var amb = btn.getAttribute('data-fam-sidebar-ambito') || 'todos';
+          estado.ambito = amb;
           aplicarFiltros();
           irAArchivo();
         });

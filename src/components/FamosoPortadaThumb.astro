@@ -1,0 +1,44 @@
+---
+import type { AmbitoFamoso, DiaFamosos } from '../lib/famosos.ts';
+import { MAPA_AMBITOS_FAMOSOS, formatearVidaFamoso } from '../lib/famosos.ts';
+
+interface Props {
+  dia: DiaFamosos;
+  esHero?: boolean;
+}
+
+const { dia, esHero = false } = Astro.props;
+const ambito = dia.protagonista.ambito;
+const ambitoLabel = MAPA_AMBITOS_FAMOSOS[ambito].nombreCorto;
+const vida = formatearVidaFamoso(
+  dia.protagonista.anioNacimiento,
+  dia.protagonista.anioFallecimiento
+);
+
+const pathsPorAmbito: Record<AmbitoFamoso, string> = {
+  cine: '<rect x="10" y="18" width="60" height="44" rx="4" stroke="currentColor" stroke-width="3" fill="none"/><path d="M22 18v44M58 18v44M10 30h12M10 40h12M10 50h12M58 30h12M58 40h12M58 50h12" stroke="currentColor" stroke-width="2.5"/><polygon points="35,32 35,48 49,40" fill="currentColor"/>',
+  musica: '<circle cx="38" cy="40" r="24" stroke="currentColor" stroke-width="3" fill="none"/><circle cx="38" cy="40" r="8" stroke="currentColor" stroke-width="2.5" fill="none"/><path d="M56 14v30M56 14l14-4v8l-14 4" stroke="currentColor" stroke-width="3" fill="none"/>',
+  deporte: '<circle cx="40" cy="34" r="18" stroke="currentColor" stroke-width="3" fill="none"/><path d="M28 50l-6 18 18-8 18 8-6-18" stroke="currentColor" stroke-width="3" fill="none"/><path d="M22 34h36M40 16v36" stroke="currentColor" stroke-width="2" opacity="0.7"/>',
+  politica: '<path d="M14 26L40 12l26 14H14zM18 26v28M30 26v28M50 26v28M62 26v28M12 58h56M10 64h60" stroke="currentColor" stroke-width="3" fill="none"/>',
+  activismo: '<circle cx="40" cy="40" r="24" stroke="currentColor" stroke-width="3" fill="none"/><path d="M40 18v44M24 34c8-6 24-6 32 0M26 48c7 5 21 5 28 0" stroke="currentColor" stroke-width="2.5" fill="none"/>',
+  ciencia: '<ellipse cx="40" cy="40" rx="26" ry="11" transform="rotate(30 40 40)" stroke="currentColor" stroke-width="2.5" fill="none"/><ellipse cx="40" cy="40" rx="26" ry="11" transform="rotate(-30 40 40)" stroke="currentColor" stroke-width="2.5" fill="none"/><circle cx="40" cy="40" r="5" fill="currentColor"/>',
+  literatura: '<path d="M14 20c8-4 18-4 26 2 8-6 18-6 26-2v40c-8-4-18-4-26 2-8-6-18-6-26-2V20zM40 22v40" stroke="currentColor" stroke-width="3" fill="none"/>'
+};
+---
+
+<div
+  class={`fm-thumb-cover${esHero ? ' fm-thumb-cover--hero' : ''}`}
+  data-ambito={ambito}
+  role="img"
+  aria-label={`${dia.fechaCorta}: ${dia.protagonista.nombre} (${ambitoLabel}, ${dia.protagonista.pais})`}
+>
+  <svg class="fm-thumb-svg" viewBox="0 0 80 80" aria-hidden="true" set:html={pathsPorAmbito[ambito]} />
+  <div class="fm-thumb-top">
+    <span>{dia.fechaCorta}</span>
+    <span>{ambitoLabel}</span>
+  </div>
+  <div class="fm-thumb-bottom">
+    <span class="fm-thumb-nombre">{dia.protagonista.nombre}</span>
+    <span class="fm-thumb-sub">{vida} · {dia.protagonista.pais}</span>
+  </div>
+</div>

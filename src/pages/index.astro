@@ -229,7 +229,7 @@ const jsonld = [
     name: MARCA,
     url: SITIO + '/',
     inLanguage: 'es-AR',
-    description: `Biblioteca gratuita en español con ${totalCategoriasPortal} colecciones de mensajes, cartas, aniversarios, condolencias, calendario sin año e imprimibles.`,
+    description: `Blog de Cumpleaños y biblioteca gratuita en español con ${totalCategoriasPortal} colecciones de mensajes, cartas, aniversarios, condolencias, calendario sin año e imprimibles.`,
     potentialAction: {
       '@type': 'SearchAction',
       target: SITIO + '/categorias/?q={search_term_string}',
@@ -285,8 +285,8 @@ const jsonld = [
 ];
 ---
 <Base
-  titulo="ParaCumpleanos · Frases, cartas, tarjetas y calendario gratis"
-  descripcion={`Encontrá frases reales en ${totalCategoriasPortal} colecciones y ${totalTextosPortal.toLocaleString('es-AR')} dedicatorias de cumpleaños, cartas o duelo. Personalizá postales y banderines gratis.`}
+  titulo="ParaCumpleanos · Blog de Cumpleaños, frases y tarjetas gratis"
+  descripcion={`Blog de Cumpleaños con frases reales en ${totalCategoriasPortal} colecciones y ${totalTextosPortal.toLocaleString('es-AR')} dedicatorias, cartas o duelo. Tarjetas y banderines gratis.`}
   jsonld={jsonld}
   esPortal={true}
 >
@@ -294,11 +294,11 @@ const jsonld = [
     <div class="portal-hero portal-hero--centrado">
       <div class="portal-hero-texto">
         <p class="portal-kicker">
-          En español · {totalCategoriasPortal} colecciones · {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias y saludos · {PAISES_HITOS.length} países
+          Blog de Cumpleaños en español · {totalCategoriasPortal} colecciones · {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias y saludos · {PAISES_HITOS.length} países
         </p>
         <h1 id="portal-h1">🎂 Frases y mensajes pensados para llegar al corazón</h1>
         <p class="portal-sub">
-          Sabemos lo difícil que es mirar la pantalla en blanco cuando querés decirle algo verdadero a alguien que querés. Acá encontrás palabras humanas para cumpleaños, cartas largas, aniversarios, fechas especiales o momentos de duelo, listas para adaptar a tu manera.
+          Sabemos lo difícil que es mirar la pantalla en blanco cuando querés decirle algo verdadero a alguien que querés. En nuestro <strong>Blog de Cumpleaños</strong> encontrás palabras humanas para cumpleaños, cartas largas, aniversarios, fechas especiales o momentos de duelo, listas para adaptar a tu manera.
         </p>
 
         <div class="portal-badge-row" aria-label="Destacados del portal">
@@ -548,8 +548,8 @@ const jsonld = [
       <span class="portal-util-desc">Efemérides, hitos mundiales, signo y fecha de duelo por día y mes.</span>
     </a>
     <a class="portal-util-card" href="/cumpleanos-de-famosos/">
-      <span class="portal-util-kicker">Blog anual · 366 días</span>
-      <span class="portal-util-titulo">Cumpleaños de famosos</span>
+      <span class="portal-util-kicker">Blog de Cumpleaños · 366 días</span>
+      <span class="portal-util-titulo">Blog de Cumpleaños de famosos</span>
       <span class="portal-util-desc">{totalPersonalidadesFamosas()} figuras mundiales de cine, música, deporte, política y ciencia.</span>
     </a>
     <a class="portal-util-card" href="/hitos-historicos/">
@@ -674,7 +674,7 @@ const jsonld = [
           Muchas veces llega el cumpleaños de mamá, el aniversario con tu pareja, un amigo que se mudó lejos o el día difícil en que toca abrazar a alguien que extraña a un ser querido, y sentimos que un «¡Feliz día!» frío no alcanza para decir todo lo que guardamos adentro.
         </p>
         <p>
-          Creamos esta web como un lugar tranquilo para encontrar palabras honestas, escritas como habla la gente de verdad en la mesa diaria —sin cadenas repetidas ni frases de plástico— y adaptarlas en segundos con el apodo real, un recuerdo compartido y tu firma. Además, si querés sumar un gesto tangible, tenés <strong>postales con tu foto</strong>, <strong>banderines A4 para imprimir en casa</strong>, <strong>calendario por fecha sin año</strong>, <strong>hitos de {PAISES_HITOS.length} países</strong>, <strong>horóscopo</strong> y <strong>Tarot Egipcio</strong>, todo abierto y gratis.
+          Creamos este <strong>Blog de Cumpleaños</strong> como un lugar tranquilo para encontrar palabras honestas, escritas como habla la gente de verdad en la mesa diaria —sin cadenas repetidas ni frases de plástico— y adaptarlas en segundos con el apodo real, un recuerdo compartido y tu firma. Además, si querés sumar un gesto tangible, tenés <strong>postales con tu foto</strong>, <strong>banderines A4 para imprimir en casa</strong>, <strong>calendario por fecha sin año</strong>, nuestro <a href="/cumpleanos-de-famosos/">Blog de Cumpleaños de famosos</a> día por día, <strong>hitos de {PAISES_HITOS.length} países</strong>, <strong>horóscopo</strong> y <strong>Tarot Egipcio</strong>, todo abierto y gratis.
         </p>
       </div>
       <div class="portal-bienvenida-pilares" aria-label="Lo que podés hacer en el sitio">

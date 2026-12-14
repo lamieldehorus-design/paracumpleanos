@@ -1,0 +1,90 @@
+---
+import { MESES_FAMOSOS, URL_BLOG_FAMOSOS, resumenConteoPorAmbito } from '../data/famosos/index.ts';
+import { AMBITOS_FAMOSOS, urlDiaFamosos, type DiaFamosos } from '../lib/famosos.ts';
+
+interface Props {
+  entradasRecientes: DiaFamosos[];
+  slugActual?: string;
+  esArchivo?: boolean;
+}
+
+const { entradasRecientes, slugActual = '', esArchivo = false } = Astro.props;
+const conteoAmbitos = resumenConteoPorAmbito();
+---
+
+<aside class="fm-blog-sidebar" aria-label="Navegación del blog de cumpleaños de famosos">
+  <section class="fm-widget" aria-labelledby="fm-w-recientes">
+    <h2 id="fm-w-recientes" class="fm-widget-title">Entradas recientes</h2>
+    <ul class="fm-widget-list">
+      {entradasRecientes.map((d) => {
+        const href = urlDiaFamosos(d.mes, d.dia);
+        const esActual = d.slug === slugActual;
+        return (
+          <li>
+            <a href={href} aria-current={esActual ? 'page' : undefined}>
+              {d.fechaCorta}: {d.protagonista.nombre} y más famosos
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </section>
+
+  <section class="fm-widget" aria-labelledby="fm-w-categorias">
+    <h2 id="fm-w-categorias" class="fm-widget-title">Categorías</h2>
+    <ul class="fm-widget-list">
+      <li>
+        <a href={URL_BLOG_FAMOSOS} aria-current={esArchivo ? 'page' : undefined}>
+          Blog de Cumpleaños de famosos (366 días)
+        </a>
+        <ul class="fm-widget-sublist">
+          {AMBITOS_FAMOSOS.map((amb) => (
+            <li>
+              {esArchivo ? (
+                <button
+                  type="button"
+                  class="fm-widget-btn"
+                  data-fam-sidebar-ambito={amb.id}
+                >
+                  {amb.nombre} ({conteoAmbitos[amb.id] ?? 0})
+                </button>
+              ) : (
+                <a href={`${URL_BLOG_FAMOSOS}?ambito=${amb.id}#archivo-blog`}>
+                  {amb.nombre} ({conteoAmbitos[amb.id] ?? 0})
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </li>
+      <li>
+        <a href={`${URL_BLOG_FAMOSOS}#calendario-anual`}>Meses del año (12 meses)</a>
+        <ul class="fm-widget-sublist fm-widget-meses">
+          {MESES_FAMOSOS.map((m) => (
+            <li>
+              {esArchivo ? (
+                <button
+                  type="button"
+                  class="fm-widget-btn"
+                  data-fam-ir-mes={m.mes}
+                >
+                  {m.nombreCap}
+                </button>
+              ) : (
+                <a href={`${URL_BLOG_FAMOSOS}?mes=${m.mes}#archivo-blog`}>
+                  {m.nombreCap}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </li>
+      <li>
+        <a href="/calendario/">Calendario general sin año</a>
+      </li>
+      <li>
+        <a href="/hitos-historicos/">Hitos históricos mundiales</a>
+      </li>
+    </ul>
+  </section>
+</aside>
