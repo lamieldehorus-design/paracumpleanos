@@ -87,7 +87,7 @@ const jsonld = [
     description: item.meta,
     url: urlPagina,
     inLanguage: 'es-AR',
-    articleSection: `Blog de Cumpleaños de famosos · ${ambitoInfo.nombre}`,
+    articleSection: `Blog de Cumpleaños de famosos · ${item.fechaCorta}`,
     wordCount: textoPalabras,
     datePublished: ACTUALIZADO_FAMOSOS,
     dateModified: ACTUALIZADO_FAMOSOS,
@@ -135,7 +135,7 @@ const jsonld = [
       </nav>
 
       <figure class="fm-single-hero-wrap">
-        <FamosoPortadaThumb dia={item} esHero={true} />
+        <FamosoPortadaThumb dia={item} esHero={true} modoDia={true} />
       </figure>
 
       <h1 class="fm-single-h1">{item.h1}</h1>
@@ -178,12 +178,49 @@ const jsonld = [
         </button>
       </div>
 
+      <section class="fm-selector-box" id="fm-selector-personas" aria-labelledby="fm-selector-titulo">
+        <div class="fm-selector-head">
+          <h2 id="fm-selector-titulo" class="fm-selector-tit">
+            Elegí un famoso del {item.fechaCorta} ({totalFiguras} fichas completas)
+          </h2>
+          <p class="fm-selector-estado" id="fm-selector-estado" role="status" aria-live="polite">
+            Mostrando las {totalFiguras} fichas completas del {item.fechaCorta}
+          </p>
+        </div>
+        <div class="fm-selector-grid" role="group" aria-label={`Famosos nacidos el ${item.fechaCorta}`}>
+          <button
+            type="button"
+            class="fm-sel-btn activo"
+            data-fm-select="todos"
+            aria-pressed="true"
+          >
+            <span class="fm-sel-nombre">Ver todos ({totalFiguras})</span>
+            <span class="fm-sel-meta">Todas las biografías</span>
+          </button>
+          {figuras.map((fig) => {
+            const figAmb = MAPA_AMBITOS_FAMOSOS[fig.ambito];
+            const figVida = formatearVidaFamoso(fig.anioNacimiento, fig.anioFallecimiento);
+            return (
+              <button
+                type="button"
+                class="fm-sel-btn"
+                data-fm-select={fig.slugPersona}
+                aria-pressed="false"
+              >
+                <span class="fm-sel-nombre">{fig.nombre}</span>
+                <span class="fm-sel-meta">{figAmb.nombreCorto} · {figVida}</span>
+              </button>
+            );
+          })}
+        </div>
+      </section>
+
       <details class="fm-toc-box" open>
         <summary>Fichas y biografías del {item.fechaCorta} ({totalFiguras} famosos):</summary>
         <ol class="fm-toc-list">
           {figuras.map((fig) => (
             <li>
-              <a href={`#figura-${fig.slugPersona}`}>
+              <a href={`#figura-${fig.slugPersona}`} data-fm-toc={fig.slugPersona}>
                 {fig.nombre} ({formatearVidaFamoso(fig.anioNacimiento, fig.anioFallecimiento)}) — {MAPA_AMBITOS_FAMOSOS[fig.ambito].nombreCorto}
               </a>
             </li>
@@ -197,9 +234,11 @@ const jsonld = [
         const figVida = formatearVidaFamoso(fig.anioNacimiento, fig.anioFallecimiento);
         const ordLabel = String(fig.orden).padStart(2, '0');
         return (
-          <section
+          <article
             class={`fm-persona-bloque${idx === 0 ? ' fm-persona-bloque--primera' : ''}`}
             id={`figura-${fig.slugPersona}`}
+            data-persona-slug={fig.slugPersona}
+            data-persona-nombre={fig.nombre}
             aria-labelledby={`titulo-figura-${fig.slugPersona}`}
           >
             <div class="fm-persona-head">
@@ -306,7 +345,7 @@ const jsonld = [
                 <p>{fig.resena}</p>
               </div>
             )}
-          </section>
+          </article>
         );
       })}
 
@@ -351,7 +390,7 @@ const jsonld = [
         >
           <span class="tarot-nav-dir">‹ Día anterior</span>
           <strong>
-            {vecinos.anterior.fechaCorta} · {vecinos.anterior.protagonista.nombre}
+            {vecinos.anterior.fechaCorta} · {figurasDelDia(vecinos.anterior).length} famosos
           </strong>
         </a>
         <a class="tarot-nav-seq-card tarot-nav-seq-card--centro" href={URL_BLOG_FAMOSOS}>
@@ -364,7 +403,7 @@ const jsonld = [
         >
           <span class="tarot-nav-dir">Día siguiente ›</span>
           <strong>
-            {vecinos.siguiente.fechaCorta} · {vecinos.siguiente.protagonista.nombre}
+            {vecinos.siguiente.fechaCorta} · {figurasDelDia(vecinos.siguiente).length} famosos
           </strong>
         </a>
       </nav>
@@ -381,7 +420,7 @@ const jsonld = [
               <a
                 class="dic-mini-chip"
                 href={urlDiaFamosos(d.mes, d.dia)}
-                title={`${d.fechaCorta}: ${d.protagonista.nombre}`}
+                title={d.h1}
               >
                 {d.dia}
               </a>
@@ -398,21 +437,94 @@ const jsonld = [
     />
   </div>
 
-  <script is:inline>
+  <script is:inline define:vars={{ fechaCorta: item.fechaCorta, totalFiguras }}>
     (function () {
       var btn = document.getElementById('fm-copy-url');
-      if (!btn) return;
-      btn.addEventListener('click', function () {
-        var u = btn.getAttribute('data-copy-url') || window.location.href;
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(u).then(function () {
-            btn.textContent = 'Enlace copiado';
-            setTimeout(function () {
-              btn.textContent = 'Copiar enlace';
-            }, 2200);
-          }).catch(function () {});
+      if (btn) {
+        btn.addEventListener('click', function () {
+          var u = btn.getAttribute('data-copy-url') || window.location.href;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(u).then(function () {
+              btn.textContent = 'Enlace copiado';
+              setTimeout(function () {
+                btn.textContent = 'Copiar enlace';
+              }, 2200);
+            }).catch(function () {});
+          }
+        });
+      }
+
+      var selector = document.getElementById('fm-selector-personas');
+      if (!selector) return;
+      var botones = Array.prototype.slice.call(selector.querySelectorAll('[data-fm-select]'));
+      var bloques = Array.prototype.slice.call(document.querySelectorAll('.fm-persona-bloque[data-persona-slug]'));
+      var elEstado = document.getElementById('fm-selector-estado');
+      var tocLinks = Array.prototype.slice.call(document.querySelectorAll('[data-fm-toc]'));
+
+      function aplicarSeleccion(slug, actualizarUrl) {
+        var elegido = 'todos';
+        var nombreElegido = '';
+        for (var i = 0; i < bloques.length; i++) {
+          if (bloques[i].getAttribute('data-persona-slug') === slug) {
+            elegido = slug;
+            nombreElegido = bloques[i].getAttribute('data-persona-nombre') || '';
+            break;
+          }
         }
+
+        for (var j = 0; j < bloques.length; j++) {
+          var sl = bloques[j].getAttribute('data-persona-slug');
+          bloques[j].hidden = elegido !== 'todos' && sl !== elegido;
+        }
+
+        for (var k = 0; k < botones.length; k++) {
+          var act = botones[k].getAttribute('data-fm-select') === elegido;
+          botones[k].classList.toggle('activo', act);
+          botones[k].setAttribute('aria-pressed', act ? 'true' : 'false');
+        }
+
+        if (elEstado) {
+          elEstado.textContent =
+            elegido === 'todos'
+              ? 'Mostrando las ' + totalFiguras + ' fichas completas del ' + fechaCorta
+              : 'Mostrando ficha completa de ' + nombreElegido + ' (1 de ' + totalFiguras + ')';
+        }
+
+        if (actualizarUrl && window.history && window.history.replaceState) {
+          try {
+            var u = new URL(window.location.href);
+            if (elegido === 'todos') {
+              u.searchParams.delete('famoso');
+            } else {
+              u.searchParams.set('famoso', elegido);
+            }
+            window.history.replaceState(null, '', u.pathname + u.search + u.hash);
+          } catch (_) {}
+        }
+      }
+
+      botones.forEach(function (b) {
+        b.addEventListener('click', function () {
+          aplicarSeleccion(b.getAttribute('data-fm-select') || 'todos', true);
+        });
       });
+
+      tocLinks.forEach(function (lk) {
+        lk.addEventListener('click', function () {
+          var targetSlug = lk.getAttribute('data-fm-toc');
+          if (targetSlug) {
+            aplicarSeleccion(targetSlug, true);
+          }
+        });
+      });
+
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var pFamoso = params.get('famoso');
+        if (pFamoso) {
+          aplicarSeleccion(pFamoso, false);
+        }
+      } catch (_) {}
     })();
   </script>
 </Base>

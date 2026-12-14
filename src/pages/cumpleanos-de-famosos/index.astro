@@ -29,10 +29,7 @@ const idxInicial = Math.max(
   FAMOSOS_366.findIndex((d) => d.mes === 12 && d.dia === 14)
 );
 const diaInicial = FAMOSOS_366[idxInicial] ?? FAMOSOS_366[0];
-const vidaInicial = formatearVidaFamoso(
-  diaInicial.protagonista.anioNacimiento,
-  diaInicial.protagonista.anioFallecimiento
-);
+const figurasIniciales = figurasDelDia(diaInicial);
 
 const entradasRecientes = [
   FAMOSOS_366[(idxInicial - 1 + totalDias) % totalDias],
@@ -44,23 +41,25 @@ const entradasRecientes = [
 ];
 
 const hoyIndice = Object.fromEntries(
-  FAMOSOS_366.map((d) => [
-    `${d.mes}-${d.dia}`,
-    {
-      slug: d.slug,
-      url: urlDiaFamosos(d.mes, d.dia),
-      fechaCorta: d.fechaCorta,
-      ambito: MAPA_AMBITOS_FAMOSOS[d.protagonista.ambito].nombreCorto,
-      nombre: d.protagonista.nombre,
-      vida: formatearVidaFamoso(d.protagonista.anioNacimiento, d.protagonista.anioFallecimiento),
-      pais: d.protagonista.pais,
-      ocupacion: d.protagonista.ocupacion,
-      resumen: d.resumenPortada,
-      acompanantes: d.acompanantes
-        .map((a) => `${a.nombre} (${formatearVidaFamoso(a.anioNacimiento, a.anioFallecimiento)})`)
-        .join(' · ')
-    }
-  ])
+  FAMOSOS_366.map((d) => {
+    const figs = figurasDelDia(d);
+    return [
+      `${d.mes}-${d.dia}`,
+      {
+        slug: d.slug,
+        url: urlDiaFamosos(d.mes, d.dia),
+        fechaCorta: d.fechaCorta,
+        h1: d.h1,
+        resumen: d.resumenPortada,
+        total: figs.length,
+        figuras: figs.map((f) => ({
+          nombre: f.nombre,
+          vida: formatearVidaFamoso(f.anioNacimiento, f.anioFallecimiento),
+          url: f.urlPersona
+        }))
+      }
+    ];
+  })
 );
 
 const diasPorMesMap = new Map<number, typeof FAMOSOS_366>();
@@ -134,17 +133,22 @@ const jsonld = [
       <section class="fm-hoy-strip" id="fam-hoy-banner" aria-labelledby="fam-hoy-titulo">
         <div>
           <p class="fm-hoy-strip-kicker" id="fam-hoy-kicker">
-            Cumpleaños de hoy · {diaInicial.fechaCorta} · {MAPA_AMBITOS_FAMOSOS[diaInicial.protagonista.ambito].nombreCorto}
+            Cumpleaños de hoy · {diaInicial.fechaCorta} · {figurasIniciales.length} fichas completas
           </p>
           <h2 id="fam-hoy-titulo">
-            {diaInicial.protagonista.nombre} ({vidaInicial})
+            {diaInicial.h1}
           </h2>
           <p id="fam-hoy-resumen">{diaInicial.resumenPortada}</p>
           <p class="fam-hoy-acomp" id="fam-hoy-acomp">
-            <strong>También cumplen el {diaInicial.fechaCorta}:</strong>{' '}
-            {diaInicial.acompanantes
-              .map((a) => `${a.nombre} (${formatearVidaFamoso(a.anioNacimiento, a.anioFallecimiento)})`)
-              .join(' · ')}
+            <strong>Fichas del {diaInicial.fechaCorta}:</strong>{' '}
+            {figurasIniciales.map((fig, fIdx) => (
+              <>
+                {fIdx > 0 ? ' · ' : ''}
+                <a href={fig.urlPersona}>
+                  {fig.nombre} ({formatearVidaFamoso(fig.anioNacimiento, fig.anioFallecimiento)})
+                </a>
+              </>
+            ))}
           </p>
         </div>
         <div class="fm-hoy-strip-actions">
@@ -153,7 +157,7 @@ const jsonld = [
             id="fam-hoy-link"
             href={urlDiaFamosos(diaInicial.mes, diaInicial.dia)}
           >
-            Leer biografía del {diaInicial.fechaCorta}
+            Ver las {figurasIniciales.length} fichas del {diaInicial.fechaCorta}
           </a>
           <a class="fm-link-sec" href="#calendario-anual">
             Ir al calendario anual ↓
@@ -163,6 +167,37 @@ const jsonld = [
 
       <section id="archivo-blog" aria-label="Entradas y filtros del blog de cumpleaños de famosos">
         <div class="fm-controles">
+          <div class="fam-picker-fila" role="group" aria-labelledby="fam-picker-rotulo">
+            <p class="fam-picker-rotulo" id="fam-picker-rotulo">
+              Ir directo a cualquier fecha del año para elegir un famoso:
+            </p>
+            <div class="fam-picker-campos">
+              <div class="fam-campo-wrap">
+                <label for="fam-picker-mes">Elegí un mes:</label>
+                <select id="fam-picker-mes" class="fam-select">
+                  {MESES_FAMOSOS.map((m) => (
+                    <option value={String(m.mes)} selected={m.mes === 12}>
+                      {m.nombreCap}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div class="fam-campo-wrap">
+                <label for="fam-picker-dia">Día:</label>
+                <select id="fam-picker-dia" class="fam-select">
+                  {Array.from({ length: 31 }, (_, i) => i + 1).map((n) => (
+                    <option value={String(n)} selected={n === 14}>
+                      {n}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <button type="button" id="fam-picker-ir" class="fm-btn-primary">
+                Ver cumpleaños de la fecha →
+              </button>
+            </div>
+          </div>
+
           <div class="fam-controles-fila">
             <div class="fam-campo-wrap">
               <label for="fam-buscar">Buscar famoso, país, profesión o fecha:</label>
@@ -232,11 +267,7 @@ const jsonld = [
           {FAMOSOS_366.map((d, idx) => {
             const ambitos = ambitosEnDia(d);
             const figuras = figurasDelDia(d);
-            const vida = formatearVidaFamoso(
-              d.protagonista.anioNacimiento,
-              d.protagonista.anioFallecimiento
-            );
-            const ambCorto = MAPA_AMBITOS_FAMOSOS[d.protagonista.ambito].nombreCorto;
+            const ambitosTexto = ambitos.map((a) => MAPA_AMBITOS_FAMOSOS[a].nombreCorto).join(' · ');
             const searchBlob = normalizarTextoBusqueda(
               [
                 d.fechaCorta,
@@ -263,11 +294,11 @@ const jsonld = [
                 </header>
                 <div class="fm-post-body">
                   <a class="fm-thumb-link" href={url} aria-label={d.h1}>
-                    <FamosoPortadaThumb dia={d} />
+                    <FamosoPortadaThumb dia={d} modoDia={true} />
                   </a>
                   <div class="fm-post-copy">
                     <p class="fm-post-meta">
-                      {d.fechaCorta} · {figuras.length} fichas biográficas · {ambCorto} · {vida}
+                      {d.fechaCorta} · {figuras.length} fichas completas · {ambitosTexto}
                     </p>
                     <p class="fm-post-excerpt">{d.resumenPortada}</p>
                     <p class="fm-post-acomp">
@@ -275,14 +306,14 @@ const jsonld = [
                       {figuras.map((fig, fIdx) => (
                         <>
                           {fIdx > 0 ? ' · ' : ''}
-                          <a href={fig.tieneBlogCompleto ? fig.urlPersona : `${url}#figura-${fig.slugPersona}`}>
+                          <a href={fig.urlPersona}>
                             {fig.nombre} ({formatearVidaFamoso(fig.anioNacimiento, fig.anioFallecimiento)})
                           </a>
                         </>
                       ))}
                     </p>
                     <p class="fm-read-more">
-                      <a href={url}>[Continuar leyendo...]</a>
+                      <a href={url}>[Ver las {figuras.length} fichas completas →]</a>
                     </p>
                   </div>
                 </div>
@@ -346,9 +377,9 @@ const jsonld = [
   </div>
 
   <script id="fam-hoy-json" type="application/json" set:html={JSON.stringify(hoyIndice)} />
-  <script is:inline define:vars={{ limiteInicialFeed, totalDias }}>
+  <script is:inline define:vars={{ limiteInicialFeed, totalDias, diasPorMes: MESES_FAMOSOS.map((m) => m.dias), nombresMes: MESES_FAMOSOS.map((m) => m.nombre) }}>
     (function () {
-      // 1. Actualizar bloque "Cumpleaños de hoy" con la fecha real del visitante
+      // 1. Actualizar bloque "Cumpleaños de hoy" con la fecha real del visitante (todos iguales)
       try {
         var hoyJsonEl = document.getElementById('fam-hoy-json');
         var hoyMap = hoyJsonEl ? JSON.parse(hoyJsonEl.textContent || '{}') : {};
@@ -362,23 +393,74 @@ const jsonld = [
           var elAc = document.getElementById('fam-hoy-acomp');
           var elLk = document.getElementById('fam-hoy-link');
           if (elKicker) {
-            elKicker.textContent = 'Cumpleaños de hoy · ' + entry.fechaCorta + ' · ' + entry.ambito;
+            elKicker.textContent = 'Cumpleaños de hoy · ' + entry.fechaCorta + ' · ' + entry.total + ' fichas completas';
           }
           if (elTit) {
-            elTit.textContent = entry.nombre + ' (' + entry.vida + ')';
+            elTit.textContent = entry.h1;
           }
           if (elRes) {
             elRes.textContent = entry.resumen;
           }
-          if (elAc) {
-            elAc.innerHTML = '<strong>También cumplen el ' + entry.fechaCorta + ':</strong> ' + entry.acompanantes;
+          if (elAc && Array.isArray(entry.figuras)) {
+            elAc.textContent = '';
+            var strong = document.createElement('strong');
+            strong.textContent = 'Fichas del ' + entry.fechaCorta + ': ';
+            elAc.appendChild(strong);
+            entry.figuras.forEach(function (fig, idx) {
+              if (idx > 0) {
+                elAc.appendChild(document.createTextNode(' · '));
+              }
+              var a = document.createElement('a');
+              a.setAttribute('href', fig.url);
+              a.textContent = fig.nombre + ' (' + fig.vida + ')';
+              elAc.appendChild(a);
+            });
           }
           if (elLk) {
             elLk.setAttribute('href', entry.url);
-            elLk.textContent = 'Leer biografía del ' + entry.fechaCorta;
+            elLk.textContent = 'Ver las ' + entry.total + ' fichas del ' + entry.fechaCorta;
           }
         }
       } catch (_) {}
+
+      // 1b. Selector rápido de fecha exacta (Mes + Día -> página del día)
+      var pickerMes = document.getElementById('fam-picker-mes');
+      var pickerDia = document.getElementById('fam-picker-dia');
+      var pickerIr = document.getElementById('fam-picker-ir');
+      function poblarDiasPicker() {
+        if (!pickerMes || !pickerDia) return;
+        var mIdx = Math.max(0, Math.min(11, (parseInt(pickerMes.value, 10) || 1) - 1));
+        var maxDias = diasPorMes[mIdx] || 31;
+        var diaActual = parseInt(pickerDia.value, 10) || 1;
+        var diaAjustado = Math.min(diaActual, maxDias);
+        pickerDia.textContent = '';
+        for (var d = 1; d <= maxDias; d++) {
+          var opt = document.createElement('option');
+          opt.value = String(d);
+          opt.textContent = String(d);
+          if (d === diaAjustado) opt.selected = true;
+          pickerDia.appendChild(opt);
+        }
+      }
+      if (pickerMes && pickerDia) {
+        try {
+          var hoy = new Date();
+          pickerMes.value = String(hoy.getMonth() + 1);
+          poblarDiasPicker();
+          pickerDia.value = String(hoy.getDate());
+        } catch (_) {
+          poblarDiasPicker();
+        }
+        pickerMes.addEventListener('change', poblarDiasPicker);
+      }
+      if (pickerIr && pickerMes && pickerDia) {
+        pickerIr.addEventListener('click', function () {
+          var mIdx = Math.max(0, Math.min(11, (parseInt(pickerMes.value, 10) || 1) - 1));
+          var dia = parseInt(pickerDia.value, 10) || 1;
+          var nom = nombresMes[mIdx] || 'enero';
+          window.location.href = '/cumpleanos-de-famosos/' + dia + '-de-' + nom + '/';
+        });
+      }
 
       // 2. Filtrado interactivo por ámbito, mes y búsqueda textual
       var inputBuscar = document.getElementById('fam-buscar');

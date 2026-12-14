@@ -403,7 +403,7 @@ const jsonld = [
         >
           <span class="tarot-nav-dir">‹ Día anterior</span>
           <strong>
-            {vecinos.anterior.fechaCorta} · {vecinos.anterior.protagonista.nombre}
+            {vecinos.anterior.fechaCorta} · {figurasDelDia(vecinos.anterior).length} famosos
           </strong>
         </a>
         <a class="tarot-nav-seq-card tarot-nav-seq-card--centro" href={urlDiaRel}>
@@ -416,7 +416,7 @@ const jsonld = [
         >
           <span class="tarot-nav-dir">Día siguiente ›</span>
           <strong>
-            {vecinos.siguiente.fechaCorta} · {vecinos.siguiente.protagonista.nombre}
+            {vecinos.siguiente.fechaCorta} · {figurasDelDia(vecinos.siguiente).length} famosos
           </strong>
         </a>
       </nav>
@@ -437,7 +437,7 @@ const jsonld = [
               <a
                 class="dic-mini-chip"
                 href={urlDiaFamosos(d.mes, d.dia)}
-                title={`${d.fechaCorta}: ${d.protagonista.nombre}`}
+                title={d.h1}
               >
                 {d.dia}
               </a>

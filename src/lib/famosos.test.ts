@@ -62,12 +62,37 @@ test('Todos los títulos SEO, H1, metadescripciones y resúmenes son únicos y n
     resumenes.add(d.resumenPortada);
 
     const h1Norm = normalizarTextoBusqueda(d.h1);
+    const seoNorm = normalizarTextoBusqueda(d.seoTitle);
+    assert.ok(
+      !/\b(y referentes|figuras del mundo|y otros|y más)\b/i.test(d.seoTitle),
+      `seoTitle de ${d.slug} usa etiqueta vaga o excluyente: ${d.seoTitle}`
+    );
     for (const fig of figurasDelDia(d)) {
       assert.ok(
         h1Norm.includes(normalizarTextoBusqueda(fig.nombre)),
         `El H1 de ${d.slug} debe incluir a "${fig.nombre}": ${d.h1}`
       );
+      if (d.mes === 12 && d.dia === 23) {
+        assert.ok(
+          seoNorm.includes(normalizarTextoBusqueda(fig.nombre)),
+          `El seoTitle de 23-de-diciembre debe incluir a "${fig.nombre}": ${d.seoTitle}`
+        );
+      }
     }
+  }
+});
+
+test('Todos los 1044 famosos tienen ficha y biografía completa sin favoritismos', () => {
+  assert.equal(FAMOSOS_INDIVIDUALES.length, totalPersonalidadesFamosas());
+  assert.equal(FAMOSOS_INDIVIDUALES.length, 1044);
+
+  const dic23 = obtenerDiaFamosos(12, 23);
+  assert.ok(dic23);
+  const figsDic23 = figurasDelDia(dic23);
+  assert.equal(figsDic23.length, 3);
+  for (const fig of figsDic23) {
+    assert.equal(fig.tieneBlogCompleto, true, `${fig.nombre} en 23-de-diciembre debe tener biografía completa`);
+    assert.ok(URLS_FAMOSOS_BLOG.includes(fig.urlPersona), `Falta ${fig.urlPersona}`);
   }
 });
 

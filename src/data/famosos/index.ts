@@ -10,29 +10,103 @@ import { FAMOSOS_SEPTIEMBRE } from './m09-septiembre.ts';
 import { FAMOSOS_OCTUBRE } from './m10-octubre.ts';
 import { FAMOSOS_NOVIEMBRE } from './m11-noviembre.ts';
 import { FAMOSOS_DICIEMBRE } from './m12-diciembre.ts';
+import { PERFILES_M01, type PerfilExtraFamoso } from './perfiles-m01.ts';
+import { PERFILES_M02 } from './perfiles-m02.ts';
+import { PERFILES_M03 } from './perfiles-m03.ts';
+import { PERFILES_M04 } from './perfiles-m04.ts';
+import { PERFILES_M05 } from './perfiles-m05.ts';
+import { PERFILES_M06 } from './perfiles-m06.ts';
+import { PERFILES_M07 } from './perfiles-m07.ts';
+import { PERFILES_M08 } from './perfiles-m08.ts';
+import { PERFILES_M09 } from './perfiles-m09.ts';
+import { PERFILES_M10 } from './perfiles-m10.ts';
+import { PERFILES_M11 } from './perfiles-m11.ts';
+import { PERFILES_M12 } from './perfiles-m12.ts';
 import {
   AMBITOS_FAMOSOS,
   MESES_FAMOSOS,
   URL_BLOG_FAMOSOS,
   figurasDelDia,
+  unirNombresEnEspanol,
   urlDiaFamosos,
   type DiaFamosos,
   type FiguraFamosoDia
 } from '../../lib/famosos.ts';
 
+function nombreCortoParaSeo(nombre: string): string {
+  const parts = nombre.trim().split(/\s+/);
+  if (parts.length <= 1) return nombre;
+  const last = parts[parts.length - 1];
+  const prev = parts[parts.length - 2]?.toLowerCase() ?? '';
+  if (['jr.', 'ii', 'iii', 'iv'].includes(last.toLowerCase())) {
+    return parts[parts.length - 2] ?? nombre;
+  }
+  if (['de', 'del', 'la', 'van', 'von', 'di', 'da'].includes(prev)) {
+    return parts.slice(-2).join(' ');
+  }
+  return last;
+}
+
+export function construirSeoTitleIgualitario(d: DiaFamosos): string {
+  const todos = [d.protagonista, ...d.acompanantes];
+  const completos = todos.map((p) => p.nombre);
+  const cortos = todos.map((p) => nombreCortoParaSeo(p.nombre));
+  const candidatos = [
+    `${d.fechaCorta}: cumpleaños de ${unirNombresEnEspanol(completos)}`,
+    `${d.fechaCorta}: ${unirNombresEnEspanol(completos)} (cumpleaños)`,
+    `${d.fechaCorta}: ${unirNombresEnEspanol(completos)}`,
+    `${d.fechaCorta}: cumpleaños de ${unirNombresEnEspanol(cortos)}`,
+    `${d.fechaCorta}: ${unirNombresEnEspanol(cortos)} (cumpleaños)`,
+    `${d.fechaCorta}: ${unirNombresEnEspanol(cortos)}`,
+    `${d.fechaCorta}: cumpleaños de ${todos.length} famosos y fichas completas`
+  ];
+  for (const cand of candidatos) {
+    if (cand.length >= 30 && cand.length <= 64) {
+      return cand;
+    }
+  }
+  return candidatos[candidatos.length - 1].slice(0, 64);
+}
+
+function enriquecerMes(
+  dias: readonly DiaFamosos[],
+  perfiles: Record<string, PerfilExtraFamoso>
+): readonly DiaFamosos[] {
+  return dias.map((d) => {
+    const actualizado: DiaFamosos = {
+      ...d,
+      acompanantes: d.acompanantes.map((a) => {
+        const extra = perfiles[`${d.mes}-${d.dia}:${a.nombre}`];
+        if (!extra) return a;
+        return {
+          ...a,
+          lead: a.lead ?? extra.lead,
+          secciones: a.secciones ?? extra.secciones,
+          hitosClave: a.hitosClave ?? extra.hitosClave,
+          fraseCelebre: a.fraseCelebre ?? extra.fraseCelebre
+        };
+      })
+    };
+    return {
+      ...actualizado,
+      seoTitle: construirSeoTitleIgualitario(actualizado)
+    };
+  });
+}
+
 export const FAMOSOS_POR_MES: readonly (readonly DiaFamosos[])[] = [
-  FAMOSOS_ENERO,
-  FAMOSOS_FEBRERO,
-  FAMOSOS_MARZO,
-  FAMOSOS_ABRIL,
-  FAMOSOS_MAYO,
-  FAMOSOS_JUNIO,
-  FAMOSOS_JULIO,
-  FAMOSOS_AGOSTO,
-  FAMOSOS_SEPTIEMBRE,
-  FAMOSOS_OCTUBRE,
-  FAMOSOS_NOVIEMBRE,
-  FAMOSOS_DICIEMBRE
+  enriquecerMes(FAMOSOS_ENERO, PERFILES_M01),
+  enriquecerMes(FAMOSOS_FEBRERO, PERFILES_M02),
+  enriquecerMes(FAMOSOS_MARZO, PERFILES_M03),
+  enriquecerMes(FAMOSOS_ABRIL, PERFILES_M04),
+  enriquecerMes(FAMOSOS_MAYO, PERFILES_M05),
+  enriquecerMes(FAMOSOS_JUNIO, PERFILES_M06),
+  enriquecerMes(FAMOSOS_JULIO, PERFILES_M07),
+  enriquecerMes(FAMOSOS_AGOSTO, PERFILES_M08),
+  enriquecerMes(FAMOSOS_SEPTIEMBRE, PERFILES_M09),
+  enriquecerMes(FAMOSOS_OCTUBRE, PERFILES_M10),
+  enriquecerMes(FAMOSOS_NOVIEMBRE, PERFILES_M11),
+  enriquecerMes(FAMOSOS_DICIEMBRE, PERFILES_M12)
 ];
 
 export const FAMOSOS_366: DiaFamosos[] = FAMOSOS_POR_MES.flat();

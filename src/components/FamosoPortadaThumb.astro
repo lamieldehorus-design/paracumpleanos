@@ -1,10 +1,17 @@
 ---
 import type { AmbitoFamoso, DiaFamosos } from '../lib/famosos.ts';
-import { MAPA_AMBITOS_FAMOSOS, formatearVidaFamoso } from '../lib/famosos.ts';
+import {
+  MAPA_AMBITOS_FAMOSOS,
+  ambitosEnDia,
+  figurasDelDia,
+  formatearVidaFamoso,
+  unirNombresEnEspanol
+} from '../lib/famosos.ts';
 
 interface Props {
   dia: DiaFamosos;
   esHero?: boolean;
+  modoDia?: boolean;
   persona?: {
     nombre: string;
     anioNacimiento: number;
@@ -14,7 +21,8 @@ interface Props {
   };
 }
 
-const { dia, esHero = false, persona } = Astro.props;
+const { dia, esHero = false, modoDia = false, persona } = Astro.props;
+const mostrarDiaCompleto = modoDia && !persona;
 const target = persona ?? dia.protagonista;
 const ambito = target.ambito;
 const ambitoLabel = MAPA_AMBITOS_FAMOSOS[ambito].nombreCorto;
@@ -22,6 +30,13 @@ const vida = formatearVidaFamoso(
   target.anioNacimiento,
   target.anioFallecimiento
 );
+
+const figuras = mostrarDiaCompleto ? figurasDelDia(dia) : [];
+const nombresDia = mostrarDiaCompleto ? unirNombresEnEspanol(figuras.map((f) => f.nombre)) : target.nombre;
+const esTituloLargo = mostrarDiaCompleto && nombresDia.length > 60;
+const ambitosDiaTexto = mostrarDiaCompleto
+  ? ambitosEnDia(dia).map((a) => MAPA_AMBITOS_FAMOSOS[a].nombreCorto).join(' · ')
+  : '';
 
 const pathsPorAmbito: Record<AmbitoFamoso, string> = {
   cine: '<rect x="10" y="18" width="60" height="44" rx="4" stroke="currentColor" stroke-width="3" fill="none"/><path d="M22 18v44M58 18v44M10 30h12M10 40h12M10 50h12M58 30h12M58 40h12M58 50h12" stroke="currentColor" stroke-width="2.5"/><polygon points="35,32 35,48 49,40" fill="currentColor"/>',
@@ -32,21 +47,35 @@ const pathsPorAmbito: Record<AmbitoFamoso, string> = {
   ciencia: '<ellipse cx="40" cy="40" rx="26" ry="11" transform="rotate(30 40 40)" stroke="currentColor" stroke-width="2.5" fill="none"/><ellipse cx="40" cy="40" rx="26" ry="11" transform="rotate(-30 40 40)" stroke="currentColor" stroke-width="2.5" fill="none"/><circle cx="40" cy="40" r="5" fill="currentColor"/>',
   literatura: '<path d="M14 20c8-4 18-4 26 2 8-6 18-6 26-2v40c-8-4-18-4-26 2-8-6-18-6-26-2V20zM40 22v40" stroke="currentColor" stroke-width="3" fill="none"/>'
 };
+const pathCalendarioGrupo = '<rect x="12" y="16" width="56" height="50" rx="6" stroke="currentColor" stroke-width="3" fill="none"/><path d="M12 30h56M28 10v12M52 10v12M26 42h8M46 42h8M26 54h8M46 54h8" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>';
 ---
 
 <div
   class={`fm-thumb-cover${esHero ? ' fm-thumb-cover--hero' : ''}`}
   data-ambito={ambito}
   role="img"
-  aria-label={`${dia.fechaCorta}: ${target.nombre} (${ambitoLabel}, ${target.pais})`}
+  aria-label={
+    mostrarDiaCompleto
+      ? `${dia.fechaCorta}: ${nombresDia} (${figuras.length} fichas completas)`
+      : `${dia.fechaCorta}: ${target.nombre} (${ambitoLabel}, ${target.pais})`
+  }
 >
-  <svg class="fm-thumb-svg" viewBox="0 0 80 80" aria-hidden="true" set:html={pathsPorAmbito[ambito]} />
+  <svg
+    class="fm-thumb-svg"
+    viewBox="0 0 80 80"
+    aria-hidden="true"
+    set:html={mostrarDiaCompleto ? pathCalendarioGrupo : pathsPorAmbito[ambito]}
+  />
   <div class="fm-thumb-top">
     <span>{dia.fechaCorta}</span>
-    <span>{ambitoLabel}</span>
+    <span>{mostrarDiaCompleto ? `${figuras.length} fichas completas` : ambitoLabel}</span>
   </div>
   <div class="fm-thumb-bottom">
-    <span class="fm-thumb-nombre">{target.nombre}</span>
-    <span class="fm-thumb-sub">{vida} · {target.pais}</span>
+    <span class={`fm-thumb-nombre${esTituloLargo ? ' fm-thumb-nombre--largo' : ''}`}>
+      {mostrarDiaCompleto ? nombresDia : target.nombre}
+    </span>
+    <span class="fm-thumb-sub">
+      {mostrarDiaCompleto ? ambitosDiaTexto : `${vida} · ${target.pais}`}
+    </span>
   </div>
 </div>
