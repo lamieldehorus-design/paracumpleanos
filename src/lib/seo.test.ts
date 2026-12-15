@@ -194,6 +194,8 @@ test('Base.astro y static-renderer.ts no emiten meta keywords y exponen og:image
   assert.ok(staticSrc.includes('og:image:width'));
   assert.ok(baseSrc.includes('{!noindex ? <link rel="canonical" href={url} /> : null}'));
   assert.ok(staticSrc.includes("opts.noindex ? '' : `<link rel=\"canonical\" href=\"${urlEsc}\" />`"));
+  assert.ok(baseSrc.includes('<meta name="business-profile-verification" content="y9JWQm1F05qaBsfuqxyjTAy17bi9zDw8GzH2za13PSM" />'));
+  assert.ok(staticSrc.includes('<meta name="business-profile-verification" content="y9JWQm1F05qaBsfuqxyjTAy17bi9zDw8GzH2za13PSM" />'));
 });
 
 test('sobre-nosotros.astro cumple transparencia SQEG sin inventar autores ficticios', () => {
