@@ -123,12 +123,12 @@ function cargarDatosCompletos() {
   return all;
 }
 
-test('catalogo contiene 446 categorias en 14 grupos (70 por mes, 40 en banderines, 50 en el resto) y 22530 mensajes todos unicos', () => {
+test('catalogo contiene 468 categorias en 14 grupos (70 por mes, 40 en banderines, 50 en el resto) y 23630 mensajes todos unicos', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
 
   assert.equal(GRUPOS.length, 14, `Se esperaban 14 grupos tematicos, hay ${GRUPOS.length}`);
-  assert.equal(cat.hubs.length, 446, `Se esperaban 446 hubs, hay ${cat.hubs.length}`);
+  assert.equal(cat.hubs.length, 468, `Se esperaban 468 hubs, hay ${cat.hubs.length}`);
   assert.ok(cat.hubsPorSlug.has('motivaciones'), 'Debe existir el hub /motivaciones/');
   assert.ok(cat.hubsPorSlug.has('condolencias'), 'Debe existir el hub /condolencias/');
   assert.ok(cat.hubsPorSlug.has('frases-tristes-para-recordar-momentos'), 'Debe existir hub recuerdos tristes');
@@ -147,11 +147,11 @@ test('catalogo contiene 446 categorias en 14 grupos (70 por mes, 40 en banderine
   assert.ok(cat.hubsPorSlug.has('aniversario-luctuoso-recuerdos-serenos'), 'Debe existir el hub /aniversario-luctuoso-recuerdos-serenos/');
   assert.equal((cat.hubsPorGrupo.get('duelo_recuerdos') || []).length, 17, 'duelo_recuerdos debe tener 17 categorias');
   assert.equal((cat.hubsPorGrupo.get('aniversarios') || []).length, 27, 'aniversarios debe tener 27 categorias');
-  assert.equal(cat.todosMensajes.length, 22530, `Se esperaban 22530 mensajes, hay ${cat.todosMensajes.length}`);
+  assert.equal(cat.todosMensajes.length, 23630, `Se esperaban 23630 mensajes, hay ${cat.todosMensajes.length}`);
   assert.equal(
     new Set(cat.todosMensajes.map((m) => String(m.texto || '').trim())).size,
-    22530,
-    'Todos los 22530 mensajes deben tener cuerpo unico sin duplicados'
+    23630,
+    'Todos los 23630 mensajes deben tener cuerpo unico sin duplicados'
   );
 
   for (const hub of cat.hubs) {
@@ -204,10 +204,10 @@ test('descripciones lead, seoTitulo y seoTexto son unicos y ningun titulo queda 
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
 
-  assert.equal(new Set(cat.hubs.map((h) => h.lead)).size, 446, 'Cada categoria debe tener una descripcion lead unica');
-  assert.equal(new Set(cat.hubs.map((h) => h.seoTitulo)).size, 446, 'Cada categoria debe tener un seoTitulo unico');
-  assert.equal(new Set(cat.hubs.map((h) => h.seoTexto)).size, 446, 'Cada categoria debe tener un seoTexto unico');
-  assert.equal(new Set(cat.hubs.map((h) => h.titulo)).size, 446, 'Cada categoria debe tener un titulo unico');
+  assert.equal(new Set(cat.hubs.map((h) => h.lead)).size, 468, 'Cada categoria debe tener una descripcion lead unica');
+  assert.equal(new Set(cat.hubs.map((h) => h.seoTitulo)).size, 468, 'Cada categoria debe tener un seoTitulo unico');
+  assert.equal(new Set(cat.hubs.map((h) => h.seoTexto)).size, 468, 'Cada categoria debe tener un seoTexto unico');
+  assert.equal(new Set(cat.hubs.map((h) => h.titulo)).size, 468, 'Cada categoria debe tener un titulo unico');
 
   const cortePrep = /(?<![A-Za-zÁÉÍÓÚÜÑáéíóúüñ])(de|del|en|con|a|al|para|por|sin|y|el|la|los|las|un|una|tu|su)$/i;
   for (const h of cat.hubs) {
@@ -376,8 +376,8 @@ test('modulo editorial genera 20 perfiles distintos, citas, FAQs y posdatas cohe
     }
   }
 
-  assert.equal(pilaresDossierUnicos.size, cat.hubs.length, 'Cada una de las 446 categorias debe tener un dossier singular');
-  assert.equal(pilaresFaqsUnicas.size, cat.hubs.length, 'Cada una de las 446 categorias debe tener FAQs unicas');
+  assert.equal(pilaresDossierUnicos.size, cat.hubs.length, 'Cada una de las 468 categorias debe tener un dossier singular');
+  assert.equal(pilaresFaqsUnicas.size, cat.hubs.length, 'Cada una de las 468 categorias debe tener FAQs unicas');
   assert.ok(perfilesEncontrados.size >= 22, `Se esperaban al menos 22 perfiles editoriales distintos, hay ${perfilesEncontrados.size}`);
   assert.ok(ejConcretos.size >= 30, `Se esperaban al menos 30 variaciones de ejemplos concretos, hay ${ejConcretos.size}`);
 
@@ -415,7 +415,7 @@ test('construirSetIndexables prioriza contenido real y unicidad sin minimo artif
   const cat = crearCatalogo(datos);
   const indexables = construirSetIndexables(cat.todosMensajes);
 
-  assert.equal(indexables.size, 22530, `Se esperaban 22530 mensajes con contenido y slug unicos, hay ${indexables.size}`);
+  assert.equal(indexables.size, 23630, `Se esperaban 23630 mensajes con contenido y slug unicos, hay ${indexables.size}`);
   const cuerpos = new Set<string>();
   for (const m of cat.todosMensajes) {
     assert.ok(indexables.has(m.slug), `Mensaje con contenido valido excluido: ${m.slug}`);
@@ -583,7 +583,7 @@ test('personalizador adapta saludos, cartas, bilingues, poemas y firma sin corta
   assert.equal(Object.keys(FORMATOS_TARJETA).length, 2);
 });
 
-test('generarUrlsSitio y generarSitemapXml cubren las 25506 URLs indexables sin duplicados y priorizan hubs y mensajes antes que paginacion', () => {
+test('generarUrlsSitio y generarSitemapXml cubren las 26716 URLs indexables sin duplicados y priorizan hubs y mensajes antes que paginacion', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
   const slugsGuias = GUIAS_EDITORIALES.map((g) => g.slug);
@@ -609,8 +609,8 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25506 URLs indexables sin 
   assert.equal(URLS_PUBLICACIONES_DICIEMBRE.length, 186);
   assert.equal(DIAS_ENERO_NUMS.length, 31);
   assert.equal(URLS_PUBLICACIONES_ENERO.length, 186);
-  assert.equal(urls.length, 25506, `Se esperaban 25506 URLs indexables, se obtuvieron ${urls.length}`);
-  assert.equal(new Set(urls).size, 25506, 'Las URLs del sitemap deben ser todas unicas');
+  assert.equal(urls.length, 26716, `Se esperaban 26716 URLs indexables, se obtuvieron ${urls.length}`);
+  assert.equal(new Set(urls).size, 26716, 'Las URLs del sitemap deben ser todas unicas');
   assert.ok(urls.every((url) => url.startsWith('https://paracumpleanos.com/')));
   assert.ok(urls.every((url) => !/[?#]/.test(url)));
   assert.ok(urls.includes('https://paracumpleanos.com/'));
@@ -676,7 +676,7 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25506 URLs indexables sin 
   const lastHubIdx = Math.max(...cat.hubs.map((h) => urls.indexOf(`https://paracumpleanos.com/${h.slug}/`)));
   assert.equal(urls[0], 'https://paracumpleanos.com/');
   assert.equal(urls[1], 'https://paracumpleanos.com/categorias/');
-  assert.ok(lastHubIdx < firstMsgIdx, 'Todas las 446 categorias pilar deben preceder a los mensajes individuales en sitemap.xml');
+  assert.ok(lastHubIdx < firstMsgIdx, 'Todas las 468 categorias pilar deben preceder a los mensajes individuales en sitemap.xml');
   assert.ok(firstPagIdx > lastMsgIdx, 'Hubs y mensajes deben ubicarse antes de las URLs paginadas en sitemap.xml');
 
   const urlsPilares = construirUrlsPilaresCategorias(cat, true);
@@ -722,13 +722,13 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25506 URLs indexables sin 
   }
 
   const indexables = construirSetIndexables(cat.todosMensajes);
-  assert.equal(indexables.size, 22530);
+  assert.equal(indexables.size, 23630);
 
   const xmlSinLastmod = generarSitemapXml(urls);
   assert.ok(xmlSinLastmod.startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
   assert.ok(xmlSinLastmod.includes('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'));
   const locs = xmlSinLastmod.match(/<loc>/g) || [];
-  assert.equal(locs.length, 25506);
+  assert.equal(locs.length, 26716);
   assert.ok(!xmlSinLastmod.includes('<lastmod>'), 'Sin mapa lastmod no debe emitir etiquetas lastmod');
 
   const mapaLastmod = construirMapaLastmodSitemap(
@@ -748,7 +748,7 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25506 URLs indexables sin 
   );
   const xmlConLastmod = generarSitemapXml(urls, mapaLastmod, mapaPrioridades);
   const lastmods = xmlConLastmod.match(/<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/g) || [];
-  assert.equal(lastmods.length, 25506, 'Cada una de las 25506 URLs debe recibir su lastmod real YYYY-MM-DD');
+  assert.equal(lastmods.length, 26716, 'Cada una de las 26716 URLs debe recibir su lastmod real YYYY-MM-DD');
   assert.ok(
     xmlConLastmod.includes('<loc>https://paracumpleanos.com/banderines-de-cumpleanos-para-imprimir/</loc><lastmod>2026-11-22</lastmod><changefreq>weekly</changefreq><priority>0.9</priority>'),
     'El sitemap debe reflejar lastmod y prioridad 0.9 en banderines'
@@ -756,7 +756,7 @@ test('generarUrlsSitio y generarSitemapXml cubren las 25506 URLs indexables sin 
   assert.throws(() => generarSitemapXml(['https://paracumpleanos.com/'], { 'https://paracumpleanos.com/': '2026-02-31' }));
 });
 
-test('Bing IndexNow cubre las 25506 URLs en lotes validos de hasta 10000 y tiene archivo de clave valido', () => {
+test('Bing IndexNow cubre las 26716 URLs en lotes validos de hasta 10000 y tiene archivo de clave valido', () => {
   const keyFile = path.resolve('public', `${INDEXNOW_KEY}.txt`);
   assert.ok(fs.existsSync(keyFile), `Falta archivo de clave IndexNow: ${keyFile}`);
   assert.equal(fs.readFileSync(keyFile, 'utf8'), INDEXNOW_KEY);
@@ -782,14 +782,14 @@ test('Bing IndexNow cubre las 25506 URLs en lotes validos de hasta 10000 y tiene
     )
   );
   const extraidas = extraerUrlsDeSitemap(xml);
-  assert.equal(extraidas.length, 25506);
+  assert.equal(extraidas.length, 26716);
 
   const payloads = construirPayloadsIndexNow(extraidas);
   assert.equal(payloads.length, 3);
-  assert.equal(payloads.reduce((total, p) => total + p.urlList.length, 0), 25506);
+  assert.equal(payloads.reduce((total, p) => total + p.urlList.length, 0), 26716);
   assert.equal(payloads[0].urlList.length, INDEXNOW_MAX_BATCH);
   assert.equal(payloads[1].urlList.length, INDEXNOW_MAX_BATCH);
-  assert.equal(payloads[2].urlList.length, 5506);
+  assert.equal(payloads[2].urlList.length, 6716);
   for (const p of payloads) {
     assert.equal(p.host, INDEXNOW_HOST);
     assert.equal(p.key, INDEXNOW_KEY);
@@ -1101,7 +1101,7 @@ test('calidad editorial SEO en Trabajo/Profesion (g08) y Condolencias/Recuerdos 
   }
 });
 
-test('orden mas reciente primero, filtros universales en las 446 categorias, aniversario +10 anos personalizable y popularidad dinamica', () => {
+test('orden mas reciente primero, filtros universales en las 468 categorias, aniversario +10 anos personalizable y popularidad dinamica', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
 
@@ -1117,9 +1117,9 @@ test('orden mas reciente primero, filtros universales en las 446 categorias, ani
     ['nuevo2', 'nuevo1', 'medio', 'viejo'],
     'Las publicaciones mas recientes deben aparecer primero de arriba hacia abajo'
   );
-  assert.equal(cat.hubs[0].actualizado, '2026-12-09', 'El primer hub del catalogo debe ser de la fecha mas reciente');
+  assert.equal(cat.hubs[0].actualizado, '2026-12-22', 'El primer hub del catalogo debe ser de la fecha mas reciente');
 
-  // 2. Filtros de segmentacion en TODAS las 446 categorias (incluyendo cartas, cristiano, profesionales y duelo_recuerdos)
+  // 2. Filtros de segmentacion en TODAS las 468 categorias (incluyendo cartas, cristiano, profesionales y duelo_recuerdos)
   for (const hub of cat.hubs) {
     const msgs = cat.mensajesDe(hub.slug);
     const filtros = calcularFiltrosHub(msgs, hub, Math.min(12, msgs.length));
@@ -1293,7 +1293,7 @@ test('AdSense pub-7756135514831267 etiqueta todas las paginas, ads.txt y robots.
   }
 });
 
-test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts/* GSC resuelven, explicacionCosmica (22530) y paginacion 100% unicas', () => {
+test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts/* GSC resuelven, explicacionCosmica (23630) y paginacion 100% unicas', () => {
   const datos = cargarDatosCompletos();
   const cat = crearCatalogo(datos);
 
@@ -1333,7 +1333,7 @@ test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts
   const idxBanderin = slugSrc.indexOf('class="guia-banderin-articulo"');
   assert.ok(idxCtx !== -1 && idxDetalle > idxCtx && idxBanderin > idxCtx, 'La explicacion cosmica debe renderizarse antes de la frase/guia');
 
-  // 4. explicacionCosmicaMensaje: 22530/22530 unicas y sin contaminacion de tono ni duelo con "Festeja"
+  // 4. explicacionCosmicaMensaje: 23630/23630 unicas y sin contaminacion de tono ni duelo con "Festeja"
   const explicaciones = new Set<string>();
   for (const m of cat.todosMensajes) {
     const hub = cat.hubDe(m)!;
@@ -1359,7 +1359,7 @@ test('GSC noindex/rastreada: 0 mensajes en noindex, robots bloquea .json, /posts
       assert.ok(!/cumpleaños/i.test(blobCompleto), `Explicacion de aniversario menciona cumpleanos en ${m.slug}`);
     }
   }
-  assert.equal(explicaciones.size, 22530, `Las 22530 explicaciones deben ser unicas, hay ${explicaciones.size}`);
+  assert.equal(explicaciones.size, 23630, `Las 23630 explicaciones deben ser unicas, hay ${explicaciones.size}`);
 
   // 5. editorialPaginaHub: meta y lead unicos en todas las paginas /2/..total
   const pagMetas = new Set<string>();
@@ -1410,8 +1410,8 @@ test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 
     URLS_PUBLICACIONES_DICIEMBRE
   );
 
-  assert.equal(mapaActual['https://paracumpleanos.com/'], '2026-12-10');
-  assert.equal(mapaActual['https://paracumpleanos.com/calendario/'], '2026-12-10');
+  assert.equal(mapaActual['https://paracumpleanos.com/'], '2026-12-22');
+  assert.equal(mapaActual['https://paracumpleanos.com/calendario/'], '2026-12-22');
   assert.equal(mapaActual['https://paracumpleanos.com/diciembre/'], '2026-12-10');
   assert.equal(mapaActual['https://paracumpleanos.com/diciembre/1/'], '2026-12-10');
   assert.equal(mapaActual['https://paracumpleanos.com/diciembre/24/saludo-corto-para-el-24-de-diciembre/'], '2026-12-10');
@@ -1425,7 +1425,8 @@ test('sitemap.xml.ts y sitemap-categorias.xml.ts actualizan lastmod con edicion 
   assert.equal(mapaActual['https://paracumpleanos.com/hitos-historicos/argentina/'], '2026-11-22');
   assert.equal(mapaActual['https://paracumpleanos.com/horoscopo/geminis/'], '2026-11-22');
   for (const m of cat.todosMensajes) {
-    assert.equal(mapaActual[`https://paracumpleanos.com/${m.slug}/`], '2026-12-09', `Mensaje ${m.slug} debe reflejar 2026-12-09`);
+    const esperado = m.actualizado && m.actualizado > '2026-12-09' ? m.actualizado : '2026-12-09';
+    assert.equal(mapaActual[`https://paracumpleanos.com/${m.slug}/`], esperado, `Mensaje ${m.slug} debe reflejar ${esperado}`);
   }
   for (const g of GUIAS_EDITORIALES) {
     assert.equal(mapaActual[`https://paracumpleanos.com/guias/${g.slug}/`], g.fechaActualizacion || g.fechaPublicacion);
@@ -1705,10 +1706,10 @@ test('categoria Diciembre (1 al 31): portada limpia, redaccion natural, 186 publ
   assert.ok(pubTemplate.includes('<Base') && pubTemplate.includes('<PersonalizadorTarjeta') && pubTemplate.includes('<Compartir') && pubTemplate.includes('<OpinionesModeradas'), '[dia]/[slug].astro debe usar la plantilla completa');
 });
 
-test('Enero (1 al 31) y la barra lateral suman ambas categorias (448) con 186 publicaciones unicas y bien redactadas', () => {
+test('Enero (1 al 31) y la barra lateral suman ambas categorias (470) con 186 publicaciones unicas y bien redactadas', () => {
   const datosPre = cargarDatosCompletos();
   const catPre = crearCatalogo(datosPre);
-  assert.equal(catPre.hubs.length + 2, 448);
+  assert.equal(catPre.hubs.length + 2, 470);
   assert.equal((catPre.hubsPorGrupo.get('meses')?.length || 0) + 2, 14);
 
   const lcSrc = fs.readFileSync(path.resolve('src/lib/layout-cache.ts'), 'utf8');
