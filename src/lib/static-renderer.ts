@@ -57,6 +57,7 @@ const HEAD_ICONS_FONTS_CONSENT_GTM =
   `<meta name="yandex-verification" content="3c0fa054dfa66068" />` +
   `<meta name="google-adsense-account" content="ca-pub-7756135514831267" />` +
   `<meta name="business-profile-verification" content="y9JWQm1F05qaBsfuqxyjTAy17bi9zDw8GzH2za13PSM" />` +
+  `<meta name="p:domain_verify" content="70d0bdb183fd17d90ab42812b2861676" />` +
   `<link rel="icon" href="/favicon.ico" sizes="any" />` +
   `<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />` +
   `<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />` +
