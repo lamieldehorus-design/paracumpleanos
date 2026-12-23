@@ -17,8 +17,16 @@ const bloquePrincipal = bloques.find((b: string) => !(b.length < 55 && /[:,]$/.t
 const plano = bloquePrincipal.replace(/\s*\n\s*/g, ' ').replace(/\s+/g, ' ').trim();
 const resumen = plano.length <= 130 ? plano : plano.slice(0, 130).replace(/\s+\S*$/, '') + '…';
 const esBanderinGuia = hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir';
+const tienePaginaPropia =
+  hubRef?.slug === 'mas-de-10-anos-de-novios' ||
+  hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir';
+const hrefTarjeta = tienePaginaPropia
+  ? '/' + m.slug + '/'
+  : '/' + (hubRef?.slug || m.slug) + '/#msg-' + m.slug;
+const urlCompartir = SITIO + hrefTarjeta;
 ---
 <article
+  id={'msg-' + m.slug}
   class="card"
   data-card-personalizable={esBanderinGuia ? undefined : '1'}
   data-slug={m.slug}
@@ -44,7 +52,7 @@ const esBanderinGuia = hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir'
     <span aria-hidden="true">·</span>
     <span>{clasif.palabras} palabras</span>
   </p>
-  <h3><a href={'/' + m.slug + '/'}>{m.titulo}</a></h3>
+  <h3><a href={hrefTarjeta}>{m.titulo}</a></h3>
   <p class="card-resumen">{resumen}</p>
   {!esBanderinGuia ? (
     <>
@@ -71,7 +79,9 @@ const esBanderinGuia = hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir'
             ♡ Guardar
           </button>
         </div>
-        <a class="card-cta-tarjeta" href={'/' + m.slug + '/'} aria-label={'Abrir tarjeta PNG de: ' + m.titulo}>Tarjeta PNG / Story →</a>
+        {tienePaginaPropia ? (
+          <a class="card-cta-tarjeta" href={'/' + m.slug + '/'} aria-label={'Abrir tarjeta PNG de: ' + m.titulo}>Tarjeta PNG / Story →</a>
+        ) : null}
       </div>
     </>
   ) : null}
@@ -82,7 +92,7 @@ const esBanderinGuia = hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir'
   ) : (
     <Compartir
       texto={m.texto}
-      url={SITIO + '/' + m.slug + '/'}
+      url={urlCompartir}
       tituloCard={m.titulo}
       cuerpoCard={m.texto}
       emojiCard={hubRef.emoji || '🎂'}

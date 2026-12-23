@@ -33,10 +33,15 @@
 
       function crearTarjeta(item) {
         var sitioBase = payload.sitio || 'https://paracumpleanos.com';
-        var urlItem = sitioBase + '/' + item.slug + '/';
+        var tienePropia = Boolean(payload.tienePaginaPropia);
+        var hrefItem = tienePropia
+          ? '/' + item.slug + '/'
+          : '/' + (payload.hubSlug || item.slug) + '/#msg-' + item.slug;
+        var urlItem = sitioBase + hrefItem;
         var emojiItem = payload.emoji || '🎂';
 
         var art = document.createElement('article');
+        art.id = 'msg-' + item.slug;
         art.className = 'card';
         art.setAttribute('data-card-personalizable', '1');
         art.setAttribute('data-slug', item.slug);
@@ -70,7 +75,7 @@
 
         var h3 = document.createElement('h3');
         var a = document.createElement('a');
-        a.href = '/' + item.slug + '/';
+        a.href = tienePropia ? '/' + item.slug + '/' : '#msg-' + item.slug;
         a.textContent = item.titulo;
         h3.appendChild(a);
         art.appendChild(h3);
@@ -108,11 +113,13 @@
 
         expRow.appendChild(expIzq);
 
-        var ctaTarj = document.createElement('a');
-        ctaTarj.className = 'card-cta-tarjeta';
-        ctaTarj.href = '/' + item.slug + '/';
-        ctaTarj.textContent = 'Tarjeta PNG / Story →';
-        expRow.appendChild(ctaTarj);
+        if (tienePropia) {
+          var ctaTarj = document.createElement('a');
+          ctaTarj.className = 'card-cta-tarjeta';
+          ctaTarj.href = '/' + item.slug + '/';
+          ctaTarj.textContent = 'Tarjeta PNG / Story →';
+          expRow.appendChild(ctaTarj);
+        }
         art.appendChild(expRow);
 
         var acc = document.createElement('div');
