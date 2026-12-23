@@ -34,6 +34,8 @@ jobs:
         run: npm install --no-audit --no-fund
       - name: Construir sitio (ejecuta el validador de titulos en prebuild)
         run: npm run build
+      - name: Generar páginas estáticas de publicaciones y paginación
+        run: node scripts/generar-paginas-estaticas.mjs
       - name: Subir artefacto de Pages
         uses: actions/upload-pages-artifact@v3
         with:

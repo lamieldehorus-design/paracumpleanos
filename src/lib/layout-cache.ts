@@ -288,16 +288,7 @@ export function obtenerDatosFiltrosJson(hub: any, mensajesTodos: any[]): string 
     };
   });
 
-  const tienePaginaPropia =
-    slug === 'mas-de-10-anos-de-novios' ||
-    slug === 'banderines-de-cumpleanos-para-imprimir';
-  const json = JSON.stringify({
-    emoji: emojiHub,
-    sitio: SITIO,
-    hubSlug: slug,
-    tienePaginaPropia,
-    items: datosCompactos
-  });
+  const json = JSON.stringify({ emoji: emojiHub, sitio: SITIO, items: datosCompactos });
   filtrosJsonCache.set(slug, json);
   return json;
 }
