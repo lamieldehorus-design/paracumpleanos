@@ -268,14 +268,15 @@ export function generarUrlsSitio(
   slugsPaises: string[] = [],
   slugsTarot: string[] = [],
   diasDiciembre: number[] = [],
-  urlsPubsDiciembre: string[] = [],
+  _urlsPubsDiciembre: string[] = [],
   diasEnero: number[] = [],
-  urlsPubsEnero: string[] = [],
+  _urlsPubsEnero: string[] = [],
   urlsBlogFamosos: string[] = []
 ): string[] {
   const hubsOrdenados = ordenarHubsPorPilar(catalogo);
 
-  // Jerarquia centrada en pilares: primero portada, directorio maestro y las 446 categorias pilar
+  // Sitemap enfocado exclusivamente en categorias y paginas principales/editoriales
+  // (sin URLs individuales de publicaciones ni paginacion interna).
   const urls: string[] = [
     `${SITIO}/`,
     `${SITIO}/categorias/`
@@ -336,33 +337,18 @@ export function generarUrlsSitio(
     }
   }
 
-  for (const relPub of urlsPubsEnero) {
-    const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
-    urls.push(`${SITIO}${rutaNorm}`);
-  }
-
   if (diasDiciembre.length > 0) {
     for (const dia of diasDiciembre) {
       urls.push(`${SITIO}/diciembre/${dia}/`);
     }
   }
 
-  for (const relPub of urlsPubsDiciembre) {
-    const rutaNorm = relPub.startsWith('/') ? relPub : `/${relPub}`;
-    urls.push(`${SITIO}${rutaNorm}`);
-  }
-
+  // Solo dias/categorias del blog de famosos (sin fichas individuales de cada celebridad)
   for (const relFam of urlsBlogFamosos) {
     const rutaNorm = relFam.startsWith('/') ? relFam : `/${relFam}`;
-    if (rutaNorm !== '/cumpleanos-de-famosos/') {
+    const segmentos = rutaNorm.split('/').filter(Boolean);
+    if (segmentos.length === 2 && segmentos[0] === 'cumpleanos-de-famosos') {
       urls.push(`${SITIO}${rutaNorm}`);
-    }
-  }
-
-  const indexables = construirSetIndexables(catalogo.todosMensajes);
-  for (const m of catalogo.todosMensajes) {
-    if (indexables.has(m.slug)) {
-      urls.push(`${SITIO}/${m.slug}/`);
     }
   }
 
@@ -372,13 +358,6 @@ export function generarUrlsSitio(
     `${SITIO}/privacidad/`,
     `${SITIO}/terminos-de-uso/`
   );
-
-  for (const h of hubsOrdenados) {
-    const total = Math.ceil(catalogo.mensajesDe(h.slug).length / POR_PAGINA);
-    for (let p = 2; p <= total; p++) {
-      urls.push(`${SITIO}/${h.slug}/${p}/`);
-    }
-  }
 
   return urls;
 }

@@ -15,23 +15,6 @@ const cssLinks = indexHtml.match(/<link rel="stylesheet" href="\/_astro\/[^>]+>/
 const cssLinksHtml = cssLinks.join('');
 
 const bundleOut = path.join(os.tmpdir(), `pc-static-renderer-${process.pid}-${Date.now()}.mjs`);
-const catDirLiteral = JSON.stringify(path.resolve('data/categorias'));
-
-const pluginContenido = {
-  name: 'pc-contenido-fs',
-  setup(buildCtx) {
-    buildCtx.onLoad({ filter: /[/\\]src[/\\]lib[/\\]contenido\.ts$/ }, (args) => {
-      let src = fs.readFileSync(args.path, 'utf8');
-      src =
-        `import fsNode from 'node:fs';\nimport pathNode from 'node:path';\n` +
-        src.replace(
-          /const modulos = import\.meta\.glob\([^)]+\);[\s\S]*?\n\}\);/,
-          `const extras = [];\nfor (const f of fsNode.readdirSync(${catDirLiteral}).filter((n) => n.endsWith('.json')).sort()) {\n  extras.push(...JSON.parse(fsNode.readFileSync(pathNode.join(${catDirLiteral}, f), 'utf8')));\n}`
-        );
-      return { contents: src, loader: 'ts', resolveDir: path.dirname(args.path) };
-    });
-  }
-};
 
 await esbuildCompile({
   entryPoints: [path.resolve('src/lib/static-renderer.ts')],
@@ -39,8 +22,7 @@ await esbuildCompile({
   bundle: true,
   platform: 'node',
   format: 'esm',
-  target: 'node20',
-  plugins: [pluginContenido]
+  target: 'node20'
 });
 
 try {

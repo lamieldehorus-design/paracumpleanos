@@ -1,5 +1,7 @@
-// Carga contenido.json + todos los archivos de data/categorias/*.json
-import base from '../../data/contenido.json';
+// Carga contenido.json + todos los archivos de data/categorias/*.json mediante node:fs
+// (mantiene bajo consumo de RAM y compilacion rapida incluso con 1.000+ categorias y 50.000+ textos)
+import fs from 'node:fs';
+import path from 'node:path';
 import {
   crearCatalogo,
   SITIO,
@@ -14,13 +16,23 @@ import {
   construirSetIndexables
 } from './catalogo';
 
-const modulos = import.meta.glob('../../data/categorias/*.json', { eager: true });
-let extras: any[] = [];
-Object.values(modulos as any).forEach(function (m: any) {
-  extras = extras.concat(m.default);
-});
+const dataDir = path.resolve(process.cwd(), 'data');
+const basePath = path.join(dataDir, 'contenido.json');
+const catDir = path.join(dataDir, 'categorias');
 
-const catalogo = crearCatalogo((base as any[]).concat(extras));
+const base: any[] = JSON.parse(fs.readFileSync(basePath, 'utf8'));
+const extras: any[] = [];
+if (fs.existsSync(catDir)) {
+  const files = fs
+    .readdirSync(catDir)
+    .filter((n) => n.endsWith('.json'))
+    .sort();
+  for (const f of files) {
+    extras.push(...JSON.parse(fs.readFileSync(path.join(catDir, f), 'utf8')));
+  }
+}
+
+const catalogo = crearCatalogo(base.concat(extras));
 
 export const indexablesSet = construirSetIndexables(catalogo.todosMensajes);
 

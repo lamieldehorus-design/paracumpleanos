@@ -352,6 +352,12 @@ const DEST_OCASION_NATURAL: Record<
     paraResumen: 'agradecer un año más de vida y compartirlo en redes',
     esParaMi: true
   },
+  'para mí mismo': {
+    frase: 'celebrar tu propio cumpleaños en primera persona',
+    enOcasion: 'en tu propio cumpleaños',
+    paraResumen: 'agradecer un año más de vida y celebrarlo en primera persona',
+    esParaMi: true
+  },
   'para mí 18 años': {
     frase: 'celebrar tus 18 años',
     enOcasion: 'al cumplir tus 18 años',
