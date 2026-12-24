@@ -288,7 +288,19 @@ export function obtenerDatosFiltrosJson(hub: any, mensajesTodos: any[]): string 
     };
   });
 
-  const json = JSON.stringify({ emoji: emojiHub, sitio: SITIO, items: datosCompactos });
+  const slugLower = slug.toLowerCase();
+  const esDuelo =
+    hub?.grupo === 'duelo_recuerdos' ||
+    /fallecid|hasta-el-cielo|condolencias|pesame|consuelo|luctuoso|tristes|nostalgia|extranas/.test(slugLower);
+  const hubNom = hub ? nombreHub(hub) : '';
+  const json = JSON.stringify({
+    emoji: emojiHub,
+    sitio: SITIO,
+    hubNombre: hubNom,
+    destinatario: hub?.destinatario || 'general',
+    esDuelo,
+    items: datosCompactos
+  });
   filtrosJsonCache.set(slug, json);
   return json;
 }
@@ -429,19 +441,67 @@ export function obtenerPersonalizadorInnerHtml(esDuelo: boolean): string {
 // 5. Compartir y OpinionesModeradas HTML builders (cero overhead JSX en 24k+ paginas)
 // =========================================================================
 
+export interface OpcionesPin {
+  descripcion?: string;
+  etiquetas?: string;
+  media?: string;
+}
+
+export function construirEtiquetasPin(
+  hub: any,
+  tonoLabel = '',
+  canalLabel = ''
+): string {
+  const lista: string[] = [];
+  const vistas = new Set<string>();
+  const agregar = (val?: string) => {
+    const limpio = String(val || '').replace(/\s+/g, ' ').trim();
+    if (!limpio) return;
+    const key = limpio.toLowerCase();
+    if (vistas.has(key)) return;
+    vistas.add(key);
+    lista.push(limpio);
+  };
+  const nombre = hub ? nombreHub(hub) : '';
+  const slugHub = String(hub?.slug || '').toLowerCase();
+  const esDuelo =
+    hub?.grupo === 'duelo_recuerdos' ||
+    /fallecid|hasta-el-cielo|condolencias|pesame|consuelo|luctuoso|tristes|nostalgia|extranas/.test(slugHub);
+  agregar(nombre);
+  if (hub?.destinatario && hub.destinatario !== 'general') {
+    agregar(
+      esDuelo
+        ? `Mensajes de ${hub.destinatario}`
+        : `Tarjetas de cumpleaños ${hub.destinatario}`
+    );
+  }
+  agregar(tonoLabel);
+  agregar(canalLabel);
+  agregar(esDuelo ? 'Tarjetas de condolencias' : 'Tarjetas para compartir');
+  agregar(esDuelo ? 'Palabras de consuelo' : 'Frases de cumpleaños');
+  return lista.slice(0, 6).join(', ');
+}
+
 export function renderCompartirHtml(
   texto: string,
   url: string,
   tituloCard = '',
   cuerpoCard = '',
   emojiCard = '🎂',
-  mostrarDescarga = false
+  mostrarDescarga = false,
+  pinOpts?: OpcionesPin
 ): string {
   const txtEsc = escHtml(texto);
   const titEsc = escHtml(tituloCard);
   const bodyEsc = escHtml(cuerpoCard);
   const emojiEsc = escHtml(emojiCard);
   const urlEsc = escHtml(url);
+  const pinDesc = String(pinOpts?.descripcion || texto || cuerpoCard).trim();
+  const pinTags = String(pinOpts?.etiquetas || 'Tarjetas para compartir, Frases de cumpleaños').trim();
+  const pinMedia = String(pinOpts?.media || SITIO + '/og-paracumpleanos.png').trim();
+  const pinDescEsc = escHtml(pinDesc);
+  const pinTagsEsc = escHtml(pinTags);
+  const pinMediaEsc = escHtml(pinMedia);
   const waHref = 'https://wa.me/?text=' + encodeURIComponent(texto);
   const fbHref = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
   const descHtml = mostrarDescarga
@@ -452,6 +512,7 @@ export function renderCompartirHtml(
     `<div class="acciones">` +
     `<a class="btn btn-wa" data-red="whatsapp" href="${waHref}" target="_blank" rel="noopener noreferrer nofollow">WhatsApp</a>` +
     `<button class="btn btn-ig" type="button" data-red="instagram" data-ig-title="${titEsc}" data-ig-body="${bodyEsc}" data-ig-emoji="${emojiEsc}" data-ig-text="${txtEsc}" data-ig-url="${urlEsc}">Instagram</button>` +
+    `<button class="btn btn-pin" type="button" data-red="pinterest" data-pin-title="${titEsc}" data-pin-body="${bodyEsc}" data-pin-emoji="${emojiEsc}" data-pin-text="${txtEsc}" data-pin-desc="${pinDescEsc}" data-pin-tags="${pinTagsEsc}" data-pin-url="${urlEsc}" data-pin-media="${pinMediaEsc}">Pinterest</button>` +
     `<a class="btn btn-fb" data-red="facebook" href="${fbHref}" target="_blank" rel="noopener noreferrer nofollow">Facebook</a>` +
     `<button class="btn btn-copiar" type="button" data-red="copiar" data-text="${txtEsc}">Copiar</button>` +
     descHtml +
@@ -573,19 +634,31 @@ export function renderMensajeDetalleInnerHtml(
   registro: any,
   hub: any,
   parrafosMsgHtml: string,
-  textoEnviar: string
+  textoEnviar: string,
+  explMsg?: any
 ): string {
   const slugEsc = escHtml(registro.slug);
   const titEsc = escHtml(registro.titulo);
   const origTxtEsc = escHtml(registro.texto);
   const urlMsg = SITIO + '/' + registro.slug + '/';
+  const clasif = clasificarMensaje(registro, hub);
+  const pinDescripcion =
+    explMsg && Array.isArray(explMsg.parrafos) && explMsg.parrafos.length
+      ? explMsg.parrafos.join('\n\n')
+      : registro.texto;
+  const pinEtiquetas = construirEtiquetasPin(hub, clasif.tonoLabel, clasif.canalLabel);
   const compartirHtml = renderCompartirHtml(
     textoEnviar,
     urlMsg,
     registro.titulo,
     registro.texto,
     hub.emoji,
-    true
+    true,
+    {
+      descripcion: pinDescripcion,
+      etiquetas: pinEtiquetas,
+      media: SITIO + '/og-paracumpleanos.png'
+    }
   );
   return (
     `<div id="mensaje-cuerpo" class="mensaje" data-slug="${slugEsc}" data-orig-texto="${origTxtEsc}" data-orig-titulo="${titEsc}">${parrafosMsgHtml}</div>` +

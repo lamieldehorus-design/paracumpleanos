@@ -516,7 +516,7 @@ const textoEnviar = esHub ? '' : registro.texto;
       ) : (
         <>
           {esAnivPersonalizable ? <PersonalizadorAniosAniversario modo="mensaje" /> : null}
-          <div id="mensaje-detalle-bloque" set:html={renderMensajeDetalleInnerHtml(registro, hub, parrafosMsgHtml, textoEnviar)} />
+          <div id="mensaje-detalle-bloque" set:html={renderMensajeDetalleInnerHtml(registro, hub, parrafosMsgHtml, textoEnviar, explMsg)} />
           <PersonalizadorTarjeta modo="mensaje" esDuelo={guiaMsg.perfil === 'duelo'} />
           <Fragment set:html={renderMensajePostDetalleHtml(guiaMsg, explMsg, relacionadas)} />
         </>

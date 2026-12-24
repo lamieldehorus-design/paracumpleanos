@@ -911,6 +911,8 @@ img { max-width: 100%; }
 .btn-wa:hover { background: #166534; }
 .btn-ig { background: linear-gradient(135deg, #c93b2d 0%, #e11d74 55%, #ea580c 100%); color: #fff; }
 .btn-ig:hover { filter: brightness(0.94); }
+.btn-pin { background: #bd081c; color: #fff; }
+.btn-pin:hover { background: #9c0617; }
 .btn-fb { background: #1d4ed8; color: #fff; }
 .btn-fb:hover { background: #1e40af; }
 .btn-copiar { background: var(--rosa-oscuro); color: #fff; }
@@ -6143,5 +6145,199 @@ input, textarea, select { font-size: 16px; }
 }
 .fm-persona-bloque[hidden] {
   display: none !important;
+}
+
+/* Pinterest: estadisticas + asistente modal para Crear Pin */
+.comp-redes-grid {
+  grid-template-columns: repeat(auto-fit, minmax(126px, 1fr));
+}
+.comp-badge--pinterest {
+  background: #fee2e2;
+  color: #991b1b;
+}
+.comp-mini-stat--pinterest strong {
+  color: #bd081c;
+}
+.comp-red-card--pin .comp-red-barra span {
+  background: #bd081c;
+}
+
+.pc-pin-dialog {
+  width: min(760px, calc(100vw - 24px));
+  max-height: min(90vh, 780px);
+  padding: 0;
+  border: 1px solid var(--borde, #e5e7eb);
+  border-radius: 16px;
+  background: var(--papel, #fffaf5);
+  color: var(--texto, #1f2937);
+  box-shadow: 0 22px 50px rgba(15, 23, 42, 0.24);
+  overflow: hidden;
+}
+.pc-pin-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.54);
+  backdrop-filter: blur(2px);
+}
+.pc-pin-dialog-wrap {
+  display: flex;
+  flex-direction: column;
+  max-height: min(90vh, 780px);
+}
+.pc-pin-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #fff;
+  border-bottom: 1px solid var(--borde, #e5e7eb);
+}
+.pc-pin-dialog-head h2 {
+  margin: 0;
+  font-family: var(--fuente-display);
+  font-size: 1.24rem;
+  color: var(--texto, #1f2937);
+}
+.pc-pin-cerrar {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--borde, #e5e7eb);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--texto, #1f2937);
+  font-size: 1.35rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.pc-pin-cerrar:hover {
+  border-color: var(--coral, #e11d74);
+  color: var(--rosa-oscuro, #be185d);
+}
+.pc-pin-dialog-body {
+  padding: 16px 20px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.pc-pin-aviso {
+  margin: 0;
+  padding: 10px 14px;
+  background: #fff;
+  border: 1px solid var(--borde, #e5e7eb);
+  border-left: 4px solid #bd081c;
+  border-radius: 10px;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--texto-suave, #4b5563);
+}
+.pc-pin-grid {
+  display: grid;
+  grid-template-columns: minmax(190px, 230px) 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.pc-pin-preview-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pc-pin-preview-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 12px;
+  border: 1px solid var(--borde, #e5e7eb);
+  background: #fff;
+  box-shadow: var(--sombra);
+}
+.pc-pin-btn-full {
+  width: 100%;
+  justify-content: center;
+}
+.pc-pin-campos-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pc-pin-campo {
+  background: #fff;
+  border: 1px solid var(--borde, #e5e7eb);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.pc-pin-campo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.pc-pin-campo-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--texto-suave, #4b5563);
+}
+.pc-pin-btn-copiar {
+  min-height: 30px;
+  padding: 4px 10px;
+  font-size: 0.8rem;
+}
+.pc-pin-campo-input {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1px solid var(--borde-suave, #f1e5dc);
+  border-radius: 8px;
+  padding: 8px 10px;
+  background: var(--papel, #fffaf5);
+  color: var(--texto, #1f2937);
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  resize: vertical;
+}
+.pc-pin-dialog-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  background: #fff;
+  border-top: 1px solid var(--borde, #e5e7eb);
+}
+.pc-pin-link-directo {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+}
+@media (max-width: 640px) {
+  .pc-pin-grid {
+    grid-template-columns: 1fr;
+  }
+  .pc-pin-preview-img {
+    max-width: 240px;
+    margin-inline: auto;
+  }
+  .pc-pin-dialog-foot {
+    justify-content: stretch;
+  }
+  .pc-pin-dialog-foot > * {
+    flex: 1 1 100%;
+    justify-content: center;
+    text-align: center;
+  }
+}
+@media print {
+  .pc-pin-dialog {
+    display: none !important;
+  }
 }
 

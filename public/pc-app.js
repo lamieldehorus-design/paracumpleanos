@@ -463,6 +463,266 @@
           return;
         }
 
+        var pin = e.target.closest ? e.target.closest('.btn-pin') : null;
+        if (pin) {
+          var slugPin = detectarSlugDesdeNodo(pin);
+          if (slugPin && window.pcRegistrarPopularidadPub) window.pcRegistrarPopularidadPub(slugPin, 3);
+          if (window.pcRegistrarCompartido) window.pcRegistrarCompartido('pinterest', detectarMetaCompartido(pin));
+          var visualPin = (pin.closest && pin.closest('.herr-modulo') && pin.closest('.herr-modulo').querySelector('.tarjeta-visual')) || document.querySelector('.tarjeta-visual');
+          var pinTitulo = String(pin.getAttribute('data-pin-title') || document.title || '').trim();
+          var pinCuerpo = pin.getAttribute('data-pin-body') || '';
+          var pinEmoji = pin.getAttribute('data-pin-emoji') || '🎂';
+          var pinTexto = pin.getAttribute('data-pin-text') || pinCuerpo;
+          var pinDesc = String(pin.getAttribute('data-pin-desc') || pinTexto || '').trim();
+          var pinTags = String(pin.getAttribute('data-pin-tags') || 'Tarjetas para compartir, Frases de cumpleaños').trim();
+          var pinUrl = String(pin.getAttribute('data-pin-url') || window.location.href).trim();
+          var pinMedia = String(pin.getAttribute('data-pin-media') || 'https://paracumpleanos.com/og-paracumpleanos.png').trim();
+          var pinDescUrl = pinDesc.length > 500
+            ? pinDesc.slice(0, 497).replace(/\s+\S*$/, '') + '…'
+            : pinDesc;
+          var pinCreateUrl =
+            'https://www.pinterest.com/pin/create/button/?url=' +
+            encodeURIComponent(pinUrl) +
+            '&media=' +
+            encodeURIComponent(pinMedia) +
+            '&description=' +
+            encodeURIComponent(pinDescUrl);
+
+          var resPin = generarCanvasTarjeta({
+            title: pinTitulo,
+            mostrarTitulo: pin.getAttribute('data-mostrar-titulo') === '1',
+            body: pinCuerpo,
+            emoji: pinEmoji,
+            fuente: pin.getAttribute('data-fuente') || '',
+            formato: pin.getAttribute('data-formato') || '',
+            subtitulo: pin.getAttribute('data-subtitulo') || '',
+            visualEl: visualPin
+          });
+
+          var pinArchivo = resPin && resPin.formato === 'story'
+            ? 'tarjeta-story-pinterest.png'
+            : 'tarjeta-pinterest.png';
+          var pinDataUrl = '';
+          if (resPin) {
+            try {
+              pinDataUrl = resPin.canvas.toDataURL('image/png');
+              var linkPinDl = document.createElement('a');
+              linkPinDl.download = pinArchivo;
+              linkPinDl.href = pinDataUrl;
+              document.body.appendChild(linkPinDl);
+              linkPinDl.click();
+              document.body.removeChild(linkPinDl);
+            } catch (_) {}
+          }
+
+          function abrirAsistentePin() {
+            var dlg = document.getElementById('pc-pin-dialog');
+            if (dlg && dlg.parentNode) dlg.parentNode.removeChild(dlg);
+
+            dlg = document.createElement('dialog');
+            dlg.id = 'pc-pin-dialog';
+            dlg.className = 'pc-pin-dialog';
+            dlg.setAttribute('aria-labelledby', 'pc-pin-dialog-titulo');
+
+            var wrap = document.createElement('div');
+            wrap.className = 'pc-pin-dialog-wrap';
+
+            var head = document.createElement('div');
+            head.className = 'pc-pin-dialog-head';
+            var h2 = document.createElement('h2');
+            h2.id = 'pc-pin-dialog-titulo';
+            h2.textContent = 'Preparar Pin para Pinterest';
+            head.appendChild(h2);
+            var btnX = document.createElement('button');
+            btnX.type = 'button';
+            btnX.className = 'pc-pin-cerrar';
+            btnX.setAttribute('aria-label', 'Cerrar ventana de Pinterest');
+            btnX.textContent = '×';
+            head.appendChild(btnX);
+            wrap.appendChild(head);
+
+            var body = document.createElement('div');
+            body.className = 'pc-pin-dialog-body';
+
+            var aviso = document.createElement('p');
+            aviso.className = 'pc-pin-aviso';
+            aviso.textContent = '✓ Descargamos tu tarjeta PNG exacta (' + pinArchivo + '). Pinterest solo permite precargar enlace y descripción por URL (no imágenes locales ni título/etiquetas), así que acá tenés cada campo listo para copiar con un clic:';
+            body.appendChild(aviso);
+
+            var grid = document.createElement('div');
+            grid.className = 'pc-pin-grid';
+
+            if (pinDataUrl) {
+              var prevCol = document.createElement('div');
+              prevCol.className = 'pc-pin-preview-col';
+              var imgPrev = document.createElement('img');
+              imgPrev.className = 'pc-pin-preview-img';
+              imgPrev.src = pinDataUrl;
+              imgPrev.alt = 'Vista previa de la tarjeta para Pinterest: ' + pinTitulo;
+              prevCol.appendChild(imgPrev);
+
+              var btnReDl = document.createElement('button');
+              btnReDl.type = 'button';
+              btnReDl.className = 'btn btn-descargar btn-sm pc-pin-btn-full';
+              btnReDl.textContent = 'Descargar PNG de nuevo';
+              btnReDl.addEventListener('click', function () {
+                var a2 = document.createElement('a');
+                a2.download = pinArchivo;
+                a2.href = pinDataUrl;
+                document.body.appendChild(a2);
+                a2.click();
+                document.body.removeChild(a2);
+                if (window.pcMostrarToast) window.pcMostrarToast('✓ Tarjeta PNG descargada.');
+              });
+              prevCol.appendChild(btnReDl);
+
+              if (resPin && resPin.canvas.toBlob && navigator.share && navigator.canShare) {
+                var btnNativo = document.createElement('button');
+                btnNativo.type = 'button';
+                btnNativo.className = 'btn btn-pin btn-sm pc-pin-btn-full';
+                btnNativo.textContent = 'Compartir imagen (móvil)';
+                btnNativo.hidden = true;
+                prevCol.appendChild(btnNativo);
+                try {
+                  resPin.canvas.toBlob(function (blob) {
+                    if (!blob) return;
+                    try {
+                      var filePin = new File([blob], pinArchivo, { type: 'image/png' });
+                      if (navigator.canShare({ files: [filePin] })) {
+                        btnNativo.hidden = false;
+                        btnNativo.addEventListener('click', function () {
+                          navigator.share({
+                            files: [filePin],
+                            title: pinTitulo,
+                            text: pinDesc + '\n\n' + pinUrl,
+                            url: pinUrl
+                          }).catch(function () {});
+                        });
+                      }
+                    } catch (_) {}
+                  }, 'image/png');
+                } catch (_) {}
+              }
+
+              grid.appendChild(prevCol);
+            }
+
+            var camposCol = document.createElement('div');
+            camposCol.className = 'pc-pin-campos-col';
+
+            function agregarCampoPin(labelTxt, valorTxt, filas) {
+              var bloque = document.createElement('div');
+              bloque.className = 'pc-pin-campo';
+              var top = document.createElement('div');
+              top.className = 'pc-pin-campo-top';
+              var lbl = document.createElement('span');
+              lbl.className = 'pc-pin-campo-label';
+              lbl.textContent = labelTxt;
+              var btnC = document.createElement('button');
+              btnC.type = 'button';
+              btnC.className = 'btn-leer-mas pc-pin-btn-copiar';
+              btnC.textContent = 'Copiar';
+              btnC.addEventListener('click', function () {
+                copiarAlPortapapeles(valorTxt).then(function (ok) {
+                  if (!ok) return;
+                  var orig = btnC.textContent;
+                  btnC.textContent = '¡Copiado! ✓';
+                  setTimeout(function () { btnC.textContent = orig; }, 1800);
+                });
+              });
+              top.appendChild(lbl);
+              top.appendChild(btnC);
+              bloque.appendChild(top);
+
+              var inputEl;
+              if (filas && filas > 1) {
+                inputEl = document.createElement('textarea');
+                inputEl.rows = filas;
+              } else {
+                inputEl = document.createElement('input');
+                inputEl.type = 'text';
+              }
+              inputEl.readOnly = true;
+              inputEl.className = 'pc-pin-campo-input';
+              inputEl.value = valorTxt;
+              inputEl.addEventListener('focus', function () { inputEl.select(); });
+              bloque.appendChild(inputEl);
+              camposCol.appendChild(bloque);
+            }
+
+            agregarCampoPin('Título', pinTitulo, 1);
+            agregarCampoPin('Descripción', pinDesc, 4);
+            agregarCampoPin('Etiquetas (temas)', pinTags, 1);
+            agregarCampoPin('Enlace', pinUrl, 1);
+
+            grid.appendChild(camposCol);
+            body.appendChild(grid);
+            wrap.appendChild(body);
+
+            var foot = document.createElement('div');
+            foot.className = 'pc-pin-dialog-foot';
+
+            var btnTodo = document.createElement('button');
+            btnTodo.type = 'button';
+            btnTodo.className = 'btn btn-copiar';
+            btnTodo.textContent = 'Copiar todo';
+            btnTodo.addEventListener('click', function () {
+              var bloqueTodo =
+                'Título: ' + pinTitulo + '\n\n' +
+                'Descripción:\n' + pinDesc + '\n\n' +
+                'Etiquetas: ' + pinTags + '\n' +
+                'Enlace: ' + pinUrl;
+              copiarAlPortapapeles(bloqueTodo).then(function (ok) {
+                if (!ok) return;
+                btnTodo.textContent = '¡Todo copiado! ✓';
+                setTimeout(function () { btnTodo.textContent = 'Copiar todo'; }, 2000);
+              });
+            });
+            foot.appendChild(btnTodo);
+
+            var aDirecto = document.createElement('a');
+            aDirecto.className = 'btn-leer-mas pc-pin-link-directo';
+            aDirecto.href = 'https://www.pinterest.com/pin-creation-tool/';
+            aDirecto.target = '_blank';
+            aDirecto.rel = 'noopener noreferrer';
+            aDirecto.textContent = 'Crear Pin directo →';
+            foot.appendChild(aDirecto);
+
+            var aAbrir = document.createElement('a');
+            aAbrir.className = 'btn btn-pin';
+            aAbrir.href = pinCreateUrl;
+            aAbrir.target = '_blank';
+            aAbrir.rel = 'noopener noreferrer';
+            aAbrir.textContent = 'Abrir Pinterest (Crear Pin) →';
+            foot.appendChild(aAbrir);
+
+            wrap.appendChild(foot);
+            dlg.appendChild(wrap);
+            document.body.appendChild(dlg);
+
+            function cerrarPin() {
+              if (typeof dlg.close === 'function' && dlg.open) dlg.close();
+              else dlg.removeAttribute('open');
+            }
+            btnX.addEventListener('click', cerrarPin);
+            dlg.addEventListener('click', function (ev) {
+              if (ev.target === dlg) cerrarPin();
+            });
+            dlg.addEventListener('close', function () {
+              if (dlg.parentNode) dlg.parentNode.removeChild(dlg);
+            });
+
+            if (typeof dlg.showModal === 'function') {
+              dlg.showModal();
+            } else {
+              dlg.setAttribute('open', 'open');
+            }
+          }
+
+          abrirAsistentePin();
+          return;
+        }
+
         var imp = e.target.closest ? e.target.closest('.btn-imprimir') : null;
         if (imp) {
           var printMode = imp.getAttribute('data-print-mode') || '';
@@ -666,10 +926,11 @@
       (function () {
         var FAV_KEY = 'pc_favoritas_v1';
         var COMP_KEY = 'pc_compartidos_v1';
-        var REDES = ['whatsapp', 'instagram', 'facebook', 'copiar'];
+        var REDES = ['whatsapp', 'instagram', 'pinterest', 'facebook', 'copiar'];
         var NOMBRES_RED = {
           whatsapp: 'WhatsApp',
           instagram: 'Instagram',
+          pinterest: 'Pinterest',
           facebook: 'Facebook',
           copiar: 'Copiar'
         };
@@ -717,7 +978,7 @@
           return {
             version: 1,
             actualizado: '',
-            totales: { whatsapp: 0, instagram: 0, facebook: 0, copiar: 0 },
+            totales: { whatsapp: 0, instagram: 0, pinterest: 0, facebook: 0, copiar: 0 },
             totalGlobal: 0,
             items: {},
             historial: []
@@ -733,10 +994,11 @@
             var r = {
               whatsapp: Math.max(0, Math.floor(Number(it.redes.whatsapp) || 0)),
               instagram: Math.max(0, Math.floor(Number(it.redes.instagram) || 0)),
+              pinterest: Math.max(0, Math.floor(Number(it.redes.pinterest) || 0)),
               facebook: Math.max(0, Math.floor(Number(it.redes.facebook) || 0)),
               copiar: Math.max(0, Math.floor(Number(it.redes.copiar) || 0))
             };
-            var tot = r.whatsapp + r.instagram + r.facebook + r.copiar;
+            var tot = r.whatsapp + r.instagram + r.pinterest + r.facebook + r.copiar;
             if (tot <= 0) return;
             var sl = String(it.slug || k).trim();
             if (!sl) return;
@@ -751,12 +1013,14 @@
             };
             limpio.totales.whatsapp += r.whatsapp;
             limpio.totales.instagram += r.instagram;
+            limpio.totales.pinterest += r.pinterest;
             limpio.totales.facebook += r.facebook;
             limpio.totales.copiar += r.copiar;
           });
           limpio.totalGlobal =
             limpio.totales.whatsapp +
             limpio.totales.instagram +
+            limpio.totales.pinterest +
             limpio.totales.facebook +
             limpio.totales.copiar;
           if (Array.isArray(raw.historial)) {
@@ -799,7 +1063,7 @@
             titulo: ev.titulo || ev.slug,
             url: ev.url || ('/' + ev.slug + '/'),
             emoji: ev.emoji || '🎂',
-            redes: { whatsapp: 0, instagram: 0, facebook: 0, copiar: 0 },
+            redes: { whatsapp: 0, instagram: 0, pinterest: 0, facebook: 0, copiar: 0 },
             total: 0,
             ultimo: ''
           };
@@ -807,13 +1071,14 @@
           prev.url = ev.url || prev.url;
           prev.emoji = ev.emoji || prev.emoji;
           prev.redes[ev.red] = (prev.redes[ev.red] || 0) + 1;
-          prev.total = prev.redes.whatsapp + prev.redes.instagram + prev.redes.facebook + prev.redes.copiar;
+          prev.total = prev.redes.whatsapp + prev.redes.instagram + prev.redes.pinterest + prev.redes.facebook + prev.redes.copiar;
           prev.ultimo = ev.fecha || prev.ultimo;
           estado.items[ev.slug] = prev;
           estado.totales[ev.red] = (estado.totales[ev.red] || 0) + 1;
           estado.totalGlobal =
             estado.totales.whatsapp +
             estado.totales.instagram +
+            estado.totales.pinterest +
             estado.totales.facebook +
             estado.totales.copiar;
           estado.actualizado = ev.fecha || estado.actualizado;
@@ -994,7 +1259,7 @@
               p.className = 'comp-vacio';
               p.textContent =
                 est.totalGlobal === 0
-                  ? 'Todavía no hay compartidos registrados. Tocá WhatsApp, Instagram, Facebook o Copiar en cualquier dedicatoria para sumar al ranking público.'
+                  ? 'Todavía no hay compartidos registrados. Tocá WhatsApp, Instagram, Pinterest, Facebook o Copiar en cualquier dedicatoria para sumar al ranking público.'
                   : 'Todavía no hay dedicatorias compartidas en ' + NOMBRES_RED[filtroRedHome] + '. Probá otra red o tocá «Todas las redes».';
               contLista.appendChild(p);
             } else {
@@ -1059,7 +1324,7 @@
           if (!ranking.length) {
             var p = document.createElement('p');
             p.className = 'pc-fav-vacio';
-            p.textContent = 'Aún no hay compartidos registrados. Cuando un visitante comparta por WhatsApp, Instagram, Facebook o Copiar, aparecerán aquí separados por red.';
+            p.textContent = 'Aún no hay compartidos registrados. Cuando un visitante comparta por WhatsApp, Instagram, Pinterest, Facebook o Copiar, aparecerán aquí separados por red.';
             modalCompLista.appendChild(p);
           } else {
             ranking.forEach(function (item, idx) {

@@ -33,6 +33,7 @@ import {
   obtenerDatosFiltrosJson,
   obtenerFiltrosToolbarHtml,
   obtenerPersonalizadorInnerHtml,
+  construirEtiquetasPin,
   renderCompartirHtml,
   renderOpinionesModeradasHtml,
   renderJsonLdHtml,
@@ -297,7 +298,11 @@ function renderTarjetaMensajeHtml(m: any, hub: any): string {
     `<button type="button" class="btn-leer-mas" aria-expanded="false" aria-label="Leer completo: ${titEsc}">Leer completo ▾</button>` +
     `<button type="button" class="btn-favorita" aria-pressed="false" data-fav-slug="${slugEsc}" data-fav-titulo="${titEsc}" data-fav-emoji="${emojiEsc}" aria-label="Guardar en favoritas: ${titEsc}">♡ Guardar</button>` +
     `</div><a class="card-cta-tarjeta" href="/${slugEsc}/" aria-label="Abrir tarjeta PNG de: ${titEsc}">Tarjeta PNG / Story →</a></div>` +
-    renderCompartirHtml(textoStr, SITIO + '/' + m.slug + '/', m.titulo, textoStr, hub.emoji || '🎂', false) +
+    renderCompartirHtml(textoStr, SITIO + '/' + m.slug + '/', m.titulo, textoStr, hub.emoji || '🎂', false, {
+      descripcion: textoStr,
+      etiquetas: construirEtiquetasPin(hub, clasif.tonoLabel, clasif.canalLabel),
+      media: SITIO + '/og-paracumpleanos.png'
+    }) +
     `</article>`
   );
 }
@@ -381,7 +386,7 @@ function renderMensajeEstandar(registro: any, cssLinksHtml: string): string {
     `<span aria-hidden="true">·</span><span>${guiaMsg.clasificacion.palabras} palabras (${escHtml(guiaMsg.clasificacion.tiempoLectura)})</span>` +
     `</p>` +
     `<section class="contexto-frase-cosmico" aria-labelledby="contexto-frase-titulo">${renderContextoCosmicoInnerHtml(explMsg)}</section>` +
-    `<div id="mensaje-detalle-bloque">${renderMensajeDetalleInnerHtml(registro, hub, parrafosMsgHtml, registro.texto)}</div>` +
+    `<div id="mensaje-detalle-bloque">${renderMensajeDetalleInnerHtml(registro, hub, parrafosMsgHtml, registro.texto, explMsg)}</div>` +
     persHtml +
     renderMensajePostDetalleHtml(guiaMsg, explMsg, relacionadas) +
     renderOpinionesModeradasHtml(`msg:${registro.slug}`, registro.titulo, `/${registro.slug}/`, 'texto') +

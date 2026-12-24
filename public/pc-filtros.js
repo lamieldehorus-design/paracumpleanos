@@ -139,6 +139,44 @@
         btnIg.textContent = 'Instagram';
         acc.appendChild(btnIg);
 
+        var pinTagsLista = [];
+        var pinTagsVistos = {};
+        function agregarTagPin(val) {
+          var limpio = String(val || '').replace(/\s+/g, ' ').trim();
+          if (!limpio) return;
+          var k = limpio.toLowerCase();
+          if (pinTagsVistos[k]) return;
+          pinTagsVistos[k] = true;
+          pinTagsLista.push(limpio);
+        }
+        agregarTagPin(payload.hubNombre);
+        if (payload.destinatario && payload.destinatario !== 'general') {
+          agregarTagPin(
+            payload.esDuelo
+              ? 'Mensajes de ' + payload.destinatario
+              : 'Tarjetas de cumpleaños ' + payload.destinatario
+          );
+        }
+        agregarTagPin(item.tonoLabel);
+        agregarTagPin(item.canalLabel);
+        agregarTagPin(payload.esDuelo ? 'Tarjetas de condolencias' : 'Tarjetas para compartir');
+        agregarTagPin(payload.esDuelo ? 'Palabras de consuelo' : 'Frases de cumpleaños');
+
+        var btnPin = document.createElement('button');
+        btnPin.className = 'btn btn-pin';
+        btnPin.type = 'button';
+        btnPin.setAttribute('data-red', 'pinterest');
+        btnPin.setAttribute('data-pin-title', item.titulo);
+        btnPin.setAttribute('data-pin-body', item.texto);
+        btnPin.setAttribute('data-pin-emoji', emojiItem);
+        btnPin.setAttribute('data-pin-text', item.texto);
+        btnPin.setAttribute('data-pin-desc', item.texto);
+        btnPin.setAttribute('data-pin-tags', pinTagsLista.slice(0, 6).join(', '));
+        btnPin.setAttribute('data-pin-url', urlItem);
+        btnPin.setAttribute('data-pin-media', sitioBase + '/og-paracumpleanos.png');
+        btnPin.textContent = 'Pinterest';
+        acc.appendChild(btnPin);
+
         var aFb = document.createElement('a');
         aFb.className = 'btn btn-fb';
         aFb.setAttribute('data-red', 'facebook');

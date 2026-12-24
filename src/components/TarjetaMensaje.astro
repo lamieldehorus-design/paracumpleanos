@@ -2,7 +2,7 @@
 import Compartir from './Compartir.astro';
 import { SITIO, hubDe, nombreHub } from '../lib/contenido.ts';
 import { clasificarMensaje } from '../lib/editorial.ts';
-import { formatearParrafosHtml } from '../lib/layout-cache.ts';
+import { construirEtiquetasPin, formatearParrafosHtml } from '../lib/layout-cache.ts';
 interface Props {
   m: any;
   hub?: any;
@@ -86,6 +86,8 @@ const esBanderinGuia = hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir'
       tituloCard={m.titulo}
       cuerpoCard={m.texto}
       emojiCard={hubRef.emoji || '🎂'}
+      descripcionPin={m.texto}
+      etiquetasPin={construirEtiquetasPin(hubRef, clasif.tonoLabel, clasif.canalLabel)}
     />
   )}
 </article>

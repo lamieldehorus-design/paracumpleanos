@@ -258,6 +258,15 @@
         btn.setAttribute('data-formato', formatoActual);
         btn.setAttribute('data-subtitulo', subLimpio);
       });
+
+      document.querySelectorAll('.btn-pin').forEach(function (btn) {
+        if (!btn.getAttribute('data-orig-emoji')) btn.setAttribute('data-orig-emoji', btn.getAttribute('data-pin-emoji') || '🎂');
+        if (iconoActual) btn.setAttribute('data-pin-emoji', iconoActual);
+        else btn.setAttribute('data-pin-emoji', btn.getAttribute('data-orig-emoji'));
+        btn.setAttribute('data-fuente', fuenteActual);
+        btn.setAttribute('data-formato', formatoActual);
+        btn.setAttribute('data-subtitulo', subLimpio);
+      });
     }
 
     function renderizarMensajeUnico(nombre, firma, posdata) {
@@ -277,12 +286,17 @@
         if (btnWa) btnWa.setAttribute('href', 'https://wa.me/?text=' + encodeURIComponent(completo));
         var btnDl = root.querySelector('.btn-descargar');
         var btnIg = root.querySelector('.btn-ig');
+        var btnPin = root.querySelector('.btn-pin');
         var visualExt = root.querySelector('.tarjeta-visual-extracto');
         if (visualExt) renderizarParrafosDom(visualExt, textoPers);
         if (btnDl) btnDl.setAttribute('data-body', textoPers);
         if (btnIg) {
           btnIg.setAttribute('data-ig-body', textoPers);
           btnIg.setAttribute('data-ig-text', completo);
+        }
+        if (btnPin) {
+          btnPin.setAttribute('data-pin-body', textoPers);
+          btnPin.setAttribute('data-pin-text', completo);
         }
       }
     }
@@ -314,6 +328,11 @@
         if (btnIg) {
           btnIg.setAttribute('data-ig-body', persTxt);
           btnIg.setAttribute('data-ig-text', completo);
+        }
+        var btnPin = card.querySelector('.btn-pin');
+        if (btnPin) {
+          btnPin.setAttribute('data-pin-body', persTxt);
+          btnPin.setAttribute('data-pin-text', completo);
         }
       });
 
