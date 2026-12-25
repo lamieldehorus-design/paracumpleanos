@@ -35,6 +35,7 @@ import {
   obtenerPersonalizadorInnerHtml,
   construirEtiquetasPin,
   renderCompartirHtml,
+  renderFollowPinterestHtml,
   renderOpinionesModeradasHtml,
   renderJsonLdHtml,
   renderNavLinksHtml,
@@ -489,6 +490,7 @@ function renderPaginaEstandar(hub: any, pagina: number, total: number, cssLinksH
     `<span>${msj.length} dedicatorias inéditas</span><span aria-hidden="true">·</span>` +
     `<span>Abrí cada texto para personalizar su tarjeta</span></p>` +
     `<div class="lead-bloque">${leadHtml}</div>` +
+    renderFollowPinterestHtml('Guardá nuevas tarjetas y frases cada semana: seguinos en Pinterest.') +
     `<section class="filtros-segmentacion-wrap" aria-label="Filtrar todas las publicaciones de esta categoría">${toolbarHtml}</section>` +
     `<script id="pc-cat-mensajes-json" type="application/json">${payloadJson}</script>` +
     `<script src="/pc-filtros.js"></script>` +

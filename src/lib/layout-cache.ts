@@ -630,6 +630,17 @@ export function renderContextoCosmicoInnerHtml(explMsg: any): string {
   );
 }
 
+export function renderFollowPinterestHtml(
+  texto = '¿Te gustó esta tarjeta? Seguinos en Pinterest para ver nuevas dedicatorias cada semana.'
+): string {
+  return (
+    `<aside class="pc-pin-follow-bar" aria-label="Seguir a Para Cumpleaños en Pinterest">` +
+    `<span class="pc-pin-follow-texto">${escHtml(texto)}</span>` +
+    `<a href="https://www.pinterest.com/paracumpleanos/" data-pin-do="buttonFollow" target="_blank" rel="noopener noreferrer">Para&nbsp;Cumpleaños</a>` +
+    `</aside>`
+  );
+}
+
 export function renderMensajeDetalleInnerHtml(
   registro: any,
   hub: any,
@@ -668,7 +679,8 @@ export function renderMensajeDetalleInnerHtml(
     `<div class="tarjeta-visual-foto-wrap" hidden><img class="tarjeta-visual-foto" alt="Foto personalizada para la tarjeta" /></div>` +
     `<div class="tarjeta-visual-extracto">${parrafosMsgHtml}</div>` +
     `<p class="tarjeta-visual-marca">paracumpleanos.com</p></div>` +
-    compartirHtml
+    compartirHtml +
+    renderFollowPinterestHtml()
   );
 }
 

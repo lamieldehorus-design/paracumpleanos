@@ -37,6 +37,7 @@ import { PARES_CONTEXTUALES } from '../lib/pares-contextuales.ts';
 import {
   formatearParrafosHtml,
   obtenerHermanasHtml,
+  renderFollowPinterestHtml,
   renderContextoCosmicoInnerHtml,
   renderMensajeDetalleInnerHtml,
   renderMensajePostDetalleHtml
@@ -216,6 +217,8 @@ const textoEnviar = esHub ? '' : registro.texto;
         })}
         <p class="lead-panorama">{editorialHub.resumenColeccion}</p>
       </div>
+
+      <Fragment set:html={renderFollowPinterestHtml('Guardá nuevas tarjetas y frases cada semana: seguinos en Pinterest.')} />
 
       {parContextual ? (
         <aside class="enlace-par-contextual" aria-label="Colecciones complementarias">
