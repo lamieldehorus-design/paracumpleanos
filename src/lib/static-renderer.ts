@@ -135,6 +135,8 @@ const BODY_FOOTER_TAIL =
   `<div class="pie-marca"><a href="/" class="pie-logo" aria-label="ParaCumpleanos — Volver al inicio">` +
   `<img src="/logopc.png" alt="ParaCumpleanos" class="pie-logo-img" width="131" height="44" loading="lazy" decoding="async" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />` +
   `<span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span></a></div>` +
+  `<div class="pie-pinterest-follow"><span class="pie-pinterest-label">Seguinos en Pinterest:</span>` +
+  `<a href="https://www.pinterest.com/paracumpleanos/" data-pin-do="buttonFollow" target="_blank" rel="noopener noreferrer">Para&nbsp;Cumpleaños</a></div>` +
   `<p>ParaCumpleanos — ${TOTAL_CATEGORIAS} colecciones, ${TOTAL_PAISES} hitos históricos mundiales, ${TOTAL_GUIAS} guías prácticas y ${TOTAL_MENSAJES_FMT} textos originales en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>` +
   `<div class="pie-gsc-strip" aria-label="Colecciones más buscadas"><p class="pie-gsc-titulo">Colecciones más buscadas:</p><div class="pie-gsc-links">` +
   `<a href="/feliz-cumpleanos-prima-dios-te-bendiga/">Prima, Dios te bendiga</a>` +
@@ -199,7 +201,8 @@ const BODY_FOOTER_TAIL =
   `<button type="button" id="pc-cmp-modal-guardar" class="pc-cmp-btn pc-cmp-btn--sec">Guardar preferencias</button>` +
   `<button type="button" id="pc-cmp-modal-aceptar" class="pc-cmp-btn pc-cmp-btn--pri">Aceptar todo</button></div></dialog>` +
   `<div id="pc-toast" class="pc-toast" role="status" aria-live="polite" hidden></div>` +
-  `<script src="/pc-app.js"></script></body></html>`;
+  `<script src="/pc-app.js"></script>` +
+  `<script type="text/javascript" async defer src="https://assets.pinterest.com/js/pinit.js"></script></body></html>`;
 
 const PERSONALIZADOR_HTML_DUELO =
   `<section class="personalizador" aria-label="Personalizar felicitación en vivo" data-modo="mensaje" data-duelo="1" data-tema-default="elegante">` +

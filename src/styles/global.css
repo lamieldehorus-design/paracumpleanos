@@ -6335,8 +6335,47 @@ input, textarea, select { font-size: 16px; }
     text-align: center;
   }
 }
+.pie-pinterest-follow {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 10px;
+  margin: 4px auto 14px;
+  padding: 6px 14px;
+  border: 1px solid var(--borde, #e5e7eb);
+  border-radius: 999px;
+  background: #fff;
+}
+.pie-pinterest-label {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: var(--texto-suave, #4b5563);
+}
+.pie-pinterest-follow a[data-pin-do="buttonFollow"] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #bd081c;
+  color: #fff;
+  font-size: 0.84rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background-color 0.15s ease;
+}
+.pie-pinterest-follow a[data-pin-do="buttonFollow"]:hover {
+  background: #9c0617;
+}
+.pie-pinterest-follow [class*="PIN_"] {
+  vertical-align: middle;
+}
 @media print {
-  .pc-pin-dialog {
+  .pc-pin-dialog,
+  .pie-pinterest-follow {
     display: none !important;
   }
 }

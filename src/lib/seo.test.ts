@@ -198,6 +198,12 @@ test('Base.astro y static-renderer.ts no emiten meta keywords y exponen og:image
   assert.ok(staticSrc.includes('<meta name="business-profile-verification" content="y9JWQm1F05qaBsfuqxyjTAy17bi9zDw8GzH2za13PSM" />'));
   assert.ok(baseSrc.includes('<meta name="p:domain_verify" content="70d0bdb183fd17d90ab42812b2861676" />'));
   assert.ok(staticSrc.includes('<meta name="p:domain_verify" content="70d0bdb183fd17d90ab42812b2861676" />'));
+  assert.ok(baseSrc.includes('href="https://www.pinterest.com/paracumpleanos/"'));
+  assert.ok(staticSrc.includes('href="https://www.pinterest.com/paracumpleanos/"'));
+  assert.ok(baseSrc.includes('data-pin-do="buttonFollow"'));
+  assert.ok(staticSrc.includes('data-pin-do="buttonFollow"'));
+  assert.equal((baseSrc.match(/assets\.pinterest\.com\/js\/pinit\.js/g) || []).length, 1);
+  assert.equal((staticSrc.match(/assets\.pinterest\.com\/js\/pinit\.js/g) || []).length, 1);
 });
 
 test('sobre-nosotros.astro cumple transparencia SQEG sin inventar autores ficticios', () => {
