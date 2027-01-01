@@ -1332,7 +1332,7 @@ export function construirPilarCategoria(input: PilarInputResumen): PilarInvestig
     : ctxMes
     ? `Temperamento y estilo de ${mesSlug}`
     : etapaExacta
-    ? `Significado de ${numCtx!.numero} ${numCtx!.unidad}`
+    ? `Significado de ${numCtx!.numero} ${Number(numCtx!.numero) === 1 ? numCtx!.unidad.replace(/años$/i, 'año').replace(/meses$/i, 'mes') : numCtx!.unidad}`
     : entidad
     ? pickBySlug(
         [
