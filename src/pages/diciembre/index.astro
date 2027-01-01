@@ -11,30 +11,51 @@ import {
   urlDiaDiciembre
 } from '../../lib/diciembre-dias.ts';
 import { SITIO, MARCA, migasLd } from '../../lib/contenido.ts';
+import {
+  formatearParrafosHtml,
+  renderCompartirHtml,
+  renderFollowPinterestHtml
+} from '../../lib/layout-cache.ts';
 
 const totalPublicaciones = TODOS_MENSAJES_DICIEMBRE.length;
 const titulo = 'Diciembre: publicaciones de cumpleaños del 1 al 31';
 const descripcion =
-  `Categoría Diciembre con publicaciones de cumpleaños del 1 al 31: ${totalPublicaciones} dedicatorias listas (6 por día), signos Sagitario y Capricornio, historia e ideas para celebrar.`;
+  `Publicación completa de Diciembre con cumpleaños del 1 al 31: las ${totalPublicaciones} dedicatorias (6 por día) visibles en una sola página, signos Sagitario y Capricornio e ideas para celebrar.`;
 
 const diasEspecialesSet = new Set([6, 8, 12, 16, 21, 24, 25, 28, 31]);
+const totalPalabrasDiciembre = TODOS_MENSAJES_DICIEMBRE.reduce(
+  (acc, item) => acc + String(item.mensaje.texto || '').trim().split(/\s+/).filter(Boolean).length,
+  0
+);
+const minLectura = Math.max(8, Math.round(totalPalabrasDiciembre / 200));
+const urlDiciembre = `${SITIO}${URL_CATEGORIA_DICIEMBRE}`;
 
 const jsonld = [
   migasLd([
     { name: 'Inicio', url: `${SITIO}/` },
-    { name: 'Categorías', url: `${SITIO}/categorias/` },
-    { name: 'Diciembre', url: `${SITIO}${URL_CATEGORIA_DICIEMBRE}` }
+    { name: 'Cumpleaños por mes y signo', url: `${SITIO}/categoria/por-mes-y-signo/` },
+    { name: 'Diciembre', url: urlDiciembre }
   ]),
   {
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
+    '@type': 'BlogPosting',
+    headline: titulo,
     name: titulo,
     description: descripcion,
-    url: `${SITIO}${URL_CATEGORIA_DICIEMBRE}`,
+    url: urlDiciembre,
     inLanguage: 'es-AR',
+    articleSection: 'Cumpleaños por mes y signo',
+    wordCount: totalPalabrasDiciembre,
     dateModified: ACTUALIZADO_DICIEMBRE,
-    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/` },
-    publisher: { '@type': 'Organization', name: MARCA, url: `${SITIO}/` }
+    isPartOf: { '@type': 'Blog', name: `${MARCA} — Blog de Cumpleaños`, url: `${SITIO}/` },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': urlDiciembre },
+    author: { '@type': 'Organization', name: MARCA, url: `${SITIO}/sobre-nosotros/#criterio-editorial` },
+    publisher: {
+      '@type': 'Organization',
+      name: MARCA,
+      url: `${SITIO}/`,
+      logo: { '@type': 'ImageObject', url: `${SITIO}/logopc.png` }
+    }
   },
   {
     '@context': 'https://schema.org',
@@ -45,7 +66,7 @@ const jsonld = [
       '@type': 'ListItem',
       position: idx + 1,
       name: d.h1,
-      url: `${SITIO}${urlDiaDiciembre(d.dia)}`
+      url: `${urlDiciembre}#dia-${d.dia}`
     }))
   },
   {
@@ -66,133 +87,220 @@ const jsonld = [
   jsonld={jsonld}
   grupoActual="meses"
   slugActual="diciembre"
+  ogType="article"
 >
   <nav class="migas" aria-label="Migas de pan">
-    <a href="/">Inicio</a> › <a href="/categorias/">Categorías</a> › <span>Diciembre</span>
+    <a href="/">Inicio</a> › <a href="/categoria/por-mes-y-signo/">Cumpleaños por mes y signo</a> › <span>Diciembre</span>
   </nav>
 
-  <h1>Diciembre: publicaciones de cumpleaños del 1 al 31</h1>
-  <p class="meta-linea-editorial dic-meta-p">
-    <span>Categoría Diciembre · 31 días completos · {totalPublicaciones} publicaciones (6 por día)</span> ·{' '}
-    <span>♐ Sagitario (1–21) y ♑ Capricornio (22–31)</span> ·{' '}
-    <span>Actualizado el <time datetime={ACTUALIZADO_DICIEMBRE}>{ACTUALIZADO_DICIEMBRE}</time></span>
-  </p>
+  <article class="blog-post-articulo" itemscope itemtype="https://schema.org/BlogPosting">
+    <header class="blog-post-header">
+      <h1 itemprop="headline">{titulo}</h1>
+      <p class="meta-linea-editorial dic-meta-p">
+        <a href="/categoria/por-mes-y-signo/">Cumpleaños por mes y signo</a>
+        <span aria-hidden="true">·</span>
+        <span>31 días · {totalPublicaciones} frases completas</span>
+        <span aria-hidden="true">·</span>
+        <span>{minLectura} min de lectura</span>
+        <span aria-hidden="true">·</span>
+        <span>Actualizado el <time datetime={ACTUALIZADO_DICIEMBRE} itemprop="dateModified">{ACTUALIZADO_DICIEMBRE}</time></span>
+      </p>
 
-  <div class="lead-bloque">
-    <p class="lead">
-      Celebrar un cumpleaños en diciembre tiene su encanto, pero también sus vueltas: actos escolares, cenas de trabajo, el 8 de diciembre, Nochebuena, Navidad y Año Nuevo llenan la agenda. Por eso cada día del mes pide un mensaje y una organización distinta.
-    </p>
-    <p class="lead">
-      Quienes nacen del 1 al 21 pertenecen a <strong>Sagitario</strong>, y quienes cumplen del 22 al 31 son de <strong>Capricornio</strong>. Elegí debajo el día exacto para leer sus 6 publicaciones (corto, emotivo, familia, pareja, humor y carta larga), descargar tarjetas PNG y consultar ideas pensadas para esa fecha.
-    </p>
-  </div>
+      <div class="lead-bloque" itemprop="description">
+        <p class="lead">
+          Celebrar un cumpleaños en diciembre tiene su encanto, pero también sus vueltas: actos escolares, cenas de trabajo, el 8 de diciembre, Nochebuena, Navidad y Año Nuevo llenan la agenda. Por eso cada día del mes pide un mensaje y una organización distinta.
+        </p>
+        <p class="lead">
+          Quienes nacen del 1 al 21 pertenecen a <strong>Sagitario</strong>, y quienes cumplen del 22 al 31 son de <strong>Capricornio</strong>. En esta publicación tenés reunidas las <strong>{totalPublicaciones} frases completas del 1 al 31 de diciembre</strong> listas para leer, copiar, descargar en PNG o compartir en Pinterest, Instagram, WhatsApp y Facebook.
+        </p>
+      </div>
 
-  <aside class="enlace-par-contextual" aria-label="Páginas relacionadas con diciembre">
-    <span>Rutas relacionadas con diciembre:</span>
-    <a href="/cumpleanos-en-diciembre/">Cumpleaños en diciembre (guía general) →</a>
-    <a href="/horoscopo/sagitario/">♐ Signo Sagitario (1–21 dic) →</a>
-    <a href="/horoscopo/capricornio/">♑ Signo Capricornio (22–31 dic) →</a>
-    <a href="/feliz-dia-de-la-virgen/">Día de la Virgen (8 dic) →</a>
-    <a href="/feliz-nochebuena/">Nochebuena (24 dic) →</a>
-    <a href="/frases-de-fin-de-ano/">Fin de Año (31 dic) →</a>
-  </aside>
+      <nav class="blog-toc" aria-label="Secciones de la publicación Diciembre">
+        <a href="#dic-dir-titulo">Ver las {totalPublicaciones} frases</a>
+        <a href="#dic-criterio-titulo">Cómo organizar el festejo</a>
+        <a href="#dic-faqs-titulo">Preguntas frecuentes</a>
+      </nav>
 
-  <section aria-labelledby="dic-dir-titulo">
-    <div class="banda-cabecera">
-      <h2 id="dic-dir-titulo">Todos los días de diciembre (del 1 al 31)</h2>
-    </div>
+      <Fragment set:html={renderFollowPinterestHtml('Guardá nuevas tarjetas y frases de diciembre cada semana: seguinos en Pinterest.')} />
+    </header>
 
-    <div class="filtros-tono" role="toolbar" aria-label="Filtrar los días de diciembre por signo o fecha especial">
-      <button type="button" class="filtro-btn activo" data-dic-filtro="todos" aria-pressed="true">
-        Todos los días (31)
-      </button>
-      <button type="button" class="filtro-btn" data-dic-filtro="sagitario" aria-pressed="false">
-        ♐ Sagitario (1 al 21)
-      </button>
-      <button type="button" class="filtro-btn" data-dic-filtro="capricornio" aria-pressed="false">
-        ♑ Capricornio (22 al 31)
-      </button>
-      <button type="button" class="filtro-btn" data-dic-filtro="especial" aria-pressed="false">
-        🎄 Fechas clave ({diasEspecialesSet.size})
-      </button>
-    </div>
+    <aside class="enlace-par-contextual" aria-label="Páginas relacionadas con diciembre">
+      <span>Rutas relacionadas con diciembre:</span>
+      <a href="/cumpleanos-en-diciembre/">Cumpleaños en diciembre (guía general) →</a>
+      <a href="/horoscopo/sagitario/">♐ Signo Sagitario (1–21 dic) →</a>
+      <a href="/horoscopo/capricornio/">♑ Signo Capricornio (22–31 dic) →</a>
+      <a href="/feliz-dia-de-la-virgen/">Día de la Virgen (8 dic) →</a>
+      <a href="/feliz-nochebuena/">Nochebuena (24 dic) →</a>
+      <a href="/frases-de-fin-de-ano/">Fin de Año (31 dic) →</a>
+    </aside>
 
-    <div class="dic-grid" id="dic-dias-grid">
-      {DICIEMBRE_DIAS.map((d) => {
-        const esEspecial = diasEspecialesSet.has(d.dia);
-        return (
-          <article
-            class="dic-card"
-            data-dic-signo={d.signoSlug}
-            data-dic-especial={esEspecial ? '1' : '0'}
-          >
-            <p class="dic-card-meta">
-              <span class="dic-card-fecha">{d.fechaCorta}</span>
-              <span aria-hidden="true">·</span>
-              <span>{d.signoSimbolo} {d.signoNombre}</span>
-            </p>
-            <h3>
-              <a href={urlDiaDiciembre(d.dia)}>Cumpleaños el {d.fechaCorta}</a>
-            </h3>
-            <p class="dic-card-pulso">{d.pulsoCalendario}</p>
-            <p class="dic-card-resumen">{d.lead[0]}</p>
-            <p class="dic-card-pie">
-              <a href={urlDiaDiciembre(d.dia)}>Ver {d.mensajes.length} publicaciones e ideas →</a>
-            </p>
-          </article>
-        );
-      })}
-    </div>
-  </section>
+    <section class="blog-frases-seccion" aria-labelledby="dic-dir-titulo">
+      <div class="blog-frases-cabecera">
+        <h2 id="dic-dir-titulo">Todas las frases de diciembre día por día (1 al 31)</h2>
+        <p class="blog-frases-sub">
+          Filtrá por signo o fechas clave, o saltá directo al día exacto.
+        </p>
+      </div>
 
-  <section class="guia-categoria" aria-labelledby="dic-criterio-titulo">
-    <h2 id="dic-criterio-titulo">Cómo organizar el festejo según la semana del mes</h2>
-    <ul class="lista-editorial">
-      <li>
-        <strong>Primera semana (1 al 7 de diciembre):</strong> es el tramo ideal para reservar mesa y mandar invitaciones antes de que arranquen las despedidas de trabajo y entregas de boletines.
-      </li>
-      <li>
-        <strong>Segunda semana (8 al 16 de diciembre):</strong> conviene distinguir bien el cumple de costumbres como el <a href="/frases-para-el-arbolito-de-navidad/">armado del arbolito (8)</a>, <a href="/feliz-dia-de-la-virgen/">Día de la Virgen (8)</a> o el 12 de diciembre.
-      </li>
-      <li>
-        <strong>Recta navideña (17 al 25 de diciembre):</strong> ayuda envolver los regalos con papel común y dedicar saludos propios sin mezclar con <a href="/feliz-nochebuena/">Nochebuena</a> o <a href="/mensajes-de-feliz-navidad/">Navidad</a>.
-      </li>
-      <li>
-        <strong>Última semana (26 al 31 de diciembre):</strong> funcionan muy bien las meriendas, picadas frescas o un brindis propio al mediodía antes de la cena de <a href="/frases-de-fin-de-ano/">Fin de Año</a>.
-      </li>
-    </ul>
-  </section>
+      <div class="filtros-tono" role="toolbar" aria-label="Filtrar los días de diciembre por signo o fecha especial">
+        <button type="button" class="filtro-btn activo" data-dic-filtro="todos" aria-pressed="true">
+          Todos los días (31)
+        </button>
+        <button type="button" class="filtro-btn" data-dic-filtro="sagitario" aria-pressed="false">
+          ♐ Sagitario (1 al 21)
+        </button>
+        <button type="button" class="filtro-btn" data-dic-filtro="capricornio" aria-pressed="false">
+          ♑ Capricornio (22 al 31)
+        </button>
+        <button type="button" class="filtro-btn" data-dic-filtro="especial" aria-pressed="false">
+          🎄 Fechas clave ({diasEspecialesSet.size})
+        </button>
+      </div>
 
-  <section class="faqs-hub" aria-labelledby="dic-faqs-titulo">
-    <h2 id="dic-faqs-titulo">Preguntas frecuentes sobre la categoría Diciembre</h2>
-    <div class="faq-lista">
-      {DICIEMBRE_HUB_FAQS.map((f, idx) => (
-        <details class="faq-item" open={idx === 0}>
-          <summary>{f.pregunta}</summary>
-          <p>{f.respuesta}</p>
-        </details>
-      ))}
-    </div>
-  </section>
+      <nav class="blog-mes-dias-nav" aria-label="Saltar a un día de diciembre">
+        {DICIEMBRE_DIAS.map((d) => (
+          <a href={`#dia-${d.dia}`} class="blog-mes-dia-link" data-dic-nav-signo={d.signoSlug} data-dic-nav-especial={diasEspecialesSet.has(d.dia) ? '1' : '0'}>
+            {d.dia}
+          </a>
+        ))}
+      </nav>
 
-  <aside class="autor-bio-box" aria-label="Criterio editorial">
-    <div class="autor-bio-cabecera">
-      <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
-      <span class="autor-bio-rol">· Categoría Diciembre (1 al 31)</span>
-    </div>
-    <p class="autor-bio-texto">
-      Colección diaria redactada en español natural para los 31 días de diciembre, con efemérides y consejos de organización revisados.
-    </p>
-    <p class="fechas-meta">
-      Actualizado el <time datetime={ACTUALIZADO_DICIEMBRE}>{ACTUALIZADO_DICIEMBRE}</time> · <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a>
-    </p>
-  </aside>
+      <div class="blog-mes-lista" id="dic-dias-grid">
+        {DICIEMBRE_DIAS.map((d) => {
+          const esEspecial = diasEspecialesSet.has(d.dia);
+          return (
+            <section
+              class="blog-mes-dia-bloque"
+              id={`dia-${d.dia}`}
+              data-dic-dia-bloque
+              data-dic-signo={d.signoSlug}
+              data-dic-especial={esEspecial ? '1' : '0'}
+            >
+              <header class="blog-mes-dia-header">
+                <p class="frase-blog-meta">
+                  <span>{d.fechaCorta}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{d.signoSimbolo} {d.signoNombre}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{d.mensajes.length} frases</span>
+                </p>
+                <h3>
+                  Cumpleaños el {d.fechaCorta}
+                  <a class="blog-mes-dia-detalle" href={urlDiaDiciembre(d.dia)}>Ver efemérides del día →</a>
+                </h3>
+                <p class="blog-mes-dia-pulso">{d.pulsoCalendario}</p>
+              </header>
+
+              <div class="frase-blog-lista">
+                {d.mensajes.map((m, idx) => {
+                  const numLabel = String(idx + 1).padStart(2, '0');
+                  const anchorUrl = `${urlDiciembre}#frase-dic-${d.dia}-${m.slug}`;
+                  const etiquetas = `Cumpleaños en diciembre, ${d.fechaCorta}, ${d.signoNombre}, ${m.tonoLabel}, Tarjetas para compartir`;
+                  const compartirHtml = renderCompartirHtml(
+                    m.texto,
+                    anchorUrl,
+                    m.titulo,
+                    m.texto,
+                    d.signoSimbolo,
+                    true,
+                    {
+                      descripcion: m.texto,
+                      etiquetas,
+                      media: `${SITIO}/og-paracumpleanos.png`
+                    },
+                    false
+                  );
+                  return (
+                    <article class="frase-blog-item" id={`frase-dic-${d.dia}-${m.slug}`}>
+                      <header class="frase-blog-head">
+                        <span class="frase-blog-num" aria-hidden="true">{numLabel}.</span>
+                        <div class="frase-blog-head-texto">
+                          <p class="frase-blog-meta">
+                            <span>{m.tonoLabel}</span>
+                            <span aria-hidden="true">·</span>
+                            <span>{d.fechaCorta}</span>
+                          </p>
+                          <h4 class="frase-blog-titulo">{m.titulo}</h4>
+                        </div>
+                      </header>
+                      <div class="frase-blog-cuerpo" set:html={formatearParrafosHtml(m.texto)} />
+                      <div class="frase-blog-pie">
+                        <Fragment set:html={compartirHtml} />
+                        <div class="frase-blog-util">
+                          <button
+                            type="button"
+                            class="btn-favorita"
+                            aria-pressed="false"
+                            data-fav-slug={`diciembre-${d.dia}-${m.slug}`}
+                            data-fav-titulo={m.titulo}
+                            data-fav-emoji={d.signoSimbolo}
+                            aria-label={`Guardar en favoritas: ${m.titulo}`}
+                          >
+                            ♡ Guardar
+                          </button>
+                          <a class="frase-blog-ancla" href={`#frase-dic-${d.dia}-${m.slug}`} aria-label={`Enlace directo a: ${m.titulo}`}>#{d.dia}.{numLabel}</a>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
+    </section>
+
+    <section class="guia-categoria" aria-labelledby="dic-criterio-titulo">
+      <h2 id="dic-criterio-titulo">Cómo organizar el festejo según la semana del mes</h2>
+      <ul class="lista-editorial">
+        <li>
+          <strong>Primera semana (1 al 7 de diciembre):</strong> es el tramo ideal para reservar mesa y mandar invitaciones antes de que arranquen las despedidas de trabajo y entregas de boletines.
+        </li>
+        <li>
+          <strong>Segunda semana (8 al 16 de diciembre):</strong> conviene distinguir bien el cumple de costumbres como el <a href="/frases-para-el-arbolito-de-navidad/">armado del arbolito (8)</a>, <a href="/feliz-dia-de-la-virgen/">Día de la Virgen (8)</a> o el 12 de diciembre.
+        </li>
+        <li>
+          <strong>Recta navideña (17 al 25 de diciembre):</strong> ayuda envolver los regalos con papel común y dedicar saludos propios sin mezclar con <a href="/feliz-nochebuena/">Nochebuena</a> o <a href="/mensajes-de-feliz-navidad/">Navidad</a>.
+        </li>
+        <li>
+          <strong>Última semana (26 al 31 de diciembre):</strong> funcionan muy bien las meriendas, picadas frescas o un brindis propio al mediodía antes de la cena de <a href="/frases-de-fin-de-ano/">Fin de Año</a>.
+        </li>
+      </ul>
+    </section>
+
+    <section class="faqs-hub" aria-labelledby="dic-faqs-titulo">
+      <h2 id="dic-faqs-titulo">Preguntas frecuentes sobre Diciembre</h2>
+      <div class="faq-lista">
+        {DICIEMBRE_HUB_FAQS.map((f, idx) => (
+          <details class="faq-item" open={idx === 0}>
+            <summary>{f.pregunta}</summary>
+            <p>{f.respuesta}</p>
+          </details>
+        ))}
+      </div>
+    </section>
+
+    <aside class="autor-bio-box" aria-label="Criterio editorial">
+      <div class="autor-bio-cabecera">
+        <span class="autor-bio-nombre">Equipo editorial de {MARCA}</span>
+        <span class="autor-bio-rol">· Publicación Diciembre (1 al 31)</span>
+      </div>
+      <p class="autor-bio-texto">
+        Publicación mensual redactada en español natural con las {totalPublicaciones} frases de los 31 días de diciembre, efemérides y consejos de organización revisados.
+      </p>
+      <p class="fechas-meta">
+        Actualizado el <time datetime={ACTUALIZADO_DICIEMBRE}>{ACTUALIZADO_DICIEMBRE}</time> · <a href="/sobre-nosotros/#criterio-editorial">Criterio editorial</a> · <a href="/contacto/">Sugerir corrección</a>
+      </p>
+    </aside>
+  </article>
 
   <script is:inline>
     (function () {
       var btns = document.querySelectorAll('[data-dic-filtro]');
-      var grid = document.getElementById('dic-dias-grid');
-      if (!btns.length || !grid) return;
+      var bloques = document.querySelectorAll('[data-dic-dia-bloque]');
+      var navLinks = document.querySelectorAll('[data-dic-nav-signo]');
+      if (!btns.length || !bloques.length) return;
       btns.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var f = btn.getAttribute('data-dic-filtro') || 'todos';
@@ -201,14 +309,17 @@ const jsonld = [
             b.classList.toggle('activo', act);
             b.setAttribute('aria-pressed', act ? 'true' : 'false');
           });
-          grid.querySelectorAll('.dic-card').forEach(function (card) {
-            var signo = card.getAttribute('data-dic-signo');
-            var esp = card.getAttribute('data-dic-especial') === '1';
-            var ver =
-              f === 'todos' ||
-              (f === 'especial' && esp) ||
-              signo === f;
-            card.style.display = ver ? '' : 'none';
+          bloques.forEach(function (el) {
+            var signo = el.getAttribute('data-dic-signo');
+            var esp = el.getAttribute('data-dic-especial') === '1';
+            var ver = f === 'todos' || (f === 'especial' && esp) || signo === f;
+            el.hidden = !ver;
+          });
+          navLinks.forEach(function (link) {
+            var signo = link.getAttribute('data-dic-nav-signo');
+            var esp = link.getAttribute('data-dic-nav-especial') === '1';
+            var ver = f === 'todos' || (f === 'especial' && esp) || signo === f;
+            link.hidden = !ver;
           });
         });
       });

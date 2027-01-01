@@ -1,0 +1,92 @@
+---
+import { SITIO, hubDe } from '../lib/contenido.ts';
+import { clasificarMensaje } from '../lib/editorial.ts';
+import {
+  construirEtiquetasPin,
+  formatearParrafosHtml,
+  renderCompartirHtml
+} from '../lib/layout-cache.ts';
+
+interface Props {
+  m: any;
+  hub?: any;
+  numero: number;
+}
+
+const { m, hub, numero } = Astro.props;
+const hubRef = hub || hubDe(m);
+const clasif = clasificarMensaje(m, hubRef);
+const esBanderinGuia = hubRef?.slug === 'banderines-de-cumpleanos-para-imprimir';
+const numLabel = String(numero).padStart(2, '0');
+const urlAnchor = `${SITIO}/${hubRef.slug}/#frase-${m.slug}`;
+const etiquetasPin = construirEtiquetasPin(hubRef, clasif.tonoLabel, clasif.canalLabel);
+const compartirHtml = renderCompartirHtml(
+  m.texto,
+  urlAnchor,
+  m.titulo,
+  m.texto,
+  hubRef?.emoji || '🎂',
+  !esBanderinGuia,
+  {
+    descripcion: m.texto,
+    etiquetas: etiquetasPin,
+    media: `${SITIO}/og-paracumpleanos.png`
+  },
+  false
+);
+const parrafosHtml = formatearParrafosHtml(m.texto);
+---
+<article
+  class="frase-blog-item"
+  id={`frase-${m.slug}`}
+  data-card-personalizable={esBanderinGuia ? undefined : '1'}
+  data-slug={m.slug}
+  data-tono={clasif.claseTono}
+  data-segmentos={clasif.segmentos.join(',')}
+  data-palabras={clasif.palabras}
+  data-orig-titulo={m.titulo}
+  data-orig-texto={m.texto}
+>
+  <header class="frase-blog-head">
+    <span class="frase-blog-num" aria-hidden="true">{numLabel}.</span>
+    <div class="frase-blog-head-texto">
+      <p class="frase-blog-meta">
+        <span>{esBanderinGuia ? 'Guía práctica' : clasif.tonoLabel}</span>
+        <span aria-hidden="true">·</span>
+        <span>{esBanderinGuia ? 'Banderines A4' : clasif.canalLabel}</span>
+        <span aria-hidden="true">·</span>
+        <span>{clasif.palabras} palabras</span>
+      </p>
+      <h3 class="frase-blog-titulo">{m.titulo}</h3>
+    </div>
+  </header>
+
+  <div class="frase-blog-cuerpo" set:html={parrafosHtml} />
+
+  <div class="frase-blog-pie">
+    <Fragment set:html={compartirHtml} />
+    <div class="frase-blog-util">
+      {!esBanderinGuia ? (
+        <button
+          type="button"
+          class="btn-favorita"
+          aria-pressed="false"
+          data-fav-slug={m.slug}
+          data-fav-titulo={m.titulo}
+          data-fav-emoji={hubRef?.emoji || '🎂'}
+          aria-label={`Guardar en favoritas: ${m.titulo}`}
+        >
+          ♡ Guardar
+        </button>
+      ) : null}
+      <a
+        class="frase-blog-ancla"
+        href={`#frase-${m.slug}`}
+        title={`Enlace directo a la frase ${numLabel}`}
+        aria-label={`Enlace directo a: ${m.titulo}`}
+      >
+        #{numLabel}
+      </a>
+    </div>
+  </div>
+</article>

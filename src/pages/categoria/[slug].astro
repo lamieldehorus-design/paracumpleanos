@@ -1,0 +1,291 @@
+---
+import Base from '../../layouts/Base.astro';
+import { SITIO, MARCA, migasLd } from '../../lib/contenido.ts';
+import {
+  obtenerCategoriasBlog,
+  obtenerPublicacionesDeCategoria,
+  formatearFechaBlog,
+  type CategoriaBlogInfo
+} from '../../lib/blog.ts';
+import { renderFollowPinterestHtml } from '../../lib/layout-cache.ts';
+
+export function getStaticPaths() {
+  const cats = obtenerCategoriasBlog();
+  return cats.map((categoria) => ({
+    params: { slug: categoria.slug },
+    props: { categoria }
+  }));
+}
+
+interface Props {
+  categoria: CategoriaBlogInfo;
+}
+
+const { categoria } = Astro.props;
+const todasCategorias = obtenerCategoriasBlog();
+const publicaciones = obtenerPublicacionesDeCategoria(categoria.id);
+const urlCat = `${SITIO}${categoria.url}`;
+const ultimaFechaFmt = formatearFechaBlog(categoria.ultimaFecha);
+const titulo = `${categoria.nombre}: ${categoria.totalPublicaciones} publicaciones`;
+const descripcion = `${categoria.descripcion} Explorá ${categoria.totalPublicaciones} publicaciones completas con ${categoria.totalFrases.toLocaleString('es-AR')} frases reales, ordenadas de la más nueva a la más vieja.`;
+
+const POR_PAGINA_BLOG = 24;
+const iniciales = publicaciones.slice(0, POR_PAGINA_BLOG);
+const payloadJson = JSON.stringify(
+  publicaciones.map((p) => ({
+    u: p.url,
+    t: p.titulo,
+    h: p.h1,
+    e: p.extracto,
+    f: p.fechaCorta,
+    n: p.numFrases,
+    m: p.minLectura,
+    em: p.emoji
+  }))
+).replace(/<\/script/gi, '<\\/script');
+
+const jsonld = [
+  migasLd([
+    { name: 'Inicio', url: `${SITIO}/` },
+    { name: 'Categorías', url: `${SITIO}/categorias/` },
+    { name: categoria.nombre, url: urlCat }
+  ]),
+  {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `${categoria.nombre} — ${MARCA} Blog`,
+    description: descripcion,
+    url: urlCat,
+    inLanguage: 'es-AR',
+    numberOfItems: categoria.totalPublicaciones,
+    dateModified: categoria.ultimaFecha,
+    isPartOf: { '@type': 'Blog', name: `${MARCA} — Blog de Cumpleaños`, url: `${SITIO}/` }
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: `Publicaciones en ${categoria.nombre}`,
+    numberOfItems: iniciales.length,
+    itemListElement: iniciales.map((p, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: p.h1,
+      url: `${SITIO}${p.url}`
+    }))
+  }
+];
+---
+
+<Base
+  titulo={titulo}
+  descripcion={descripcion}
+  jsonld={jsonld}
+  grupoActual={categoria.id}
+  slugActual={`cat:${categoria.slug}`}
+  ogType="website"
+>
+  <nav class="migas" aria-label="Migas de pan">
+    <a href="/">Inicio</a> › <a href="/categorias/">Categorías</a> › <span>{categoria.nombre}</span>
+  </nav>
+
+  <header class="cat-blog-header">
+    <p class="cat-blog-kicker">Categoría del blog</p>
+    <h1>{categoria.emoji} {categoria.nombre}</h1>
+    <p class="meta-linea-editorial">
+      <span>{categoria.totalPublicaciones} publicaciones</span>
+      <span aria-hidden="true">·</span>
+      <span>{categoria.totalFrases.toLocaleString('es-AR')} frases completas</span>
+      <span aria-hidden="true">·</span>
+      <span>Ordenadas de la más nueva a la más vieja</span>
+      <span aria-hidden="true">·</span>
+      <span>Actualizado el <time datetime={categoria.ultimaFecha}>{ultimaFechaFmt}</time></span>
+    </p>
+    <p class="lead">{categoria.descripcion}</p>
+  </header>
+
+  <nav class="blog-cat-strip" aria-label="Cambiar de categoría del blog">
+    <a href="/" class="blog-cat-link">Todas (1.002)</a>
+    {todasCategorias.map((c) => (
+      <a
+        href={c.url}
+        class={'blog-cat-link' + (c.id === categoria.id ? ' activo' : '')}
+        aria-current={c.id === categoria.id ? 'page' : undefined}
+      >
+        {c.nombre} <span class="blog-cat-num">{c.totalPublicaciones}</span>
+      </a>
+    ))}
+  </nav>
+
+  <div class="blog-feed-controles">
+    <div class="blog-feed-buscador">
+      <label for="cat-blog-buscar" class="sr-only">Buscar en {categoria.nombre}</label>
+      <input
+        id="cat-blog-buscar"
+        type="search"
+        placeholder={`Buscar entre las ${categoria.totalPublicaciones} publicaciones de ${categoria.nombre.toLowerCase()}…`}
+        autocomplete="off"
+      />
+    </div>
+    <p class="blog-feed-estado" id="cat-blog-estado" aria-live="polite">
+      Mostrando {iniciales.length === publicaciones.length ? publicaciones.length : `1–${iniciales.length}`} de {publicaciones.length} publicaciones
+    </p>
+  </div>
+
+  <div class="blog-feed-lista" id="cat-blog-lista">
+    {iniciales.map((p) => (
+      <article class="blog-post-card">
+        <p class="blog-post-card-meta">
+          <span>{p.fechaCorta}</span>
+          <span aria-hidden="true">·</span>
+          <span>{p.numFrases} frases</span>
+          <span aria-hidden="true">·</span>
+          <span>{p.minLectura} min de lectura</span>
+        </p>
+        <h2 class="blog-post-card-titulo">
+          <a href={p.url}>{p.h1}</a>
+        </h2>
+        <p class="blog-post-card-extracto">{p.extracto}</p>
+        <p class="blog-post-card-pie">
+          <a href={p.url}>Leer las {p.numFrases} frases completas →</a>
+        </p>
+      </article>
+    ))}
+  </div>
+
+  <nav class="blog-paginacion" id="cat-blog-paginacion" aria-label="Páginas de esta categoría" hidden={publicaciones.length <= POR_PAGINA_BLOG}></nav>
+
+  <Fragment set:html={renderFollowPinterestHtml(`Seguinos en Pinterest para ver nuevas tarjetas de ${categoria.nombre.toLowerCase()} cada semana.`)} />
+
+  <script id="cat-blog-posts-json" type="application/json" set:html={payloadJson} />
+  <script is:inline>
+    (function () {
+      var dataEl = document.getElementById('cat-blog-posts-json');
+      var lista = document.getElementById('cat-blog-lista');
+      var estado = document.getElementById('cat-blog-estado');
+      var pagEl = document.getElementById('cat-blog-paginacion');
+      var input = document.getElementById('cat-blog-buscar');
+      if (!dataEl || !lista) return;
+
+      var posts = [];
+      try { posts = JSON.parse(dataEl.textContent || '[]'); } catch (_) {}
+      var POR_PAG = 24;
+      var paginaActual = 1;
+      var queryActual = '';
+
+      function norm(s) {
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+      }
+
+      function filtrados() {
+        if (!queryActual) return posts;
+        var q = norm(queryActual);
+        return posts.filter(function (p) {
+          return norm(p.t + ' ' + p.h + ' ' + p.e).indexOf(q) !== -1;
+        });
+      }
+
+      function renderPagina(pag) {
+        var arr = filtrados();
+        var totalPags = Math.max(1, Math.ceil(arr.length / POR_PAG));
+        paginaActual = Math.max(1, Math.min(totalPags, pag));
+        var ini = (paginaActual - 1) * POR_PAG;
+        var lote = arr.slice(ini, ini + POR_PAG);
+
+        lista.innerHTML = '';
+        if (!lote.length) {
+          var vacio = document.createElement('p');
+          vacio.className = 'blog-feed-vacio';
+          vacio.textContent = 'No encontramos publicaciones que coincidan con «' + queryActual + '».';
+          lista.appendChild(vacio);
+        } else {
+          var frag = document.createDocumentFragment();
+          lote.forEach(function (p) {
+            var art = document.createElement('article');
+            art.className = 'blog-post-card';
+
+            var meta = document.createElement('p');
+            meta.className = 'blog-post-card-meta';
+            meta.textContent = p.f + ' · ' + p.n + ' frases · ' + p.m + ' min de lectura';
+
+            var h2 = document.createElement('h2');
+            h2.className = 'blog-post-card-titulo';
+            var a = document.createElement('a');
+            a.href = p.u;
+            a.textContent = p.h;
+            h2.appendChild(a);
+
+            var ext = document.createElement('p');
+            ext.className = 'blog-post-card-extracto';
+            ext.textContent = p.e;
+
+            var pie = document.createElement('p');
+            pie.className = 'blog-post-card-pie';
+            var aPie = document.createElement('a');
+            aPie.href = p.u;
+            aPie.textContent = 'Leer las ' + p.n + ' frases completas →';
+            pie.appendChild(aPie);
+
+            art.appendChild(meta);
+            art.appendChild(h2);
+            art.appendChild(ext);
+            art.appendChild(pie);
+            frag.appendChild(art);
+          });
+          lista.appendChild(frag);
+        }
+
+        if (estado) {
+          if (!arr.length) {
+            estado.textContent = '0 publicaciones encontradas';
+          } else {
+            estado.textContent = 'Mostrando ' + (ini + 1) + '–' + Math.min(arr.length, ini + lote.length) + ' de ' + arr.length + ' publicaciones';
+          }
+        }
+
+        if (pagEl) {
+          pagEl.innerHTML = '';
+          if (totalPags <= 1) {
+            pagEl.hidden = true;
+          } else {
+            pagEl.hidden = false;
+            var btnPrev = document.createElement('button');
+            btnPrev.type = 'button';
+            btnPrev.className = 'blog-pag-btn';
+            btnPrev.textContent = '← Anterior';
+            btnPrev.disabled = paginaActual <= 1;
+            btnPrev.addEventListener('click', function () {
+              renderPagina(paginaActual - 1);
+              lista.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            pagEl.appendChild(btnPrev);
+
+            var info = document.createElement('span');
+            info.className = 'blog-pag-info';
+            info.textContent = 'Página ' + paginaActual + ' de ' + totalPags;
+            pagEl.appendChild(info);
+
+            var btnNext = document.createElement('button');
+            btnNext.type = 'button';
+            btnNext.className = 'blog-pag-btn';
+            btnNext.textContent = 'Siguiente →';
+            btnNext.disabled = paginaActual >= totalPags;
+            btnNext.addEventListener('click', function () {
+              renderPagina(paginaActual + 1);
+              lista.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            pagEl.appendChild(btnNext);
+          }
+        }
+      }
+
+      if (input) {
+        input.addEventListener('input', function () {
+          queryActual = input.value.trim();
+          renderPagina(1);
+        });
+      }
+
+      renderPagina(1);
+    })();
+  </script>
+</Base>

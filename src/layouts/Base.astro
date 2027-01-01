@@ -217,27 +217,28 @@ const jsonldEnriquecido = enriquecerJsonLdGoogle(jsonld);
         <button type="button" id="nav-mobile-btn" class="nav-mobile-btn" aria-expanded="false" aria-controls="nav-principal-menu">
           Menú <span aria-hidden="true">▾</span>
         </button>
-        <a class="nav-cta" href="/categorias/">{TOTAL_CATEGORIAS} categorías</a>
+        <a class="nav-cta" href="/categorias/">Archivo ({TOTAL_CATEGORIAS})</a>
       </div>
       <nav id="nav-principal-menu" class="nav-principal" aria-label="Navegación principal">
+        <a href="/" aria-current={Astro.url.pathname === '/' ? 'page' : undefined}>Inicio</a>
         <Fragment set:html={renderNavLinksHtml(Astro.url.pathname)} />
         <div class="nav-dropdown" id="nav-dropdown-secciones">
           <button type="button" id="nav-explorar-btn" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-explorar-menu">
-            Secciones <span aria-hidden="true">▾</span>
+            Más <span aria-hidden="true">▾</span>
           </button>
           <div id="nav-explorar-menu" class="nav-dropdown-menu" hidden>
-            <a href="/categorias/#destinatarios">🎂 Destinatarios principales</a>
-            <a href="/categorias/#cartas">✉️ Cartas de cumpleaños</a>
-            <a href="/categorias/#edades">🎈 Edades e hitos</a>
-            <a href="/mas-de-10-anos-de-novios/">💑 Aniversarios personalizables</a>
-            <a href="/categorias/#meses">📅 Cumpleaños por mes</a>
-            <a href="/enero/">🗓️ Enero</a>
-            <a href="/diciembre/">🗓️ Diciembre</a>
+            <a href="/categoria/destinatarios/">🎂 Destinatarios principales</a>
+            <a href="/categoria/cartas/">✉️ Cartas de cumpleaños</a>
+            <a href="/categoria/edades/">🎈 Edades e hitos</a>
+            <a href="/categoria/aniversarios/">💑 Aniversarios de pareja</a>
+            <a href="/categoria/por-mes-y-signo/">🗓️ Por mes y signo</a>
+            <a href="/categoria/fechas-especiales/">🎉 Fechas especiales</a>
+            <a href="/categoria/condolencias-y-duelo/">🕊️ Condolencias y duelo</a>
+            <a href="/horoscopo/">♈ Horóscopo</a>
+            <a href="/tarot-egipcio/">☀️ Tarot Egipcio</a>
             <a href="/cumpleanos-de-famosos/">🌟 Cumpleaños de famosos</a>
-            <a href="/categorias/#fechas_especiales">🎉 Fechas especiales</a>
-            <a href="/motivaciones/">✨ Motivaciones diarias</a>
             <a href="/sobre-nosotros/">ℹ️ Sobre nosotros</a>
-            <a href="/contacto/">✉️ Contacto y sugerencias</a>
+            <a href="/contacto/">✉️ Contacto</a>
           </div>
         </div>
       </nav>
@@ -284,9 +285,9 @@ const jsonldEnriquecido = enriquecerJsonLdGoogle(jsonld);
         rel="noopener noreferrer"
       >Para&nbsp;Cumpleaños</a>
     </div>
-    <p>ParaCumpleanos — {TOTAL_CATEGORIAS} colecciones, {TOTAL_PAISES} hitos históricos mundiales, {TOTAL_GUIAS} guías prácticas y {TOTAL_MENSAJES_FMT} textos originales en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>
-    <div class="pie-gsc-strip" aria-label="Colecciones más buscadas">
-      <p class="pie-gsc-titulo">Colecciones más buscadas:</p>
+    <p>ParaCumpleanos · Blog de Cumpleaños — {TOTAL_CATEGORIAS} publicaciones completas con {TOTAL_MENSAJES_FMT} frases reales, {TOTAL_PAISES} hitos históricos y {TOTAL_GUIAS} guías prácticas en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>
+    <div class="pie-gsc-strip" aria-label="Publicaciones más buscadas">
+      <p class="pie-gsc-titulo">Publicaciones más buscadas:</p>
       <div class="pie-gsc-links">
         <a href="/feliz-cumpleanos-prima-dios-te-bendiga/">Prima, Dios te bendiga</a>
         <a href="/feliz-cumpleanos-sobrina-dios-te-bendiga/">Sobrina, Dios te bendiga</a>
@@ -312,7 +313,7 @@ const jsonldEnriquecido = enriquecerJsonLdGoogle(jsonld);
       <a href="/tarot-egipcio/">Tarot Egipcio</a>
       <a href="/categorias/#meses">Meses</a>
       <a href="/categorias/#fechas_especiales">Fechas especiales</a>
-      <a href="/categorias/">Categorías</a>
+      <a href="/categorias/">Publicaciones</a>
       <a href="/motivaciones/">Motivaciones</a>
       <a href="/guias/">Guías</a>
       <a href="/sobre-nosotros/">Sobre nosotros</a>

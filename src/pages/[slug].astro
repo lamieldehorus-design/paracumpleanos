@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import TarjetaMensaje from '../components/TarjetaMensaje.astro';
+import BlogFrase from '../components/BlogFrase.astro';
 import PersonalizadorTarjeta from '../components/PersonalizadorTarjeta.astro';
 import AlertaMotivacionDiaria from '../components/AlertaMotivacionDiaria.astro';
 import SelectorFechaDuelo from '../components/SelectorFechaDuelo.astro';
@@ -10,7 +10,7 @@ import EstudioBanderines from '../components/EstudioBanderines.astro';
 import OpinionesModeradas from '../components/OpinionesModeradas.astro';
 import {
   contenido,
-  POR_PAGINA,
+  GRUPOS,
   SITIO,
   MARCA,
   mensajesDe,
@@ -42,6 +42,7 @@ import {
   renderMensajeDetalleInnerHtml,
   renderMensajePostDetalleHtml
 } from '../lib/layout-cache.ts';
+import { urlCategoriaDeGrupo } from '../lib/blog.ts';
 
 export function getStaticPaths() {
   const fastBuild = process.env['PC_FAST_BUILD'] === '1';
@@ -65,8 +66,6 @@ const urlHub = SITIO + '/' + hub.slug + '/';
 const mensajesHub = mensajesDe(hub.slug);
 const mensajesCat = esHub ? mensajesHub : [];
 const totalMensajesHub = mensajesHub.length;
-const totalPaginas = Math.ceil(mensajesCat.length / POR_PAGINA);
-const mensajesPagina = mensajesCat.slice(0, POR_PAGINA);
 const relacionadas = esHub ? [] : relacionadasDe(registro);
 const titulo = esHub
   ? formatearTituloSeo(registro.titulo, MARCA)
@@ -88,8 +87,21 @@ const descripcionFinal = esHub
 const esAnivPersonalizable = hub.slug === 'mas-de-10-anos-de-novios';
 const esBanderines = hub.slug === 'banderines-de-cumpleanos-para-imprimir';
 
-const migas = [{ name: 'Inicio', url: SITIO + '/' }, { name: nombreHub(hub), url: urlHub }]
-  .concat(esHub ? [] : [{ name: registro.titulo, url: SITIO + '/' + registro.slug + '/' }]);
+const grupoObj = GRUPOS.find((g) => g.id === (hub.grupo || 'destinatarios'));
+const grupoNombre = grupoObj ? grupoObj.nombre : 'Blog de Cumpleaños';
+const catUrlHub = urlCategoriaDeGrupo(hub.grupo || 'destinatarios');
+const totalPalabrasHub = esHub
+  ? mensajesCat.reduce((acc, m) => acc + String(m.texto || '').trim().split(/\s+/).filter(Boolean).length, 0) +
+    String(registro.lead || '').trim().split(/\s+/).filter(Boolean).length +
+    String(registro.seoTexto || '').trim().split(/\s+/).filter(Boolean).length
+  : 0;
+const minLecturaHub = esHub ? Math.max(2, Math.round(totalPalabrasHub / 200)) : 0;
+
+const migas = [
+  { name: 'Inicio', url: SITIO + '/' },
+  ...(esHub ? [{ name: grupoNombre, url: SITIO + catUrlHub }] : []),
+  { name: nombreHub(hub), url: urlHub }
+].concat(esHub ? [] : [{ name: registro.titulo, url: SITIO + '/' + registro.slug + '/' }]);
 const todasFaqsHub = esHub && editorialHub ? [...editorialHub.faqs, ...editorialHub.preguntasAmpliadas] : [];
 const jsonld: any[] = [migasLd(migas)];
 if (esHub && editorialHub) {
@@ -98,8 +110,13 @@ if (esHub && editorialHub) {
     '@type': 'ItemList',
     name: registro.titulo,
     numberOfItems: mensajesCat.length,
-    itemListElement: mensajesPagina.map(function (m, i) {
-      return { '@type': 'ListItem', position: i + 1, name: m.titulo, url: SITIO + '/' + m.slug + '/' };
+    itemListElement: mensajesCat.map(function (m, i) {
+      return {
+        '@type': 'ListItem',
+        position: i + 1,
+        name: m.titulo,
+        url: urlHub + '#frase-' + m.slug
+      };
     })
   });
   jsonld.push({
@@ -124,26 +141,26 @@ const parContextual = esHub ? PARES_CONTEXTUALES[registro.slug] : undefined;
 if (esHub && editorialHub) {
   jsonld.push({
     '@context': 'https://schema.org',
-    '@type': 'CollectionPage',
+    '@type': 'BlogPosting',
+    headline: registro.h1,
     name: registro.titulo,
-    description: registro.meta,
+    description: descripcionFinal,
     url: urlHub,
     inLanguage: 'es-AR',
-    about: { '@type': 'Thing', name: nombreHub(registro) },
-    keywords: [hub.keyword || nombreHub(registro), hub.destinatario || '', 'ParaCumpleanos'].filter(Boolean).join(', '),
-    numberOfItems: mensajesCat.length,
-    isPartOf: { '@type': 'WebSite', name: MARCA, url: SITIO + '/' },
-    hasPart: editorialHub.pilar.rutasDestacadas.map(function (r) {
-      return {
-        '@type': 'Article',
-        headline: r.titulo,
-        url: SITIO + '/' + r.slug + '/'
-      };
-    }),
+    articleSection: grupoNombre,
+    wordCount: totalPalabrasHub,
+    keywords: [hub.keyword || nombreHub(registro), hub.destinatario || '', 'Blog de Cumpleaños', 'ParaCumpleanos'].filter(Boolean).join(', '),
+    isPartOf: { '@type': 'Blog', name: `${MARCA} — Blog de Cumpleaños`, url: SITIO + '/' },
+    mainEntityOfPage: { '@type': 'WebPage', '@id': urlHub },
     datePublished: creado,
     dateModified: actualizado,
     author: { '@type': 'Organization', name: MARCA, url: SITIO + '/sobre-nosotros/#criterio-editorial' },
-    publisher: { '@type': 'Organization', name: MARCA, url: SITIO + '/' }
+    publisher: {
+      '@type': 'Organization',
+      name: MARCA,
+      url: SITIO + '/',
+      logo: { '@type': 'ImageObject', url: SITIO + '/logopc.png' }
+    }
   });
 } else if (guiaMsg && explMsg) {
   const urlMsg = SITIO + '/' + registro.slug + '/';
@@ -193,32 +210,44 @@ const textoEnviar = esHub ? '' : registro.texto;
   grupoActual={hub.grupo || 'destinatarios'}
   slugActual={hub.slug}
   noindex={noindexPagina}
-  ogType={esHub ? 'website' : 'article'}
-  relNext={esHub && totalPaginas > 1 ? '/' + registro.slug + '/2/' : undefined}
+  ogType="article"
   sidebarCompacto={!esHub}
 >
   <nav class="migas" aria-label="Migas de pan">
-    <a href="/">Inicio</a> › {esHub ? <span>{nombreHub(hub)}</span> : <a href={'/' + hub.slug + '/'}>{nombreHub(hub)}</a>}
-    {esHub ? null : <span> › {registro.titulo}</span>}
+    <a href="/">Inicio</a> › {esHub ? <a href={catUrlHub}>{grupoNombre}</a> : <a href={'/' + hub.slug + '/'}>{nombreHub(hub)}</a>}
+    {esHub ? <span> › {nombreHub(hub)}</span> : <span> › {registro.titulo}</span>}
   </nav>
   {esHub && editorialHub ? (
-    <div>
-      <h1>{registro.h1}</h1>
-      <p class="meta-linea-editorial">
-        <span>{esBanderines ? `${mensajesCat.length} guías prácticas e ideas` : `${mensajesCat.length} dedicatorias inéditas`}</span>
-        <span aria-hidden="true">·</span>
-        <span>{esBanderines ? 'Herramienta online A4 independiente' : 'Abrí cada texto para personalizar su tarjeta'}</span>
-        <span aria-hidden="true">·</span>
-        <span>Actualizado el <time datetime={actualizado}>{actualizado}</time></span>
-      </p>
-      <div class="lead-bloque">
-        {String(registro.lead || '').split('\n\n').map(function (p) {
-          return <p class="lead">{p}</p>;
-        })}
-        <p class="lead-panorama">{editorialHub.resumenColeccion}</p>
-      </div>
+    <article class="blog-post-articulo" itemscope itemtype="https://schema.org/BlogPosting">
+      <header class="blog-post-header">
+        <h1 itemprop="headline">{registro.h1}</h1>
+        <p class="meta-linea-editorial">
+          <a href={catUrlHub}>{grupoNombre}</a>
+          <span aria-hidden="true">·</span>
+          <span>{esBanderines ? `${mensajesCat.length} guías prácticas completas` : `${mensajesCat.length} frases completas`}</span>
+          <span aria-hidden="true">·</span>
+          <span>{minLecturaHub} min de lectura</span>
+          <span aria-hidden="true">·</span>
+          <span>Actualizado el <time datetime={actualizado} itemprop="dateModified">{actualizado}</time></span>
+        </p>
+        <div class="lead-bloque" itemprop="description">
+          {String(registro.lead || '').split('\n\n').map(function (p) {
+            return <p class="lead">{p}</p>;
+          })}
+          <p class="lead-panorama">{editorialHub.resumenColeccion}</p>
+        </div>
 
-      <Fragment set:html={renderFollowPinterestHtml('Guardá nuevas tarjetas y frases cada semana: seguinos en Pinterest.')} />
+        <nav class="blog-toc" aria-label="Secciones de esta publicación">
+          <a href="#frases-lista">{esBanderines ? `Las ${mensajesCat.length} guías` : `Ver las ${mensajesCat.length} frases`}</a>
+          {!esBanderines ? <a href="#personalizar-post">Personalizar tarjeta</a> : null}
+          <a href="#rutas-pilar-titulo">Destacadas</a>
+          <a href="#pilar-dossier-titulo">Consejos</a>
+          <a href="#guia-seo-titulo">Guía</a>
+          <a href="#faq-hub-titulo">Preguntas frecuentes</a>
+        </nav>
+
+        <Fragment set:html={renderFollowPinterestHtml('Guardá nuevas tarjetas y frases cada semana: seguinos en Pinterest.')} />
+      </header>
 
       {parContextual ? (
         <aside class="enlace-par-contextual" aria-label="Colecciones complementarias">
@@ -304,24 +333,37 @@ const textoEnviar = esHub ? '' : registro.texto;
         </>
       ) : null}
 
-      <FiltrosSegmentacion
-        mensajesTodos={mensajesCat}
-        hub={hub}
-        cantPaginaActual={mensajesPagina.length}
-      />
+      <section class="blog-frases-seccion" id="frases-lista" aria-labelledby="frases-lista-titulo">
+        <div class="blog-frases-cabecera">
+          <h2 id="frases-lista-titulo">
+            {esBanderines
+              ? `Todas las ${mensajesCat.length} guías de banderines`
+              : `Las ${mensajesCat.length} frases y dedicatorias completas`}
+          </h2>
+          <p class="blog-frases-sub">
+            {esBanderines
+              ? 'Leé cada recomendación completa y filtrá por tema sin cambiar de página.'
+              : 'Todas las frases de esta publicación están visibles aquí en texto completo. Copiá, descargá la tarjeta PNG, compartí en Pinterest, Instagram, WhatsApp o Facebook, o personalizalas abajo.'}
+          </p>
+        </div>
 
-      <div class="grilla" id="grilla-mensajes">
-        {mensajesPagina.map(function (m) { return <TarjetaMensaje m={m} hub={hub} />; })}
-      </div>
+        <FiltrosSegmentacion
+          mensajesTodos={mensajesCat}
+          hub={hub}
+          cantPaginaActual={mensajesCat.length}
+        />
 
-      {totalPaginas > 1 ? (
-        <nav class="paginacion" aria-label="Paginación">
-          <span class="pag-actual" aria-current="page">1</span>
-          {Array.from({ length: totalPaginas - 1 }, (_, i) => i + 2).map(function (p) {
-            return <a class="pag-num" href={'/' + registro.slug + '/' + p + '/'}>{p}</a>;
+        <div class="frase-blog-lista" id="grilla-mensajes">
+          {mensajesCat.map(function (m, idx) {
+            return <BlogFrase m={m} hub={hub} numero={idx + 1} />;
           })}
-          <a href={'/' + registro.slug + '/2/'}>Siguiente ›</a>
-        </nav>
+        </div>
+      </section>
+
+      {!esBanderines ? (
+        <section id="personalizar-post" class="blog-personalizador-wrap" aria-label="Personalizar todas las frases de esta publicación">
+          <PersonalizadorTarjeta modo="hub" esDuelo={editorialHub.perfil === 'duelo'} />
+        </section>
       ) : null}
 
       <section class="bloque-rutas-pilar" aria-labelledby="rutas-pilar-titulo">
@@ -335,11 +377,11 @@ const textoEnviar = esHub ? '' : registro.texto;
             return (
               <article class="ruta-pilar-card">
                 <span class="ruta-pilar-intencion">{ruta.intencion}</span>
-                <h3><a href={'/' + ruta.slug + '/'}>{ruta.titulo}</a></h3>
+                <h3><a href={`#frase-${ruta.slug}`}>{ruta.titulo}</a></h3>
                 <p>{ruta.motivo}</p>
                 <p class="ruta-pilar-meta">
                   <span>{ruta.palabras} palabras · {ruta.tiempoLectura}</span>
-                  <a href={'/' + ruta.slug + '/'}>Abrir y personalizar →</a>
+                  <a href={`#frase-${ruta.slug}`}>Ir a la frase ↑</a>
                 </p>
               </article>
             );
@@ -470,10 +512,10 @@ const textoEnviar = esHub ? '' : registro.texto;
         idPagina={`hub:${registro.slug}`}
         tituloPagina={registro.h1}
         rutaPagina={`/${registro.slug}/`}
-        tipoLabel="recopilado"
+        tipoLabel="artículo"
       />
       <Fragment set:html={obtenerHermanasHtml(hub)} />
-    </div>
+    </article>
   ) : guiaMsg ? (
     <div>
       <h1>{registro.titulo}</h1>

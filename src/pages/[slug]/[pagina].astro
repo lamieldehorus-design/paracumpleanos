@@ -9,22 +9,8 @@ import { hubs, POR_PAGINA, SITIO, MARCA, mensajesDe, nombreHub, migasLd } from '
 import { guiaRelacionadaParaHub, editorialPaginaHub } from '../../lib/editorial.ts';
 import { formatearTituloSeo, formatearMetaSeo } from '../../lib/seo.ts';
 export function getStaticPaths() {
-  const fastBuild = process.env['PC_FAST_BUILD'] === '1';
-  const paths: any[] = [];
-  hubs.forEach(function (h) {
-    if (
-      fastBuild &&
-      h.slug !== 'mas-de-10-anos-de-novios' &&
-      h.slug !== 'banderines-de-cumpleanos-para-imprimir'
-    ) {
-      return;
-    }
-    const total = Math.ceil(mensajesDe(h.slug).length / POR_PAGINA);
-    for (let p = 2; p <= total; p++) {
-      paths.push({ params: { slug: h.slug, pagina: String(p) }, props: { hub: h, pagina: p, total: total } });
-    }
-  });
-  return paths;
+  // Todas las frases viven ahora dentro de cada publicacion del blog (pagina unica).
+  return [];
 }
 const { hub, pagina, total } = Astro.props;
 const msj = mensajesDe(hub.slug);

@@ -109,26 +109,27 @@ const BODY_TOP_ANTES_NAV =
   `<img src="/logopc.png" alt="ParaCumpleanos" class="logo-img" width="143" height="48" decoding="async" fetchpriority="high" onerror="this.style.display='none';var f=this.nextElementSibling;if(f)f.style.display='inline-flex';" />` +
   `<span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span></a>` +
   `<div class="cabecera-acciones-movil"><button type="button" id="nav-mobile-btn" class="nav-mobile-btn" aria-expanded="false" aria-controls="nav-principal-menu">Menú <span aria-hidden="true">▾</span></button>` +
-  `<a class="nav-cta" href="/categorias/">${TOTAL_CATEGORIAS} categorías</a></div>` +
+  `<a class="nav-cta" href="/categorias/">Archivo (${TOTAL_CATEGORIAS})</a></div>` +
   `<nav id="nav-principal-menu" class="nav-principal" aria-label="Navegación principal">` +
+  `<a href="/">Inicio</a>` +
   renderNavLinksHtml('/__pc_default__/');
 
 const BODY_TOP_DESPUES_NAV =
   `<div class="nav-dropdown" id="nav-dropdown-secciones">` +
-  `<button type="button" id="nav-explorar-btn" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-explorar-menu">Secciones <span aria-hidden="true">▾</span></button>` +
+  `<button type="button" id="nav-explorar-btn" class="nav-dropdown-btn" aria-expanded="false" aria-controls="nav-explorar-menu">Más <span aria-hidden="true">▾</span></button>` +
   `<div id="nav-explorar-menu" class="nav-dropdown-menu" hidden>` +
-  `<a href="/categorias/#destinatarios">🎂 Destinatarios principales</a>` +
-  `<a href="/categorias/#cartas">✉️ Cartas de cumpleaños</a>` +
-  `<a href="/categorias/#edades">🎈 Edades e hitos</a>` +
-  `<a href="/mas-de-10-anos-de-novios/">💑 Aniversarios personalizables</a>` +
-  `<a href="/categorias/#meses">📅 Cumpleaños por mes</a>` +
-  `<a href="/enero/">🗓️ Enero</a>` +
-  `<a href="/diciembre/">🗓️ Diciembre</a>` +
+  `<a href="/categoria/destinatarios/">🎂 Destinatarios principales</a>` +
+  `<a href="/categoria/cartas/">✉️ Cartas de cumpleaños</a>` +
+  `<a href="/categoria/edades/">🎈 Edades e hitos</a>` +
+  `<a href="/categoria/aniversarios/">💑 Aniversarios de pareja</a>` +
+  `<a href="/categoria/por-mes-y-signo/">🗓️ Por mes y signo</a>` +
+  `<a href="/categoria/fechas-especiales/">🎉 Fechas especiales</a>` +
+  `<a href="/categoria/condolencias-y-duelo/">🕊️ Condolencias y duelo</a>` +
+  `<a href="/horoscopo/">♈ Horóscopo</a>` +
+  `<a href="/tarot-egipcio/">☀️ Tarot Egipcio</a>` +
   `<a href="/cumpleanos-de-famosos/">🌟 Cumpleaños de famosos</a>` +
-  `<a href="/categorias/#fechas_especiales">🎉 Fechas especiales</a>` +
-  `<a href="/motivaciones/">✨ Motivaciones diarias</a>` +
   `<a href="/sobre-nosotros/">ℹ️ Sobre nosotros</a>` +
-  `<a href="/contacto/">✉️ Contacto y sugerencias</a>` +
+  `<a href="/contacto/">✉️ Contacto</a>` +
   `</div></div></nav></div></header>`;
 
 const BODY_FOOTER_TAIL =
@@ -138,8 +139,8 @@ const BODY_FOOTER_TAIL =
   `<span class="logo-fallback" style="display:none">ParaCumpleanos 🎂</span></a></div>` +
   `<div class="pie-pinterest-follow"><span class="pie-pinterest-label">Seguinos en Pinterest:</span>` +
   `<a href="https://www.pinterest.com/paracumpleanos/" data-pin-do="buttonFollow" target="_blank" rel="noopener noreferrer">Para&nbsp;Cumpleaños</a></div>` +
-  `<p>ParaCumpleanos — ${TOTAL_CATEGORIAS} colecciones, ${TOTAL_PAISES} hitos históricos mundiales, ${TOTAL_GUIAS} guías prácticas y ${TOTAL_MENSAJES_FMT} textos originales en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>` +
-  `<div class="pie-gsc-strip" aria-label="Colecciones más buscadas"><p class="pie-gsc-titulo">Colecciones más buscadas:</p><div class="pie-gsc-links">` +
+  `<p>ParaCumpleanos · Blog de Cumpleaños — ${TOTAL_CATEGORIAS} publicaciones completas con ${TOTAL_MENSAJES_FMT} frases reales, ${TOTAL_PAISES} hitos históricos y ${TOTAL_GUIAS} guías prácticas en español · Contacto directo: <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a></p>` +
+  `<div class="pie-gsc-strip" aria-label="Publicaciones más buscadas"><p class="pie-gsc-titulo">Publicaciones más buscadas:</p><div class="pie-gsc-links">` +
   `<a href="/feliz-cumpleanos-prima-dios-te-bendiga/">Prima, Dios te bendiga</a>` +
   `<a href="/feliz-cumpleanos-sobrina-dios-te-bendiga/">Sobrina, Dios te bendiga</a>` +
   `<a href="/cartas-para-mi-papa-que-lo-haga-llorar/">Papá (cartas para llorar)</a>` +
@@ -157,7 +158,7 @@ const BODY_FOOTER_TAIL =
   `<a href="/">Inicio</a><a href="/calendario/">Calendario sin año</a><a href="/hitos-historicos/">Hitos históricos</a>` +
   `<a href="/condolencias/">Condolencias</a><a href="/herramientas/">Herramientas</a><a href="/horoscopo/">Horóscopo</a>` +
   `<a href="/tarot-egipcio/">Tarot Egipcio</a><a href="/categorias/#meses">Meses</a><a href="/categorias/#fechas_especiales">Fechas especiales</a>` +
-  `<a href="/categorias/">Categorías</a><a href="/motivaciones/">Motivaciones</a><a href="/guias/">Guías</a>` +
+  `<a href="/categorias/">Publicaciones</a><a href="/motivaciones/">Motivaciones</a><a href="/guias/">Guías</a>` +
   `<a href="/sobre-nosotros/">Sobre nosotros</a><a href="/contacto/">Contacto</a><a href="/privacidad/">Privacidad</a>` +
   `<a href="/terminos-de-uso/">Términos de uso</a>` +
   `<button type="button" class="pie-link-btn" data-abrir-cmp>Preferencias de cookies</button>` +
@@ -394,7 +395,7 @@ function renderMensajeEstandar(registro: any, cssLinksHtml: string): string {
     persHtml +
     renderMensajePostDetalleHtml(guiaMsg, explMsg, relacionadas) +
     renderOpinionesModeradasHtml(`msg:${registro.slug}`, registro.titulo, `/${registro.slug}/`, 'texto') +
-    `<p class="ver-tambien">Ver las ${totalMensajesHub} opciones completas en <a href="/${escHtml(hub.slug)}/">${escHtml(hub.titulo)} →</a></p>` +
+    `<p class="ver-tambien">Ver las ${totalMensajesHub} frases completas dentro de la publicación <a href="/${escHtml(hub.slug)}/#frase-${escHtml(registro.slug)}">${escHtml(hub.titulo)} →</a></p>` +
     obtenerHermanasHtml(hub) +
     `</div>` +
     POP_SCRIPT_HTML;
@@ -549,27 +550,6 @@ export function renderizarLoteEnWorker(
     msgIdx++;
   }
 
-  // 2. Paginacion estandar (todas excepto mas-de-10-anos-de-novios y banderines)
-  let pagIdx = 0;
-  for (let i = 0; i < hubs.length; i++) {
-    const h = hubs[i];
-    if (
-      h.slug === 'mas-de-10-anos-de-novios' ||
-      h.slug === 'banderines-de-cumpleanos-para-imprimir'
-    ) {
-      continue;
-    }
-    const total = Math.ceil(mensajesDe(h.slug).length / POR_PAGINA);
-    for (let p = 2; p <= total; p++) {
-      if (pagIdx % totalWorkers === workerId) {
-        const outDir = path.join(distDir, h.slug, String(p));
-        fs.mkdirSync(outDir, { recursive: true });
-        fs.writeFileSync(path.join(outDir, 'index.html'), renderPaginaEstandar(h, p, total, cssLinksHtml));
-        paginas++;
-      }
-      pagIdx++;
-    }
-  }
-
+  // 2. Paginacion desactivada: cada publicacion del blog ya contiene todas sus frases en una sola pagina
   return { mensajes, paginas };
 }

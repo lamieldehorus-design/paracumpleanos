@@ -206,12 +206,46 @@
         return art;
       }
 
+      var esModoBlog = grilla.querySelectorAll('.frase-blog-item').length > 0;
+
       function aplicarSegmento(segId, label) {
         btns.forEach(function (b) {
           var ac = b.getAttribute('data-filtro-segmento') === segId;
           b.classList.toggle('activo', ac);
           b.setAttribute('aria-pressed', ac ? 'true' : 'false');
         });
+
+        if (esModoBlog) {
+          var itemsBlog = grilla.querySelectorAll('.frase-blog-item');
+          var visibles = 0;
+          itemsBlog.forEach(function (el) {
+            if (segId === 'todos') {
+              el.hidden = false;
+              visibles++;
+              return;
+            }
+            var segs = (el.getAttribute('data-segmentos') || '').split(',');
+            var ok = segs.indexOf(segId) !== -1;
+            el.hidden = !ok;
+            if (ok) visibles++;
+          });
+          if (estadoEl) {
+            if (segId === 'todos') {
+              estadoEl.hidden = true;
+            } else {
+              estadoEl.textContent =
+                'Mostrando ' +
+                visibles +
+                ' de ' +
+                itemsBlog.length +
+                ' frases de esta publicación en «' +
+                label +
+                '».';
+              estadoEl.hidden = false;
+            }
+          }
+          return;
+        }
 
         if (segId === 'todos') {
           grilla.innerHTML = htmlOriginal;

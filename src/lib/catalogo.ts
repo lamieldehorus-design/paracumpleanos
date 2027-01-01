@@ -431,10 +431,6 @@ export function construirMapaPrioridadesSitemap(
 
   for (const h of catalogo.hubs) {
     mapa[`${SITIO}/${h.slug}/`] = { changefreq: 'weekly', priority: prioridadHub };
-    const totalPags = Math.ceil(catalogo.mensajesDe(h.slug).length / POR_PAGINA);
-    for (let p = 2; p <= totalPags; p++) {
-      mapa[`${SITIO}/${h.slug}/${p}/`] = { changefreq: 'monthly', priority: '0.4' };
-    }
   }
 
   for (const g of slugsGuias) {
@@ -543,11 +539,6 @@ export function construirMapaLastmodSitemap(
     maxFechaHub.set(h.slug, maxFConEdicion);
     mapa[`${SITIO}/${h.slug}/`] = maxFConEdicion;
     fechasGlobales.push(maxFConEdicion);
-
-    const totalPags = Math.ceil(msgs.length / POR_PAGINA);
-    for (let p = 2; p <= totalPags; p++) {
-      mapa[`${SITIO}/${h.slug}/${p}/`] = maxFConEdicion;
-    }
   }
 
   const indexables = construirSetIndexables(catalogo.todosMensajes);

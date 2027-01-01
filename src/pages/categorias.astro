@@ -8,6 +8,9 @@ import { TODOS_MENSAJES_DICIEMBRE } from '../data/diciembre-dias.ts';
 import { TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
 import { URL_BLOG_FAMOSOS, totalPersonalidadesFamosas } from '../data/famosos/index.ts';
 import { AMBITOS_FAMOSOS } from '../lib/famosos.ts';
+import { obtenerCategoriasBlog, urlCategoriaDeGrupo } from '../lib/blog.ts';
+
+const categoriasBlog = obtenerCategoriasBlog();
 
 const totalCategorias = hubs.length + 2;
 const totalTextos = todosMensajes.length + TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length;
@@ -30,13 +33,13 @@ const paisesDestacados = ['argentina', 'mexico', 'espana', 'colombia', 'chile', 
 const jsonld = [
   migasLd([
     { name: 'Inicio', url: SITIO + '/' },
-    { name: 'Categorías', url: SITIO + '/categorias/' }
+    { name: 'Publicaciones del blog', url: SITIO + '/categorias/' }
   ]),
   {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    name: `Directorio completo de ${totalCategorias} categorías temáticas - ParaCumpleanos`,
-    description: `Índice completo de las ${totalCategorias} categorías temáticas de ParaCumpleanos con sus guías prácticas y ${totalTextos.toLocaleString('es-AR')} textos originales.`,
+    name: `Archivo del blog: las ${totalCategorias} publicaciones completas - ParaCumpleanos`,
+    description: `Índice completo de las ${totalCategorias} publicaciones del blog de ParaCumpleanos, con todas las ${totalTextos.toLocaleString('es-AR')} frases y dedicatorias dentro de cada artículo.`,
     url: SITIO + '/categorias/',
     inLanguage: 'es-AR',
     numberOfItems: totalCategorias
@@ -44,19 +47,40 @@ const jsonld = [
 ];
 ---
 <Base
-  titulo="Categorías temáticas, hitos y calendario"
-  descripcion={`Explorá ${totalCategorias} colecciones (${totalTextos.toLocaleString('es-AR')} textos), ${PAISES_HITOS.length} hitos históricos, ${GUIAS_EDITORIALES.length} guías y el calendario anual sin año.`}
+  titulo={`Archivo del blog (${totalCategorias} publicaciones)`}
+  descripcion={`Explorá las ${totalCategorias} publicaciones completas del blog (${totalTextos.toLocaleString('es-AR')} frases reales dentro de cada artículo), ${PAISES_HITOS.length} hitos históricos y ${GUIAS_EDITORIALES.length} guías.`}
   jsonld={jsonld}
 >
   <nav class="migas" aria-label="Migas de pan">
-    <a href="/">Inicio</a> › <span>Categorías</span>
+    <a href="/">Inicio</a> › <span>Publicaciones del blog</span>
   </nav>
-  <h1>Todas las categorías temáticas ({totalCategorias} colecciones)</h1>
+  <h1>Todas las publicaciones del blog ({totalCategorias} artículos completos)</h1>
   <p class="lead">
-    Cada una de estas <strong>{totalCategorias} categorías funciona como guía completa</strong> para nuestras <strong>{totalTextos.toLocaleString('es-AR')} dedicatorias y textos únicos</strong>: incluye criterios de tono según el vínculo o la edad, comparativa práctica de aciertos, tarjetas editables e ideas concretas para acompañar tu saludo, además de <strong>{PAISES_HITOS.length} hitos históricos mundiales</strong>, <strong>{GUIAS_EDITORIALES.length} guías prácticas</strong> y el <strong>calendario perpetuo de 366 días sin año</strong> ({totalPublicacionesWeb.toLocaleString('es-AR')} publicaciones originales en total).
+    Cada una de estas <strong>{totalCategorias} publicaciones del blog reúne todas sus frases en una sola página</strong> (sumando <strong>{totalTextos.toLocaleString('es-AR')} dedicatorias y textos reales</strong> dentro de sus artículos), organizadas en <strong>{categoriasBlog.length} categorías editoriales</strong>: sin paginación ni saltos, listas para leer completas, copiar, descargar en PNG, compartir en Pinterest o personalizar en vivo. Además encontrás <strong>{PAISES_HITOS.length} hitos históricos mundiales</strong>, <strong>{GUIAS_EDITORIALES.length} guías prácticas</strong> y el <strong>calendario perpetuo de 366 días</strong> ({totalPublicacionesWeb.toLocaleString('es-AR')} textos originales en total).
   </p>
 
-  <label for="filtro-cats" style="display:block;font-weight:600;margin-top:12px;">Buscar categoría, destinatario, país o herramienta:</label>
+  <section class="blog-cats-resumen-bloque" aria-labelledby="cats-editoriales-titulo">
+    <h2 id="cats-editoriales-titulo">Categorías del blog ({categoriasBlog.length})</h2>
+    <div class="blog-cats-grid">
+      {categoriasBlog.map(function (c) {
+        return (
+          <a class="blog-cat-resumen" href={c.url}>
+            <div class="blog-cat-resumen-head">
+              <span class="blog-cat-resumen-emoji" aria-hidden="true">{c.emoji}</span>
+              <h3>{c.nombre}</h3>
+            </div>
+            <p class="blog-cat-resumen-desc">{c.descripcion}</p>
+            <p class="blog-cat-resumen-meta">
+              <span>{c.totalPublicaciones} publicaciones · {c.totalFrases.toLocaleString('es-AR')} frases</span>
+              <span class="blog-cat-resumen-ir">Ver publicaciones →</span>
+            </p>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+
+  <label for="filtro-cats" style="display:block;font-weight:600;margin-top:12px;">Buscar publicación del blog, destinatario, país o herramienta:</label>
   <input id="filtro-cats" class="buscador-cats" type="search" placeholder="Ej.: mamá, condolencias, nostalgia, 5 años de novios, banderines, Argentina, tarot…" autocomplete="off" />
 
   <div id="cats-filtro-estado" class="cats-filtro-estado" role="status" aria-live="polite" hidden>
@@ -98,15 +122,18 @@ const jsonld = [
         (esMeses ? TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length : 0);
       return (
         <section class="cat-grupo-bloque" id={g.id}>
-          <h2>{g.emoji} {g.nombre} ({cantGrupo} categorías · {totalGrupo.toLocaleString('es-AR')} publicaciones)</h2>
+          <div class="cat-grupo-header-row">
+            <h2>{g.emoji} {g.nombre} ({cantGrupo} publicaciones · {totalGrupo.toLocaleString('es-AR')} frases)</h2>
+            <a class="cat-grupo-ver-link" href={urlCategoriaDeGrupo(g.id)}>Ver categoría completa →</a>
+          </div>
           <ul class="cat-lista">
             {esMeses ? (
               <>
                 <li data-cat="enero cumpleanos dia por dia 1 al 31 capricornio acuario meses">
-                  <a href="/enero/">🗓️ Enero</a> — 31 días ({TODOS_MENSAJES_ENERO.length} publicaciones de cumpleaños del 1 al 31)
+                  <a href="/enero/">🗓️ Enero</a> — {TODOS_MENSAJES_ENERO.length} frases completas (del 1 al 31)
                 </li>
                 <li data-cat="diciembre cumpleanos dia por dia 1 al 31 sagitario capricornio meses">
-                  <a href="/diciembre/">🗓️ Diciembre</a> — 31 días ({TODOS_MENSAJES_DICIEMBRE.length} publicaciones de cumpleaños del 1 al 31)
+                  <a href="/diciembre/">🗓️ Diciembre</a> — {TODOS_MENSAJES_DICIEMBRE.length} frases completas (del 1 al 31)
                 </li>
               </>
             ) : null}
@@ -114,10 +141,10 @@ const jsonld = [
               const cant = mensajesDe(h.slug).length;
               const esSereno = g.id === 'duelo_recuerdos';
               const esAniv = g.id === 'aniversarios';
-              const etiquetaTipo = esSereno ? 'textos serenos' : esAniv ? 'dedicatorias' : 'publicaciones';
+              const etiquetaTipo = esSereno ? 'frases serenas' : esAniv ? 'dedicatorias' : 'frases';
               return (
                 <li data-cat={nombreHub(h).toLowerCase() + ' ' + (h.destinatario || '').toLowerCase() + ' ' + g.nombre.toLowerCase()}>
-                  <a href={'/' + h.slug + '/'}>{h.emoji} {nombreHub(h)}</a> — {cant} {etiquetaTipo}
+                  <a href={'/' + h.slug + '/'}>{h.emoji} {nombreHub(h)}</a> — {cant} {etiquetaTipo} en esta publicación
                   {h.slug === 'mas-de-10-anos-de-novios' ? ' (personalizable 11–80 años)' : ''}
                 </li>
               );

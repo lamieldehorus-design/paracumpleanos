@@ -17,6 +17,7 @@ import {
   FORMATOS_TARJETA
 } from './personalizador';
 import { AMBITOS_FAMOSOS, MESES_FAMOSOS, URL_BLOG_FAMOSOS } from './famosos';
+import { urlCategoriaDeGrupo, slugCategoriaDeGrupo } from './blog';
 
 export const TOTAL_HUBS = hubs.length;
 export const TOTAL_CATEGORIAS_MESES_DIAS = 2;
@@ -60,7 +61,7 @@ interface SidebarGrupoBlock {
   slugs: Set<string>;
 }
 
-const SIDEBAR_HEADER = `<h2>Categorías (${TOTAL_CATEGORIAS})</h2>`;
+const SIDEBAR_HEADER = `<h2>Categorías del blog</h2>`;
 
 const SIDEBAR_GRUPOS: SidebarGrupoBlock[] = [];
 const SIDEBAR_GRUPOS_JSON: Record<string, Array<[string, string]>> = {};
@@ -69,95 +70,53 @@ for (const g of GRUPOS) {
   if (!lista.length) continue;
   const slugs = new Set<string>();
   const jsonItems: Array<[string, string]> = [];
-  let items = '';
   if (g.id === 'meses') {
     slugs.add('enero');
     jsonItems.push(['enero', 'Enero (1 al 31)']);
-    items += `<li><a href="/enero/">Enero (1 al 31)</a></li>`;
     slugs.add('diciembre');
     jsonItems.push(['diciembre', 'Diciembre (1 al 31)']);
-    items += `<li><a href="/diciembre/">Diciembre (1 al 31)</a></li>`;
   }
   for (const h of lista) {
     slugs.add(h.slug);
-    const nom = nombreHub(h);
-    jsonItems.push([h.slug, nom]);
-    items += `<li><a href="/${h.slug}/">${escHtml(nom)}</a></li>`;
+    jsonItems.push([h.slug, nombreHub(h)]);
   }
   const cantGrupo = g.id === 'meses' ? lista.length + TOTAL_CATEGORIAS_MESES_DIAS : lista.length;
+  const catUrl = urlCategoriaDeGrupo(g.id);
   const summary =
-    `<summary><span>${escHtml(g.emoji)} ${escHtml(g.nombre)}</span>` +
-    `<span class="sidebar-count">${cantGrupo}</span></summary>`;
-  const body = `${summary}<ul>${items}</ul></details>`;
-  SIDEBAR_GRUPOS.push({ id: g.id, summary, body, slugs });
+    `<a class="sidebar-cat-link" href="${catUrl}">` +
+    `<span class="sidebar-cat-label">${escHtml(g.emoji)} ${escHtml(g.nombre)}</span>` +
+    `<span class="sidebar-count">${cantGrupo}</span></a>`;
+  SIDEBAR_GRUPOS.push({ id: g.id, summary, body: summary, slugs });
   SIDEBAR_GRUPOS_JSON[g.id] = jsonItems;
 }
 
-let paisesHtml = '';
-const SIDEBAR_PAISES_JSON: Array<[string, string, string]> = [];
-for (const pais of PAISES_HITOS) {
-  const paisNorm = pais.nombre
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-  const label = `${pais.bandera} ${pais.nombre}`;
-  SIDEBAR_PAISES_JSON.push([pais.slug, paisNorm, label]);
-  paisesHtml +=
-    `<li data-pais="${escHtml(paisNorm)}">` +
-    `<a href="/hitos-historicos/${pais.slug}/">${escHtml(label)}</a>` +
-    `</li>`;
-}
-
-const HITOS_SUMMARY =
-  `<summary><span>🌍 Hitos históricos y calendario</span>` +
-  `<span class="sidebar-count">${PAISES_HITOS.length}</span></summary>`;
-
-const HITOS_BODY =
-  HITOS_SUMMARY +
-  `<ul class="sidebar-hitos-accesos">` +
-  `<li><a href="/hitos-historicos/">Atlas completo (${PAISES_HITOS.length} países)</a></li>` +
-  `<li><a href="/calendario/">Calendario sin año (366 días)</a></li>` +
-  `<li><a href="/enero/">Enero (1 al 31)</a></li>` +
-  `<li><a href="/diciembre/">Diciembre (1 al 31)</a></li>` +
-  `<li><a href="/herramientas/#banderines-imprimir">Banderines A4 para imprimir</a></li>` +
-  `</ul>` +
-  `<div class="sidebar-paises-buscador">` +
-  `<label class="sr-only" for="sidebar-filtro-paises">Buscar entre los ${PAISES_HITOS.length} países</label>` +
-  `<input type="search" id="sidebar-filtro-paises" class="sidebar-paises-filtro" placeholder="Buscar entre ${PAISES_HITOS.length} países…" autocomplete="off" />` +
-  `</div>` +
-  `<ul class="sidebar-paises-lista" id="sidebar-paises-lista" aria-label="Los ${PAISES_HITOS.length} países del mundo">${paisesHtml}</ul>` +
-  `</details>`;
-
-const FAMOSOS_SUMMARY =
-  `<summary><span>🌟 Cumpleaños de famosos</span>` +
-  `<span class="sidebar-count">366</span></summary>`;
-
-const FAMOSOS_AMBITOS_HTML = AMBITOS_FAMOSOS.map(
-  (a) =>
-    `<li><a href="${URL_BLOG_FAMOSOS}?ambito=${a.id}#archivo-blog">${escHtml(a.nombre)}</a></li>`
-).join('');
-
-const FAMOSOS_MESES_HTML = MESES_FAMOSOS.map(
-  (m) => `<li><a href="${URL_BLOG_FAMOSOS}#mes-${m.mes}">${escHtml(m.nombreCap)}</a></li>`
-).join('');
-
-const FAMOSOS_BODY =
-  FAMOSOS_SUMMARY +
-  `<ul class="sidebar-hitos-accesos fam-sidebar-lista">` +
-  `<li><a href="${URL_BLOG_FAMOSOS}">Blog y calendario anual (366 días)</a></li>` +
-  `</ul>` +
-  `<p class="fam-sidebar-subtitulo">Por disciplina</p>` +
-  `<ul class="fam-sidebar-lista">${FAMOSOS_AMBITOS_HTML}</ul>` +
-  `<p class="fam-sidebar-subtitulo">Por mes</p>` +
-  `<ul class="fam-sidebar-lista fam-sidebar-meses">${FAMOSOS_MESES_HTML}</ul>` +
-  `</details>`;
+const SIDEBAR_SECCIONES_EXTRA =
+  `<div class="sidebar-extra-bloque">` +
+  `<h3>Explorar el sitio</h3>` +
+  `<ul class="sidebar-extra-lista">` +
+  `<li><a href="/"><span>Portada del blog</span></a></li>` +
+  `<li><a href="/categorias/"><span>Archivo completo</span><span class="sidebar-count">${TOTAL_CATEGORIAS}</span></a></li>` +
+  `<li><a href="/enero/"><span>Enero (1 al 31)</span><span class="sidebar-count">186</span></a></li>` +
+  `<li><a href="/diciembre/"><span>Diciembre (1 al 31)</span><span class="sidebar-count">186</span></a></li>` +
+  `<li><a href="/calendario/"><span>Calendario sin año</span></a></li>` +
+  `<li><a href="/cumpleanos-de-famosos/"><span>Famosos del año</span><span class="sidebar-count">366</span></a></li>` +
+  `<li><a href="/hitos-historicos/"><span>Hitos históricos</span><span class="sidebar-count">${PAISES_HITOS.length}</span></a></li>` +
+  `<li><a href="/horoscopo/"><span>Horóscopo</span><span class="sidebar-count">12</span></a></li>` +
+  `<li><a href="/tarot-egipcio/"><span>Tarot Egipcio</span></a></li>` +
+  `<li><a href="/herramientas/"><span>Herramientas gratis</span></a></li>` +
+  `<li><a href="/guias/"><span>Guías prácticas</span><span class="sidebar-count">${TOTAL_GUIAS}</span></a></li>` +
+  `</ul></div>`;
 
 let sidebarDatosJsonCache: string | null = null;
 export function obtenerSidebarDatosJson(): string {
   if (sidebarDatosJsonCache === null) {
     sidebarDatosJsonCache = JSON.stringify({
       grupos: SIDEBAR_GRUPOS_JSON,
-      paises: SIDEBAR_PAISES_JSON
+      paises: PAISES_HITOS.map((pais) => [
+        pais.slug,
+        pais.nombre.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''),
+        `${pais.bandera} ${pais.nombre}`
+      ])
     });
   }
   return sidebarDatosJsonCache;
@@ -168,61 +127,47 @@ const sidebarCache = new Map<string, string>();
 export function obtenerSidebarHtml(
   grupoActual: string,
   slugActual: string,
-  compacto = false
+  _compacto = false
 ): string {
-  const key = `${compacto ? '1' : '0'}\0${grupoActual}\0${slugActual}`;
+  const key = `${grupoActual}\0${slugActual}`;
   const cached = sidebarCache.get(key);
   if (cached !== undefined) return cached;
 
-  let html = SIDEBAR_HEADER;
+  let catItems = '';
   for (let i = 0; i < SIDEBAR_GRUPOS.length; i++) {
     const g = SIDEBAR_GRUPOS[i];
-    const esAbierto = g.id === grupoActual;
-    if (compacto && !esAbierto) {
-      html += `<details class="sidebar-grupo" data-sidebar-grupo="${escHtml(g.id)}">${g.summary}</details>`;
-      continue;
+    const esActiva =
+      g.id === grupoActual ||
+      slugActual === `cat:${slugCategoriaDeGrupo(g.id)}`;
+    let link = g.body;
+    if (esActiva) {
+      link = link.replace(
+        'class="sidebar-cat-link"',
+        'class="sidebar-cat-link activo" aria-current="true"'
+      );
     }
-    const openAttr = esAbierto ? ' open' : '';
-    let body = g.body;
-    if (slugActual && g.slugs.has(slugActual)) {
-      const target = `href="/${slugActual}/"`;
-      body = body.replace(target, `${target} aria-current="page"`);
-    }
-    html += `<details class="sidebar-grupo"${openAttr}>${body}`;
+    catItems += `<li>${link}</li>`;
   }
 
-  const esHitosAbierto = grupoActual === 'hitos_calendario';
-  if (compacto && !esHitosAbierto) {
-    html += `<details class="sidebar-grupo sidebar-grupo--hitos" data-sidebar-hitos="1">${HITOS_SUMMARY}</details>`;
-  } else {
-    const hitosOpen = esHitosAbierto ? ' open' : '';
-    let hb = HITOS_BODY;
-    if (slugActual === 'hitos-historicos') {
-      hb = hb.replace('href="/hitos-historicos/"', 'href="/hitos-historicos/" aria-current="page"');
-    } else if (slugActual === 'calendario') {
-      hb = hb.replace('href="/calendario/"', 'href="/calendario/" aria-current="page"');
-    } else if (slugActual === 'enero') {
-      hb = hb.replace('href="/enero/"', 'href="/enero/" aria-current="page"');
-    } else if (slugActual === 'diciembre') {
-      hb = hb.replace('href="/diciembre/"', 'href="/diciembre/" aria-current="page"');
-    } else if (slugActual.startsWith('hito:')) {
-      const ps = slugActual.slice(5);
-      const target = `href="/hitos-historicos/${ps}/"`;
-      hb = hb.replace(target, `${target} aria-current="page"`);
-    }
-    html += `<details class="sidebar-grupo sidebar-grupo--hitos"${hitosOpen}>${hb}`;
+  let extra = SIDEBAR_SECCIONES_EXTRA;
+  if (slugActual === 'hitos-historicos' || slugActual.startsWith('hito:')) {
+    extra = extra.replace('href="/hitos-historicos/"', 'href="/hitos-historicos/" aria-current="page"');
+  } else if (slugActual === 'calendario') {
+    extra = extra.replace('href="/calendario/"', 'href="/calendario/" aria-current="page"');
+  } else if (slugActual === 'enero') {
+    extra = extra.replace('href="/enero/"', 'href="/enero/" aria-current="page"');
+  } else if (slugActual === 'diciembre') {
+    extra = extra.replace('href="/diciembre/"', 'href="/diciembre/" aria-current="page"');
+  } else if (slugActual === 'cumpleanos-de-famosos') {
+    extra = extra.replace(`href="${URL_BLOG_FAMOSOS}"`, `href="${URL_BLOG_FAMOSOS}" aria-current="page"`);
   }
 
-  const esFamososAbierto = grupoActual === 'famosos';
-  const famososOpen = esFamososAbierto ? ' open' : '';
-  let fb = FAMOSOS_BODY;
-  if (slugActual === 'cumpleanos-de-famosos') {
-    fb = fb.replace(
-      `href="${URL_BLOG_FAMOSOS}"`,
-      `href="${URL_BLOG_FAMOSOS}" aria-current="page"`
-    );
-  }
-  html += `<details class="sidebar-grupo sidebar-grupo--famosos"${famososOpen}>${fb}`;
+  const html =
+    `<div class="sidebar-blog-wrap">` +
+    SIDEBAR_HEADER +
+    `<ul class="sidebar-cat-lista">${catItems}</ul>` +
+    extra +
+    `</div>`;
 
   sidebarCache.set(key, html);
   return html;
@@ -245,9 +190,14 @@ export function obtenerHermanasHtml(hub: any): string {
     const h = lista[i];
     chips += `<a class="chip" href="/${h.slug}/">${escHtml(h.emoji)} ${escHtml(nombreHub(h))}</a>`;
   }
+  const gId = String(hub?.grupo || 'destinatarios');
+  const gInfo = GRUPOS.find((g) => g.id === gId);
+  const catLink = gInfo
+    ? `<p class="ver-tambien"><a href="${urlCategoriaDeGrupo(gId)}">Ver todas las publicaciones en ${escHtml(gInfo.nombre)} →</a></p>`
+    : '';
   const html =
-    `<section class="hermanas"><h2>Otras categorías que te pueden interesar</h2>` +
-    `<div class="chips">${chips}</div></section>`;
+    `<section class="hermanas"><h2>Otras publicaciones del blog que te pueden interesar</h2>` +
+    `<div class="chips">${chips}</div>${catLink}</section>`;
   hermanasCache.set(key, html);
   return html;
 }
@@ -326,7 +276,7 @@ export function obtenerFiltrosToolbarHtml(
       ` aria-pressed="${activo ? 'true' : 'false'}">${escHtml(f.label)} (${f.count})</button>`;
   }
   const html =
-    `<div class="filtros-tono" role="toolbar" aria-label="Filtrar dedicatorias de toda la categoría por tono o extensión">${btns}</div>` +
+    `<div class="filtros-tono" role="toolbar" aria-label="Filtrar las frases de esta publicación por tono o extensión">${btns}</div>` +
     `<p class="filtros-estado" id="pc-filtros-estado" aria-live="polite" hidden></p>`;
   filtrosToolbarCache.set(key, html);
   return html;
@@ -489,7 +439,8 @@ export function renderCompartirHtml(
   cuerpoCard = '',
   emojiCard = '🎂',
   mostrarDescarga = false,
-  pinOpts?: OpcionesPin
+  pinOpts?: OpcionesPin,
+  incluirImprimir = true
 ): string {
   const txtEsc = escHtml(texto);
   const titEsc = escHtml(tituloCard);
@@ -506,7 +457,7 @@ export function renderCompartirHtml(
   const fbHref = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
   const descHtml = mostrarDescarga
     ? `<button class="btn btn-descargar" type="button" data-title="${titEsc}" data-body="${bodyEsc}" data-emoji="${emojiEsc}">Descargar tarjeta</button>` +
-      `<button class="btn btn-imprimir" type="button">Imprimir postal</button>`
+      (incluirImprimir ? `<button class="btn btn-imprimir" type="button">Imprimir postal</button>` : '')
     : '';
   return (
     `<div class="acciones">` +
@@ -593,13 +544,12 @@ export function renderJsonLdHtml(jsonld: any[]): string {
 }
 
 const NAV_LINKS = [
+  ['/categorias', '/categorias/', 'Categorías'],
   ['/calendario', '/calendario/', 'Calendario'],
-  ['/hitos-historicos', '/hitos-historicos/', 'Hitos históricos'],
-  ['/condolencias', '/condolencias/', 'Condolencias'],
+  ['/guias', '/guias/', 'Guías'],
   ['/herramientas', '/herramientas/', 'Herramientas'],
-  ['/horoscopo', '/horoscopo/', 'Horóscopo'],
-  ['/tarot-egipcio', '/tarot-egipcio/', 'Tarot Egipcio'],
-  ['/guias', '/guias/', 'Guías']
+  ['/condolencias', '/condolencias/', 'Condolencias'],
+  ['/hitos-historicos', '/hitos-historicos/', 'Hitos']
 ] as const;
 
 const NAV_DEFAULT_HTML = NAV_LINKS.map(([, href, label]) => `<a href="${href}">${label}</a>`).join('');

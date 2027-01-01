@@ -318,6 +318,10 @@
             resEl.textContent = hayPers ? resumirTexto(persTxt) : origRes;
           }
         }
+        var blogBodyEl = card.querySelector('.frase-blog-cuerpo');
+        if (blogBodyEl) {
+          renderizarParrafosDom(blogBodyEl, hayPers ? persTxt : origTxt);
+        }
         var btnCop = card.querySelector('.btn-copiar');
         if (btnCop) btnCop.setAttribute('data-text', completo);
         var btnWa = card.querySelector('.btn-wa');

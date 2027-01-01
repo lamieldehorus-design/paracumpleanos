@@ -1,224 +1,59 @@
 ---
 import Base from '../layouts/Base.astro';
 import TarjetaMensaje from '../components/TarjetaMensaje.astro';
-import AlertaMotivacionDiaria from '../components/AlertaMotivacionDiaria.astro';
 import {
   catalogo,
-  GRUPOS,
-  hubs,
-  todosMensajes,
-  hubsPorGrupo,
-  mensajesDe,
-  nombreHub,
   SITIO,
   MARCA
 } from '../lib/contenido.ts';
+import {
+  obtenerPublicacionesBlog,
+  obtenerCategoriasBlog,
+  resumenTotalBlog
+} from '../lib/blog.ts';
 import { GUIAS_EDITORIALES } from '../data/guias.ts';
-import { TEMAS_TARJETA } from '../lib/personalizador.ts';
-import { ZODIACOS } from '../lib/horoscopo.ts';
-import { PAISES_HITOS, HITOS_MUNDIALES } from '../data/hitos-historicos.ts';
-import { TAROT_MAYORES_22 } from '../data/tarot-egipcio.ts';
-import { DICIEMBRE_DIAS, TODOS_MENSAJES_DICIEMBRE } from '../data/diciembre-dias.ts';
-import { urlDiaDiciembre } from '../lib/diciembre-dias.ts';
-import { ENERO_DIAS, TODOS_MENSAJES_ENERO } from '../data/enero-dias.ts';
-import { urlDiaEnero } from '../lib/enero-dias.ts';
+import { PAISES_HITOS } from '../data/hitos-historicos.ts';
+import { totalPersonalidadesFamosas, URL_BLOG_FAMOSOS } from '../data/famosos/index.ts';
 import { rankearGuiasPorPopularidad, seleccionarPoolPopularMixto } from '../lib/popularidad.ts';
-import { ETIQUETAS_SEGMENTOS, type SegmentoTono } from '../lib/editorial.ts';
-import { FAMOSOS_366, URL_BLOG_FAMOSOS, totalPersonalidadesFamosas } from '../data/famosos/index.ts';
-import { urlDiaFamosos } from '../lib/famosos.ts';
 
-// Pool mixto de las publicaciones mas populares de TODAS las categorias del sitio
-const poolPopular = seleccionarPoolPopularMixto(catalogo, 32);
-const segmentosHomeDisponibles: SegmentoTono[] = [
-  'corto',
-  'emotivo',
-  'recuerdo',
-  'gratitud',
-  'reflexivo',
-  'carta',
-  'divertido',
-  'fe',
-  'formal',
-  'duelo'
-];
-const filtrosHome = [
-  { id: 'todos', label: 'Más populares', count: poolPopular.length },
-  ...segmentosHomeDisponibles
-    .map((seg) => ({
-      id: seg,
-      label: ETIQUETAS_SEGMENTOS[seg],
-      count: poolPopular.filter((it) => it.segmentos.includes(seg)).length
-    }))
-    .filter((f) => f.count > 0)
-];
+const todasPublicaciones = obtenerPublicacionesBlog();
+const categorias = obtenerCategoriasBlog();
+const { totalPublicaciones, totalFrases, totalCategorias } = resumenTotalBlog();
 
-// Guias ordenadas por popularidad (con re-ranking dinamico segun visitas acumuladas)
-const guiasRankeadas = rankearGuiasPorPopularidad(GUIAS_EDITORIALES);
-const guiasLead = guiasRankeadas[0];
-const guiasSecundarias = guiasRankeadas.slice(1, 5);
-const guiasIndiceJson = guiasRankeadas.map((g) => ({
-  slug: g.slug,
-  titulo: g.titulo,
-  h1: g.h1,
-  descripcion: g.descripcion,
-  resumen: g.resumen,
-  emoji: g.emoji,
-  tiempoLectura: g.tiempoLectura,
-  fechaPublicacion: g.fechaPublicacion,
-  citaDestacada: g.citaDestacada,
-  scoreBase: g.scorePopularidad
-}));
+const leadPost = todasPublicaciones[0];
+const feedInicial = todasPublicaciones.slice(1, 21);
+const POR_PAG = 20;
 
-// Indice liviano de todas las categorias + guias + hitos para el buscador universal del portal
-const indiceBuscador = hubs
-  .map((h) => ({
-    titulo: nombreHub(h),
-    slug: '/' + h.slug + '/',
-    tipo: GRUPOS.find((g) => g.id === (h.grupo || 'destinatarios'))?.nombre || 'Categoría',
-    emoji: h.emoji || '🎂',
-    q: `${nombreHub(h)} ${h.destinatario || ''} ${h.keyword || ''} ${h.slug}`.toLowerCase()
+const payloadFeedJson = JSON.stringify(
+  todasPublicaciones.slice(1).map((p) => ({
+    u: p.url,
+    t: p.titulo,
+    h: p.h1,
+    e: p.extracto,
+    g: p.grupoId,
+    cs: p.catSlug,
+    cn: p.catNombre,
+    f: p.fechaCorta,
+    n: p.numFrases,
+    m: p.minLectura
   }))
-  .concat(
-    GUIAS_EDITORIALES.map((g) => ({
-      titulo: g.titulo,
-      slug: `/guias/${g.slug}/`,
-      tipo: 'Guía práctica',
-      emoji: g.emoji,
-      q: `${g.titulo} ${g.resumen} ${g.slug}`.toLowerCase()
-    }))
-  )
-  .concat([
-    {
-      titulo: 'Calculadora de edad, banderines para imprimir, acróstico, fecha de duelo y agenda .ics',
-      slug: '/herramientas/',
-      tipo: 'Herramienta',
-      emoji: '🛠️',
-      q: 'herramientas calculadora edad exacta dias vividos 10000 acrostico nombre armador dedicatoria agenda recordatorios ics banderines para imprimir bordes recortar fecha de duelo'.toLowerCase()
-    },
-    {
-      titulo: 'Creador de banderines de cumpleaños para imprimir (A4)',
-      slug: '/herramientas/#banderines-imprimir',
-      tipo: 'Herramienta',
-      emoji: '🎏',
-      q: 'banderines de cumpleanos para imprimir gratis letras feliz cumpleanos happy birthday bordes plantilla a4 recortar'.toLowerCase()
-    },
-    {
-      titulo: 'Calendario de fechas y celebraciones (sin año)',
-      slug: '/calendario/',
-      tipo: 'Calendario',
-      emoji: '📅',
-      q: 'calendario fechas celebraciones efemerides hoy dia mes hitos historicos signo motivacion duelo sin ano'.toLowerCase()
-    },
-    {
-      titulo: `Cumpleaños de famosos: calendario de todo el año (${totalPersonalidadesFamosas()} figuras)`,
-      slug: URL_BLOG_FAMOSOS,
-      tipo: 'Blog famosos',
-      emoji: '🌟',
-      q: 'cumpleanos de famosos celebridades cine musica deportes politica activismo ciencia literatura blog calendario todo el ano'.toLowerCase()
-    },
-    ...FAMOSOS_366.map((d) => ({
-      titulo: `${d.fechaCorta}: ${d.protagonista.nombre} y más famosos`,
-      slug: urlDiaFamosos(d.mes, d.dia),
-      tipo: 'Famosos día',
-      emoji: '🌟',
-      q: `famosos cumpleanos ${d.fechaCorta} ${d.protagonista.nombre} ${d.protagonista.pais} ${d.acompanantes.map((a) => a.nombre).join(' ')}`.toLowerCase()
-    })),
-    {
-      titulo: 'Enero: cumpleaños del 1 al 31',
-      slug: '/enero/',
-      tipo: 'Categoría',
-      emoji: '🗓️',
-      q: 'enero cumpleanos 1 al 31 dia por dia mensajes capricornio acuario reyes ano nuevo efemerides'.toLowerCase()
-    },
-    ...ENERO_DIAS.map((d) => ({
-      titulo: `Cumpleaños el ${d.fechaCorta} (${d.signoNombre})`,
-      slug: urlDiaEnero(d.dia),
-      tipo: 'Enero día',
-      emoji: d.signoSimbolo,
-      q: `cumpleanos ${d.fechaCorta} ${d.dia} enero ${d.signoNombre} ${d.pulsoCalendario}`.toLowerCase()
-    })),
-    {
-      titulo: 'Diciembre: cumpleaños del 1 al 31',
-      slug: '/diciembre/',
-      tipo: 'Categoría',
-      emoji: '🗓️',
-      q: 'diciembre cumpleanos 1 al 31 dia por dia mensajes sagitario capricornio efemerides'.toLowerCase()
-    },
-    ...DICIEMBRE_DIAS.map((d) => ({
-      titulo: `Cumpleaños el ${d.fechaCorta} (${d.signoNombre})`,
-      slug: urlDiaDiciembre(d.dia),
-      tipo: 'Diciembre día',
-      emoji: d.signoSimbolo,
-      q: `cumpleanos ${d.fechaCorta} ${d.dia} diciembre ${d.signoNombre} ${d.pulsoCalendario}`.toLowerCase()
-    })),
-    {
-      titulo: `Hitos históricos mundiales: los ${PAISES_HITOS.length} países del mundo`,
-      slug: '/hitos-historicos/',
-      tipo: 'Hitos históricos',
-      emoji: '🌍',
-      q: 'hitos historicos mundiales paises independencia fiesta nacional fecha patria efemerides mundo historia'.toLowerCase()
-    },
-    {
-      titulo: 'Horóscopo de cumpleaños: fechas, signos y meses del año',
-      slug: '/horoscopo/',
-      tipo: 'Horóscopo',
-      emoji: '✨',
-      q: 'horoscopo zodiaco signo fechas cumpleaños mes nacimiento'.toLowerCase()
-    },
-    ...ZODIACOS.map((s) => ({
-      titulo: `Cumpleaños de ${s.nombre} (${s.rangoTexto})`,
-      slug: `/horoscopo/${s.slug}/`,
-      tipo: 'Signo zodiacal',
-      emoji: s.simbolo,
-      q: `horoscopo ${s.nombre} ${s.rangoTexto} ${s.mesesNombres.join(' ')} ${s.elemento}`.toLowerCase()
-    })),
-    {
-      titulo: 'Tarot Egipcio gratis: tirada interactiva, Arcano natal y 78 cartas',
-      slug: '/tarot-egipcio/',
-      tipo: 'Tarot Egipcio',
-      emoji: '☀️',
-      q: 'tarot egipcio tirada gratis arcanos mayores menores libro de thot arcano cumpleaños natal'.toLowerCase()
-    },
-    ...TAROT_MAYORES_22.map((a) => ({
-      titulo: `${a.romano} · ${a.nombre} (Tarot Egipcio y ${a.astrologia})`,
-      slug: `/tarot-egipcio/${a.slug}/`,
-      tipo: 'Tarot Egipcio',
-      emoji: a.glyph,
-      q: `tarot egipcio arcano ${a.romano} ${a.nombre} ${a.astrologia} ${a.deidad} ${a.esencia}`.toLowerCase()
-    })),
-    ...PAISES_HITOS.map((p) => ({
-      titulo: `${p.nombre}: ${p.hitoPrincipal.titulo} (${p.hitoPrincipal.dia}/${p.hitoPrincipal.mes})`,
-      slug: `/hitos-historicos/${p.slug}/`,
-      tipo: 'Hito histórico',
-      emoji: p.bandera,
-      q: `hito historico ${p.nombre} ${p.capital} ${p.hitoPrincipal.titulo} ${p.continente} fecha patria independencia`.toLowerCase()
-    }))
-  ]);
+).replace(/<\/script/gi, '<\\/script');
 
-const temas = Object.values(TEMAS_TARJETA);
-const totalCategoriasPortal = hubs.length + 2;
-const totalTextosPortal = todosMensajes.length + TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length;
-const totalPublicacionesPortal = totalTextosPortal + PAISES_HITOS.length + GUIAS_EDITORIALES.length;
+const poolPopular = seleccionarPoolPopularMixto(catalogo, 6);
+const guiasTop = rankearGuiasPorPopularidad(GUIAS_EDITORIALES).slice(0, 4);
 
 const faqsHome = [
   {
-    pregunta: '¿Qué es ParaCumpleanos y cómo funciona todo el sitio?',
-    respuesta: `Es una biblioteca en español con ${totalPublicacionesPortal.toLocaleString('es-AR')} textos originales y herramientas gratuitas para saludar, agradecer o acompañar en momentos importantes: cumpleaños por vínculo o edad, cartas largas, aniversarios de pareja, condolencias, calendario sin año, hitos históricos de ${PAISES_HITOS.length} países, horóscopo, Tarot Egipcio y banderines imprimibles.`
+    pregunta: '¿Cómo está organizado este blog?',
+    respuesta: `Las ${totalPublicaciones.toLocaleString('es-AR')} publicaciones están agrupadas en ${totalCategorias} categorías claras (familia, cartas, edades, tonos, aniversarios, fechas especiales, meses y condolencias) y ordenadas de la más nueva a la más vieja en la portada.`
   },
   {
-    pregunta: '¿Tengo que registrarme o pagar para personalizar tarjetas e imprimir banderines?',
-    respuesta:
-      'No. Todo funciona directo desde tu navegador, gratis y sin crear cuenta. Podés escribir el nombre de la persona, sumar una posdata y tu firma, cargar una foto local y bajar la tarjeta en PNG o imprimir hojas A4 al instante.'
+    pregunta: '¿Dónde están las más de 50.000 frases?',
+    respuesta: `Todas las ${totalFrases.toLocaleString('es-AR')} frases reales viven completas dentro de sus publicaciones correspondientes: entrás a cualquier artículo y tenés sus 40 a 70 frases (o las 186 de enero y diciembre) listas para leer, copiar, descargar en PNG o compartir.`
   },
   {
-    pregunta: '¿Cómo adapto una dedicatoria para que suene realmente escrita por mí?',
-    respuesta:
-      'Elegí un texto acorde al vínculo que tenés con esa persona, cambiá el inicio por el apodo con el que se llaman a diario y agregá una frase corta recordando algo concreto que compartieron este año: unos mates, un viaje o una charla tranquila.'
-  },
-  {
-    pregunta: '¿También hay mensajes respetuosos para fechas tristes o condolencias?',
-    respuesta:
-      'Sí. Contamos con secciones separadas de condolencias, aniversario luctuoso y recuerdos serenos escritas con tacto, sin expresiones festivas y con selector para agendar recordatorios anuales en tu calendario.'
+    pregunta: '¿Es gratis personalizar tarjetas y descargar imágenes?',
+    respuesta: 'Sí. Todo funciona en tu navegador sin cuenta ni pago: podés editar nombre, firma y posdata en vivo, descargar la tarjeta en PNG o compartir directamente en Pinterest, Instagram, WhatsApp y Facebook.'
   }
 ];
 
@@ -227,908 +62,415 @@ const jsonld = [
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: MARCA,
-    url: SITIO + '/',
+    url: `${SITIO}/`,
     inLanguage: 'es-AR',
-    description: `Blog de Cumpleaños y biblioteca gratuita en español con ${totalCategoriasPortal} colecciones de mensajes, cartas, aniversarios, condolencias, calendario sin año e imprimibles.`,
+    description: `Blog en español con ${totalPublicaciones.toLocaleString('es-AR')} publicaciones completas organizadas en ${totalCategorias} categorías y ${totalFrases.toLocaleString('es-AR')} frases reales.`,
     potentialAction: {
       '@type': 'SearchAction',
-      target: SITIO + '/categorias/?q={search_term_string}',
+      target: `${SITIO}/categorias/?q={search_term_string}`,
       'query-input': 'required name=search_term_string'
     }
   },
   {
     '@context': 'https://schema.org',
-    '@type': 'Organization',
-    name: MARCA,
-    url: SITIO + '/',
-    logo: {
-      '@type': 'ImageObject',
-      url: SITIO + '/logopc.png',
-      width: 422,
-      height: 142
-    },
-    publishingPrinciples: SITIO + '/sobre-nosotros/#criterio-editorial',
-    email: 'lamieldehorus@gmail.com',
-    contactPoint: {
-      '@type': 'ContactPoint',
-      email: 'lamieldehorus@gmail.com',
-      contactType: 'customer support',
-      availableLanguage: ['es']
+    '@type': 'Blog',
+    name: `${MARCA} — Blog de Cumpleaños`,
+    url: `${SITIO}/`,
+    inLanguage: 'es-AR',
+    description: `Índice cronológico de ${totalPublicaciones.toLocaleString('es-AR')} publicaciones completas con ${totalFrases.toLocaleString('es-AR')} dedicatorias y mensajes reales.`,
+    publisher: {
+      '@type': 'Organization',
+      name: MARCA,
+      url: `${SITIO}/`,
+      logo: { '@type': 'ImageObject', url: `${SITIO}/logopc.png`, width: 422, height: 142 }
     }
   },
   {
     '@context': 'https://schema.org',
-    '@type': 'WebApplication',
-    name: MARCA,
-    url: SITIO + '/',
-    applicationCategory: 'LifestyleApplication',
-    operatingSystem: 'All',
-    inLanguage: 'es-AR',
-    description: 'Creador gratuito de tarjetas personalizadas en PNG, banderines A4 para imprimir, acrósticos, calculadora de edad y recordatorios de cumpleaños.',
-    offers: {
-      '@type': 'Offer',
-      price: '0',
-      priceCurrency: 'USD'
-    }
+    '@type': 'ItemList',
+    name: 'Últimas publicaciones del blog',
+    numberOfItems: Math.min(20, todasPublicaciones.length),
+    itemListElement: todasPublicaciones.slice(0, 20).map((p, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      name: p.h1,
+      url: `${SITIO}${p.url}`
+    }))
   },
   {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqsHome.map(function (f) {
-      return {
-        '@type': 'Question',
-        name: f.pregunta,
-        acceptedAnswer: { '@type': 'Answer', text: f.respuesta }
-      };
-    })
+    mainEntity: faqsHome.map((f) => ({
+      '@type': 'Question',
+      name: f.pregunta,
+      acceptedAnswer: { '@type': 'Answer', text: f.respuesta }
+    }))
   }
 ];
 ---
+
 <Base
-  titulo="ParaCumpleanos · Blog de Cumpleaños, frases y tarjetas gratis"
-  descripcion={`Blog de Cumpleaños con frases reales en ${totalCategoriasPortal} colecciones y ${totalTextosPortal.toLocaleString('es-AR')} dedicatorias, cartas o duelo. Tarjetas y banderines gratis.`}
+  titulo="ParaCumpleanos · Blog de Cumpleaños y frases reales"
+  descripcion={`Blog con ${totalPublicaciones.toLocaleString('es-AR')} publicaciones completas en ${totalCategorias} categorías y ${totalFrases.toLocaleString('es-AR')} frases reales ordenadas de la más nueva a la más vieja.`}
   jsonld={jsonld}
   esPortal={true}
 >
-  <section class="portal-hero-banner" aria-labelledby="portal-h1">
-    <div class="portal-hero portal-hero--centrado">
-      <div class="portal-hero-texto">
-        <p class="portal-kicker">
-          Blog de Cumpleaños en español · {totalCategoriasPortal} colecciones · {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias y saludos · {PAISES_HITOS.length} países
-        </p>
-        <h1 id="portal-h1">🎂 Frases y mensajes pensados para llegar al corazón</h1>
-        <p class="portal-sub">
-          Sabemos lo difícil que es mirar la pantalla en blanco cuando querés decirle algo verdadero a alguien que querés. En nuestro <strong>Blog de Cumpleaños</strong> encontrás palabras humanas para cumpleaños, cartas largas, aniversarios, fechas especiales o momentos de duelo, listas para adaptar a tu manera.
-        </p>
+  <header class="blog-home-masthead">
+    <p class="blog-home-kicker">
+      Blog en español · {totalPublicaciones.toLocaleString('es-AR')} publicaciones · {totalFrases.toLocaleString('es-AR')} frases completas · {totalCategorias} categorías
+    </p>
+    <h1 class="blog-home-h1">Palabras reales para cada cumpleaños, carta y fecha especial</h1>
+    <p class="blog-home-sub">
+      Explorá todas las publicaciones del blog ordenadas de la más nueva a la más vieja, organizadas en {totalCategorias} categorías. Cada artículo reúne todas sus frases completas para leer, personalizar, descargar en PNG y compartir.
+    </p>
+  </header>
 
-        <div class="portal-badge-row" aria-label="Destacados del portal">
-          <span class="portal-hero-badge">✨ {totalPublicacionesPortal.toLocaleString('es-AR')} dedicatorias reales</span>
-          <span class="portal-hero-badge">💌 {totalCategoriasPortal} colecciones por vínculo</span>
-          <span class="portal-hero-badge">🎨 Tarjetas y banderines gratis</span>
-        </div>
-
-        <div class="portal-hero-acciones">
-          <a class="btn btn-copiar" href="#frases-destacadas">Explorar frases ↓</a>
-          <a class="portal-hero-link-sec" href="#sobre-esta-web">¿Qué encontrás en esta web?</a>
-          <a class="portal-hero-link-sec" href="#secciones-portal">Ver todas las categorías →</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="portal-toolbar" aria-label="Buscador y accesos directos">
-    <div class="portal-buscador-caja">
-      <label for="portal-buscador" class="portal-buscador-label">Buscá por destinatario, país, aniversario, duelo o imprimible</label>
-      <div class="portal-buscador-fila">
-        <input
-          id="portal-buscador"
-          type="search"
-          placeholder="Ej.: amiga, 5 años de novios, nostalgia, banderines, condolencias, Argentina…"
-          autocomplete="off"
-        />
-        <a class="btn btn-copiar" href="#secciones-portal">Ver secciones</a>
-      </div>
-      <ul id="portal-resultados" class="portal-resultados" hidden></ul>
-    </div>
-
-    <div class="portal-accesos-rapidos" aria-label="Accesos directos frecuentes">
-      <span class="accesos-titulo">Accesos rápidos:</span>
-      <a class="portal-acceso-chip" href="/enero/">Enero</a>
-      <a class="portal-acceso-chip" href="/diciembre/">Diciembre</a>
-      <a class="portal-acceso-chip" href="/mensajes-de-feliz-navidad/">Navidad</a>
-      <a class="portal-acceso-chip" href="/feliz-dia-de-la-virgen/">Día de la Virgen</a>
-      <a class="portal-acceso-chip" href="/frases-para-el-arbolito-de-navidad/">Arbolito</a>
-      <a class="portal-acceso-chip" href="/frases-de-fin-de-ano/">Fin de Año</a>
-      <a class="portal-acceso-chip" href="/frases-comienzo-de-ano-nuevo/">Año Nuevo</a>
-      <a class="portal-acceso-chip" href="/feliz-dia-de-reyes/">Reyes</a>
-      <a class="portal-acceso-chip" href="/feliz-cumpleanos-amiga/">Amiga</a>
-      <a class="portal-acceso-chip" href="/feliz-cumpleanos-mama/">Mamá</a>
-      <a class="portal-acceso-chip" href="/feliz-cumpleanos-pareja/">Pareja</a>
-      <a class="portal-acceso-chip" href="/mas-de-10-anos-de-novios/">+10 años novios</a>
-      <a class="portal-acceso-chip" href="/banderines-de-cumpleanos-para-imprimir/">Banderines A4</a>
-      <a class="portal-acceso-chip" href="/frases-tristes-para-recordar-momentos/">Recuerdos</a>
-      <a class="portal-acceso-chip" href="/condolencias/">Condolencias</a>
-      <a class="portal-acceso-chip" href="/calendario/">Calendario</a>
-      <a class="portal-acceso-chip" href="/cumpleanos-de-famosos/">Famosos del año</a>
-      <a class="portal-acceso-chip" href="/hitos-historicos/">Hitos históricos</a>
-      <a class="portal-acceso-chip" href="/tarot-egipcio/">Tarot Egipcio</a>
-    </div>
-  </section>
-
-  <section id="frases-destacadas" class="portal-banda" aria-labelledby="titulo-muestra-portal">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Para elegir según la ocasión</p>
-        <h2 id="titulo-muestra-portal">💬 Dedicatorias destacadas, filtradas para vos</h2>
-      </div>
-      <a class="enlace-directorio" href="/categorias/">Explorar las {totalTextosPortal.toLocaleString('es-AR')} publicaciones →</a>
-    </div>
-
-    <div class="filtros-tono" role="toolbar" aria-label="Filtrar textos populares de todas las categorías por estilo">
-      {filtrosHome.map(function (f, idx) {
-        return (
-          <button
-            type="button"
-            class={'filtro-btn' + (idx === 0 ? ' activo' : '')}
-            data-home-filtro={f.id}
-            aria-pressed={idx === 0 ? 'true' : 'false'}
-          >
-            {f.label} ({f.count})
-          </button>
-        );
-      })}
-    </div>
-
-    <div class="grilla grilla--portal" id="home-muestra-grilla">
-      {poolPopular.map(function (it, idx) {
-        return (
-          <div class="home-pub-slot" data-home-idx={idx} data-home-slug={it.mensaje.slug} data-home-score={it.scoreBase} data-home-segmentos={it.segmentos.join(',')} style={idx >= 6 ? 'display:none' : undefined}>
-            <TarjetaMensaje m={it.mensaje} hub={it.hub} mostrarCategoria={true} scoreBase={it.scoreBase} />
-          </div>
-        );
-      })}
-    </div>
-
-    <div class="home-mas-wrap">
-      <button type="button" class="btn btn-copiar home-mas-btn" id="home-ver-mas-populares">
-        Mostrar más publicaciones populares ({poolPopular.length - 6} más)
-      </button>
-    </div>
-  </section>
-
-  <section id="especial-fiestas-temporada" class="portal-banda portal-fiestas-sec" aria-labelledby="titulo-especial-fiestas">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Especial fiestas · Diciembre y Enero</p>
-        <h2 id="titulo-especial-fiestas">Navidad, Día de la Virgen, Arbolito, Fin de Año y Reyes</h2>
-      </div>
-      <a class="enlace-directorio" href="/categorias/#fechas_especiales">Ver todas las fechas especiales →</a>
-    </div>
-
-    <div class="portal-fiestas-grid">
-      <article class="fiesta-card">
-        <p class="card-meta"><span>8 de diciembre</span><span aria-hidden="true">·</span><span>Fe y familia</span></p>
-        <h3><a href="/feliz-dia-de-la-virgen/">🙏 Día de la Virgen</a></h3>
-        <p class="fiesta-desc">50 mensajes de fe mariana, flores blancas y bendición para el hogar sin cadenas repetidas.</p>
-        <p class="fiesta-enlaces">
-          <a href="/feliz-dia-de-la-virgen/">Ver 50 mensajes →</a>
-          <span aria-hidden="true">·</span>
-          <a href="/guias/dia-de-la-virgen-y-arbolito-de-navidad-8-de-diciembre-mensajes-y-significado/">Guía del 8 de diciembre</a>
-        </p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>8 de diciembre</span><span aria-hidden="true">·</span><span>Tradición en casa</span></p>
-        <h3><a href="/frases-para-el-arbolito-de-navidad/">🎄 Arbolito de Navidad</a></h3>
-        <p class="fiesta-desc">Dedicatorias para armar el pino en familia, colgar deseos escritos y compartir fotos de las luces.</p>
-        <p class="fiesta-enlaces">
-          <a href="/frases-para-el-arbolito-de-navidad/">Ver 50 frases →</a>
-          <span aria-hidden="true">·</span>
-          <a href="/guias/dia-de-la-virgen-y-arbolito-de-navidad-8-de-diciembre-mensajes-y-significado/">Significado de adornos</a>
-        </p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>24 y 25 de diciembre</span><span aria-hidden="true">·</span><span>Mesa y amistad</span></p>
-        <h3><a href="/mensajes-de-feliz-navidad/">⭐ Navidad y Nochebuena</a></h3>
-        <p class="fiesta-desc">Saludos cálidos para amigos, colegas, distancia y cenas en casa en <a href="/feliz-navidad-en-familia/">familia</a> y <a href="/feliz-nochebuena/">Nochebuena</a>.</p>
-        <p class="fiesta-enlaces">
-          <a href="/mensajes-de-feliz-navidad/">Mensajes de Navidad →</a>
-          <span aria-hidden="true">·</span>
-          <a href="/guias/navidad-y-nochebuena-frases-mensajes-y-como-felicitar-sin-cadenas/">Guía navideña</a>
-        </p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>31 de diciembre</span><span aria-hidden="true">·</span><span>Cierre de ciclo</span></p>
-        <h3><a href="/frases-de-fin-de-ano/">✨ Fin de Año</a></h3>
-        <p class="fiesta-desc">Palabras honestas de balance, gratitud por quienes sostuvieron el paso y despedida serena del 31.</p>
-        <p class="fiesta-enlaces">
-          <a href="/frases-de-fin-de-ano/">Ver 50 mensajes →</a>
-          <span aria-hidden="true">·</span>
-          <a href="/guias/fin-de-ano-y-comienzo-de-ano-nuevo-frases-balance-y-brindis-reales/">Guía de balance</a>
-        </p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>1 de enero y arranque</span><span aria-hidden="true">·</span><span>Nuevos comienzos</span></p>
-        <h3><a href="/frases-comienzo-de-ano-nuevo/">🥂 Año Nuevo y comienzo de enero</a></h3>
-        <p class="fiesta-desc">Buenos augurios y propósitos posibles para estrenar enero junto a <a href="/feliz-ano-nuevo-familia/">Año Nuevo en familia</a>.</p>
-        <p class="fiesta-enlaces">
-          <a href="/frases-comienzo-de-ano-nuevo/">Comienzo de Año Nuevo →</a>
-          <span aria-hidden="true">·</span>
-          <a href="/guias/fin-de-ano-y-comienzo-de-ano-nuevo-frases-balance-y-brindis-reales/">Brindis y enero</a>
-        </p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>6 de enero</span><span aria-hidden="true">·</span><span>Ilusión y rosca</span></p>
-        <h3><a href="/feliz-dia-de-reyes/">👑 Día de Reyes</a></h3>
-        <p class="fiesta-desc">Notitas firmadas por los Reyes para dejar junto a los zapatitos, saludos a ahijados y mesa dulce.</p>
-        <p class="fiesta-enlaces">
-          <a href="/feliz-dia-de-reyes/">Ver 50 mensajes →</a>
-          <span aria-hidden="true">·</span>
-          <a href="/guias/dia-de-reyes-6-de-enero-mensajes-notitas-para-chicos-y-tradiciones/">Guía de Reyes</a>
-        </p>
-      </article>
-    </div>
-  </section>
-
-  <section id="colecciones-mas-buscadas" class="portal-banda portal-fiestas-sec" aria-labelledby="titulo-mas-buscadas">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Tendencias en Google y redes</p>
-        <h2 id="titulo-mas-buscadas">Colecciones más buscadas y sus variaciones</h2>
-      </div>
-      <a class="enlace-directorio" href="/categorias/">Explorar las {totalCategoriasPortal} colecciones →</a>
-    </div>
-
-    <div class="portal-fiestas-grid">
-      <article class="fiesta-card">
-        <p class="card-meta"><span>Distancia y familia</span></p>
-        <h3><a href="/frases-para-un-hijo-que-esta-lejos/">Hijo que está lejos y a distancia</a></h3>
-        <p class="fiesta-desc">Saludos para acortar kilómetros con tu <a href="/feliz-cumpleanos-hijo-en-otro-pais/">hijo en otro país</a> o celebrar cualquier <a href="/feliz-cumpleanos-a-distancia/">cumpleaños a distancia</a>.</p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>Cartas y mensajes</span></p>
-        <h3><a href="/carta-para-mi-hermana-menor-que-la-haga-llorar/">Hermana menor: cartas y frases</a></h3>
-        <p class="fiesta-desc">Combiná una <a href="/carta-para-mi-hermana-menor-que-la-haga-llorar/">carta emotiva para hermana menor</a> con <a href="/feliz-cumpleanos-hermana-menor/">50 mensajes cortos</a> para WhatsApp.</p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>Familia política</span></p>
-        <h3><a href="/feliz-cumpleanos-para-un-yerno/">Yerno y padre de mi hija</a></h3>
-        <p class="fiesta-desc">Dedicatorias respetuosas: <a href="/frases-para-felicitar-a-mi-yerno/">felicitar a mi yerno</a>, <a href="/feliz-cumpleanos-para-el-padre-de-mi-hija/">padre de mi hija</a> y <a href="/feliz-cumpleanos-papa-de-tu-hija/">papá de tu hija</a>.</p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>Edades e hitos</span></p>
-        <h3><a href="/feliz-15-anos-hijo/">15 años hijo varón y nietos</a></h3>
-        <p class="fiesta-desc">Celebrá con <a href="/frases-de-15-anos-para-un-hijo-varon/">15 años para un hijo varón</a> o <a href="/frases-para-felicitar-a-un-nieto/">frases para felicitar a un nieto</a> de sus abuelos.</p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>Pareja y gemelas</span></p>
-        <h3><a href="/feliz-cumpleanos-mi-amor/">Mi amor y gemelas hermosas</a></h3>
-        <p class="fiesta-desc">Probá <a href="/feliz-cumpleanos-mi-amor-cortos-whatsapp/">mi amor cortos para WhatsApp</a>, <a href="/feliz-cumpleanos-gemelas/">gemelas</a> y <a href="/feliz-cumpleanos-gemelas-hermosas/">gemelas hermosas</a>.</p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>Fe, amistad y vocación</span></p>
-        <h3><a href="/feliz-cumpleanos-para-doctora/">Madrina, sobrina, amigo y doctora</a></h3>
-        <p class="fiesta-desc"><a href="/feliz-cumpleanos-para-mi-madrina-querida/">Madrina querida</a>, <a href="/feliz-cumpleanos-sobrina-dios-te-bendiga/">sobrina Dios te bendiga</a>, <a href="/bendiciones-para-mi-sobrina-en-su-cumpleanos/">bendiciones para sobrina</a>, <a href="/feliz-cumpleanos-amigo-especial/">amigo especial</a> y <a href="/mensajes-para-una-medica-en-su-cumpleanos/">médica</a>.</p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>Idiomas y primera persona</span></p>
-        <h3><a href="/feliz-cumpleanos-a-mi-mismo-frases/">Feliz cumpleaños a mí, inglés y coreano</a></h3>
-        <p class="fiesta-desc">Publicá en primera persona, aprendé <a href="/como-se-escribe-feliz-cumpleanos-en-ingles/">cómo se escribe en inglés y significado</a> o saludá <a href="/feliz-cumpleanos-en-coreano/">en coreano con hangul</a>.</p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>En alza en Google Trends</span></p>
-        <h3><a href="/vintage-feliz-cumpleanos-prima/">Vintage prima, primo y no cumpleaños</a></h3>
-        <p class="fiesta-desc"><a href="/vintage-feliz-cumpleanos-prima/">Vintage feliz cumpleaños prima</a>, <a href="/feliz-cumpleanos-primo-querido/">primo querido</a>, <a href="/feliz-no-cumpleanos/">feliz no cumpleaños</a> y <a href="/cumpleanos-feliz-para-adultos/">para adultos</a>.</p>
-      </article>
-
-      <article class="fiesta-card">
-        <p class="card-meta"><span>Música, humor y carteles</span></p>
-        <h3><a href="/dedicatorias-con-mariachi-y-las-mananitas/">Mañanitas, memes y letras cursivas</a></h3>
-        <p class="fiesta-desc">Dedicatorias originales con <a href="/dedicatorias-con-mariachi-y-las-mananitas/">mariachi y Las Mañanitas</a>, <a href="/frases-de-cumpleanos-para-memes/">frases para memes</a> y <a href="/feliz-cumpleanos-letras-bonitas-y-cursivas/">letras bonitas y cursivas</a>.</p>
-      </article>
-    </div>
-  </section>
-
-  <section class="portal-ideas-sec" aria-labelledby="titulo-ideas-portal">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Detalles que suman magia</p>
-        <h2 id="titulo-ideas-portal">🎁 Ideas originales para acompañar tu felicitación</h2>
-      </div>
-      <a class="enlace-directorio" href="/herramientas/">Abrir todas las herramientas →</a>
-    </div>
-
-    <div class="portal-ideas-grid">
-      <a class="portal-idea-card" href="/herramientas/#tarjeta">
-        <span class="portal-idea-titulo">🃏 Postal con foto y diseño</span>
-        <span class="portal-idea-desc">Elegí un mensaje, sumá una foto propia y descargalo en formato postal o Story en segundos.</span>
-        <span class="portal-idea-link">Crear postal →</span>
-      </a>
-      <a class="portal-idea-card" href="/herramientas/#banderines-imprimir">
-        <span class="portal-idea-titulo">🎏 Banderines con su nombre</span>
-        <span class="portal-idea-desc">Armá guirnaldas decoradas en hojas A4 listas para imprimir, recortar y colgar en la fiesta.</span>
-        <span class="portal-idea-link">Armar banderines →</span>
-      </a>
-      <a class="portal-idea-card" href="/categorias/#cartas">
-        <span class="portal-idea-titulo">💌 Carta escrita desde el alma</span>
-        <span class="portal-idea-desc">Dedicatorias extensas para mamá, hijos, pareja o amistades que viven lejos y merecen un abrazo largo.</span>
-        <span class="portal-idea-link">Ver cartas largas →</span>
-      </a>
-      <a class="portal-idea-card" href="/herramientas/#acrostico">
-        <span class="portal-idea-titulo">✍️ Acróstico con cada letra</span>
-        <span class="portal-idea-desc">Transformá su nombre en versos personalizados para leer en el brindis o sumar en el regalo.</span>
-        <span class="portal-idea-link">Generar acróstico →</span>
-      </a>
-      <a class="portal-idea-card" href="/calendario/">
-        <span class="portal-idea-titulo">📅 Lo que pasó en su fecha</span>
-        <span class="portal-idea-desc">Descubrí hitos mundiales, celebraciones y su signo zodiacal sin necesidad de poner el año.</span>
-        <span class="portal-idea-link">Consultar calendario →</span>
-      </a>
-      <a class="portal-idea-card" href="/tarot-egipcio/">
-        <span class="portal-idea-titulo">☀️ Arcano natal y deseo simbólico</span>
-        <span class="portal-idea-desc">Calculá su Arcano de cumpleaños según su fecha para regalarle un mensaje lleno de significado.</span>
-        <span class="portal-idea-link">Descubrir Arcano →</span>
-      </a>
-    </div>
-  </section>
-
-  <section class="portal-metodo-linea" aria-labelledby="titulo-metodo-portal">
-    <div class="metodo-tips-card">
-      <div class="banda-cabecera">
-        <div>
-          <p class="banda-kicker">Ideas rápidas · 30 segundos</p>
-          <h2 id="titulo-metodo-portal">🌟 El toque que la hace inolvidable</h2>
-        </div>
-        <a class="enlace-directorio" href="/guias/como-escribir-una-carta-de-cumpleanos-que-emocione/">Ver guía completa →</a>
-      </div>
-      <div class="metodo-linea-grid">
-        <ol class="metodo-linea-pasos">
-          <li><strong>Nombrá a la persona:</strong> “Querida Laura” suena mil veces mejor que un “Feliz cumple” genérico.</li>
-          <li><strong>Agregá un recuerdo compartido:</strong> una risa, una charla con mates o una aventura reciente los conecta al instante.</li>
-          <li><strong>Mencioná una cualidad única:</strong> su generosidad, su humor o esa calma con la que siempre acompaña.</li>
-          <li><strong>Sumá un deseo concreto:</strong> salud, descanso, un viaje pendiente o un proyecto para su año (y respeto sereno en <a href="/condolencias/">condolencias y recuerdos</a>).</li>
-        </ol>
-        <div class="metodo-linea-contraste">
-          <p class="metodo-linea-evitar"><strong>Saludo clásico:</strong> “Feliz cumpleaños, que pases un hermoso día junto a los tuyos.”</p>
-          <p class="metodo-linea-funciona"><strong>Con tu toque personal:</strong> “Laura, gracias por bancarme con mates aquel martes de cierre. Que este año te regale mañanas tranquilas y ese viaje al sur. — Sofi”</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="portal-herramientas-tira" aria-label="Calendario, hitos históricos, condolencias y herramientas">
-    <a class="portal-util-card" href="/calendario/">
-      <span class="portal-util-kicker">Sin año · 366 días</span>
-      <span class="portal-util-titulo">Calendario de fechas</span>
-      <span class="portal-util-desc">Efemérides, hitos mundiales, signo y fecha de duelo por día y mes.</span>
-    </a>
-    <a class="portal-util-card" href="/cumpleanos-de-famosos/">
-      <span class="portal-util-kicker">Blog de Cumpleaños · 366 días</span>
-      <span class="portal-util-titulo">Blog de Cumpleaños de famosos</span>
-      <span class="portal-util-desc">{totalPersonalidadesFamosas()} figuras mundiales de cine, música, deporte, política y ciencia.</span>
-    </a>
-    <a class="portal-util-card" href="/hitos-historicos/">
-      <span class="portal-util-kicker">{PAISES_HITOS.length} países del mundo</span>
-      <span class="portal-util-titulo">Hitos históricos mundiales</span>
-      <span class="portal-util-desc">Fiestas nacionales, contexto cívico y tradiciones de cada país.</span>
-    </a>
-    <a class="portal-util-card" href="/condolencias/">
-      <span class="portal-util-kicker">Acompañamiento sereno</span>
-      <span class="portal-util-titulo">Condolencias y duelo</span>
-      <span class="portal-util-desc">50 mensajes sobrios de pésame y recordatorio anual .ics.</span>
-    </a>
-    <a class="portal-util-card" href="/mas-de-10-anos-de-novios/">
-      <span class="portal-util-kicker">11 a 80 años a medida</span>
-      <span class="portal-util-titulo">Aniversario +10 años</span>
-      <span class="portal-util-desc">Elegí los años juntos y adaptá 50 dedicatorias en el acto.</span>
-    </a>
-    <a class="portal-util-card" href="/herramientas/#banderines-imprimir">
-      <span class="portal-util-kicker">Imprimible gratis A4</span>
-      <span class="portal-util-titulo">Banderines para imprimir</span>
-      <span class="portal-util-desc">Armá guirnaldas por nombre con bordes listos para recortar.</span>
-    </a>
-    <a class="portal-util-card" href="/tarot-egipcio/">
-      <span class="portal-util-kicker">78 láminas · Tirada gratis</span>
-      <span class="portal-util-titulo">Tarot Egipcio y Arcano natal</span>
-      <span class="portal-util-desc">Tiradas interactivas, calculadora de Arcano de cumpleaños y dedicatorias.</span>
-    </a>
-    <a class="portal-util-card" href="/herramientas/">
-      <span class="portal-util-kicker">Herramientas gratuitas</span>
-      <span class="portal-util-titulo">Edad exacta, acróstico e .ics</span>
-      <span class="portal-util-desc">Días vividos, hito de 10.000 días, acrósticos y agenda local.</span>
-    </a>
-  </section>
-
-  <section id="secciones-portal" class="portal-banda" aria-labelledby="titulo-secciones-portal">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Explorá por tema</p>
-        <h2 id="titulo-secciones-portal">Categorías por vínculo, edad, fecha e hitos del mundo</h2>
-      </div>
-      <a class="enlace-directorio" href="/categorias/">Ver directorio ({totalCategoriasPortal} categorías) →</a>
-    </div>
-
-    <div class="portal-secciones-grid">
-      {GRUPOS.map(function (g) {
-        const lista = hubsPorGrupo.get(g.id) || [];
-        if (!lista.length) return null;
-        const esMeses = g.id === 'meses';
-        const cantGrupo = esMeses ? lista.length + 2 : lista.length;
-        const destacadas = esMeses ? lista.slice(0, 4) : lista.slice(0, 6);
-        const totalMsgsGrupo =
-          lista.reduce((acc, h) => acc + mensajesDe(h.slug).length, 0) +
-          (esMeses ? TODOS_MENSAJES_DICIEMBRE.length + TODOS_MENSAJES_ENERO.length : 0);
-        return (
-          <article class="portal-seccion-card">
-            <div class="portal-seccion-top">
-              <h3><a href={`/categorias/#${g.id}`}>{g.emoji} {g.nombre}</a></h3>
-              <p class="card-meta">
-                <span>{cantGrupo} colecciones</span>
-                <span aria-hidden="true">·</span>
-                <span>{totalMsgsGrupo.toLocaleString('es-AR')} textos</span>
-              </p>
-            </div>
-            <ul class="portal-seccion-links">
-              {esMeses ? (
-                <>
-                  <li>
-                    <a href="/enero/">Enero (cumpleaños del 1 al 31)</a>
-                  </li>
-                  <li>
-                    <a href="/diciembre/">Diciembre (cumpleaños del 1 al 31)</a>
-                  </li>
-                </>
-              ) : null}
-              {destacadas.map(function (h) {
-                return (
-                  <li>
-                    <a href={'/' + h.slug + '/'}>{nombreHub(h)}</a>
-                  </li>
-                );
-              })}
-            </ul>
-            <p class="portal-seccion-pie">
-              <a href={`/categorias/#${g.id}`}>Explorar todas en {g.nombre} ({cantGrupo}) →</a>
-            </p>
-          </article>
-        );
-      })}
-
-      <article class="portal-seccion-card">
-        <div class="portal-seccion-top">
-          <h3><a href="/hitos-historicos/">🌍 Hitos históricos mundiales y Calendario</a></h3>
-          <p class="card-meta">
-            <span>{PAISES_HITOS.length} países + {HITOS_MUNDIALES.length} globales</span>
+  <div class="blog-home-layout">
+    <div class="blog-home-main">
+      {leadPost ? (
+        <article class="blog-lead-story" aria-label="Publicación más reciente">
+          <p class="blog-lead-meta">
+            <span>Más reciente</span>
             <span aria-hidden="true">·</span>
-            <span>366 días sin año</span>
+            <a href={`/categoria/${leadPost.catSlug}/`}>{leadPost.catNombre}</a>
+            <span aria-hidden="true">·</span>
+            <time datetime={leadPost.fecha}>{leadPost.fechaCorta}</time>
+            <span aria-hidden="true">·</span>
+            <span>{leadPost.numFrases} frases</span>
+            <span aria-hidden="true">·</span>
+            <span>{leadPost.minLectura} min de lectura</span>
+          </p>
+          <h2 class="blog-lead-titulo">
+            <a href={leadPost.url}>{leadPost.h1}</a>
+          </h2>
+          <p class="blog-lead-extracto">{leadPost.extracto}</p>
+          <a class="blog-lead-cta" href={leadPost.url}>Leer las {leadPost.numFrases} frases completas →</a>
+        </article>
+      ) : null}
+
+      <section id="indice-blog" aria-labelledby="indice-blog-titulo">
+        <div class="blog-feed-header">
+          <h2 id="indice-blog-titulo">Todas las publicaciones ({totalPublicaciones.toLocaleString('es-AR')})</h2>
+          <span class="blog-feed-orden">Orden: más nueva → más vieja</span>
+        </div>
+
+        <div class="blog-filtro-tabs" role="toolbar" aria-label="Filtrar publicaciones por categoría">
+          <button type="button" class="blog-tab-btn activo" data-blog-cat="todas" aria-pressed="true">
+            Todas ({totalPublicaciones.toLocaleString('es-AR')})
+          </button>
+          {categorias.map((c) => (
+            <button type="button" class="blog-tab-btn" data-blog-cat={c.id} aria-pressed="false">
+              {c.nombre} ({c.totalPublicaciones})
+            </button>
+          ))}
+        </div>
+
+        <div class="blog-feed-controles">
+          <div class="blog-feed-buscador">
+            <label for="blog-index-buscar" class="sr-only">Buscar entre las {totalPublicaciones} publicaciones</label>
+            <input
+              id="blog-index-buscar"
+              type="search"
+              placeholder={`Buscar entre las ${totalPublicaciones.toLocaleString('es-AR')} publicaciones…`}
+              autocomplete="off"
+            />
+          </div>
+          <p class="blog-feed-estado" id="blog-index-estado" aria-live="polite">
+            Mostrando 1–{feedInicial.length} de {todasPublicaciones.length - 1} publicaciones
           </p>
         </div>
-        <ul class="portal-seccion-links">
-          <li><a href="/cumpleanos-de-famosos/">Cumpleaños de famosos (blog de 366 días)</a></li>
-          <li><a href="/calendario/">Calendario perpetuo (sin año)</a></li>
-          <li><a href="/hitos-historicos/">Todos los {PAISES_HITOS.length} países del mundo</a></li>
-          <li><a href="/hitos-historicos/argentina/">Argentina · 9 de julio</a></li>
-          <li><a href="/hitos-historicos/mexico/">México · 16 de septiembre</a></li>
-          <li><a href="/hitos-historicos/espana/">España · 12 de octubre</a></li>
-          <li><a href="/horoscopo/">Horóscopo de cumpleaños (12 signos)</a></li>
-          <li><a href="/tarot-egipcio/">Tarot Egipcio (78 arcanos y tirada)</a></li>
-        </ul>
-        <p class="portal-seccion-pie">
-          <a href="/hitos-historicos/">Explorar los {PAISES_HITOS.length} hitos históricos →</a>
-        </p>
-      </article>
-    </div>
-  </section>
 
-  <section id="sobre-esta-web" class="portal-bienvenida" aria-labelledby="titulo-sobre-esta-web">
-    <div class="portal-bienvenida-grid">
-      <div class="portal-bienvenida-relato">
-        <p class="banda-kicker">Un espacio pensado con calma y cariño</p>
-        <h2 id="titulo-sobre-esta-web">¿Qué es ParaCumpleanos y cómo te ayuda hoy?</h2>
-        <p>
-          Muchas veces llega el cumpleaños de mamá, el aniversario con tu pareja, un amigo que se mudó lejos o el día difícil en que toca abrazar a alguien que extraña a un ser querido, y sentimos que un «¡Feliz día!» frío no alcanza para decir todo lo que guardamos adentro.
-        </p>
-        <p>
-          Creamos este <strong>Blog de Cumpleaños</strong> como un lugar tranquilo para encontrar palabras honestas, escritas como habla la gente de verdad en la mesa diaria —sin cadenas repetidas ni frases de plástico— y adaptarlas en segundos con el apodo real, un recuerdo compartido y tu firma. Además, si querés sumar un gesto tangible, tenés <strong>postales con tu foto</strong>, <strong>banderines A4 para imprimir en casa</strong>, <strong>calendario por fecha sin año</strong>, nuestro <a href="/cumpleanos-de-famosos/">Blog de Cumpleaños de famosos</a> día por día, <strong>hitos de {PAISES_HITOS.length} países</strong>, <strong>horóscopo</strong> y <strong>Tarot Egipcio</strong>, todo abierto y gratis.
-        </p>
-      </div>
-      <div class="portal-bienvenida-pilares" aria-label="Lo que podés hacer en el sitio">
-        <div class="pilar-humano">
-          <strong>1. Elegí según el vínculo real</strong>
-          <span>Recorré {totalCategoriasPortal} colecciones ordenadas por persona, edad exacta, meses de novios, cartas para emocionar, trabajo o condolencias serenas.</span>
-        </div>
-        <div class="pilar-humano">
-          <strong>2. Hacé tuyo cada texto</strong>
-          <span>Entrá en la frase que más se parezca a tu historia, sumá su nombre y una posdata personal o descargala como imagen cuadrada o Story IG en {temas.length} estilos.</span>
-        </div>
-        <div class="pilar-humano">
-          <strong>3. Prepará detalles para celebrar o recordar</strong>
-          <span>Armá guirnaldas con su nombre listas para recortar, descubrí qué pasó en su fecha de nacimiento o agendá fechas importantes sin depender de redes.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="portal-banda portal-banda-guias" aria-labelledby="titulo-guias-portal">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Consejos e ideas</p>
-        <h2 id="titulo-guias-portal">Guías prácticas para escribir y celebrar mejor</h2>
-      </div>
-      <a class="enlace-directorio" href="/guias/">Leer las {GUIAS_EDITORIALES.length} guías →</a>
-    </div>
-
-    <div class="portal-guias-salience" id="portal-guias-populares">
-      <article class="guia-destacada" id="guia-popular-lead">
-        <p class="card-meta">
-          <span id="guia-lead-etiqueta">{guiasLead.emoji} Guía más visitada</span>
-          <span aria-hidden="true">·</span>
-          <span id="guia-lead-tiempo">{guiasLead.tiempoLectura}</span>
-          <span aria-hidden="true">·</span>
-          <time id="guia-lead-fecha" datetime={guiasLead.fechaPublicacion}>{guiasLead.fechaPublicacion}</time>
-        </p>
-        <h3><a id="guia-lead-link" href={`/guias/${guiasLead.slug}/`}>{guiasLead.h1}</a></h3>
-        <p id="guia-lead-desc">{guiasLead.descripcion}</p>
-        <blockquote class="cita-editorial" id="guia-lead-cita">
-          {guiasLead.citaDestacada}
-        </blockquote>
-        <p class="guia-leer"><a id="guia-lead-cta" href={`/guias/${guiasLead.slug}/`}>Abrir guía completa paso a paso →</a></p>
-      </article>
-
-      <div class="guias-secundarias-lista" id="guias-populares-lista">
-        {guiasSecundarias.map(function (g) {
-          return (
-            <article class="guia-fila">
-              <p class="card-meta">
-                <span>{g.emoji} {g.tiempoLectura}</span>
+        <div class="blog-feed-lista" id="blog-index-feed">
+          {feedInicial.map((p) => (
+            <article class="blog-post-card">
+              <p class="blog-post-card-meta">
+                <a href={`/categoria/${p.catSlug}/`}>{p.catNombre}</a>
                 <span aria-hidden="true">·</span>
-                <time datetime={g.fechaPublicacion}>{g.fechaPublicacion}</time>
+                <time datetime={p.fecha}>{p.fechaCorta}</time>
+                <span aria-hidden="true">·</span>
+                <span>{p.numFrases} frases</span>
+                <span aria-hidden="true">·</span>
+                <span>{p.minLectura} min</span>
               </p>
-              <h3><a href={`/guias/${g.slug}/`}>{g.titulo}</a></h3>
-              <p>{g.resumen}</p>
+              <h3 class="blog-post-card-titulo">
+                <a href={p.url}>{p.h1}</a>
+              </h3>
+              <p class="blog-post-card-extracto">{p.extracto}</p>
+              <p class="blog-post-card-pie">
+                <a href={p.url}>Leer publicación completa ({p.numFrases} frases) →</a>
+              </p>
             </article>
-          );
-        })}
-      </div>
-    </div>
-  </section>
+          ))}
+        </div>
 
-  <AlertaMotivacionDiaria />
+        <nav class="blog-paginacion" id="blog-index-paginacion" aria-label="Páginas del índice del blog"></nav>
+      </section>
 
-  <section class="portal-banda portal-compartidos portal-compartidos--minimal" id="lo-mas-compartido" aria-labelledby="titulo-mas-compartido">
-    <details class="comp-detalles comp-detalles--raiz">
-      <summary class="comp-raiz-summary">
-        <span id="titulo-mas-compartido" class="comp-raiz-titulo">Registro anónimo de lo más compartido en el portal</span>
-        <span class="comp-total-meta" id="pc-home-comp-total">0 compartidos registrados</span>
-      </summary>
-      <div class="comp-detalles-cuerpo">
-        <div class="comp-cabecera-acciones comp-cabecera-acciones--inline">
-          <a class="btn-leer-mas comp-archivo-link" href="/compartidos-historial.json" target="_blank" rel="noopener">Archivo (.json)</a>
-          <button type="button" class="btn-leer-mas" id="pc-home-comp-descargar">Descargar historial</button>
+      <section id="frases-destacadas" class="blog-home-sec" aria-labelledby="titulo-frases-dest">
+        <div class="blog-home-sec-head">
+          <h2 id="titulo-frases-dest">Frases destacadas listas para copiar</h2>
+          <a class="blog-lead-cta" href="/categorias/">Ver todas las categorías →</a>
         </div>
-        <div class="comp-redes-grid comp-redes-grid--compact" role="list" aria-label="Totales compartidos por red social y copia">
-          <div class="comp-red-card comp-red-card--wa" role="listitem">
-            <span class="comp-red-etiqueta">WhatsApp</span>
-            <strong class="comp-red-num" id="pc-stat-whatsapp">0</strong>
-            <span class="comp-red-pct" id="pc-pct-whatsapp">0%</span>
-            <div class="comp-red-barra"><span id="pc-bar-whatsapp" style="width:0%"></span></div>
-          </div>
-          <div class="comp-red-card comp-red-card--ig" role="listitem">
-            <span class="comp-red-etiqueta">Instagram</span>
-            <strong class="comp-red-num" id="pc-stat-instagram">0</strong>
-            <span class="comp-red-pct" id="pc-pct-instagram">0%</span>
-            <div class="comp-red-barra"><span id="pc-bar-instagram" style="width:0%"></span></div>
-          </div>
-          <div class="comp-red-card comp-red-card--pin" role="listitem">
-            <span class="comp-red-etiqueta">Pinterest</span>
-            <strong class="comp-red-num" id="pc-stat-pinterest">0</strong>
-            <span class="comp-red-pct" id="pc-pct-pinterest">0%</span>
-            <div class="comp-red-barra"><span id="pc-bar-pinterest" style="width:0%"></span></div>
-          </div>
-          <div class="comp-red-card comp-red-card--fb" role="listitem">
-            <span class="comp-red-etiqueta">Facebook</span>
-            <strong class="comp-red-num" id="pc-stat-facebook">0</strong>
-            <span class="comp-red-pct" id="pc-pct-facebook">0%</span>
-            <div class="comp-red-barra"><span id="pc-bar-facebook" style="width:0%"></span></div>
-          </div>
-          <div class="comp-red-card comp-red-card--copiar" role="listitem">
-            <span class="comp-red-etiqueta">Copiar texto</span>
-            <strong class="comp-red-num" id="pc-stat-copiar">0</strong>
-            <span class="comp-red-pct" id="pc-pct-copiar">0%</span>
-            <div class="comp-red-barra"><span id="pc-bar-copiar" style="width:0%"></span></div>
-          </div>
+        <div class="grilla grilla--portal">
+          {poolPopular.map((it) => (
+            <TarjetaMensaje m={it.mensaje} hub={it.hub} mostrarCategoria={true} scoreBase={it.scoreBase} />
+          ))}
         </div>
-        <div class="filtros-tono comp-filtros" role="toolbar" aria-label="Filtrar lo más compartido y su historial por red">
-          <button type="button" class="filtro-btn activo" data-comp-filtro="todas" aria-pressed="true">Todas las redes</button>
-          <button type="button" class="filtro-btn" data-comp-filtro="whatsapp" aria-pressed="false">WhatsApp</button>
-          <button type="button" class="filtro-btn" data-comp-filtro="instagram" aria-pressed="false">Instagram</button>
-          <button type="button" class="filtro-btn" data-comp-filtro="pinterest" aria-pressed="false">Pinterest</button>
-          <button type="button" class="filtro-btn" data-comp-filtro="facebook" aria-pressed="false">Facebook</button>
-          <button type="button" class="filtro-btn" data-comp-filtro="copiar" aria-pressed="false">Copiar</button>
+      </section>
+
+      <section id="sobre-esta-web" class="blog-home-sec" aria-labelledby="titulo-sobre-blog">
+        <div class="blog-home-sec-head">
+          <h2 id="titulo-sobre-blog">Sobre este blog</h2>
+          <a class="blog-lead-cta" href="/sobre-nosotros/#criterio-editorial">Criterio editorial →</a>
         </div>
-        <div class="comp-paneles-grid">
-          <div class="comp-panel-bloque">
-            <div class="comp-subhead">
-              <h3>Ranking más compartido</h3>
-              <span class="comp-submeta" id="pc-home-rank-count">0 publicaciones</span>
-            </div>
-            <div id="pc-home-comp-lista" class="comp-lista" aria-live="polite">
-              <p class="comp-vacio">Todavía no hay compartidos registrados. Tocá <strong>WhatsApp</strong>, <strong>Instagram</strong>, <strong>Pinterest</strong>, <strong>Facebook</strong> o <strong>Copiar</strong> en cualquier dedicatoria para sumar al ranking público.</p>
-            </div>
-          </div>
-          <div class="comp-panel-bloque">
-            <div class="comp-subhead">
-              <h3>Historial de cada compartido</h3>
-              <span class="comp-submeta" id="pc-home-hist-count">0 eventos</span>
-            </div>
-            <ol id="pc-home-comp-historial" class="comp-historial-lista" aria-live="polite">
-              <li class="comp-vacio">Cada vez que un visitante comparte o copia una dedicatoria, queda registrado aquí con fecha, hora y red elegida.</li>
-            </ol>
-          </div>
-        </div>
-        <p class="pc-aviso-local" role="note">
-          <strong>Archivo público y guardadas:</strong> el historial es anónimo y se consulta en <a href="/compartidos-historial.json" target="_blank" rel="noopener"><code>/compartidos-historial.json</code></a>. Tus <strong>dedicatorias guardadas</strong> viven solo en tu navegador: si borrás cookies o datos del sitio se borrarán (podés copiar un respaldo desde <button type="button" class="pie-link-btn" data-abrir-guardadas>Tus guardadas</button>).
+        <p class="blog-home-sub">
+          Reunimos {totalPublicaciones.toLocaleString('es-AR')} publicaciones completas organizadas en {totalCategorias} categorías con {totalFrases.toLocaleString('es-AR')} frases y cartas originales en español. Podés personalizar nombre, firma y posdata gratis, descargar tarjetas PNG o armar banderines A4 desde tu navegador.
         </p>
-      </div>
-    </details>
-  </section>
+      </section>
 
-  <section id="faq-portal" class="portal-faq-sec" aria-labelledby="titulo-faq-portal">
-    <div class="banda-cabecera">
-      <div>
-        <p class="banda-kicker">Dudas frecuentes</p>
-        <h2 id="titulo-faq-portal">Preguntas rápidas antes de elegir tu dedicatoria</h2>
-      </div>
-      <a class="enlace-directorio" href="/contacto/">¿Buscás un tema nuevo? Escribinos →</a>
+      <section id="faq-portal" class="blog-home-sec" aria-labelledby="titulo-faq-blog">
+        <div class="blog-home-sec-head">
+          <h2 id="titulo-faq-blog">Preguntas frecuentes</h2>
+        </div>
+        <div class="faq-lista">
+          {faqsHome.map((f, i) => (
+            <details class="faq-item" open={i === 0}>
+              <summary>{f.pregunta}</summary>
+              <p>{f.respuesta}</p>
+            </details>
+          ))}
+        </div>
+      </section>
     </div>
-    <div class="faq-lista">
-      {faqsHome.map(function (f, i) {
-        return (
-          <details class="faq-item" open={i === 0}>
-            <summary>{f.pregunta}</summary>
-            <p>{f.respuesta}</p>
-          </details>
-        );
-      })}
-    </div>
-  </section>
 
-  <section class="portal-estandares" aria-labelledby="titulo-criterio-portal">
-    <h2 id="titulo-criterio-portal">Todo listo para elegir, personalizar y compartir</h2>
-    <div class="estandares-grid">
-      <div class="estandar-item">
-        <h3>01. {totalPublicacionesPortal.toLocaleString('es-AR')} mensajes para cada ocasión</h3>
-        <p>Encontrá frases cortas, cartas largas, aniversarios de pareja, condolencias y fechas especiales organizadas por vínculo y edad. Si querés sugerir un tema nuevo, escribinos a <a href="mailto:lamieldehorus@gmail.com">lamieldehorus@gmail.com</a> desde <a href="/contacto/">Contacto</a>.</p>
+    <aside class="blog-home-sidebar" aria-label="Categorías y recursos del blog">
+      <div class="blog-sb-bloque">
+        <h2>Buscar en el archivo</h2>
+        <form class="blog-sb-buscador-form" action="/categorias/" method="get" id="blog-sb-form">
+          <label for="blog-sb-q" class="sr-only">Buscar publicaciones</label>
+          <input id="blog-sb-q" name="q" type="search" placeholder="Mamá, 15 años, duelo…" autocomplete="off" />
+          <button type="submit">Buscar</button>
+        </form>
       </div>
-      <div class="estandar-item">
-        <h3>02. Tarjetas, banderines y calendario gratis</h3>
-        <p>Personalizá postales en {temas.length} estilos con tu foto, descargá <a href="/herramientas/#banderines-imprimir">banderines A4 para imprimir</a> o consultá el <a href="/calendario/">calendario sin año</a> y <a href="/tarot-egipcio/">Tarot Egipcio</a> sin registro.</p>
-      </div>
-      <div class="estandar-item">
-        <h3>03. Criterio editorial y navegación directa</h3>
-        <p>Guardá tus dedicatorias favoritas en tu navegador y compartilas por WhatsApp, Instagram o Facebook en un clic. Conocé nuestro <a href="/sobre-nosotros/#criterio-editorial">criterio editorial</a> y nuestra política de <a href="/privacidad/">Privacidad</a>.</p>
-      </div>
-    </div>
-  </section>
 
-  <script id="portal-indice-json" type="application/json" set:html={JSON.stringify(indiceBuscador)} />
-  <script id="portal-guias-json" type="application/json" set:html={JSON.stringify(guiasIndiceJson)} />
+      <div class="blog-sb-bloque">
+        <h2>Categorías ({totalCategorias})</h2>
+        <ul class="blog-sb-cat-lista">
+          {categorias.map((c) => (
+            <li>
+              <a href={c.url}>
+                <span>{c.emoji} {c.nombre}</span>
+                <span class="blog-sb-cat-meta">{c.totalPublicaciones} · {c.totalFrases.toLocaleString('es-AR')}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div class="blog-sb-bloque">
+        <h3>Seguinos en Pinterest</h3>
+        <p class="blog-sb-pin-texto">Guardá nuevas tarjetas y frases cada semana directo desde nuestro perfil oficial.</p>
+        <a
+          href="https://www.pinterest.com/paracumpleanos/"
+          class="blog-lead-cta"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Ver @paracumpleanos en Pinterest →
+        </a>
+      </div>
+
+      <div class="blog-sb-bloque">
+        <h3>Recursos gratuitos</h3>
+        <ul class="blog-sb-links">
+          <li><a href="/herramientas/#banderines-imprimir">Banderines A4 para imprimir</a></li>
+          <li><a href="/herramientas/">Calculadora de edad y acróstico</a></li>
+          <li><a href="/calendario/">Calendario perpetuo (366 días)</a></li>
+          <li><a href={URL_BLOG_FAMOSOS}>Cumpleaños de famosos ({totalPersonalidadesFamosas()})</a></li>
+          <li><a href="/hitos-historicos/">Hitos históricos ({PAISES_HITOS.length} países)</a></li>
+          <li><a href="/horoscopo/">Horóscopo de cumpleaños (12 signos)</a></li>
+          <li><a href="/tarot-egipcio/">Tarot Egipcio (78 arcanos)</a></li>
+        </ul>
+      </div>
+
+      <div class="blog-sb-bloque">
+        <h3>Guías prácticas</h3>
+        <ul class="blog-sb-links">
+          {guiasTop.map((g) => (
+            <li><a href={`/guias/${g.slug}/`}>{g.titulo}</a></li>
+          ))}
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <script id="blog-all-posts-json" type="application/json" set:html={payloadFeedJson} />
   <script is:inline>
     (function () {
-      var inputBusq = document.getElementById('portal-buscador');
-      var listaRes = document.getElementById('portal-resultados');
-      var dataEl = document.getElementById('portal-indice-json');
-      var indice = [];
-      try {
-        indice = JSON.parse((dataEl && dataEl.textContent) || '[]');
-      } catch (e) {}
+      var dataEl = document.getElementById('blog-all-posts-json');
+      var feed = document.getElementById('blog-index-feed');
+      var estado = document.getElementById('blog-index-estado');
+      var pagEl = document.getElementById('blog-index-paginacion');
+      var input = document.getElementById('blog-index-buscar');
+      var tabBtns = document.querySelectorAll('[data-blog-cat]');
+      var sbForm = document.getElementById('blog-sb-form');
+      var sbInput = document.getElementById('blog-sb-q');
+      if (sbForm && sbInput) {
+        sbForm.addEventListener('submit', function (ev) {
+          var q = sbInput.value.trim();
+          if (q) {
+            ev.preventDefault();
+            window.location.href = '/categorias/?q=' + encodeURIComponent(q);
+          }
+        });
+      }
+      if (!dataEl || !feed) return;
+
+      var posts = [];
+      try { posts = JSON.parse(dataEl.textContent || '[]'); } catch (_) {}
+      var POR_PAG = 20;
+      var catActiva = 'todas';
+      var queryActual = '';
+      var paginaActual = 1;
 
       function norm(s) {
-        return String(s || '')
-          .toLowerCase()
-          .normalize('NFD')
-          .replace(/[\u0300-\u036f]/g, '');
+        return String(s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
       }
 
-      var indiceNorm = indice.map(function (item) {
-        return {
-          titulo: item.titulo,
-          slug: item.slug,
-          tipo: item.tipo,
-          emoji: item.emoji,
-          q: norm(item.q)
-        };
+      function filtrados() {
+        var q = norm(queryActual);
+        return posts.filter(function (p) {
+          if (catActiva !== 'todas' && p.g !== catActiva) return false;
+          if (!q) return true;
+          return norm(p.t + ' ' + p.h + ' ' + p.e + ' ' + p.cn).indexOf(q) !== -1;
+        });
+      }
+
+      function renderPagina(pag) {
+        var arr = filtrados();
+        var totalPags = Math.max(1, Math.ceil(arr.length / POR_PAG));
+        paginaActual = Math.max(1, Math.min(totalPags, pag));
+        var ini = (paginaActual - 1) * POR_PAG;
+        var lote = arr.slice(ini, ini + POR_PAG);
+
+        feed.innerHTML = '';
+        if (!lote.length) {
+          var pVacio = document.createElement('p');
+          pVacio.className = 'blog-feed-vacio';
+          pVacio.innerHTML = 'No encontramos publicaciones para «' + queryActual.replace(/</g, '&lt;') + '». <a href="/categorias/?q=' + encodeURIComponent(queryActual) + '">Buscar en el archivo completo →</a>';
+          feed.appendChild(pVacio);
+        } else {
+          var frag = document.createDocumentFragment();
+          lote.forEach(function (p) {
+            var art = document.createElement('article');
+            art.className = 'blog-post-card';
+
+            var meta = document.createElement('p');
+            meta.className = 'blog-post-card-meta';
+            var aCat = document.createElement('a');
+            aCat.href = '/categoria/' + p.cs + '/';
+            aCat.textContent = p.cn;
+            meta.appendChild(aCat);
+            meta.appendChild(document.createTextNode(' · ' + p.f + ' · ' + p.n + ' frases · ' + p.m + ' min'));
+
+            var h3 = document.createElement('h3');
+            h3.className = 'blog-post-card-titulo';
+            var aTit = document.createElement('a');
+            aTit.href = p.u;
+            aTit.textContent = p.h;
+            h3.appendChild(aTit);
+
+            var ext = document.createElement('p');
+            ext.className = 'blog-post-card-extracto';
+            ext.textContent = p.e;
+
+            var pie = document.createElement('p');
+            pie.className = 'blog-post-card-pie';
+            var aPie = document.createElement('a');
+            aPie.href = p.u;
+            aPie.textContent = 'Leer publicación completa (' + p.n + ' frases) →';
+            pie.appendChild(aPie);
+
+            art.appendChild(meta);
+            art.appendChild(h3);
+            art.appendChild(ext);
+            art.appendChild(pie);
+            frag.appendChild(art);
+          });
+          feed.appendChild(frag);
+        }
+
+        if (estado) {
+          if (!arr.length) {
+            estado.textContent = '0 publicaciones encontradas';
+          } else {
+            estado.textContent =
+              'Mostrando ' +
+              (ini + 1) +
+              '–' +
+              Math.min(arr.length, ini + lote.length) +
+              ' de ' +
+              arr.length +
+              ' publicaciones';
+          }
+        }
+
+        if (pagEl) {
+          pagEl.innerHTML = '';
+          if (totalPags <= 1) {
+            pagEl.hidden = true;
+          } else {
+            pagEl.hidden = false;
+            var btnPrev = document.createElement('button');
+            btnPrev.type = 'button';
+            btnPrev.className = 'blog-pag-btn';
+            btnPrev.textContent = '← Anteriores';
+            btnPrev.disabled = paginaActual <= 1;
+            btnPrev.addEventListener('click', function () {
+              renderPagina(paginaActual - 1);
+              document.getElementById('indice-blog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            pagEl.appendChild(btnPrev);
+
+            var info = document.createElement('span');
+            info.className = 'blog-pag-info';
+            info.textContent = 'Página ' + paginaActual + ' de ' + totalPags;
+            pagEl.appendChild(info);
+
+            var btnNext = document.createElement('button');
+            btnNext.type = 'button';
+            btnNext.className = 'blog-pag-btn';
+            btnNext.textContent = 'Más antiguas →';
+            btnNext.disabled = paginaActual >= totalPags;
+            btnNext.addEventListener('click', function () {
+              renderPagina(paginaActual + 1);
+              document.getElementById('indice-blog').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+            pagEl.appendChild(btnNext);
+          }
+        }
+      }
+
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          catActiva = btn.getAttribute('data-blog-cat') || 'todas';
+          tabBtns.forEach(function (b) {
+            var ac = b === btn;
+            b.classList.toggle('activo', ac);
+            b.setAttribute('aria-pressed', ac ? 'true' : 'false');
+          });
+          renderPagina(1);
+        });
       });
 
-      if (inputBusq && listaRes) {
-        function filtrarPortalBuscador() {
-          var raw = inputBusq.value.trim();
-          var q = norm(raw);
-          listaRes.innerHTML = '';
-          if (q.length < 2) {
-            listaRes.hidden = true;
-            return;
-          }
-          var hits = [];
-          for (var i = 0; i < indiceNorm.length && hits.length < 8; i++) {
-            if (indiceNorm[i].q.indexOf(q) !== -1) hits.push(indiceNorm[i]);
-          }
-          listaRes.hidden = false;
-          if (!hits.length) {
-            var liVacio = document.createElement('li');
-            liVacio.className = 'portal-res-vacio';
-            liVacio.innerHTML = 'No encontramos coincidencias directas. <a href="/categorias/?q=' + encodeURIComponent(raw) + '">Buscar en todas las categorías →</a>';
-            listaRes.appendChild(liVacio);
-            return;
-          }
-          hits.forEach(function (h) {
-            var li = document.createElement('li');
-            var a = document.createElement('a');
-            a.href = h.slug;
-            a.innerHTML = '<span>' + h.emoji + ' ' + h.titulo + '</span><span class="portal-res-tipo">' + h.tipo + '</span>';
-            li.appendChild(a);
-            listaRes.appendChild(li);
-          });
-        }
-        inputBusq.addEventListener('input', filtrarPortalBuscador);
-        inputBusq.addEventListener('keydown', function (ev) {
-          if (ev.key === 'Enter') {
-            var qRaw = inputBusq.value.trim();
-            if (qRaw.length >= 2) {
-              ev.preventDefault();
-              window.location.href = '/categorias/?q=' + encodeURIComponent(qRaw);
-            }
-          }
+      if (input) {
+        input.addEventListener('input', function () {
+          queryActual = input.value.trim();
+          renderPagina(1);
         });
-        try {
-          var qUrl = new URLSearchParams(window.location.search).get('q');
-          if (qUrl) {
-            inputBusq.value = qUrl;
-            filtrarPortalBuscador();
-          }
-        } catch (_) {}
       }
 
-      // Re-ranking dinamico de "Guias practicas..." segun visitas acumuladas
-      try {
-        var visitasGuias = JSON.parse(localStorage.getItem('pc_visitas_guias_v1') || '{}');
-        var guiasDataEl = document.getElementById('portal-guias-json');
-        if (visitasGuias && Object.keys(visitasGuias).length > 0 && guiasDataEl) {
-          var todasGuias = JSON.parse(guiasDataEl.textContent || '[]');
-          todasGuias.sort(function (a, b) {
-            var sa = Number(a.scoreBase || 0) + Number(visitasGuias[a.slug] || 0) * 25;
-            var sb = Number(b.scoreBase || 0) + Number(visitasGuias[b.slug] || 0) * 25;
-            return sb - sa;
-          });
-          var topLead = todasGuias[0];
-          var topSec = todasGuias.slice(1, 5);
-          if (topLead) {
-            var elEt = document.getElementById('guia-lead-etiqueta');
-            var elTi = document.getElementById('guia-lead-tiempo');
-            var elFe = document.getElementById('guia-lead-fecha');
-            var elLk = document.getElementById('guia-lead-link');
-            var elDe = document.getElementById('guia-lead-desc');
-            var elCi = document.getElementById('guia-lead-cita');
-            var elCt = document.getElementById('guia-lead-cta');
-            if (elEt) elEt.textContent = topLead.emoji + ' Guía más visitada';
-            if (elTi) elTi.textContent = topLead.tiempoLectura;
-            if (elFe) { elFe.textContent = topLead.fechaPublicacion; elFe.setAttribute('datetime', topLead.fechaPublicacion); }
-            if (elLk) { elLk.href = '/guias/' + topLead.slug + '/'; elLk.textContent = topLead.h1; }
-            if (elDe) elDe.textContent = topLead.descripcion;
-            if (elCi) elCi.textContent = topLead.citaDestacada;
-            if (elCt) elCt.href = '/guias/' + topLead.slug + '/';
-          }
-          var secCont = document.getElementById('guias-populares-lista');
-          if (secCont && topSec.length) {
-            secCont.innerHTML = '';
-            topSec.forEach(function (g) {
-              var art = document.createElement('article');
-              art.className = 'guia-fila';
-              var meta = document.createElement('p');
-              meta.className = 'card-meta';
-              meta.innerHTML = '<span>' + g.emoji + ' ' + g.tiempoLectura + '</span><span aria-hidden="true">·</span><time datetime="' + g.fechaPublicacion + '">' + g.fechaPublicacion + '</time>';
-              var h3 = document.createElement('h3');
-              var a = document.createElement('a');
-              a.href = '/guias/' + g.slug + '/';
-              a.textContent = g.titulo;
-              h3.appendChild(a);
-              var p = document.createElement('p');
-              p.textContent = g.resumen;
-              art.appendChild(meta);
-              art.appendChild(h3);
-              art.appendChild(p);
-              secCont.appendChild(art);
-            });
-          }
-        }
-      } catch (_) {}
-
-      // Ranking dinamico + filtros multi-segmento + "Ver mas" en Textos populares mixtos
-      var homeBtns = document.querySelectorAll('[data-home-filtro]');
-      var homeGrilla = document.getElementById('home-muestra-grilla');
-      var btnVerMas = document.getElementById('home-ver-mas-populares');
-      var filtroActivo = 'todos';
-      var expandido = false;
-
-      if (homeGrilla) {
-        try {
-          var popMap = JSON.parse(localStorage.getItem('pc_popularidad_pubs_v1') || '{}');
-          if (popMap && Object.keys(popMap).length > 0) {
-            var slots = Array.prototype.slice.call(homeGrilla.querySelectorAll('.home-pub-slot'));
-            slots.sort(function (a, b) {
-              var sa = Number(a.getAttribute('data-home-score') || 0) + Number(popMap[a.getAttribute('data-home-slug') || ''] || 0) * 12;
-              var sb = Number(b.getAttribute('data-home-score') || 0) + Number(popMap[b.getAttribute('data-home-slug') || ''] || 0) * 12;
-              return sb - sa;
-            });
-            slots.forEach(function (s) { homeGrilla.appendChild(s); });
-          }
-        } catch (_) {}
-
-        function refrescarPopularesHome() {
-          var slots = homeGrilla.querySelectorAll('.home-pub-slot');
-          var visibles = 0;
-          var totalCoinc = 0;
-          slots.forEach(function (slot) {
-            var segs = (slot.getAttribute('data-home-segmentos') || '').split(',');
-            var match = filtroActivo === 'todos' || segs.indexOf(filtroActivo) !== -1;
-            if (!match) {
-              slot.style.display = 'none';
-              return;
-            }
-            totalCoinc++;
-            var limite = filtroActivo === 'todos' && !expandido ? 6 : 99;
-            if (visibles < limite) {
-              slot.style.display = '';
-              visibles++;
-            } else {
-              slot.style.display = 'none';
-            }
-          });
-          if (btnVerMas) {
-            if (filtroActivo === 'todos' && !expandido && totalCoinc > 6) {
-              btnVerMas.hidden = false;
-              btnVerMas.textContent = 'Mostrar más publicaciones populares (' + (totalCoinc - 6) + ' más)';
-            } else if (filtroActivo === 'todos' && expandido && totalCoinc > 6) {
-              btnVerMas.hidden = false;
-              btnVerMas.textContent = 'Mostrar solo las 6 principales';
-            } else {
-              btnVerMas.hidden = true;
-            }
-          }
-        }
-
-        homeBtns.forEach(function (btn) {
-          btn.addEventListener('click', function () {
-            filtroActivo = btn.getAttribute('data-home-filtro') || 'todos';
-            homeBtns.forEach(function (b) {
-              var ac = b === btn;
-              b.classList.toggle('activo', ac);
-              b.setAttribute('aria-pressed', ac ? 'true' : 'false');
-            });
-            refrescarPopularesHome();
-          });
-        });
-
-        if (btnVerMas) {
-          btnVerMas.addEventListener('click', function () {
-            expandido = !expandido;
-            refrescarPopularesHome();
-          });
-        }
-
-        refrescarPopularesHome();
-      }
+      renderPagina(1);
     })();
   </script>
 </Base>

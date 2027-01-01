@@ -11,8 +11,10 @@ import {
   mensajesDe,
   hubDe,
   relacionadasDe,
-  hermanasDe
+  hermanasDe,
+  SITIO
 } from '../lib/contenido.ts';
+import { obtenerCategoriasBlog } from '../lib/blog.ts';
 import {
   generarUrlsSitio,
   construirMapaLastmodSitemap,
@@ -92,6 +94,13 @@ export const GET: APIRoute = () => {
     URLS_PUBLICACIONES_ENERO,
     URLS_FAMOSOS_BLOG
   );
+  const categoriasBlog = obtenerCategoriasBlog();
+  for (const c of categoriasBlog) {
+    const u = `${SITIO}${c.url}`;
+    if (!urls.includes(u)) urls.push(u);
+    lastmodPorUrl[u] = c.ultimaFecha;
+    prioridadesPorUrl[u] = { changefreq: 'weekly', priority: '0.9' };
+  }
   const xml = generarSitemapXml(urls, lastmodPorUrl, prioridadesPorUrl);
 
   return new Response(xml, {
