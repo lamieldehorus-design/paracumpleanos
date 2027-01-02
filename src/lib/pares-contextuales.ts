@@ -39,7 +39,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'frases-para-un-primo': {
     texto: 'Explorá más mensajes para un primo:',
     enlaces: [
-      { href: '/feliz-cumpleanos-primo/', label: 'Feliz cumpleaños primo (50 mensajes)' },
+      { href: '/feliz-cumpleanos-primo/', label: 'Feliz cumpleaños primo' },
       { href: '/feliz-cumpleanos-primo-querido/', label: 'Feliz cumpleaños primo querido' },
       { href: '/frases-para-un-primo-que-esta-lejos/', label: 'Para un primo lejos' }
     ]
@@ -801,7 +801,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'carta-para-mi-hermana-menor-que-la-haga-llorar': {
     texto: 'Más mensajes y cartas para tu hermana:',
     enlaces: [
-      { href: '/feliz-cumpleanos-hermana-menor/', label: 'Feliz cumpleaños hermana menor (50 frases)' },
+      { href: '/feliz-cumpleanos-hermana-menor/', label: 'Feliz cumpleaños hermana menor' },
       { href: '/feliz-cumpleanos-hermana/', label: 'Feliz cumpleaños hermana' },
       { href: '/carta-para-mi-hermana-mayor/', label: 'Carta para hermana mayor' },
       { href: '/feliz-cumpleanos-para-hermana-querida/', label: 'Para hermana querida' }
@@ -882,7 +882,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'feliz-cumpleanos-gemelas-hermosas': {
     texto: 'Seguí explorando felicitaciones para gemelas y sobrinas:',
     enlaces: [
-      { href: '/feliz-cumpleanos-gemelas/', label: 'Feliz cumpleaños gemelas (50 mensajes)' },
+      { href: '/feliz-cumpleanos-gemelas/', label: 'Feliz cumpleaños gemelas' },
       { href: '/feliz-cumpleanos-para-sobrinas-gemelas/', label: 'Para sobrinas gemelas' },
       { href: '/feliz-cumpleanos-para-gemelos/', label: 'Feliz cumpleaños para gemelos' },
       { href: '/bendiciones-para-mi-sobrina-en-su-cumpleanos/', label: 'Bendiciones para sobrina' }
@@ -928,7 +928,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
       { href: '/bendiciones-para-mi-sobrina-en-su-cumpleanos/', label: 'Bendiciones para mi sobrina en su cumpleaños' },
       { href: '/frases-cristianas-para-una-sobrina/', label: 'Frases cristianas para una sobrina' },
       { href: '/feliz-cumpleanos-sobrina-querida/', label: 'Feliz cumpleaños sobrina querida' },
-      { href: '/feliz-cumpleanos-para-una-sobrina/', label: 'Para una sobrina (50 mensajes)' }
+      { href: '/feliz-cumpleanos-para-una-sobrina/', label: 'Para una sobrina' }
     ]
   },
   'bendiciones-para-mi-sobrina-en-su-cumpleanos': {
@@ -979,7 +979,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'frases-para-felicitar-a-un-nieto': {
     texto: 'Más frases y recuerdos para nietos:',
     enlaces: [
-      { href: '/frases-para-un-nieto/', label: 'Frases para un nieto (50 mensajes)' },
+      { href: '/frases-para-un-nieto/', label: 'Frases para un nieto' },
       { href: '/feliz-cumpleanos-para-mi-nieto/', label: 'Feliz cumpleaños para mi nieto' },
       { href: '/cumpleanos-de-una-abuela-para-su-nieto/', label: 'De una abuela a su nieto' },
       { href: '/feliz-15-anos-hijo/', label: '15 años para un hijo' }
@@ -997,7 +997,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'feliz-cumpleanos-para-mi-madrina-querida': {
     texto: 'Más saludos familiares para madrinas, tías y sobrinas:',
     enlaces: [
-      { href: '/feliz-cumpleanos-madrina/', label: 'Feliz cumpleaños madrina (50 mensajes)' },
+      { href: '/feliz-cumpleanos-madrina/', label: 'Feliz cumpleaños madrina' },
       { href: '/feliz-cumpleanos-tia-querida/', label: 'Feliz cumpleaños tía querida' },
       { href: '/feliz-cumpleanos-sobrina-dios-te-bendiga/', label: 'Sobrina, Dios te bendiga' },
       { href: '/feliz-cumpleanos-para-un-yerno/', label: 'Para un yerno' }
@@ -1051,7 +1051,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'vintage-feliz-cumpleanos-prima': {
     texto: 'Más estilos y dedicatorias para tu prima y familia:',
     enlaces: [
-      { href: '/feliz-cumpleanos-prima/', label: 'Feliz cumpleaños prima (50 mensajes)' },
+      { href: '/feliz-cumpleanos-prima/', label: 'Feliz cumpleaños prima' },
       { href: '/feliz-cumpleanos-retro-vintage-elegante/', label: 'Retro vintage elegante' },
       { href: '/feliz-cumpleanos-prima-dios-te-bendiga/', label: 'Prima, Dios te bendiga' },
       { href: '/feliz-cumpleanos-primo-querido/', label: 'Feliz cumpleaños primo querido' }
@@ -1114,7 +1114,7 @@ export const PARES_CONTEXTUALES: Record<string, { texto: string; enlaces: { href
   'feliz-cumpleanos-primo-querido': {
     texto: 'Más mensajes familiares para primos, tíos y sobrinos:',
     enlaces: [
-      { href: '/feliz-cumpleanos-primo/', label: 'Feliz cumpleaños primo (50 mensajes)' },
+      { href: '/feliz-cumpleanos-primo/', label: 'Feliz cumpleaños primo' },
       { href: '/feliz-cumpleanos-primo-hermano/', label: 'Para primo hermano' },
       { href: '/vintage-feliz-cumpleanos-prima/', label: 'Vintage feliz cumpleaños prima' },
       { href: '/feliz-cumpleanos-prima/', label: 'Feliz cumpleaños prima' }

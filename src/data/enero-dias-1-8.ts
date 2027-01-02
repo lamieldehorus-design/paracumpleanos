@@ -969,7 +969,7 @@ export const ENERO_DIAS_1_8: PublicacionDiaEnero[] = [
       }
     ],
     enlacesFestivos: [
-      { href: '/feliz-dia-de-reyes/', label: 'Feliz Día de Reyes (50 mensajes)' },
+      { href: '/feliz-dia-de-reyes/', label: 'Feliz Día de Reyes' },
       { href: '/guias/dia-de-reyes-6-de-enero-mensajes-notitas-para-chicos-y-tradiciones/', label: 'Guía de Reyes y notitas' },
       { href: '/calendario/?mes=1&dia=6', label: 'Ver 6 de enero en calendario' }
     ],

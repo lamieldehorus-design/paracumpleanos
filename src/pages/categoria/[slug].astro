@@ -104,7 +104,7 @@ const jsonld = [
   </header>
 
   <nav class="blog-cat-strip" aria-label="Cambiar de categoría del blog">
-    <a href="/" class="blog-cat-link">Todas (1.002)</a>
+    <a href="/" class="blog-cat-link">Todas ({todasCategorias.reduce((a, c) => a + c.totalPublicaciones, 0).toLocaleString('es-AR')})</a>
     {todasCategorias.map((c) => (
       <a
         href={c.url}
